@@ -1,0 +1,125 @@
+name: Napi filmadatbázis-frissítés
+
+on:
+  schedule:
+    # Magyar idő (Europe/Budapest) szerint hajnali ~03:00 télen (UTC+1 -> 02:00 UTC) és nyáron (UTC+2 -> 01:00 UTC)
+    - cron: '0 1 * * *'
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Frissítés módja'
+        required: true
+        default: 'incremental'
+        type: choice
+        options:
+          - incremental
+          - full
+          - demo
+      max_discover:
+        description: 'Újonnan felderített videók max száma'
+        required: false
+        default: '30'
+      max_validate:
+        description: 'Ellenőrzött források max száma'
+        required: false
+        default: '60'
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Időzóna és napi ismétlődés ellenőrzése (DST + cron késés kezelése)
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          BUDAPEST_HOUR=$(TZ=Europe/Budapest date +%H)
+          BUDAPEST_DATE=$(TZ=Europe/Budapest date +%Y-%m-%d)
+          echo "Budapest idő: $BUDAPEST_DATE $BUDAPEST_HOUR:xx"
+          echo "should_run=true" >> "$GITHUB_OUTPUT"
+
+      - name: Tároló letöltése
+        if: steps.guard.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Dupla napi futás elkerülése (téli/nyári óraátállítás miatt)
+        id: dedup_day
+        if: steps.guard.outputs.should_run == 'true' && github.event_name == 'schedule'
+        run: |
+          python3 - << 'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+
+          status_path = "database/status.json"
+          should_run = "true"
+          if os.path.exists(status_path):
+              with open(status_path, "r", encoding="utf-8") as fh:
+                  st = json.load(fh)
+              if not st.get("demo_mode", True) and st.get("last_successful_update"):
+                  dt = datetime.fromisoformat(st["last_successful_update"].replace("Z", "+00:00"))
+                  last_bp_date = dt.astimezone(ZoneInfo("Europe/Budapest")).date()
+                  now_bp = datetime.now(timezone.utc).astimezone(ZoneInfo("Europe/Budapest"))
+                  if last_bp_date == now_bp.date() and now_bp.hour < 5:
+                      should_run = "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"run_now={should_run}\n")
+          PY
+
+      - name: Python környezet beállítása
+        if: steps.guard.outputs.should_run == 'true' && (github.event_name != 'schedule' || steps.dedup_day.outputs.run_now == 'true')
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Függőségek telepítése
+        if: steps.guard.outputs.should_run == 'true' && (github.event_name != 'schedule' || steps.dedup_day.outputs.run_now == 'true')
+        run: pip install -r indexer/requirements.txt
+
+      - name: Indexelő futtatása
+        if: steps.guard.outputs.should_run == 'true' && (github.event_name != 'schedule' || steps.dedup_day.outputs.run_now == 'true')
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          VIDEA_OPENAPI_KEY: ${{ secrets.VIDEA_OPENAPI_KEY }}
+          VIDEA_ALLOWED_ORIGIN: ${{ secrets.VIDEA_ALLOWED_ORIGIN }}
+        run: |
+          MODE="${{ inputs.mode || 'incremental' }}"
+          if [ "$MODE" = "demo" ]; then
+            python3 indexer/main.py --demo
+          elif [ "$MODE" = "full" ]; then
+            python3 indexer/main.py --full --max-discover "${{ inputs.max_discover || '30' }}" --max-validate "${{ inputs.max_validate || '100' }}" --fallback-demo
+          else
+            python3 indexer/main.py --incremental --max-discover "${{ inputs.max_discover || '30' }}" --max-validate "${{ inputs.max_validate || '60' }}" --fallback-demo
+          fi
+
+      - name: Adatbázis és katalógus integritási teszt
+        if: steps.guard.outputs.should_run == 'true' && (github.event_name != 'schedule' || steps.dedup_day.outputs.run_now == 'true')
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Futási napló feltöltése műtermékként
+        if: always() && steps.guard.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexer-run-logs
+          path: database/logs/
+          if-no-files-found: ignore
+
+      - name: Frissített katalógus mentése (csak sikeres teszt után)
+        if: steps.guard.outputs.should_run == 'true' && (github.event_name != 'schedule' || steps.dedup_day.outputs.run_now == 'true')
+        run: |
+          git config user.name "Giraffe Cinema Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add database/ indexer/state/ indexer/cache/ 2>/dev/null || git add database/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(catalog): napi automatikus katalógus-frissítés"
+            git push
+          else
+            echo "Nincs változás az adatbázisban."
+          fi

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GIRAFFE CINEMA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/webOSTV.js"></script>
+</head>
+<body class="ui-large">
+  <div id="appRoot" class="app-shell">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Főmenü">
+      <div class="sidebar-brand">
+        <img src="assets/giraffe-logo.svg" alt="Giraffe Cinema" class="brand-icon">
+        <div class="brand-labels">
+          <span class="brand-name">GIRAFFE</span>
+          <span class="brand-sub">CINEMA</span>
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav">
+        <button class="nav-item focusable" data-nav="home" data-focus-id="nav-home">
+          <span class="nav-ico" aria-hidden="true">&#8962;</span>
+          <span class="nav-txt">Kezdőlap</span>
+        </button>
+        <button class="nav-item focusable" data-nav="all" data-focus-id="nav-all">
+          <span class="nav-ico" aria-hidden="true">&#9783;</span>
+          <span class="nav-txt">Összes film</span>
+        </button>
+        <button class="nav-item focusable" data-nav="search" data-focus-id="nav-search">
+          <span class="nav-ico" aria-hidden="true">&#128269;</span>
+          <span class="nav-txt">Keresés</span>
+        </button>
+        <button class="nav-item focusable" data-nav="genres" data-focus-id="nav-genres">
+          <span class="nav-ico" aria-hidden="true">&#127916;</span>
+          <span class="nav-txt">Műfajok</span>
+        </button>
+        <button class="nav-item focusable" data-nav="latest" data-focus-id="nav-latest">
+          <span class="nav-ico" aria-hidden="true">&#10024;</span>
+          <span class="nav-txt">Új filmek</span>
+        </button>
+        <button class="nav-item focusable" data-nav="popular" data-focus-id="nav-popular">
+          <span class="nav-ico" aria-hidden="true">&#9733;</span>
+          <span class="nav-txt">Népszerű filmek</span>
+        </button>
+        <button class="nav-item focusable" data-nav="favorites" data-focus-id="nav-favorites">
+          <span class="nav-ico" aria-hidden="true">&#9829;</span>
+          <span class="nav-txt">Kedvenceim</span>
+        </button>
+        <button class="nav-item focusable" data-nav="watchlater" data-focus-id="nav-watchlater">
+          <span class="nav-ico" aria-hidden="true">&#128278;</span>
+          <span class="nav-txt">Megnézendő filmek</span>
+        </button>
+        <button class="nav-item focusable" data-nav="history" data-focus-id="nav-history">
+          <span class="nav-ico" aria-hidden="true">&#128337;</span>
+          <span class="nav-txt">Előzmények</span>
+        </button>
+        <button class="nav-item focusable" data-nav="random" data-focus-id="nav-random">
+          <span class="nav-ico" aria-hidden="true">&#127922;</span>
+          <span class="nav-txt">Véletlenszerű film</span>
+        </button>
+        <button class="nav-item focusable" data-nav="addmovie" data-focus-id="nav-addmovie">
+          <span class="nav-ico" aria-hidden="true">&#10133;</span>
+          <span class="nav-txt">Film hozzáadása</span>
+        </button>
+        <button class="nav-item focusable" data-nav="settings" data-focus-id="nav-settings">
+          <span class="nav-ico" aria-hidden="true">&#9881;</span>
+          <span class="nav-txt">Beállítások</span>
+        </button>
+        <button class="nav-item focusable" data-nav="status" data-focus-id="nav-status">
+          <span class="nav-ico" aria-hidden="true">&#128225;</span>
+          <span class="nav-txt">Szerverállapot</span>
+        </button>
+        <button class="nav-item focusable" data-nav="about" data-focus-id="nav-about">
+          <span class="nav-ico" aria-hidden="true">&#8505;</span>
+          <span class="nav-txt">Névjegy</span>
+        </button>
+        <button class="nav-item focusable" data-nav="exit" data-focus-id="nav-exit">
+          <span class="nav-ico" aria-hidden="true">&#9211;</span>
+          <span class="nav-txt">Kilépés</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main TV Viewport -->
+    <main id="mainStage" class="main-stage">
+      <div id="topStatusBar" class="top-status-bar">
+        <div class="top-status-left">
+          <span id="demoModeBadge" class="pill pill-demo hidden">MINTAADATBÁZIS</span>
+          <span id="offlineBadge" class="pill pill-offline hidden">OFFLINE MÓD</span>
+          <span id="activeProfileBadge" class="pill pill-profile">Profil: Fő profil</span>
+        </div>
+        <div class="top-status-right">
+          <span id="sleepTimerBadge" class="pill pill-timer hidden"></span>
+          <span id="clockDisplay" class="clock-text">--:--</span>
+        </div>
+      </div>
+
+      <div id="viewContainer" class="view-container"></div>
+    </main>
+  </div>
+
+  <!-- Fullscreen Video Player Overlay -->
+  <section id="playerOverlay" class="player-overlay hidden" aria-label="Videólejátszó">
+    <div id="playerFrameHost" class="player-frame-host"></div>
+
+    <div id="playerHud" class="player-hud">
+      <div class="player-hud-top">
+        <div>
+          <h2 id="playerTitle" class="player-title">Film címe</h2>
+          <p id="playerSubtitleMeta" class="player-meta"></p>
+        </div>
+        <div id="playerBadges" class="player-badges"></div>
+      </div>
+
+      <div class="player-hud-bottom">
+        <div id="playerTimelineRow" class="player-timeline-row hidden">
+          <span id="playerElapsed" class="player-time">00:00</span>
+          <div class="timeline-track">
+            <div id="timelineFill" class="timeline-fill"></div>
+          </div>
+          <span id="playerRemaining" class="player-time">-00:00</span>
+        </div>
+
+        <div id="playerControls" class="player-controls">
+          <button id="btnPlyToggle" class="tv-btn tv-btn-primary focusable" data-focus-id="ply-toggle">SZÜNET</button>
+          <button id="btnPlyBack30" class="tv-btn focusable" data-focus-id="ply-back30">-30 mp</button>
+          <button id="btnPlyBack10" class="tv-btn focusable" data-focus-id="ply-back10">-10 mp</button>
+          <button id="btnPlyFwd10" class="tv-btn focusable" data-focus-id="ply-fwd10">+10 mp</button>
+          <button id="btnPlyFwd30" class="tv-btn focusable" data-focus-id="ply-fwd30">+30 mp</button>
+          <button id="btnPlySource" class="tv-btn focusable" data-focus-id="ply-source">Forrás váltása</button>
+          <button id="btnPlyQuality" class="tv-btn focusable hidden" data-focus-id="ply-quality">Minőség</button>
+          <button id="btnPlyAudio" class="tv-btn focusable hidden" data-focus-id="ply-audio">Némítás</button>
+          <button id="btnPlySleep" class="tv-btn focusable" data-focus-id="ply-sleep">Alvásidőzítő</button>
+          <button id="btnPlyStop" class="tv-btn tv-btn-danger focusable" data-focus-id="ply-stop">LEÁLLÍTÁS</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="playerErrorBox" class="player-error-box hidden">
+      <h2 id="playerErrorTitle">Lejátszási hiba</h2>
+      <p id="playerErrorMsg" class="error-message-text"></p>
+      <div class="player-error-actions">
+        <button id="btnPlyNextSource" class="tv-btn tv-btn-primary focusable" data-focus-id="ply-err-next">MÁS ELÉRHETŐ VÁLTOZAT</button>
+        <button id="btnPlyRetry" class="tv-btn focusable" data-focus-id="ply-err-retry">ÚJRAPRÓBÁLKOZÁS</button>
+        <button id="btnPlyErrBack" class="tv-btn focusable" data-focus-id="ply-err-back">VISSZA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal / Dialog Layer -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modalCard" class="modal-card">
+      <h2 id="modalTitle" class="modal-title">Üzenet</h2>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Auto Screen Dimmer Overlay (OLED / inactivity protection) -->
+  <div id="dimmerOverlay" class="dimmer-overlay hidden">
+    <div class="dimmer-msg">Képernyővédő aktív – nyomjon meg bármelyik távirányító gombot</div>
+  </div>
+
+  <script src="js/demo-bundle.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/recommendations.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

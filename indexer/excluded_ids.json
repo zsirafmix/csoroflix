@@ -1,0 +1,5 @@
+{
+  "description": "Kizárt Videa azonosítók (vcode) vagy filmazonosítók (movie_id), amelyeket az indexelő kihagy.",
+  "excluded_vcodes": [],
+  "excluded_movie_ids": []
+}

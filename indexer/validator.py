@@ -1,0 +1,116 @@
+"""Incremental Videa video source availability validator."""
+
+from __future__ import annotations
+
+import logging
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
+
+LOGGER = logging.getLogger("giraffe.validator")
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_iso_age_days(iso_str: str) -> float:
+    if not iso_str:
+        return 9999.0
+    try:
+        dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
+        delta = datetime.now(timezone.utc) - dt
+        return max(0.0, delta.total_seconds() / 86400.0)
+    except Exception:
+        return 9999.0
+
+
+class SourceValidator:
+    """Checks Videa player availability incrementally without hammering upstream."""
+
+    def __init__(self, timeout: int = 12, recheck_days: float = 3.0, failure_threshold: int = 3) -> None:
+        self.timeout = timeout
+        self.recheck_days = recheck_days
+        self.failure_threshold = failure_threshold
+        self.session = requests.Session()
+        self.session.headers.update({"User-Agent": "GiraffeCinemaValidator/1.0"})
+
+    def check_source(self, source: Dict[str, Any]) -> Tuple[bool, str]:
+        """Verify that a Videa embed URL returns HTTP 200 and looks playable."""
+        vcode = source.get("vcode", "")
+        embed_url = source.get("embed_url") or f"https://videa.hu/player?v={vcode}"
+        try:
+            resp = self.session.get(embed_url, timeout=self.timeout, allow_redirects=True)
+            if resp.status_code == 200:
+                body_lower = resp.text[:4000].lower()
+                if "a videó nem található" in body_lower or "törölve lett" in body_lower:
+                    return False, "video_deleted_page"
+                return True, "ok"
+            if resp.status_code in (404, 410):
+                return False, f"http_{resp.status_code}"
+            return False, f"http_{resp.status_code}"
+        except requests.RequestException as exc:
+            return False, f"network_error:{type(exc).__name__}"
+
+    def validate_incremental(
+        self,
+        movies: List[Dict[str, Any]],
+        max_checks: int = 60,
+        force_all: bool = False,
+    ) -> Dict[str, int]:
+        """Incrementally validate stale sources; preserve working state on transient errors."""
+        checked = 0
+        ok_count = 0
+        degraded_count = 0
+        unavailable_count = 0
+        skipped_fresh = 0
+
+        # Prioritize oldest checked sources first
+        work_items: List[Tuple[float, Dict[str, Any], Dict[str, Any]]] = []
+        for movie in movies:
+            for src in movie.get("sources", []):
+                age = parse_iso_age_days(src.get("last_checked", ""))
+                if force_all or age >= self.recheck_days:
+                    work_items.append((age, movie, src))
+                else:
+                    skipped_fresh += 1
+
+        work_items.sort(key=lambda item: item[0], reverse=True)
+        for _, movie, src in work_items[:max_checks]:
+            is_ok, detail = self.check_source(src)
+            checked += 1
+            src["last_checked"] = utc_now_iso()
+            if is_ok:
+                src["consecutive_failures"] = 0
+                src["status"] = "available"
+                src["last_error"] = ""
+                ok_count += 1
+            else:
+                fails = int(src.get("consecutive_failures", 0)) + 1
+                src["consecutive_failures"] = fails
+                src["last_error"] = detail
+                if fails >= self.failure_threshold:
+                    src["status"] = "unavailable"
+                    unavailable_count += 1
+                else:
+                    src["status"] = "degraded"
+                    degraded_count += 1
+            movie["last_checked"] = src["last_checked"]
+
+        for movie in movies:
+            statuses = [s.get("status", "available") for s in movie.get("sources", [])]
+            if any(st == "available" for st in statuses):
+                movie["availability_status"] = "available"
+            elif any(st == "degraded" for st in statuses):
+                movie["availability_status"] = "degraded"
+            else:
+                movie["availability_status"] = "unavailable"
+
+        return {
+            "checked": checked,
+            "ok": ok_count,
+            "degraded": degraded_count,
+            "unavailable": unavailable_count,
+            "skipped_fresh": skipped_fresh,
+        }

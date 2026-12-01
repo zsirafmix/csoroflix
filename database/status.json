@@ -1,0 +1,21 @@
+{
+  "online": true,
+  "status": "ok",
+  "demo_mode": false,
+  "catalog_version": "2026.12.01.1716",
+  "last_successful_update": "2026-12-01T17:16:58Z",
+  "indexer_status": "idle",
+  "total_movies": 1290,
+  "unavailable_movies": 0,
+  "new_movies_count": 1290,
+  "available_sources_count": 1360,
+  "broken_sources_count": 0,
+  "database_size_bytes": 9390951,
+  "validation": {
+    "checked": 0,
+    "ok": 0,
+    "degraded": 0,
+    "unavailable": 0,
+    "skipped_fresh": 1360
+  }
+}

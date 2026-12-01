@@ -1,0 +1,76 @@
+name: GitHub Pages publikálás
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'database/**'
+      - 'admin/**'
+      - 'webos-app/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tároló letöltése
+        uses: actions/checkout@v4
+
+      - name: Statikus katalógus és felületek előkészítése
+        run: |
+          mkdir -p _site/database _site/admin _site/webos-app
+          cp -r database/* _site/database/
+          cp -r admin/* _site/admin/
+          cp -r webos-app/* _site/webos-app/
+          cat << 'HTML' > _site/index.html
+          <!DOCTYPE html>
+          <html lang="hu">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Giraffe Cinema – Online Katalógus</title>
+            <style>
+              body { background:#0a0b0e; color:#fff; font-family:sans-serif; margin:0; padding:48px 24px; text-align:center; }
+              .card { max-width:720px; margin:0 auto; background:#14161d; border:2px solid #f5b82e; border-radius:16px; padding:32px; }
+              h1 { color:#f5b82e; margin-top:0; }
+              a.btn { display:inline-block; margin:10px; padding:14px 24px; border-radius:10px; text-decoration:none; font-weight:700; background:#f5b82e; color:#0a0b0e; }
+              a.sec { background:#232838; color:#fff; border:1px solid #3c455f; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <h1>GIRAFFE CINEMA</h1>
+              <p>LG webOS Smart TV online filmkatalógus, böngészős demó és adminisztrátori áttekintő.</p>
+              <p>
+                <a class="btn" href="./webos-app/index.html">Böngészős Demó Indítása</a>
+                <a class="btn sec" href="./admin/index.html">Adminisztrációs Felület</a>
+                <a class="btn sec" href="./database/status.json">Szerverállapot (JSON)</a>
+              </p>
+            </div>
+          </body>
+          </html>
+          HTML
+
+      - name: GitHub Pages konfigurálása
+        uses: actions/configure-pages@v5
+
+      - name: Pages csomag feltöltése
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Közzététel GitHub Pages-en
+        id: deployment
+        uses: actions/deploy-pages@v4

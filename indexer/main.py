@@ -1,0 +1,458 @@
+"""Main orchestrator for Giraffe Cinema incremental film indexing & catalog generation."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import shutil
+import sys
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional
+
+from catalog_generator import generate_catalog
+from classifier import classify_movie
+from deduplicator import deduplicate_movies, make_movie_id
+from demo_data import build_demo_movies
+from search_generator import generate_search_index
+from tmdb import TMDBClient
+from validator import SourceValidator, utc_now_iso
+from videa import VideaClient, extract_vcode
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INDEXER_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_DB_DIR = os.path.join(BASE_DIR, "database")
+DEFAULT_STATE_FILE = os.path.join(INDEXER_DIR, "state", "movies_state.json")
+CURATED_FILE = os.path.join(INDEXER_DIR, "curated_links.json")
+EXCLUDED_FILE = os.path.join(INDEXER_DIR, "excluded_ids.json")
+OVERRIDES_FILE = os.path.join(INDEXER_DIR, "tmdb_overrides.json")
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+LOGGER = logging.getLogger("giraffe.main")
+
+
+def load_json_file(path: str, default: Any) -> Any:
+    if not os.path.exists(path):
+        return default
+    with open(path, "r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def save_json_file(path: str, payload: Any) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+
+
+def atomic_swap_database(staging_dir: str, db_dir: str, demo_posters_src: Optional[str] = None) -> None:
+    """Replace live database files atomically while preserving run logs."""
+    logs_backup = None
+    logs_dir = os.path.join(db_dir, "logs")
+    if os.path.exists(logs_dir):
+        logs_backup = os.path.join(BASE_DIR, ".tmp_logs_backup")
+        if os.path.exists(logs_backup):
+            shutil.rmtree(logs_backup)
+        shutil.copytree(logs_dir, logs_backup)
+
+    if demo_posters_src and os.path.exists(demo_posters_src):
+        shutil.copytree(demo_posters_src, os.path.join(staging_dir, "demo-posters"), dirs_exist_ok=True)
+
+    backup_dir = f"{db_dir}.backup"
+    if os.path.exists(backup_dir):
+        shutil.rmtree(backup_dir)
+    if os.path.exists(db_dir):
+        shutil.move(db_dir, backup_dir)
+    try:
+        shutil.move(staging_dir, db_dir)
+        if logs_backup and os.path.exists(logs_backup):
+            shutil.copytree(logs_backup, os.path.join(db_dir, "logs"), dirs_exist_ok=True)
+            shutil.rmtree(logs_backup)
+        if os.path.exists(backup_dir):
+            shutil.rmtree(backup_dir)
+    except Exception:
+        if os.path.exists(backup_dir) and not os.path.exists(db_dir):
+            shutil.move(backup_dir, db_dir)
+        raise
+
+
+def write_run_log(db_dir: str, summary: Dict[str, Any]) -> str:
+    logs_dir = os.path.join(db_dir, "logs")
+    os.makedirs(logs_dir, exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    log_path = os.path.join(logs_dir, f"run-{ts}.json")
+    save_json_file(log_path, summary)
+    save_json_file(os.path.join(logs_dir, "latest_run.json"), summary)
+    return log_path
+
+
+def run_demo_pipeline(db_dir: str) -> Dict[str, Any]:
+    LOGGER.info("Building clearly marked [MINTA] demo catalog...")
+    tmp_posters = os.path.join(INDEXER_DIR, "state", "demo-posters")
+    webos_posters = os.path.join(BASE_DIR, "webos-app", "assets", "demo-posters")
+    demo_movies = build_demo_movies([tmp_posters, webos_posters])
+    deduped, near_dups = deduplicate_movies(demo_movies)
+    res = generate_catalog(
+        movies=deduped,
+        output_dir=db_dir,
+        near_duplicates=near_dups,
+        new_movie_ids=[m["id"] for m in deduped[:4]],
+        excluded_ids=[],
+        validation_stats={"checked": len(deduped), "ok": len(deduped), "degraded": 0, "unavailable": 0, "skipped_fresh": 0},
+        page_size=24,
+        demo_mode=True,
+    )
+    generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=25)
+    atomic_swap_database(res["staging_dir"], db_dir, demo_posters_src=tmp_posters)
+    summary = {
+        "mode": "demo",
+        "timestamp": utc_now_iso(),
+        "catalog_version": res["catalog_version"],
+        "total_movies": len(res["active_movies"]),
+        "demo_mode": True,
+    }
+    write_run_log(db_dir, summary)
+    LOGGER.info("Demo catalog built: %s movies -> %s", len(res["active_movies"]), db_dir)
+    return summary
+
+
+def run_indexer_pipeline(
+    db_dir: str,
+    incremental: bool = True,
+    max_discover: int = 30,
+    max_validate: int = 60,
+    fallback_demo_if_empty: bool = False,
+) -> Dict[str, Any]:
+    tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
+    videa_oapi_key = os.environ.get("VIDEA_OPENAPI_KEY", "").strip()
+    videa_origin = os.environ.get("VIDEA_ALLOWED_ORIGIN", "").strip()
+
+    curated = load_json_file(CURATED_FILE, {"items": []})
+    excluded = load_json_file(EXCLUDED_FILE, {"excluded_vcodes": [], "excluded_movie_ids": []})
+    overrides = load_json_file(OVERRIDES_FILE, {"overrides": {}}).get("overrides", {})
+    excluded_vcodes = set(excluded.get("excluded_vcodes", []))
+    excluded_movie_ids = set(excluded.get("excluded_movie_ids", []))
+
+    existing_movies: List[Dict[str, Any]] = []
+    if incremental and os.path.exists(DEFAULT_STATE_FILE):
+        loaded_state = load_json_file(DEFAULT_STATE_FILE, {"movies": []})
+        existing_movies = [m for m in loaded_state.get("movies", []) if not m.get("demo")]
+
+    known_vcodes = {
+        src.get("vcode")
+        for m in existing_movies
+        for src in m.get("sources", [])
+        if src.get("vcode")
+    }
+
+    videa = VideaClient(openapi_key=videa_oapi_key, allowed_origin=videa_origin)
+    tmdb = TMDBClient(api_key=tmdb_key, cache_path=os.path.join(INDEXER_DIR, "cache", "tmdb_cache.json"))
+
+    # 1. Gather new URLs from curated list + optional lawful discovery
+    discovered_entries: List[Dict[str, Any]] = []
+    for item in curated.get("items", []):
+        url = item.get("url") or ""
+        vc = extract_vcode(url)
+        if vc and vc not in excluded_vcodes and vc not in known_vcodes:
+            discovered_entries.append({"url": url, "origin": "curated", "overrides": item})
+
+    if max_discover > 0:
+        if videa_oapi_key:
+            for tag in ("teljes film", "magyar film", "teljesfilm"):
+                for v in videa.search_openapi_tag(tag, page=1):
+                    vc = v.get("vcode")
+                    if vc and vc not in excluded_vcodes and vc not in known_vcodes:
+                        discovered_entries.append(
+                            {
+                                "url": f"https://videa.hu/player?v={vc}",
+                                "origin": "openapi_tag",
+                                "overrides": {
+                                    "title": v.get("title", ""),
+                                    "duration": v.get("duration"),
+                                    "thumbnail_url": v.get("still") or v.get("thumbnail", ""),
+                                },
+                            }
+                        )
+        else:
+            for url in videa.discover_from_category_pages(limit=max_discover):
+                vc = extract_vcode(url)
+                if vc and vc not in excluded_vcodes and vc not in known_vcodes:
+                    discovered_entries.append({"url": url, "origin": "category_page", "overrides": {}})
+
+    # Deduplicate pending discoveries by vcode
+    pending_by_vcode: Dict[str, Dict[str, Any]] = {}
+    for entry in discovered_entries:
+        vc = extract_vcode(entry["url"])
+        if vc and vc not in pending_by_vcode:
+            pending_by_vcode[vc] = entry
+        if len(pending_by_vcode) >= max_discover and entry["origin"] != "curated":
+            continue
+
+    new_records: List[Dict[str, Any]] = []
+    new_movie_ids: List[str] = []
+    filtered_out: List[Dict[str, str]] = []
+    now_iso = utc_now_iso()
+
+    for vc, entry in pending_by_vcode.items():
+        ov = entry.get("overrides") or {}
+        cand = videa.build_candidate(entry["url"], source_origin=entry["origin"], overrides=ov)
+        if not cand:
+            continue
+        if not cand.is_full_movie:
+            filtered_out.append({"vcode": cand.vcode, "title": cand.raw_title, "reason": cand.filter_reason})
+            continue
+
+        override_tmdb = overrides.get(cand.vcode) or ov.get("tmdb_id")
+        tmdb_details, confidence = tmdb.match_candidate(
+            cand.hungarian_title_guess,
+            cand.original_title_guess,
+            cand.year_guess,
+            override_tmdb_id=override_tmdb,
+        )
+
+        raw_genres = ov.get("genres") or []
+        if isinstance(raw_genres, str):
+            raw_genres = [g.strip() for g in raw_genres.split(",") if g.strip()]
+
+        merged_meta = tmdb_details or {
+            "tmdb_id": None,
+            "hungarian_title": cand.hungarian_title_guess,
+            "original_title": cand.original_title_guess or cand.hungarian_title_guess,
+            "year": cand.year_guess,
+            "genres": raw_genres,
+            "overview": ov.get("overview") or "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+            "runtime": int(ov.get("runtimeMinutes") or (cand.duration_seconds // 60 if cand.duration_seconds else 0)),
+            "rating": float(ov.get("rating") or 0.0),
+            "popularity": float(ov.get("popularity") or 10.0),
+            "certification": ov.get("certification") or "KN",
+            "director": ov.get("director") or "Ismeretlen",
+            "cast": ov.get("cast") or [],
+            "poster_url": cand.thumbnail_url,
+            "poster_large_url": cand.thumbnail_url,
+            "backdrop_url": cand.thumbnail_url,
+            "keywords": ov.get("keywords") or [],
+            "tmdb_recommendations": [],
+            "origin_countries": ov.get("origin_countries") or [],
+            "original_language": ov.get("original_language") or "",
+        }
+        cls = classify_movie(merged_meta, confidence=confidence)
+        movie_id = make_movie_id(merged_meta.get("tmdb_id"), merged_meta["hungarian_title"], merged_meta.get("year"), cand.vcode)
+        if movie_id in excluded_movie_ids:
+            continue
+
+        record = {
+            "id": movie_id,
+            **merged_meta,
+            "categories": cls["categories"],
+            "sources": [
+                {
+                    "vcode": cand.vcode,
+                    "label": f"Videa ({cand.quality}, {cand.language})",
+                    "watch_url": cand.watch_url,
+                    "embed_url": cand.embed_url,
+                    "language": cand.language,
+                    "subtitles": cand.subtitles,
+                    "quality": cand.quality,
+                    "status": "available",
+                    "consecutive_failures": 0,
+                    "last_checked": now_iso,
+                    "last_error": "",
+                }
+            ],
+            "available_languages": [cand.language],
+            "subtitles": [cand.subtitles],
+            "qualities": [cand.quality],
+            "best_quality": cand.quality,
+            "added_at": now_iso,
+            "last_checked": now_iso,
+            "availability_status": "available",
+            "uncertain": cls["uncertain"],
+            "uncertain_reason": cls["uncertain_reason"],
+            "match_confidence": cls["match_confidence"],
+            "demo": False,
+        }
+        new_records.append(record)
+        new_movie_ids.append(movie_id)
+
+    tmdb.save_cache()
+
+    combined = [
+        m for m in existing_movies
+        if m["id"] not in excluded_movie_ids
+    ] + new_records
+
+    # Filter out excluded vcodes from existing movies
+    for m in combined:
+        m["sources"] = [s for s in m.get("sources", []) if s.get("vcode") not in excluded_vcodes]
+    combined = [m for m in combined if m.get("sources")]
+
+    if not combined and fallback_demo_if_empty:
+        LOGGER.warning("No live movies indexed yet; falling back to [MINTA] demo catalog.")
+        return run_demo_pipeline(db_dir)
+
+    deduped, near_dups = deduplicate_movies(combined)
+
+    validator = SourceValidator()
+    val_stats = validator.validate_incremental(deduped, max_checks=max_validate, force_all=not incremental)
+
+    save_json_file(DEFAULT_STATE_FILE, {"updated_at": now_iso, "movies": deduped})
+
+    res = generate_catalog(
+        movies=deduped,
+        output_dir=db_dir,
+        near_duplicates=near_dups,
+        new_movie_ids=new_movie_ids,
+        excluded_ids=sorted(excluded_vcodes | excluded_movie_ids),
+        validation_stats=val_stats,
+        page_size=24,
+        demo_mode=False,
+    )
+    generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=50)
+    atomic_swap_database(res["staging_dir"], db_dir)
+
+    summary = {
+        "mode": "incremental" if incremental else "full",
+        "timestamp": now_iso,
+        "catalog_version": res["catalog_version"],
+        "total_movies": len(res["active_movies"]),
+        "new_movies_added": len(new_movie_ids),
+        "filtered_out_count": len(filtered_out),
+        "validation": val_stats,
+        "demo_mode": False,
+    }
+    write_run_log(db_dir, summary)
+    LOGGER.info("Indexing complete: %s", summary)
+    return summary
+
+
+def cmd_add_curated_url(url: str, tmdb_id: Optional[int] = None, title: str = "", language: str = "", quality: str = "") -> None:
+    vc = extract_vcode(url)
+    if not vc:
+        raise ValueError(f"Érvénytelen Videa hivatkozás: {url}")
+    data = load_json_file(CURATED_FILE, {"description": "Engedélyezett Videa linkek", "items": []})
+    items = [it for it in data.get("items", []) if extract_vcode(it.get("url", "")) != vc]
+    entry: Dict[str, Any] = {"url": url, "added_at": utc_now_iso()}
+    if tmdb_id:
+        entry["tmdb_id"] = int(tmdb_id)
+    if title:
+        entry["title"] = title
+    if language:
+        entry["language"] = language
+    if quality:
+        entry["quality"] = quality
+    items.append(entry)
+    data["items"] = items
+    save_json_file(CURATED_FILE, data)
+    LOGGER.info("Added curated Videa link %s", vc)
+
+
+def cmd_exclude_id(target_id: str) -> None:
+    data = load_json_file(EXCLUDED_FILE, {"excluded_vcodes": [], "excluded_movie_ids": []})
+    vc = extract_vcode(target_id)
+    if vc and len(target_id.strip()) == 16 or "videa.hu" in target_id:
+        vc_list = set(data.get("excluded_vcodes", []))
+        vc_list.add(vc)
+        data["excluded_vcodes"] = sorted(vc_list)
+    else:
+        m_list = set(data.get("excluded_movie_ids", []))
+        m_list.add(target_id.strip())
+        data["excluded_movie_ids"] = sorted(m_list)
+    save_json_file(EXCLUDED_FILE, data)
+    LOGGER.info("Excluded %s", target_id)
+
+
+def cmd_override_tmdb(vcode_or_url: str, tmdb_id: int) -> None:
+    vc = extract_vcode(vcode_or_url)
+    if not vc:
+        raise ValueError(f"Érvénytelen Videa azonosító: {vcode_or_url}")
+    data = load_json_file(OVERRIDES_FILE, {"overrides": {}})
+    data.setdefault("overrides", {})[vc] = int(tmdb_id)
+    save_json_file(OVERRIDES_FILE, data)
+    LOGGER.info("Set TMDB override %s -> %s", vc, tmdb_id)
+
+
+def cmd_import_json(json_path: str) -> int:
+    """Import curated Videa movie JSON entries into curated_links.json."""
+    incoming = load_json_file(json_path, [])
+    if not isinstance(incoming, list):
+        raise ValueError("Az importálandó JSON-nak listának kell lennie.")
+    data = load_json_file(CURATED_FILE, {"description": "Engedélyezett Videa linkek", "items": []})
+    by_vc: Dict[str, Dict[str, Any]] = {}
+    for item in data.get("items", []):
+        vc = extract_vcode(item.get("url", ""))
+        if vc:
+            by_vc[vc] = item
+    added = 0
+    for row in incoming:
+        url = row.get("url") or (f"https://videa.hu/player?v={row.get('vcode')}" if row.get("vcode") else "")
+        vc = extract_vcode(url)
+        if not vc or vc in by_vc:
+            continue
+        by_vc[vc] = {
+            "url": url,
+            "title": row.get("title", ""),
+            "duration": row.get("duration"),
+            "runtimeMinutes": row.get("runtimeMinutes"),
+            "genres": row.get("genres", ""),
+            "added_at": utc_now_iso(),
+        }
+        added += 1
+    data["items"] = list(by_vc.values())
+    save_json_file(CURATED_FILE, data)
+    LOGGER.info("Imported %s curated Videa entries (total curated: %s)", added, len(data["items"]))
+    return added
+
+
+def parse_args(argv: List[str]) -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Giraffe Cinema Filmindexelő")
+    p.add_argument("--db-dir", default=DEFAULT_DB_DIR, help="Kimeneti adatbázis könyvtár")
+    p.add_argument("--demo", action="store_true", help="Mintaadatbázis generálása")
+    p.add_argument("--full", action="store_true", help="Teljes újraindexelés és ellenőrzés")
+    p.add_argument("--incremental", action="store_true", help="Inkrementális frissítés (alapértelmezett)")
+    p.add_argument("--max-discover", type=int, default=30, help="Újonnan felderített videók max száma")
+    p.add_argument("--max-validate", type=int, default=60, help="Ellenőrzött források max száma")
+    p.add_argument("--fallback-demo", action="store_true", help="Mintaadatbázis használata, ha nincs még élő film")
+    p.add_argument("--import-json", default="", help="Kurált filmek importálása JSON fájlból")
+    p.add_argument("--add-url", default="", help="Engedélyezett Videa URL hozzáadása")
+    p.add_argument("--tmdb-id", type=int, default=0, help="Opcionális TMDB-azonosító --add-url vagy --override-tmdb mellé")
+    p.add_argument("--title", default="", help="Opcionális cím --add-url mellé")
+    p.add_argument("--exclude-id", default="", help="Videa vcode vagy movie_id kizárása")
+    p.add_argument("--override-tmdb", default="", help="Videa vcode TMDB felülbírálása (--tmdb-id szükséges)")
+    return p.parse_args(argv)
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    args = parse_args(argv if argv is not None else sys.argv[1:])
+    if args.import_json:
+        cmd_import_json(args.import_json)
+        if not (args.incremental or args.full or args.demo):
+            return 0
+    if args.add_url:
+        cmd_add_curated_url(args.add_url, tmdb_id=args.tmdb_id or None, title=args.title)
+        return 0
+    if args.exclude_id:
+        cmd_exclude_id(args.exclude_id)
+        return 0
+    if args.override_tmdb:
+        if not args.tmdb_id:
+            raise ValueError("--override-tmdb használatakor a --tmdb-id kötelező.")
+        cmd_override_tmdb(args.override_tmdb, args.tmdb_id)
+        return 0
+    if args.demo:
+        run_demo_pipeline(args.db_dir)
+        return 0
+    run_indexer_pipeline(
+        db_dir=args.db_dir,
+        incremental=not args.full,
+        max_discover=args.max_discover,
+        max_validate=args.max_validate,
+        fallback_demo_if_empty=args.fallback_demo,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

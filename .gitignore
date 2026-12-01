@@ -1,0 +1,21 @@
+# Környezeti változók és titkok (SOHA ne töltsd fel!)
+.env
+*.secret
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / webOS csomagolás
+node_modules/
+*.ipk
+.tmp_*
+
+# Átmeneti build fájlok
+database.staging/
+database.backup/

@@ -1,0 +1,34 @@
+# GIRAFFE CINEMA – Rendszerarchitektúra, API-korlátok és továbbfejlesztés
+
+## 1. Háromrétegű felépítés
+
+1. **Online filmindexelő (`indexer/`)**: GitHub Actions környezetben fut naponta egyszer magyar idő szerint hajnali ~03:00 órakor (`Europe/Budapest`, téli/nyári óraátállítással és cron-késésvédelemmel). Kizárólag szerveroldalon használja a `TMDB_API_KEY` és opcionális `VIDEA_OPENAPI_KEY` titkokat.
+2. **Online filmkatalógus (`database/`)**: A GitHub Pages által HTTPS-en kiszolgált, lapozott (max. 24 elem/oldal), kis méretű JSON-fájlok gyűjteménye (`catalog.json`, `status.json`, `featured.json`, `latest.json`, `popular.json`, `genres.json`, `genres/<slug>/page-NNN.json`, `movies/<id>.json`, `search/index.json` + `search/chunks/*.json`).
+3. **LG webOS alkalmazás (`webos-app/`)**: Kizárólag megjelenítésért, távirányítós navigációért, helyi profilokért (`localStorage`) és a hivatalos Videa beágyazott lejátszó vezérléséért felel. Nem végez webes feltérképezést.
+
+## 2. Videa API és technikai korlátok dokumentációja
+
+A `https://videa.hu/developers` hivatalos dokumentáció és a `player_api_v1.0.3.js` / `open_api_v1.0.2.js` alapján az alábbi tények és korlátok érvényesek:
+
+1. **Videa OpenAPI (`open_api_v1.0.2.js`)**:
+   - A `getCategoryVideos`, `getUserVideos` és `getProfileData` metódusok már nem támogatottak (*"API method no longer supported"*).
+   - Működő végpontok: `video_data`, `search`, `channel_videos`, `tag_videos`, amelyekhez regisztrált OpenAPI kulcs és engedélyezett webhely-origin szükséges.
+   - **Jogszerű alternatíva**: Az indexelő támogatja a hivatalos `robots.txt` szabályokat tiszteletben tartó nyilvános kategória/sitemap/oEmbed lekérdezést, valamint a kézzel vagy adminisztrátori GitHub Actions munkafolyamattal bővíthető `indexer/curated_links.json` listát.
+2. **Videa PlayerAPI (`player_api_v1.0.3.js`)**:
+   - A `postMessage`-alapú vezérléshez (`playVideo`, `pauseVideo`, `seekTo`, `getCurrentTime`, `getDuration`, `getVersions`, `changeVersion`, `mute`/`unMute`) regisztrált `PlayerAPI` kulcs és a kulcshoz rendelt HTTPS domain szükséges.
+   - Csomagolt LG webOS alkalmazásban (`file://` origin) vagy kulcs nélküli futtatáskor a PlayerAPI `onKeyError` hibát adhat.
+   - **Megvalósított működő megoldás**: Amennyiben a PlayerAPI kulcs nincs megadva vagy az origin nem engedélyezett, az alkalmazás automatikusan átvált a hivatalos kulcsmentes Videa iframe beágyazásra (`https://videa.hu/player?v=VIDEO_ID`), elrejti a nem támogatott API-vezérlőgombokat (nincsenek működésképtelen gombok), és megtartja a működő műveleteket (forrásváltás, alvásidőzítő, leállítás, előzménymentés).
+
+## 3. Továbbfejlesztési lehetőségek (moduláris bővítés)
+
+A rendszer szétválasztott JSON-sémája miatt az alábbi bővítések az alapalkalmazás átírása nélkül hozzáadhatók:
+
+- **Új videóforrások (Internet Archive, saját NAS, Jellyfin)**:
+  - Az `indexer/` mappába új adapter modul (pl. `archive.py`, `jellyfin.py`) illeszthető, amely ugyanazt a `sources[]` objektumsémát (`embed_url`, `stream_type`, `quality`, `language`, `status`) állítja elő.
+  - A `webos-app/js/player.js` a `sources[i].stream_type` alapján eldöntheti, hogy iframe-et vagy natív HTML5 `<video>` elemet indít.
+- **Android TV / Android projektor / Asztali böngészőverzió**:
+  - A `webos-app/` HTML5/CSS3/ES5 kódja már most szabványos billentyűzet- és egéreseményeket is kezel, így Android WebView / Capacitor vagy PWA csomagolással könnyen hordozható.
+- **Mobiltelefonos távvezérlés és QR-kódos párosítás**:
+  - Opcionális WebSocket / Peer-to-Peer jelzőcsatornával bővíthető, amely a `GiraffeNav` billentyű-eseményeit továbbítja anélkül, hogy az alapalkalmazás működéséhez külső szervert tenne kötelezővé.
+- **Opcionális Supabase-szinkronizálás több TV között**:
+  - A `webos-app/js/storage.js` rétege mögé opcionális szinkronizáló adapter kapcsolható (a helyi `localStorage` marad az elsődleges gyors tároló).

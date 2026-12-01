@@ -1,0 +1,79 @@
+name: Hitelesített adminisztrátori művelet
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Admin művelet'
+        required: true
+        type: choice
+        options:
+          - add_url
+          - exclude_id
+          - override_tmdb
+          - rebuild_catalog
+      videa_url_or_id:
+        description: 'Videa URL, vcode vagy movie_id'
+        required: false
+        default: ''
+      tmdb_id:
+        description: 'TMDB azonosító (opcionális add_url-hez, kötelező override_tmdb-hez)'
+        required: false
+        default: ''
+      title:
+        description: 'Opcionális cím (add_url esetén)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  admin-curate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tároló letöltése
+        uses: actions/checkout@v4
+
+      - name: Python beállítása
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Függőségek telepítése
+        run: pip install -r indexer/requirements.txt
+
+      - name: Adminisztrátori módosítás végrehajtása
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          VIDEA_OPENAPI_KEY: ${{ secrets.VIDEA_OPENAPI_KEY }}
+          VIDEA_ALLOWED_ORIGIN: ${{ secrets.VIDEA_ALLOWED_ORIGIN }}
+        run: |
+          ACTION="${{ inputs.action }}"
+          TARGET="${{ inputs.videa_url_or_id }}"
+          TMDB="${{ inputs.tmdb_id }}"
+          TITLE="${{ inputs.title }}"
+          if [ "$ACTION" = "add_url" ]; then
+            ARGS=(--add-url "$TARGET")
+            [ -n "$TMDB" ] && ARGS+=(--tmdb-id "$TMDB")
+            [ -n "$TITLE" ] && ARGS+=(--title "$TITLE")
+            python3 indexer/main.py "${ARGS[@]}"
+          elif [ "$ACTION" = "exclude_id" ]; then
+            python3 indexer/main.py --exclude-id "$TARGET"
+          elif [ "$ACTION" = "override_tmdb" ]; then
+            python3 indexer/main.py --override-tmdb "$TARGET" --tmdb-id "$TMDB"
+          fi
+          python3 indexer/main.py --incremental --max-discover 10 --max-validate 30 --fallback-demo
+
+      - name: Validálás
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Változások mentése
+        run: |
+          git config user.name "Giraffe Cinema Admin Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add indexer/curated_links.json indexer/excluded_ids.json indexer/tmdb_overrides.json database/ indexer/state/ indexer/cache/ 2>/dev/null || git add indexer/ database/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(admin): ${{ inputs.action }} végrehajtva"
+            git push
+          fi

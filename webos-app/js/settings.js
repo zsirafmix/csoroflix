@@ -1,0 +1,242 @@
+/* Giraffe Cinema - Settings, Profiles, PIN Lock, Category Order & Watch Stats (ES5) */
+(function (global) {
+  "use strict";
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function applyVisualSettings() {
+    var s = global.GiraffeStorage.getSettings();
+    var body = document.body;
+    body.classList.remove("ui-normal", "ui-large", "ui-xlarge", "oled-save", "high-contrast", "energy-save", "no-animations");
+    body.classList.add("ui-" + (s.uiSize || "large"));
+    if (s.oledSave) body.classList.add("oled-save");
+    if (s.highContrast) body.classList.add("high-contrast");
+    if (s.energySave) body.classList.add("energy-save");
+    if (s.disableAnimations) body.classList.add("no-animations");
+
+    var prof = global.GiraffeStorage.getActiveProfile();
+    var badge = document.getElementById("activeProfileBadge");
+    if (badge) {
+      badge.textContent = "Profil: " + prof.name + (prof.isChild ? " (Gyerek szűrő)" : "");
+    }
+  }
+
+  function renderSettingsView(container, helpers) {
+    var s = global.GiraffeStorage.getSettings();
+    var prof = global.GiraffeStorage.getActiveProfile();
+    var profiles = global.GiraffeStorage.listProfiles();
+    var allCats = helpers.getAllCategoryDefs();
+
+    var uiLabels = { normal: "Normál", large: "Nagy (ajánlott)", xlarge: "Extra nagy" };
+    var profButtons = "";
+    for (var i = 0; i < profiles.length; i++) {
+      var p = profiles[i];
+      profButtons += '<button class="tv-btn ' + (p.id === prof.id ? 'tv-btn-primary ' : '') + 'focusable" data-prof-id="' + escapeHtml(p.id) + '" data-focus-id="set-prof-' + i + '">' +
+        escapeHtml(p.name) + (p.isChild ? " [Gyerek]" : "") + '</button>';
+    }
+
+    var catRowsHtml = "";
+    var orderedCats = helpers.getOrderedCategoryDefs(true);
+    for (var c = 0; c < orderedCats.length; c++) {
+      var cat = orderedCats[c];
+      var isHidden = prof.hiddenCategories.indexOf(cat.slug) !== -1;
+      var isLocked = !!prof.lockedCategories[cat.slug];
+      var isFavGenre = prof.favoriteGenres.indexOf(cat.slug) !== -1;
+      catRowsHtml +=
+        '<div class="settings-row">' +
+          '<span class="info-text" style="color:#fff;font-weight:700;">' + escapeHtml(cat.name) + (isHidden ? " (Rejtett)" : "") + (isLocked ? " [PIN]" : "") + '</span>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<button class="tv-btn focusable" data-cat-up="' + cat.slug + '" data-focus-id="cat-up-' + c + '">Fel</button>' +
+            '<button class="tv-btn focusable" data-cat-down="' + cat.slug + '" data-focus-id="cat-dn-' + c + '">Le</button>' +
+            '<button class="tv-btn focusable" data-cat-hide="' + cat.slug + '" data-focus-id="cat-hd-' + c + '">' + (isHidden ? "Megjelenítés" : "Elrejtés") + '</button>' +
+            '<button class="tv-btn focusable" data-cat-lock="' + cat.slug + '" data-focus-id="cat-lk-' + c + '">' + (isLocked ? "PIN feloldás" : "PIN zárolás") + '</button>' +
+            '<button class="tv-btn focusable" data-cat-fav="' + cat.slug + '" data-focus-id="cat-fv-' + c + '">' + (isFavGenre ? "Kedvenc műfaj ✓" : "Kedvencnek jelöl") + '</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    container.innerHTML =
+      '<h1 class="page-title">Beállítások és profilok</h1>' +
+
+      '<div class="panel-box">' +
+        '<h2 class="category-title">Helyi felhasználói profilok</h2>' +
+        '<p class="info-text" style="margin-bottom:14px;">Megjegyzés: A helyi gyerekprofil és korhatárszűrés csak az alkalmazáson belüli megjelenítést szűri, nem helyettesíti az LG televízió rendszerszintű gyermekvédelmét.</p>' +
+        '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;">' + profButtons + '</div>' +
+        '<div style="display:flex;gap:14px;flex-wrap:wrap;">' +
+          '<input id="newProfileName" type="text" class="tv-input focusable" style="max-width:460px;margin:0;" placeholder="Új profil neve..." data-focus-id="set-new-prof-name">' +
+          '<button id="btnAddAdultProf" class="tv-btn focusable" data-focus-id="set-add-prof">Új normál profil</button>' +
+          '<button id="btnAddChildProf" class="tv-btn focusable" data-focus-id="set-add-child">Új gyerekprofil</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="panel-box">' +
+        '<h2 class="category-title">Filmnézési statisztikák (' + escapeHtml(prof.name) + ')</h2>' +
+        '<p class="info-text">Elindított filmek: <strong>' + (prof.stats.startedCount || 0) + '</strong> • Befejezett filmek: <strong>' + (prof.stats.completedCount || 0) + '</strong> • Összes nézési idő: <strong>' + (prof.stats.totalMinutes || 0) + ' perc</strong> • Kedvencek: <strong>' + prof.favorites.length + '</strong> • Megnézendő: <strong>' + prof.watchLater.length + '</strong></p>' +
+      '</div>' +
+
+      '<div class="panel-box">' +
+        '<h2 class="category-title">Kijelző, olvashatóság és kényelmi módok</h2>' +
+        '<div class="settings-row"><span class="info-text">Kezelőfelület mérete</span><button id="btnUiSize" class="tv-btn tv-btn-primary focusable" data-focus-id="set-uisize">' + (uiLabels[s.uiSize] || "Nagy") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Nagy kontrasztú üzemmód</span><button id="btnHighContrast" class="tv-btn focusable" data-focus-id="set-hc">' + (s.highContrast ? "Bekapcsolva" : "Kikapcsolva") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">OLED-kijelzőt kímélő üzemmód</span><button id="btnOled" class="tv-btn focusable" data-focus-id="set-oled">' + (s.oledSave ? "Bekapcsolva" : "Kikapcsolva") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Energiatakarékos megjelenítés</span><button id="btnEnergy" class="tv-btn focusable" data-focus-id="set-energy">' + (s.energySave ? "Bekapcsolva" : "Kikapcsolva") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Animációk kikapcsolása</span><button id="btnNoAnim" class="tv-btn focusable" data-focus-id="set-anim">' + (s.disableAnimations ? "Bekapcsolva" : "Kikapcsolva") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Automatikus képernyő-elsötétítés</span><button id="btnAutoDim" class="tv-btn focusable" data-focus-id="set-dim">' + (s.autoDimMinutes ? s.autoDimMinutes + " perc" : "Kikapcsolva") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Alvásidőzítő</span><button id="btnSetSleep" class="tv-btn focusable" data-focus-id="set-sleep">' + (s.sleepTimerMinutes ? s.sleepTimerMinutes + " perc" : "Kikapcsolva") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Magyar filmek előnyben részesítése</span><button id="btnPreferHu" class="tv-btn focusable" data-focus-id="set-hu">' + (s.preferHungarianMovies ? "Igen" : "Nem") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Már megtekintett filmek elrejtése</span><button id="btnHideWatched" class="tv-btn focusable" data-focus-id="set-hw">' + (s.hideWatched ? "Igen" : "Nem") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Korhatárszűrés (aktuális profil)</span><button id="btnMaxAge" class="tv-btn focusable" data-focus-id="set-age">' + (prof.maxAgeRating || 18) + '+ év</button></div>' +
+        '<div class="settings-row"><span class="info-text">Automatikus forrásváltás felajánlása hiba esetén</span><button id="btnAutoNextSrc" class="tv-btn focusable" data-focus-id="set-ns">' + (s.autoOfferNextSource ? "Igen" : "Nem") + '</button></div>' +
+      '</div>' +
+
+      '<div class="panel-box">' +
+        '<h2 class="category-title">Online katalógus és PIN-kód</h2>' +
+        '<p class="info-text">GitHub Pages katalógus URL (üresen hagyva a beépített MINTAADATBÁZIS fut):</p>' +
+        '<input id="inpCatalogUrl" type="text" class="tv-input focusable" value="' + escapeHtml(s.catalogBaseUrl || "") + '" placeholder="https://felhasznalo.github.io/Giraffe-Cinema/database/" data-focus-id="set-cat-url">' +
+        '<p class="info-text">Opcionális Videa PlayerAPI kulcs (csak engedélyezett webes domain esetén):</p>' +
+        '<input id="inpPlayerApiKey" type="text" class="tv-input focusable" value="' + escapeHtml(s.playerApiKey || "") + '" placeholder="PlayerAPI kulcs (opcionális)" data-focus-id="set-api-key">' +
+        '<p class="info-text">Kategóriazárolási PIN-kód (4 számjegy, alapértelmezett: 0000):</p>' +
+        '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">' +
+          '<input id="inpPinCode" type="text" class="tv-input focusable" style="max-width:240px;margin:0;" maxlength="4" placeholder="Új 4 jegyű PIN" data-focus-id="set-pin">' +
+          '<button id="btnSaveConn" class="tv-btn tv-btn-primary focusable" data-focus-id="set-save-conn">Mentés és adatbázis újratöltése</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="panel-box">' +
+        '<h2 class="category-title">Kategóriák sorrendje, elrejtése és PIN-zárolása</h2>' +
+        catRowsHtml +
+      '</div>';
+
+    // Bind profile switching
+    var pBtns = container.querySelectorAll("[data-prof-id]");
+    for (var pb = 0; pb < pBtns.length; pb++) {
+      pBtns[pb].onclick = (function (btn) {
+        return function () {
+          global.GiraffeStorage.switchProfile(btn.getAttribute("data-prof-id"));
+          applyVisualSettings();
+          renderSettingsView(container, helpers);
+          global.GiraffeNav.focusById(btn.getAttribute("data-focus-id"));
+        };
+      })(pBtns[pb]);
+    }
+
+    document.getElementById("btnAddAdultProf").onclick = function () {
+      var name = document.getElementById("newProfileName").value;
+      if (global.GiraffeStorage.createProfile(name, false)) {
+        applyVisualSettings();
+        renderSettingsView(container, helpers);
+      }
+    };
+    document.getElementById("btnAddChildProf").onclick = function () {
+      var name = document.getElementById("newProfileName").value;
+      if (global.GiraffeStorage.createProfile(name, true)) {
+        applyVisualSettings();
+        renderSettingsView(container, helpers);
+      }
+    };
+
+    function rerenderAndFocus(focusId) {
+      applyVisualSettings();
+      renderSettingsView(container, helpers);
+      global.GiraffeNav.focusById(focusId);
+    }
+
+    document.getElementById("btnUiSize").onclick = function () {
+      var order = ["normal", "large", "xlarge"];
+      var next = order[(order.indexOf(s.uiSize || "large") + 1) % order.length];
+      global.GiraffeStorage.updateSettings({ uiSize: next });
+      rerenderAndFocus("set-uisize");
+    };
+    document.getElementById("btnHighContrast").onclick = function () {
+      global.GiraffeStorage.updateSettings({ highContrast: !s.highContrast });
+      rerenderAndFocus("set-hc");
+    };
+    document.getElementById("btnOled").onclick = function () {
+      global.GiraffeStorage.updateSettings({ oledSave: !s.oledSave });
+      rerenderAndFocus("set-oled");
+    };
+    document.getElementById("btnEnergy").onclick = function () {
+      global.GiraffeStorage.updateSettings({ energySave: !s.energySave });
+      rerenderAndFocus("set-energy");
+    };
+    document.getElementById("btnNoAnim").onclick = function () {
+      global.GiraffeStorage.updateSettings({ disableAnimations: !s.disableAnimations });
+      rerenderAndFocus("set-anim");
+    };
+    document.getElementById("btnAutoDim").onclick = function () {
+      var opts = [0, 5, 10, 20];
+      var next = opts[(opts.indexOf(s.autoDimMinutes || 0) + 1) % opts.length];
+      global.GiraffeStorage.updateSettings({ autoDimMinutes: next });
+      rerenderAndFocus("set-dim");
+    };
+    document.getElementById("btnSetSleep").onclick = function () {
+      var opts = [0, 15, 30, 60, 90];
+      var next = opts[(opts.indexOf(s.sleepTimerMinutes || 0) + 1) % opts.length];
+      global.GiraffeStorage.updateSettings({ sleepTimerMinutes: next });
+      global.GiraffePlayer.setSleepTimer(next);
+      rerenderAndFocus("set-sleep");
+    };
+    document.getElementById("btnPreferHu").onclick = function () {
+      global.GiraffeStorage.updateSettings({ preferHungarianMovies: !s.preferHungarianMovies });
+      rerenderAndFocus("set-hu");
+    };
+    document.getElementById("btnHideWatched").onclick = function () {
+      global.GiraffeStorage.updateSettings({ hideWatched: !s.hideWatched });
+      rerenderAndFocus("set-hw");
+    };
+    document.getElementById("btnMaxAge").onclick = function () {
+      var ages = [6, 12, 16, 18];
+      var next = ages[(ages.indexOf(prof.maxAgeRating || 18) + 1) % ages.length];
+      prof.maxAgeRating = next;
+      global.GiraffeStorage.save();
+      rerenderAndFocus("set-age");
+    };
+    document.getElementById("btnAutoNextSrc").onclick = function () {
+      global.GiraffeStorage.updateSettings({ autoOfferNextSource: !s.autoOfferNextSource });
+      rerenderAndFocus("set-ns");
+    };
+
+    document.getElementById("btnSaveConn").onclick = function () {
+      var url = document.getElementById("inpCatalogUrl").value;
+      var apiKey = document.getElementById("inpPlayerApiKey").value;
+      var pin = document.getElementById("inpPinCode").value;
+      global.GiraffeStorage.updateSettings({ catalogBaseUrl: url, playerApiKey: apiKey });
+      if (pin) global.GiraffeStorage.setPinCode(pin);
+      global.GiraffeCatalog.clearMemoryCache();
+      global.GiraffeSearch.clearCache();
+      helpers.showModal("Beállítások elmentve", "A katalógus és megjelenítési beállítások frissültek.", [
+        { label: "RENDBEN", primary: true, onClick: function () { helpers.closeModal(); helpers.reloadCatalog(); } }
+      ]);
+    };
+
+    // Category customization handlers
+    var allSlugs = allCats.map(function (c) { return c.slug; });
+    function bindCatBtns(attr, fn) {
+      var list = container.querySelectorAll("[" + attr + "]");
+      for (var i = 0; i < list.length; i++) {
+        list[i].onclick = (function (btn) {
+          return function () {
+            fn(btn.getAttribute(attr));
+            rerenderAndFocus(btn.getAttribute("data-focus-id"));
+          };
+        })(list[i]);
+      }
+    }
+    bindCatBtns("data-cat-up", function (slug) { global.GiraffeStorage.moveCategoryOrder(slug, -1, allSlugs); });
+    bindCatBtns("data-cat-down", function (slug) { global.GiraffeStorage.moveCategoryOrder(slug, 1, allSlugs); });
+    bindCatBtns("data-cat-hide", function (slug) { global.GiraffeStorage.toggleCategoryHidden(slug); });
+    bindCatBtns("data-cat-lock", function (slug) { global.GiraffeStorage.toggleCategoryLock(slug); });
+    bindCatBtns("data-cat-fav", function (slug) { global.GiraffeStorage.toggleFavoriteGenre(slug); });
+  }
+
+  global.GiraffeSettings = {
+    applyVisualSettings: applyVisualSettings,
+    renderSettingsView: renderSettingsView
+  };
+})(window);

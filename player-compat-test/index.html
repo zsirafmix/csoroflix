@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, user-scalable=no">
+  <title>Giraffe Cinema – Videa Lejátszási Kompatibilitási Teszt</title>
+  <script src="webOSTV.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0a0b0e;
+      color: #ffffff;
+      font-family: "LG Smart UI", "Noto Sans", "Roboto", Arial, sans-serif;
+      font-size: 26px;
+      padding: 54px 96px;
+      line-height: 1.4;
+    }
+    h1 { font-size: 48px; color: #f5b82e; margin-bottom: 14px; }
+    h2 { font-size: 34px; color: #ff7a18; margin: 18px 0 10px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 32px; }
+    .panel {
+      flex: 1 1 780px;
+      background: #14161d;
+      border: 2px solid #2b3040;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; margin: 16px 0; align-items: center; }
+    input, button {
+      font-size: 28px;
+      min-height: 72px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: 3px solid #3a4155;
+      background: #1c202b;
+      color: #ffffff;
+      outline: none;
+    }
+    input { flex: 1 1 340px; }
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      background: #222836;
+    }
+    button:focus, input:focus, .focused {
+      border-color: #f5b82e !important;
+      box-shadow: 0 0 0 4px rgba(245, 184, 46, 0.35);
+      transform: scale(1.03);
+    }
+    .btn-primary { background: #f5b82e; color: #0a0b0e; border-color: #f5b82e; }
+    #playerBox {
+      width: 100%;
+      height: 500px;
+      background: #000000;
+      border: 3px solid #2b3040;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #playerBox iframe { width: 100%; height: 100%; border: 0; }
+    .log {
+      background: #07080b;
+      border: 2px solid #252a38;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: monospace;
+      font-size: 22px;
+      max-height: 280px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #232837;
+      margin: 4px 8px 4px 0;
+      font-size: 22px;
+    }
+    .ok { color: #6ee7b7; border: 1px solid #059669; }
+    .warn { color: #fcd34d; border: 1px solid #d97706; }
+  </style>
+</head>
+<body>
+  <h1>GIRAFFE CINEMA – Videa Kompatibilitási Tesztalkalmazás</h1>
+  <p>Első lépésű webOS eszköz- és böngészőmotor-teszt a Videa beágyazott lejátszó és a távirányító ellenőrzéséhez.</p>
+
+  <div class="grid" style="margin-top: 20px;">
+    <div class="panel">
+      <h2>1. Videa Lejátszó Teszt</h2>
+      <div class="row">
+        <input id="vcodeInput" type="text" value="o64aW2jFDuIpyjeh" placeholder="16 karakteres Videa azonosító">
+        <button id="btnLoadIframe" class="btn-primary">Normál Iframe Betöltése</button>
+      </div>
+      <div class="row">
+        <input id="apiKeyInput" type="text" value="" placeholder="Opcionális PlayerAPI kulcs (engedélyezett domainhez)">
+        <button id="btnLoadApi">PlayerAPI Teszt</button>
+      </div>
+      <div class="row">
+        <button id="btnPlay" disabled>Lejátszás (API)</button>
+        <button id="btnPause" disabled>Szünet (API)</button>
+        <button id="btnSeek" disabled>+30 mp (API)</button>
+        <button id="btnReload">Üresítés</button>
+      </div>
+      <div id="playerBox"></div>
+    </div>
+
+    <div class="panel">
+      <h2>2. webOS Rendszer &amp; Távirányító Diagnosztika</h2>
+      <div id="capsBox"></div>
+      <h2>Napló és Távirányító Gombok</h2>
+      <div id="logBox" class="log">Várakozás műveletre...\n</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var logEl = document.getElementById("logBox");
+      var capsEl = document.getElementById("capsBox");
+      var playerBox = document.getElementById("playerBox");
+      var vcodeInput = document.getElementById("vcodeInput");
+      var apiKeyInput = document.getElementById("apiKeyInput");
+      var btnLoadIframe = document.getElementById("btnLoadIframe");
+      var btnLoadApi = document.getElementById("btnLoadApi");
+      var btnPlay = document.getElementById("btnPlay");
+      var btnPause = document.getElementById("btnPause");
+      var btnSeek = document.getElementById("btnSeek");
+      var btnReload = document.getElementById("btnReload");
+      var activePlayer = null;
+      var focusables = [vcodeInput, btnLoadIframe, apiKeyInput, btnLoadApi, btnPlay, btnPause, btnSeek, btnReload];
+      var focusIdx = 1;
+
+      function log(msg) {
+        var now = new Date();
+        var ts = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2) + ":" + ("0" + now.getSeconds()).slice(-2);
+        logEl.textContent = "[" + ts + "] " + msg + "\n" + logEl.textContent;
+      }
+
+      function addBadge(label, ok) {
+        var span = document.createElement("span");
+        span.className = "badge " + (ok ? "ok" : "warn");
+        span.textContent = label + ": " + (ok ? "TÁMOGATOTT" : "NEM / KORLÁTOZOTT");
+        capsEl.appendChild(span);
+      }
+
+      function detectCaps() {
+        addBadge("postMessage", typeof window.postMessage === "function");
+        addBadge("Promise", typeof window.Promise === "function");
+        addBadge("localStorage", !!window.localStorage);
+        addBadge("XMLHttpRequest", typeof window.XMLHttpRequest === "function");
+        addBadge("JSON", typeof window.JSON === "object");
+        addBadge("webOS TV", !!(window.webOS && window.webOS.platform && window.webOS.platform.tv));
+        log("User-Agent: " + navigator.userAgent);
+        if (window.webOS && window.webOS.deviceInfo) {
+          try {
+            window.webOS.deviceInfo(function (info) {
+              log("webOS eszköz: " + JSON.stringify(info));
+            });
+          } catch (e) {
+            log("webOS deviceInfo hiba: " + e.message);
+          }
+        }
+      }
+
+      function setApiButtonsEnabled(enabled) {
+        btnPlay.disabled = !enabled;
+        btnPause.disabled = !enabled;
+        btnSeek.disabled = !enabled;
+      }
+
+      function loadPlainIframe() {
+        var vcode = (vcodeInput.value || "").trim();
+        if (!vcode) {
+          log("Hiba: adjon meg egy 16 karakteres Videa azonosítót.");
+          return;
+        }
+        setApiButtonsEnabled(false);
+        activePlayer = null;
+        playerBox.innerHTML = "";
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://videa.hu/player?v=" + encodeURIComponent(vcode);
+        iframe.setAttribute("allowfullscreen", "allowfullscreen");
+        iframe.setAttribute("webkitallowfullscreen", "webkitallowfullscreen");
+        iframe.setAttribute("allow", "autoplay; fullscreen");
+        iframe.onload = function () {
+          log("Normál Videa iframe betöltve: " + iframe.src);
+        };
+        playerBox.appendChild(iframe);
+      }
+
+      function loadPlayerApi() {
+        var vcode = (vcodeInput.value || "").trim();
+        var apiKey = (apiKeyInput.value || "").trim();
+        if (!vcode || !apiKey) {
+          log("PlayerAPI teszthez mind a Videa azonosító, mind a domainhez kötött PlayerAPI kulcs szükséges.");
+          return;
+        }
+        setApiButtonsEnabled(false);
+        playerBox.innerHTML = '<div id="videa_api_target"></div>';
+        window.giraffeCompatApiLoaded = function () {
+          try {
+            activePlayer = new window.VIDEA.VideaPlayer({
+              divToLoad: "videa_api_target",
+              width: "100%",
+              height: "500",
+              videoId: vcode,
+              events: {
+                onReady: function (p) {
+                  log("PlayerAPI onReady! Cím: " + p.getVideoTitle() + " | Hossz: " + p.getDuration() + "s");
+                  setApiButtonsEnabled(true);
+                },
+                onKeyError: function () {
+                  log("PlayerAPI onKeyError: érvénytelen API kulcs vagy nem engedélyezett origin (" + window.location.origin + ")");
+                  setApiButtonsEnabled(false);
+                }
+              }
+            });
+          } catch (err) {
+            log("PlayerAPI inicializálási hiba: " + err.message);
+          }
+        };
+        var s = document.createElement("script");
+        s.src = "https://videa.hu/static/api/player_api_v1.0.3.js?key=" + encodeURIComponent(apiKey) + "&callback=giraffeCompatApiLoaded";
+        s.onerror = function () {
+          log("Nem sikerült betölteni a Videa PlayerAPI szkriptet.");
+        };
+        document.head.appendChild(s);
+      }
+
+      btnLoadIframe.onclick = loadPlainIframe;
+      btnLoadApi.onclick = loadPlayerApi;
+      btnPlay.onclick = function () { if (activePlayer) activePlayer.playVideo(); };
+      btnPause.onclick = function () { if (activePlayer) activePlayer.pauseVideo(); };
+      btnSeek.onclick = function () {
+        if (activePlayer) {
+          var t = activePlayer.getCurrentTime() || 0;
+          activePlayer.seekTo(t + 30);
+          log("Tekerés: " + Math.round(t + 30) + " mp");
+        }
+      };
+      btnReload.onclick = function () {
+        playerBox.innerHTML = "";
+        activePlayer = null;
+        setApiButtonsEnabled(false);
+        log("Lejátszó ürítve.");
+      };
+
+      function focusItem(idx) {
+        if (idx < 0) idx = focusables.length - 1;
+        if (idx >= focusables.length) idx = 0;
+        focusIdx = idx;
+        if (focusables[focusIdx] && focusables[focusIdx].focus) {
+          focusables[focusIdx].focus();
+        }
+      }
+
+      document.addEventListener("keydown", function (e) {
+        var kc = e.keyCode || e.which;
+        log("Távirányító gomb -> keyCode=" + kc + " key=" + (e.key || "?"));
+        if (kc === 37 || kc === 38) {
+          if (document.activeElement.tagName !== "INPUT") {
+            e.preventDefault();
+            focusItem(focusIdx - 1);
+          }
+        } else if (kc === 39 || kc === 40) {
+          if (document.activeElement.tagName !== "INPUT") {
+            e.preventDefault();
+            focusItem(focusIdx + 1);
+          }
+        } else if (kc === 461 || kc === 27) {
+          if (window.webOS && window.webOS.platformBack) {
+            window.webOS.platformBack();
+          }
+        }
+      });
+
+      detectCaps();
+      focusItem(1);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+"""Paginated, lightweight JSON catalog and similarity recommendation generator."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+from datetime import datetime, timezone
+from typing import Any, Dict, List
+
+from classifier import CATEGORY_DEFINITIONS
+
+
+def _write_json(path: str, data: Any) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+
+
+def _write_pretty_json(path: str, data: Any) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=2)
+
+
+def compact_movie_card(movie: Dict[str, Any]) -> Dict[str, Any]:
+    """Produce a tiny card payload for paginated category lists (no large synopses)."""
+    return {
+        "id": movie["id"],
+        "tmdb_id": movie.get("tmdb_id"),
+        "title": movie.get("hungarian_title") or movie.get("original_title") or "",
+        "original_title": movie.get("original_title") or "",
+        "year": movie.get("year"),
+        "genres": movie.get("genres", [])[:3],
+        "categories": movie.get("categories", []),
+        "runtime": movie.get("runtime", 0),
+        "rating": movie.get("rating", 0.0),
+        "certification": movie.get("certification", "KN"),
+        "poster_url": movie.get("poster_url", ""),
+        "backdrop_url": movie.get("backdrop_url", ""),
+        "languages": movie.get("available_languages", ["ismeretlen"]),
+        "subtitles": movie.get("subtitles", ["ismeretlen"]),
+        "quality": movie.get("best_quality", "ismeretlen"),
+        "source_count": len([s for s in movie.get("sources", []) if s.get("status", "available") != "unavailable"]),
+        "added_at": movie.get("added_at", ""),
+        "availability": movie.get("availability_status", "available"),
+        "demo": bool(movie.get("demo", False)),
+    }
+
+
+def compute_similar_movies(target: Dict[str, Any], pool: List[Dict[str, Any]], limit: int = 10) -> List[Dict[str, Any]]:
+    """Precompute related movies using genres, director, cast, era, keywords, and TMDB recs."""
+    t_id = target["id"]
+    t_genres = set(g.lower() for g in target.get("genres", []))
+    t_cats = set(target.get("categories", []))
+    t_cast = set(c.lower() for c in target.get("cast", []))
+    t_kw = set(k.lower() for k in target.get("keywords", []))
+    t_dir = (target.get("director") or "").lower()
+    t_year = target.get("year")
+    tmdb_recs = set(target.get("tmdb_recommendations", []))
+
+    scored = []
+    for cand in pool:
+        if cand["id"] == t_id or cand.get("availability_status") == "unavailable":
+            continue
+        score = 0.0
+        if cand.get("tmdb_id") and cand["tmdb_id"] in tmdb_recs:
+            score += 6.0
+        c_genres = set(g.lower() for g in cand.get("genres", []))
+        c_cats = set(cand.get("categories", []))
+        c_cast = set(c.lower() for c in cand.get("cast", []))
+        c_kw = set(k.lower() for k in cand.get("keywords", []))
+
+        score += len(t_genres & c_genres) * 2.5
+        score += len(t_cats & c_cats) * 1.2
+        score += len(t_cast & c_cast) * 2.0
+        score += len(t_kw & c_kw) * 1.5
+        if t_dir and t_dir != "ismeretlen" and t_dir == (cand.get("director") or "").lower():
+            score += 3.0
+        if t_year and cand.get("year"):
+            diff = abs(int(t_year) - int(cand["year"]))
+            if diff <= 5:
+                score += 1.0
+            elif diff <= 12:
+                score += 0.4
+        if score > 0:
+            scored.append((score, cand.get("rating", 0.0), cand))
+
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [compact_movie_card(item[2]) for item in scored[:limit]]
+
+
+def generate_catalog(
+    movies: List[Dict[str, Any]],
+    output_dir: str,
+    near_duplicates: List[Dict[str, Any]],
+    new_movie_ids: List[str],
+    excluded_ids: List[str],
+    validation_stats: Dict[str, Any],
+    page_size: int = 24,
+    demo_mode: bool = False,
+) -> Dict[str, Any]:
+    """Generate the entire paginated JSON database atomically in staging before swap."""
+    if not (1 <= page_size <= 30):
+        page_size = 24
+
+    active_movies = [m for m in movies if m.get("availability_status", "available") != "unavailable"]
+    broken_movies = [m for m in movies if m.get("availability_status") == "unavailable"]
+
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    catalog_version = now_dt.strftime("%Y.%m.%d.%H%M")
+
+    staging = f"{output_dir}.staging"
+    if os.path.exists(staging):
+        shutil.rmtree(staging)
+    os.makedirs(staging, exist_ok=True)
+    os.makedirs(os.path.join(staging, "genres"), exist_ok=True)
+    os.makedirs(os.path.join(staging, "movies"), exist_ok=True)
+
+    # 1. Featured, Latest, Popular
+    sorted_by_rating = sorted(
+        active_movies,
+        key=lambda m: (float(m.get("rating", 0.0)), float(m.get("popularity", 0.0))),
+        reverse=True,
+    )
+    sorted_by_latest = sorted(
+        active_movies,
+        key=lambda m: (m.get("added_at", ""), int(m.get("year") or 0)),
+        reverse=True,
+    )
+    sorted_by_popular = sorted(
+        active_movies,
+        key=lambda m: (float(m.get("popularity", 0.0)), float(m.get("rating", 0.0))),
+        reverse=True,
+    )
+
+    featured_pool = [m for m in sorted_by_rating if m.get("backdrop_url")] or sorted_by_rating
+    featured_cards = [compact_movie_card(m) for m in featured_pool[:10]]
+    # Include short overview snippet only for featured hero cards
+    featured_by_id = {m["id"]: m for m in featured_pool[:10]}
+    for card in featured_cards:
+        ov = featured_by_id[card["id"]].get("overview", "")
+        card["overview"] = (ov[:240] + "...") if len(ov) > 240 else ov
+
+    _write_json(os.path.join(staging, "featured.json"), {"version": catalog_version, "items": featured_cards})
+    _write_json(
+        os.path.join(staging, "latest.json"),
+        {"version": catalog_version, "items": [compact_movie_card(m) for m in sorted_by_latest[:page_size]]},
+    )
+    _write_json(
+        os.path.join(staging, "popular.json"),
+        {"version": catalog_version, "items": [compact_movie_card(m) for m in sorted_by_popular[:page_size]]},
+    )
+
+    # 2. Paginated genres + "all"
+    genres_meta: List[Dict[str, Any]] = []
+
+    def write_paginated(slug: str, name: str, items: List[Dict[str, Any]]) -> Dict[str, Any]:
+        total = len(items)
+        total_pages = max(1, (total + page_size - 1) // page_size)
+        slug_dir = os.path.join(staging, "genres", slug)
+        os.makedirs(slug_dir, exist_ok=True)
+        for p in range(total_pages):
+            chunk = items[p * page_size : (p + 1) * page_size]
+            page_payload = {
+                "slug": slug,
+                "name": name,
+                "page": p + 1,
+                "page_size": page_size,
+                "total_items": total,
+                "total_pages": total_pages,
+                "items": [compact_movie_card(m) for m in chunk],
+            }
+            _write_json(os.path.join(slug_dir, f"page-{p + 1:03d}.json"), page_payload)
+        return {
+            "slug": slug,
+            "name": name,
+            "count": total,
+            "total_pages": total_pages,
+            "first_page": f"genres/{slug}/page-001.json",
+        }
+
+    write_paginated("all", "Összes film", sorted_by_latest)
+    for cat in CATEGORY_DEFINITIONS:
+        slug = cat["slug"]
+        cat_movies = [m for m in sorted_by_rating if slug in m.get("categories", [])]
+        meta = write_paginated(slug, cat["name"], cat_movies)
+        genres_meta.append(meta)
+
+    _write_json(
+        os.path.join(staging, "genres.json"),
+        {"version": catalog_version, "page_size": page_size, "categories": genres_meta},
+    )
+
+    # 3. Individual movie detail JSONs with precomputed similar_movies (category-indexed for speed)
+    by_cat: Dict[str, List[Dict[str, Any]]] = {}
+    for m in active_movies:
+        for cat_slug in m.get("categories", []):
+            by_cat.setdefault(cat_slug, []).append(m)
+
+    for movie in active_movies:
+        detail = dict(movie)
+        pool_map: Dict[str, Dict[str, Any]] = {}
+        for cat_slug in movie.get("categories", []):
+            for cand in by_cat.get(cat_slug, [])[:80]:
+                pool_map[cand["id"]] = cand
+        cand_pool = list(pool_map.values()) if pool_map else active_movies[:80]
+        detail["similar_movies"] = compute_similar_movies(movie, cand_pool, limit=10)
+        _write_json(os.path.join(staging, "movies", f"{movie['id']}.json"), detail)
+
+    # 4. Compute broken sources and uncertain matches for admin_report.json
+    available_sources = 0
+    broken_sources = []
+    uncertain_movies = []
+    for m in movies:
+        if m.get("uncertain"):
+            uncertain_movies.append(
+                {
+                    "id": m["id"],
+                    "title": m.get("hungarian_title", ""),
+                    "year": m.get("year"),
+                    "confidence": m.get("match_confidence", 0.0),
+                    "reason": m.get("uncertain_reason", ""),
+                }
+            )
+        for src in m.get("sources", []):
+            if src.get("status", "available") == "unavailable":
+                broken_sources.append(
+                    {
+                        "movie_id": m["id"],
+                        "title": m.get("hungarian_title", ""),
+                        "vcode": src.get("vcode", ""),
+                        "error": src.get("last_error", ""),
+                        "last_checked": src.get("last_checked", ""),
+                    }
+                )
+            else:
+                available_sources += 1
+
+    new_movies_summary = [
+        {"id": m["id"], "title": m.get("hungarian_title", ""), "year": m.get("year"), "added_at": m.get("added_at", "")}
+        for m in active_movies
+        if m["id"] in set(new_movie_ids)
+    ]
+
+    # Measure generated database size so far
+    db_size_bytes = 0
+    for root, _, files in os.walk(staging):
+        for fname in files:
+            db_size_bytes += os.path.getsize(os.path.join(root, fname))
+
+    status_payload = {
+        "online": True,
+        "status": "ok",
+        "demo_mode": demo_mode,
+        "catalog_version": catalog_version,
+        "last_successful_update": now_iso,
+        "indexer_status": "idle",
+        "total_movies": len(active_movies),
+        "unavailable_movies": len(broken_movies),
+        "new_movies_count": len(new_movies_summary),
+        "available_sources_count": available_sources,
+        "broken_sources_count": len(broken_sources),
+        "database_size_bytes": db_size_bytes,
+        "validation": validation_stats,
+    }
+    _write_pretty_json(os.path.join(staging, "status.json"), status_payload)
+
+    catalog_manifest = {
+        "name": "Giraffe Cinema Online Katalógus",
+        "version": catalog_version,
+        "updated_at": now_iso,
+        "demo_mode": demo_mode,
+        "page_size": page_size,
+        "total_movies": len(active_movies),
+        "available_sources": available_sources,
+        "endpoints": {
+            "status": "status.json",
+            "featured": "featured.json",
+            "latest": "latest.json",
+            "popular": "popular.json",
+            "genres": "genres.json",
+            "all_movies_page": "genres/all/page-001.json",
+            "movie_detail_template": "movies/{id}.json",
+            "search_index": "search/index.json",
+            "admin_report": "admin_report.json",
+        },
+        "attribution": {
+            "tmdb": "Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem tanúsítja.",
+            "videa": "A videók a Videa.hu hivatalos beágyazható lejátszóján keresztül jelennek meg.",
+        },
+    }
+    _write_pretty_json(os.path.join(staging, "catalog.json"), catalog_manifest)
+
+    admin_report = {
+        "generated_at": now_iso,
+        "catalog_version": catalog_version,
+        "demo_mode": demo_mode,
+        "total_movies": len(active_movies),
+        "available_sources": available_sources,
+        "broken_sources_count": len(broken_sources),
+        "genre_stats": [{"slug": g["slug"], "name": g["name"], "count": g["count"]} for g in genres_meta],
+        "newly_added": new_movies_summary,
+        "broken_sources": broken_sources,
+        "duplicates": near_duplicates,
+        "uncertain_identifications": uncertain_movies,
+        "excluded_ids": excluded_ids,
+        "database_size_bytes": db_size_bytes,
+    }
+    _write_pretty_json(os.path.join(staging, "admin_report.json"), admin_report)
+
+    return {
+        "staging_dir": staging,
+        "active_movies": active_movies,
+        "catalog_version": catalog_version,
+        "status_payload": status_payload,
+    }

@@ -1,0 +1,391 @@
+/* Giraffe Cinema - Videa Official Embed & PlayerAPI Controller (ES5) */
+(function (global) {
+  "use strict";
+
+  var overlay = document.getElementById("playerOverlay");
+  var frameHost = document.getElementById("playerFrameHost");
+  var hudEl = document.getElementById("playerHud");
+  var titleEl = document.getElementById("playerTitle");
+  var metaEl = document.getElementById("playerSubtitleMeta");
+  var badgesEl = document.getElementById("playerBadges");
+  var timelineRow = document.getElementById("playerTimelineRow");
+  var elapsedEl = document.getElementById("playerElapsed");
+  var remainingEl = document.getElementById("playerRemaining");
+  var timelineFill = document.getElementById("timelineFill");
+  var errBox = document.getElementById("playerErrorBox");
+  var errTitle = document.getElementById("playerErrorTitle");
+  var errMsg = document.getElementById("playerErrorMsg");
+
+  var btnToggle = document.getElementById("btnPlyToggle");
+  var btnBack30 = document.getElementById("btnPlyBack30");
+  var btnBack10 = document.getElementById("btnPlyBack10");
+  var btnFwd10 = document.getElementById("btnPlyFwd10");
+  var btnFwd30 = document.getElementById("btnPlyFwd30");
+  var btnSource = document.getElementById("btnPlySource");
+  var btnQuality = document.getElementById("btnPlyQuality");
+  var btnAudio = document.getElementById("btnPlyAudio");
+  var btnSleep = document.getElementById("btnPlySleep");
+  var btnStop = document.getElementById("btnPlyStop");
+  var btnNextSource = document.getElementById("btnPlyNextSource");
+  var btnRetry = document.getElementById("btnPlyRetry");
+  var btnErrBack = document.getElementById("btnPlyErrBack");
+
+  var currentMovie = null;
+  var sourceIdx = 0;
+  var apiPlayer = null;
+  var apiReady = false;
+  var apiScriptLoadedForKey = "";
+  var hudTimer = null;
+  var progressTimer = null;
+  var sleepTimeoutId = null;
+  var sleepEndTs = 0;
+  var onCloseCallback = null;
+  var activeResumeSeconds = 0;
+
+  function formatTime(sec) {
+    var s = Math.max(0, Math.floor(sec || 0));
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var r = s % 60;
+    var mm = ("0" + m).slice(-2);
+    var ss = ("0" + r).slice(-2);
+    return h > 0 ? (h + ":" + mm + ":" + ss) : (mm + ":" + ss);
+  }
+
+  function setApiControlsVisible(supported) {
+    var apiOnly = [btnToggle, btnBack30, btnBack10, btnFwd10, btnFwd30, btnAudio, timelineRow];
+    for (var i = 0; i < apiOnly.length; i++) {
+      if (supported) apiOnly[i].classList.remove("hidden");
+      else apiOnly[i].classList.add("hidden");
+    }
+    if (supported && apiPlayer && apiPlayer.getVersions && apiPlayer.getVersions().length > 1) {
+      btnQuality.classList.remove("hidden");
+    } else {
+      btnQuality.classList.add("hidden");
+    }
+  }
+
+  function showHud() {
+    hudEl.classList.remove("hud-hidden");
+    if (hudTimer) clearTimeout(hudTimer);
+    hudTimer = setTimeout(function () {
+      if (errBox.classList.contains("hidden")) {
+        hudEl.classList.add("hud-hidden");
+      }
+    }, 5000);
+  }
+
+  function clearPlaybackTimers() {
+    if (hudTimer) { clearTimeout(hudTimer); hudTimer = null; }
+    if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+  }
+
+  function normalizeEmbedUrl(src) {
+    var vcode = src.test_embed_vcode || src.vcode || "";
+    var url = src.embed_url || ("https://videa.hu/player?v=" + encodeURIComponent(vcode));
+    if (url.indexOf("//") === 0) url = "https:" + url;
+    return url;
+  }
+
+  function showError(title, message) {
+    errTitle.textContent = title || "Lejátszási hiba";
+    errMsg.textContent = message || "A videóforrás jelenleg nem indítható el.";
+    var hasNext = currentMovie && currentMovie.sources && currentMovie.sources.length > 1;
+    if (hasNext) btnNextSource.classList.remove("hidden");
+    else btnNextSource.classList.add("hidden");
+    errBox.classList.remove("hidden");
+    global.GiraffeNav.setScope("#playerErrorBox");
+    global.GiraffeNav.ensureFocus();
+  }
+
+  function updateApiProgressUI() {
+    if (!apiReady || !apiPlayer) return;
+    var cur = Number(apiPlayer.getCurrentTime() || 0);
+    var dur = Number(apiPlayer.getDuration() || 0);
+    elapsedEl.textContent = formatTime(cur);
+    remainingEl.textContent = dur > 0 ? "-" + formatTime(Math.max(0, dur - cur)) : "--:--";
+    timelineFill.style.width = (dur > 0 ? Math.min(100, (cur / dur) * 100) : 0) + "%";
+    btnToggle.textContent = apiPlayer.isPlaying() ? "SZÜNET" : "LEJÁTSZÁS";
+    if (currentMovie) {
+      global.GiraffeStorage.savePlaybackPosition(currentMovie, cur, dur);
+    }
+  }
+
+  function startSource(resumeSec) {
+    clearPlaybackTimers();
+    errBox.classList.add("hidden");
+    apiPlayer = null;
+    apiReady = false;
+    setApiControlsVisible(false);
+
+    var sources = (currentMovie && currentMovie.sources) ? currentMovie.sources : [];
+    if (!sources.length) {
+      showError("Nincs elérhető forrás", "Ehhez a filmhez jelenleg nem található aktív Videa videóforrás.");
+      return;
+    }
+    if (sourceIdx >= sources.length) sourceIdx = 0;
+    var src = sources[sourceIdx];
+    activeResumeSeconds = resumeSec || 0;
+
+    titleEl.textContent = currentMovie.hungarian_title || currentMovie.title || "Ismeretlen film";
+    metaEl.textContent = "Forrás " + (sourceIdx + 1) + "/" + sources.length + " • " + (src.label || "Videa") +
+      (currentMovie.demo ? " • MINTAADATBÁZIS (teszt beágyazás)" : "");
+    badgesEl.innerHTML =
+      '<span class="pill">' + (src.quality || "ismeretlen") + '</span>' +
+      '<span class="pill">' + (src.language || "ismeretlen") + '</span>';
+
+    if (sources.length > 1) btnSource.classList.remove("hidden");
+    else btnSource.classList.add("hidden");
+
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      showError("Nincs internetkapcsolat", "A videó lejátszásához aktív internetkapcsolat szükséges.");
+      return;
+    }
+
+    var settings = global.GiraffeStorage.getSettings();
+    var apiKey = (settings.playerApiKey || "").replace(/^\s+|\s+$/g, "");
+    var vcode = src.test_embed_vcode || src.vcode;
+
+    // Reset frame host
+    frameHost.innerHTML = "";
+
+    if (apiKey && (global.location.protocol === "http:" || global.location.protocol === "https:")) {
+      frameHost.innerHTML = '<div id="giraffeVideaApiMount" style="width:100%;height:100%;"></div>';
+      var mountPlayer = function () {
+        try {
+          apiPlayer = new global.VIDEA.VideaPlayer({
+            divToLoad: "giraffeVideaApiMount",
+            width: "100%",
+            height: "100%",
+            videoId: vcode,
+            events: {
+              onReady: function (player) {
+                apiReady = true;
+                setApiControlsVisible(true);
+                if (player.disablePlayerUI) player.disablePlayerUI();
+                if (player.disableAutoplayNext) player.disableAutoplayNext();
+                if (activeResumeSeconds > 10 && player.seekTo) {
+                  player.seekTo(activeResumeSeconds);
+                }
+                player.playVideo();
+                progressTimer = setInterval(updateApiProgressUI, 2000);
+                global.GiraffeNav.setScope("#playerOverlay");
+                global.GiraffeNav.focusById("ply-toggle");
+              },
+              onKeyError: function () {
+                // Gracefully fall back to standard official embed without broken API controls
+                apiReady = false;
+                apiPlayer = null;
+                setApiControlsVisible(false);
+                mountStandardIframe(src);
+              }
+            }
+          });
+        } catch (err) {
+          mountStandardIframe(src);
+        }
+      };
+
+      if (global.VIDEA && global.VIDEA.VideaPlayer && apiScriptLoadedForKey === apiKey) {
+        mountPlayer();
+      } else {
+        global.giraffePlayerApiReadyCallback = function () {
+          apiScriptLoadedForKey = apiKey;
+          mountPlayer();
+        };
+        var sc = document.createElement("script");
+        sc.src = "https://videa.hu/static/api/player_api_v1.0.3.js?key=" + encodeURIComponent(apiKey) + "&callback=giraffePlayerApiReadyCallback";
+        sc.onerror = function () {
+          mountStandardIframe(src);
+        };
+        document.head.appendChild(sc);
+      }
+    } else {
+      mountStandardIframe(src);
+    }
+
+    showHud();
+  }
+
+  function mountStandardIframe(src) {
+    setApiControlsVisible(false);
+    frameHost.innerHTML = "";
+    var iframe = document.createElement("iframe");
+    iframe.src = normalizeEmbedUrl(src);
+    iframe.setAttribute("allowfullscreen", "allowfullscreen");
+    iframe.setAttribute("webkitallowfullscreen", "webkitallowfullscreen");
+    iframe.setAttribute("allow", "autoplay; fullscreen");
+    iframe.onerror = function () {
+      if (global.GiraffeStorage.getSettings().autoOfferNextSource && currentMovie.sources.length > 1) {
+        showError("A videóforrás nem tölthető be", "Próbáljon meg másik elérhető videóváltozatot választani.");
+      } else {
+        showError("Videólejátszási hiba", "A Videa lejátszó betöltése sikertelen.");
+      }
+    };
+    frameHost.appendChild(iframe);
+
+    // Record watch start and fallback elapsed counter every 15s
+    var fallbackElapsed = activeResumeSeconds || 0;
+    global.GiraffeStorage.savePlaybackPosition(currentMovie, fallbackElapsed, (currentMovie.runtime || 0) * 60);
+    progressTimer = setInterval(function () {
+      fallbackElapsed += 15;
+      global.GiraffeStorage.savePlaybackPosition(currentMovie, fallbackElapsed, (currentMovie.runtime || 0) * 60);
+    }, 15000);
+
+    global.GiraffeNav.setScope("#playerOverlay");
+    global.GiraffeNav.focusById("ply-stop");
+  }
+
+  function open(movie, startSourceIndex, resumeSeconds, onClose) {
+    currentMovie = movie;
+    sourceIdx = startSourceIndex || 0;
+    onCloseCallback = onClose || null;
+
+    global.GiraffeCatalog.pauseBackgroundTasks();
+    global.GiraffeNav.pushFocus();
+    overlay.classList.remove("hidden");
+    startSource(resumeSeconds || 0);
+  }
+
+  function close() {
+    clearPlaybackTimers();
+    frameHost.innerHTML = "";
+    apiPlayer = null;
+    apiReady = false;
+    errBox.classList.add("hidden");
+    overlay.classList.add("hidden");
+    global.GiraffeCatalog.resumeBackgroundTasks();
+    global.GiraffeNav.setScope(null);
+    if (!global.GiraffeNav.popFocus()) {
+      global.GiraffeNav.ensureFocus();
+    }
+    if (onCloseCallback) onCloseCallback();
+  }
+
+  function setSleepTimer(minutes) {
+    if (sleepTimeoutId) {
+      clearTimeout(sleepTimeoutId);
+      sleepTimeoutId = null;
+    }
+    var badge = document.getElementById("sleepTimerBadge");
+    if (!minutes || minutes <= 0) {
+      sleepEndTs = 0;
+      if (badge) badge.classList.add("hidden");
+      return;
+    }
+    sleepEndTs = Date.now() + minutes * 60000;
+    if (badge) {
+      badge.textContent = "Alvásidőzítő: " + minutes + " perc";
+      badge.classList.remove("hidden");
+    }
+    sleepTimeoutId = setTimeout(function () {
+      sleepTimeoutId = null;
+      sleepEndTs = 0;
+      if (badge) badge.classList.add("hidden");
+      if (!overlay.classList.contains("hidden")) {
+        close();
+      }
+    }, minutes * 60000);
+  }
+
+  // Bind HUD controls
+  btnToggle.onclick = function () {
+    showHud();
+    if (!apiReady || !apiPlayer) return;
+    if (apiPlayer.isPlaying()) apiPlayer.pauseVideo();
+    else apiPlayer.playVideo();
+    updateApiProgressUI();
+  };
+
+  function seekDelta(delta) {
+    showHud();
+    if (!apiReady || !apiPlayer) return;
+    var cur = Number(apiPlayer.getCurrentTime() || 0);
+    var dur = Number(apiPlayer.getDuration() || 0);
+    var target = Math.max(0, cur + delta);
+    if (dur > 0) target = Math.min(dur - 1, target);
+    apiPlayer.seekTo(target);
+    updateApiProgressUI();
+  }
+
+  btnBack30.onclick = function () { seekDelta(-30); };
+  btnBack10.onclick = function () { seekDelta(-10); };
+  btnFwd10.onclick = function () { seekDelta(10); };
+  btnFwd30.onclick = function () { seekDelta(30); };
+
+  btnSource.onclick = function () {
+    showHud();
+    if (!currentMovie || !currentMovie.sources || currentMovie.sources.length <= 1) return;
+    sourceIdx = (sourceIdx + 1) % currentMovie.sources.length;
+    startSource(0);
+  };
+
+  btnQuality.onclick = function () {
+    showHud();
+    if (!apiReady || !apiPlayer || !apiPlayer.getVersions) return;
+    var versions = apiPlayer.getVersions() || [];
+    if (versions.length <= 1) return;
+    var curName = apiPlayer.getSelectedVersion ? apiPlayer.getSelectedVersion() : "";
+    var idx = 0;
+    for (var i = 0; i < versions.length; i++) {
+      if (versions[i].name === curName) {
+        idx = (i + 1) % versions.length;
+        break;
+      }
+    }
+    apiPlayer.changeVersion(versions[idx].name);
+    btnQuality.textContent = "Minőség: " + versions[idx].name;
+  };
+
+  btnAudio.onclick = function () {
+    showHud();
+    if (!apiReady || !apiPlayer) return;
+    if (btnAudio.getAttribute("data-muted") === "1") {
+      apiPlayer.unMute();
+      btnAudio.setAttribute("data-muted", "0");
+      btnAudio.textContent = "Némítás";
+    } else {
+      apiPlayer.mute();
+      btnAudio.setAttribute("data-muted", "1");
+      btnAudio.textContent = "Hang vissza";
+    }
+  };
+
+  var sleepCycle = [0, 15, 30, 60, 90];
+  var sleepIdx = 0;
+  btnSleep.onclick = function () {
+    showHud();
+    sleepIdx = (sleepIdx + 1) % sleepCycle.length;
+    var mins = sleepCycle[sleepIdx];
+    setSleepTimer(mins);
+    btnSleep.textContent = mins > 0 ? ("Alvásidőzítő: " + mins + "p") : "Alvásidőzítő: Ki";
+  };
+
+  btnStop.onclick = close;
+  btnErrBack.onclick = close;
+  btnRetry.onclick = function () { startSource(activeResumeSeconds); };
+  btnNextSource.onclick = function () {
+    if (!currentMovie || !currentMovie.sources) return;
+    sourceIdx = (sourceIdx + 1) % currentMovie.sources.length;
+    startSource(0);
+  };
+
+  global.GiraffePlayer = {
+    open: open,
+    close: close,
+    isOpen: function () { return !overlay.classList.contains("hidden"); },
+    showHud: showHud,
+    setSleepTimer: setSleepTimer,
+    handleMediaKey: function (kc) {
+      if (overlay.classList.contains("hidden")) return false;
+      showHud();
+      if (kc === 413) { close(); return true; }
+      if (!apiReady || !apiPlayer) return true;
+      if (kc === 415) apiPlayer.playVideo();
+      else if (kc === 19) apiPlayer.pauseVideo();
+      else if (kc === 412) seekDelta(-10);
+      else if (kc === 417) seekDelta(10);
+      return true;
+    }
+  };
+})(window);

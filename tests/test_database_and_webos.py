@@ -1,0 +1,76 @@
+import json
+import os
+import re
+import subprocess
+import unittest
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_DIR = os.path.join(ROOT_DIR, "database")
+WEBOS_DIR = os.path.join(ROOT_DIR, "webos-app")
+
+
+class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
+    def test_required_database_files_exist_and_valid(self):
+        required = [
+            "catalog.json",
+            "status.json",
+            "featured.json",
+            "latest.json",
+            "popular.json",
+            "genres.json",
+            "admin_report.json",
+            os.path.join("search", "index.json"),
+            os.path.join("genres", "all", "page-001.json"),
+        ]
+        for rel in required:
+            full = os.path.join(DB_DIR, rel)
+            self.assertTrue(os.path.exists(full), f"Hiányzó adatbázis fájl: {rel}")
+            with open(full, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            self.assertIsInstance(data, dict)
+
+    def test_pagination_limit_never_exceeds_30(self):
+        genres_dir = os.path.join(DB_DIR, "genres")
+        for root, _, files in os.walk(genres_dir):
+            for fname in files:
+                if fname.startswith("page-") and fname.endswith(".json"):
+                    with open(os.path.join(root, fname), "r", encoding="utf-8") as fh:
+                        page = json.load(fh)
+                    self.assertLessEqual(len(page.get("items", [])), 30)
+
+    def test_no_secrets_in_public_files(self):
+        secret_patterns = [
+            re.compile(r"ghp_[A-Za-z0-9]{20,}"),
+            re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
+            re.compile(r"TMDB_API_KEY\s*=\s*['\"][A-Za-z0-9]{16,}['\"]"),
+        ]
+        for folder in (WEBOS_DIR, DB_DIR, os.path.join(ROOT_DIR, "admin")):
+            for root, _, files in os.walk(folder):
+                for fname in files:
+                    if not fname.endswith((".js", ".html", ".json", ".css")):
+                        continue
+                    with open(os.path.join(root, fname), "r", encoding="utf-8", errors="ignore") as fh:
+                        content = fh.read()
+                    for pat in secret_patterns:
+                        self.assertIsNone(pat.search(content), f"Gyanús titok/kulcs a nyilvános fájlban: {fname}")
+
+    def test_webos_appinfo_and_es5_js_syntax(self):
+        for app_dir in (WEBOS_DIR, os.path.join(ROOT_DIR, "player-compat-test")):
+            appinfo = os.path.join(app_dir, "appinfo.json")
+            self.assertTrue(os.path.exists(appinfo))
+            with open(appinfo, "r", encoding="utf-8") as fh:
+                meta = json.load(fh)
+            self.assertIn("id", meta)
+            self.assertEqual(meta.get("resolution"), "1920x1080")
+
+        # Verify JS syntax via node --check if available
+        if subprocess.run(["which", "node"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+            for js_dir in (os.path.join(WEBOS_DIR, "js"), os.path.join(ROOT_DIR, "admin")):
+                for fname in os.listdir(js_dir):
+                    if fname.endswith(".js"):
+                        res = subprocess.run(["node", "--check", os.path.join(js_dir, fname)], capture_output=True, text=True)
+                        self.assertEqual(res.returncode, 0, f"JS szintaxishiba ({fname}): {res.stderr}")
+
+
+if __name__ == "__main__":
+    unittest.main()

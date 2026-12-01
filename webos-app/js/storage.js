@@ -1,0 +1,428 @@
+/* Giraffe Cinema - Local Storage, Multi-Profile, PIN Lock, History & Offline Cache (ES5 compatible) */
+(function (global) {
+  "use strict";
+
+  var STORE_KEY = "giraffe_cinema_store_v1";
+  var CACHE_PREFIX = "giraffe_cinema_cache_";
+  var memoryFallback = {};
+
+  function safeGetRaw(key) {
+    try {
+      return global.localStorage.getItem(key);
+    } catch (e) {
+      return memoryFallback[key] || null;
+    }
+  }
+
+  function safeSetRaw(key, val) {
+    try {
+      global.localStorage.setItem(key, val);
+    } catch (e) {
+      memoryFallback[key] = val;
+    }
+  }
+
+  function defaultProfile(id, name, isChild) {
+    return {
+      id: id,
+      name: name,
+      isChild: !!isChild,
+      maxAgeRating: isChild ? 12 : 18,
+      favorites: [],
+      watchLater: [],
+      watched: [],
+      history: [],
+      positions: {},
+      favoriteGenres: [],
+      categoryOrder: [],
+      hiddenCategories: [],
+      lockedCategories: {},
+      customMovies: [],
+      reportedErrors: [],
+      stats: {
+        totalMinutes: 0,
+        startedCount: 0,
+        completedCount: 0
+      }
+    };
+  }
+
+  function defaultState() {
+    var hostUrl = "https://zsirafmix.github.io/giraffe-cinema/database/";
+    try {
+      if (global.location && (global.location.protocol === "http:" || global.location.protocol === "https:")) {
+        var p = global.location.pathname || "/";
+        if (p.indexOf("/webos-app/") !== -1) {
+          hostUrl = global.location.origin + p.split("/webos-app/")[0] + "/database/";
+        }
+      }
+    } catch (e) {}
+
+    return {
+      activeProfileId: "main",
+      pinCode: "0000",
+      profiles: {
+        main: defaultProfile("main", "Fő profil", false),
+        kids: defaultProfile("kids", "Gyerek profil", true)
+      },
+      settings: {
+        catalogBaseUrl: hostUrl,
+        playerApiKey: "",
+        uiSize: "large",
+        preferredLanguage: "magyar",
+        preferHungarianMovies: true,
+        hideWatched: false,
+        oledSave: false,
+        highContrast: false,
+        energySave: false,
+        disableAnimations: false,
+        autoDimMinutes: 10,
+        sleepTimerMinutes: 0,
+        autoOfferNextSource: true
+      }
+    };
+  }
+
+  function loadState() {
+    var raw = safeGetRaw(STORE_KEY);
+    if (!raw) {
+      var fresh = defaultState();
+      saveState(fresh);
+      return fresh;
+    }
+    try {
+      var parsed = JSON.parse(raw);
+      var def = defaultState();
+      if (!parsed.profiles || !parsed.profiles.main) {
+        parsed.profiles = def.profiles;
+      }
+      if (!parsed.activeProfileId || !parsed.profiles[parsed.activeProfileId]) {
+        parsed.activeProfileId = "main";
+      }
+      if (!parsed.settings) {
+        parsed.settings = def.settings;
+      } else {
+        for (var k in def.settings) {
+          if (Object.prototype.hasOwnProperty.call(def.settings, k) && parsed.settings[k] === undefined) {
+            parsed.settings[k] = def.settings[k];
+          }
+        }
+      }
+      if (!parsed.pinCode) parsed.pinCode = "0000";
+      return parsed;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState(st) {
+    safeSetRaw(STORE_KEY, JSON.stringify(st));
+  }
+
+  var state = loadState();
+
+  function getActiveProfile() {
+    return state.profiles[state.activeProfileId] || state.profiles.main;
+  }
+
+  function getSettings() {
+    return state.settings;
+  }
+
+  function updateSettings(patch) {
+    for (var k in patch) {
+      if (Object.prototype.hasOwnProperty.call(patch, k)) {
+        state.settings[k] = patch[k];
+      }
+    }
+    saveState(state);
+  }
+
+  function listProfiles() {
+    var list = [];
+    for (var id in state.profiles) {
+      if (Object.prototype.hasOwnProperty.call(state.profiles, id)) {
+        list.push(state.profiles[id]);
+      }
+    }
+    return list;
+  }
+
+  function switchProfile(id) {
+    if (state.profiles[id]) {
+      state.activeProfileId = id;
+      saveState(state);
+      return true;
+    }
+    return false;
+  }
+
+  function createProfile(name, isChild) {
+    var clean = String(name || "").replace(/^\s+|\s+$/g, "");
+    if (!clean) return null;
+    var id = "prof_" + new Date().getTime();
+    state.profiles[id] = defaultProfile(id, clean, !!isChild);
+    state.activeProfileId = id;
+    saveState(state);
+    return state.profiles[id];
+  }
+
+  function toggleIdInList(list, id) {
+    var idx = list.indexOf(id);
+    if (idx === -1) {
+      list.unshift(id);
+      return true;
+    }
+    list.splice(idx, 1);
+    return false;
+  }
+
+  function toggleFavorite(movieId) {
+    var prof = getActiveProfile();
+    var added = toggleIdInList(prof.favorites, movieId);
+    saveState(state);
+    return added;
+  }
+
+  function isFavorite(movieId) {
+    return getActiveProfile().favorites.indexOf(movieId) !== -1;
+  }
+
+  function toggleWatchLater(movieId) {
+    var prof = getActiveProfile();
+    var added = toggleIdInList(prof.watchLater, movieId);
+    saveState(state);
+    return added;
+  }
+
+  function isWatchLater(movieId) {
+    return getActiveProfile().watchLater.indexOf(movieId) !== -1;
+  }
+
+  function markWatched(movieId, runtimeMinutes) {
+    var prof = getActiveProfile();
+    if (prof.watched.indexOf(movieId) === -1) {
+      prof.watched.push(movieId);
+      prof.stats.completedCount = (prof.stats.completedCount || 0) + 1;
+      if (runtimeMinutes > 0) {
+        prof.stats.totalMinutes = (prof.stats.totalMinutes || 0) + Math.round(runtimeMinutes);
+      }
+      saveState(state);
+    }
+  }
+
+  function isWatched(movieId) {
+    return getActiveProfile().watched.indexOf(movieId) !== -1;
+  }
+
+  function savePlaybackPosition(movieMeta, seconds, duration) {
+    if (!movieMeta || !movieMeta.id) return;
+    var prof = getActiveProfile();
+    var pos = Math.max(0, Math.floor(seconds || 0));
+    var dur = Math.max(0, Math.floor(duration || (movieMeta.runtime || 0) * 60));
+
+    prof.positions[movieMeta.id] = {
+      position: pos,
+      duration: dur,
+      updatedAt: new Date().toISOString()
+    };
+
+    var existingIdx = -1;
+    for (var i = 0; i < prof.history.length; i++) {
+      if (prof.history[i].id === movieMeta.id) {
+        existingIdx = i;
+        break;
+      }
+    }
+    var entry = {
+      id: movieMeta.id,
+      title: movieMeta.hungarian_title || movieMeta.title || "",
+      poster_url: movieMeta.poster_url || "",
+      year: movieMeta.year || "",
+      runtime: movieMeta.runtime || 0,
+      genres: movieMeta.genres || [],
+      categories: movieMeta.categories || [],
+      certification: movieMeta.certification || "KN",
+      position: pos,
+      duration: dur,
+      updatedAt: new Date().toISOString()
+    };
+    if (existingIdx !== -1) {
+      prof.history.splice(existingIdx, 1);
+    } else {
+      prof.stats.startedCount = (prof.stats.startedCount || 0) + 1;
+    }
+    prof.history.unshift(entry);
+    if (prof.history.length > 50) {
+      prof.history.length = 50;
+    }
+    if (dur > 0 && pos / dur >= 0.9) {
+      markWatched(movieMeta.id, movieMeta.runtime || Math.round(dur / 60));
+    }
+    saveState(state);
+  }
+
+  function getPlaybackPosition(movieId) {
+    var prof = getActiveProfile();
+    return prof.positions[movieId] ? prof.positions[movieId].position : 0;
+  }
+
+  function addCustomMovie(movieObj) {
+    var prof = getActiveProfile();
+    for (var i = 0; i < prof.customMovies.length; i++) {
+      if (prof.customMovies[i].id === movieObj.id) {
+        prof.customMovies[i] = movieObj;
+        saveState(state);
+        return movieObj;
+      }
+    }
+    prof.customMovies.unshift(movieObj);
+    saveState(state);
+    return movieObj;
+  }
+
+  function getCustomMovies() {
+    return getActiveProfile().customMovies || [];
+  }
+
+  function reportBrokenSource(movieId, vcode, reason) {
+    var prof = getActiveProfile();
+    prof.reportedErrors.unshift({
+      movieId: movieId,
+      vcode: vcode || "",
+      reason: reason || "Lejátszási hiba",
+      at: new Date().toISOString()
+    });
+    if (prof.reportedErrors.length > 40) prof.reportedErrors.length = 40;
+    saveState(state);
+  }
+
+  function setPinCode(newPin) {
+    if (/^\d{4}$/.test(String(newPin || ""))) {
+      state.pinCode = String(newPin);
+      saveState(state);
+      return true;
+    }
+    return false;
+  }
+
+  function verifyPin(pin) {
+    return String(pin || "") === String(state.pinCode || "0000");
+  }
+
+  function toggleCategoryHidden(slug) {
+    var prof = getActiveProfile();
+    var hidden = toggleIdInList(prof.hiddenCategories, slug);
+    saveState(state);
+    return hidden;
+  }
+
+  function moveCategoryOrder(slug, delta, allSlugs) {
+    var prof = getActiveProfile();
+    if (!prof.categoryOrder || !prof.categoryOrder.length) {
+      prof.categoryOrder = allSlugs.slice();
+    }
+    for (var i = 0; i < allSlugs.length; i++) {
+      if (prof.categoryOrder.indexOf(allSlugs[i]) === -1) {
+        prof.categoryOrder.push(allSlugs[i]);
+      }
+    }
+    var idx = prof.categoryOrder.indexOf(slug);
+    if (idx === -1) return;
+    var next = idx + delta;
+    if (next < 0 || next >= prof.categoryOrder.length) return;
+    var tmp = prof.categoryOrder[idx];
+    prof.categoryOrder[idx] = prof.categoryOrder[next];
+    prof.categoryOrder[next] = tmp;
+    saveState(state);
+  }
+
+  function toggleCategoryLock(slug) {
+    var prof = getActiveProfile();
+    if (prof.lockedCategories[slug]) {
+      delete prof.lockedCategories[slug];
+    } else {
+      prof.lockedCategories[slug] = true;
+    }
+    saveState(state);
+    return !!prof.lockedCategories[slug];
+  }
+
+  function toggleFavoriteGenre(slug) {
+    var prof = getActiveProfile();
+    var added = toggleIdInList(prof.favoriteGenres, slug);
+    saveState(state);
+    return added;
+  }
+
+  function cacheSet(key, data) {
+    try {
+      safeSetRaw(CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), data: data }));
+    } catch (e) {}
+  }
+
+  function cacheGet(key) {
+    var raw = safeGetRaw(CACHE_PREFIX + key);
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw).data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function parseCertAge(cert) {
+    var s = String(cert || "").toUpperCase();
+    if (s === "KN" || s === "G" || s === "U" || s === "0") return 0;
+    if (s === "PG" || s === "6") return 6;
+    if (s === "12" || s === "PG-13" || s === "12A") return 12;
+    if (s === "16" || s === "15") return 16;
+    if (s === "18" || s === "R" || s === "NC-17") return 18;
+    var n = parseInt(s, 10);
+    return isNaN(n) ? 12 : n;
+  }
+
+  function passesProfileFilter(movie) {
+    var prof = getActiveProfile();
+    if (state.settings.hideWatched && isWatched(movie.id)) {
+      return false;
+    }
+    var maxAge = prof.isChild ? Math.min(12, prof.maxAgeRating || 12) : (prof.maxAgeRating || 18);
+    if (parseCertAge(movie.certification) > maxAge) {
+      return false;
+    }
+    return true;
+  }
+
+  global.GiraffeStorage = {
+    getState: function () { return state; },
+    save: function () { saveState(state); },
+    getActiveProfile: getActiveProfile,
+    getSettings: getSettings,
+    updateSettings: updateSettings,
+    listProfiles: listProfiles,
+    switchProfile: switchProfile,
+    createProfile: createProfile,
+    toggleFavorite: toggleFavorite,
+    isFavorite: isFavorite,
+    toggleWatchLater: toggleWatchLater,
+    isWatchLater: isWatchLater,
+    markWatched: markWatched,
+    isWatched: isWatched,
+    savePlaybackPosition: savePlaybackPosition,
+    getPlaybackPosition: getPlaybackPosition,
+    addCustomMovie: addCustomMovie,
+    getCustomMovies: getCustomMovies,
+    reportBrokenSource: reportBrokenSource,
+    setPinCode: setPinCode,
+    verifyPin: verifyPin,
+    toggleCategoryHidden: toggleCategoryHidden,
+    moveCategoryOrder: moveCategoryOrder,
+    toggleCategoryLock: toggleCategoryLock,
+    toggleFavoriteGenre: toggleFavoriteGenre,
+    cacheSet: cacheSet,
+    cacheGet: cacheGet,
+    parseCertAge: parseCertAge,
+    passesProfileFilter: passesProfileFilter
+  };
+})(window);

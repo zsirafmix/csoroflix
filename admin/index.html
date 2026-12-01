@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giraffe Cinema – Adminisztrációs Áttekintő</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../webos-app/assets/giraffe-logo.svg" alt="Giraffe Cinema" width="44" height="44">
+      <div>
+        <h1>GIRAFFE CINEMA – Adminisztráció</h1>
+        <p class="subtitle">Katalógus-felügyelet és hitelesített GitHub-munkafolyamatok</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnRefresh" class="btn btn-gold">Adatok frissítése</button>
+      <a class="btn btn-dark" href="../webos-app/index.html">TV Felület Demó</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="demoBanner" class="banner hidden">
+      FIGYELEM: Jelenleg a <strong>MINTAADATBÁZIS</strong> van aktív állapotban. Éles indexeléshez állítsa be a GitHub Secrets kulcsokat és futtassa a napi frissítési workflow-t!
+    </div>
+
+    <section class="stats-grid" id="statsGrid">
+      <article class="stat-card"><span class="label">Indexelt filmek</span><strong id="statMovies">-</strong></article>
+      <article class="stat-card"><span class="label">Elérhető források</span><strong id="statSources">-</strong></article>
+      <article class="stat-card"><span class="label">Hibás források</span><strong id="statBroken">-</strong></article>
+      <article class="stat-card"><span class="label">Bizonytalan találat</span><strong id="statUncertain">-</strong></article>
+      <article class="stat-card"><span class="label">Duplikáció gyanú</span><strong id="statDupes">-</strong></article>
+      <article class="stat-card"><span class="label">Katalógus verzió</span><strong id="statVersion">-</strong></article>
+      <article class="stat-card"><span class="label">Adatbázis mérete</span><strong id="statSize">-</strong></article>
+      <article class="stat-card"><span class="label">Indexelő állapota</span><strong id="statIndexer">-</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2>Utolsó sikeres frissítés és műfaj statisztikák</h2>
+      <p id="lastUpdateText" class="muted">Betöltés...</p>
+      <div id="genreStats" class="genre-bars"></div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h2>Újonnan hozzáadott filmek</h2>
+        <div id="newMoviesList" class="list-box">Betöltés...</div>
+      </div>
+      <div class="panel">
+        <h2>Hibás vagy elérhetetlen források</h2>
+        <div id="brokenSourcesList" class="list-box">Betöltés...</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h2>Bizonytalan filmazonosítások</h2>
+        <div id="uncertainList" class="list-box">Betöltés...</div>
+      </div>
+      <div class="panel">
+        <h2>Lehetséges duplikációk</h2>
+        <div id="dupesList" class="list-box">Betöltés...</div>
+      </div>
+    </section>
+
+    <section class="panel auth-panel">
+      <h2>Hitelesített GitHub-alapú adminisztrációs műveletek</h2>
+      <p class="muted">
+        Biztonsági okokból ez a statikus felület <strong>nem tárol GitHub tokent</strong> és nincs nyilvános írási végpontja.
+        Az alábbi űrlap előkészíti a hitelesített GitHub Actions munkafolyamatot vagy a <code>gh</code> parancsot.
+      </p>
+
+      <div class="form-grid">
+        <label>
+          GitHub tároló (tulajdonos/nev)
+          <input id="repoInput" type="text" placeholder="pl. felhasznalo/Giraffe-Cinema">
+        </label>
+        <label>
+          Művelet típusa
+          <select id="actionSelect">
+            <option value="add_url">Új engedélyezett Videa-link hozzáadása</option>
+            <option value="override_tmdb">Film TMDB-azonosító javítása</option>
+            <option value="exclude_id">Film vagy Videa-forrás kizárása</option>
+            <option value="rebuild_catalog">Teljes katalógus újragenerálása</option>
+          </select>
+        </label>
+        <label>
+          Videa URL / vcode / movie_id
+          <input id="targetInput" type="text" placeholder="https://videa.hu/videok/... vagy 16 karakteres vcode">
+        </label>
+        <label>
+          TMDB-azonosító (opcionális / javításhoz)
+          <input id="tmdbInput" type="text" placeholder="pl. 108415">
+        </label>
+        <label>
+          Filmcím (opcionális megjegyzés)
+          <input id="titleInput" type="text" placeholder="pl. Egri csillagok (1968)">
+        </label>
+      </div>
+
+      <div class="action-buttons">
+        <a id="btnOpenWorkflow" class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="#">GitHub Actions Admin Workflow Megnyitása</a>
+        <a id="btnOpenDaily" class="btn btn-dark" target="_blank" rel="noopener noreferrer" href="#">Kézi Napi Frissítés Indítása (GitHub)</a>
+        <button id="btnCopyCli" class="btn btn-dark" type="button">gh CLI parancs másolása</button>
+      </div>
+      <pre id="cliPreview" class="cli-box"></pre>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

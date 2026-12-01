@@ -1,0 +1,17 @@
+{
+  "id": "hu.giraffecinema.tv",
+  "version": "1.0.0",
+  "vendor": "Giraffe Cinema",
+  "type": "web",
+  "main": "index.html",
+  "title": "Giraffe Cinema",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgImage": "bgImage.png",
+  "splashBackground": "splashBackground.png",
+  "iconColor": "#0a0b0e",
+  "resolution": "1920x1080",
+  "handlesRelaunch": true,
+  "requiredMemory": 64,
+  "disableBackHistoryAPI": true
+}
