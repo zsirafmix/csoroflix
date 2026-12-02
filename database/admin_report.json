@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-02T16:12:19Z",
-  "catalog_version": "2026.12.02.1612",
+  "generated_at": "2026-12-02T22:16:38Z",
+  "catalog_version": "2026.12.02.2216",
   "demo_mode": false,
-  "total_movies": 1207,
-  "available_sources": 1379,
+  "total_movies": 1208,
+  "available_sources": 1380,
   "broken_sources_count": 0,
   "genre_stats": [
     {
       "slug": "kozvetlen-lejatszas",
       "name": "TV-n közvetlenül lejátszható (MP4 / Internet Archive)",
-      "count": 18
+      "count": 19
     },
     {
       "slug": "horror",
@@ -64,7 +64,7 @@
     {
       "slug": "haborus",
       "name": "Háborús",
-      "count": 8
+      "count": 9
     },
     {
       "slug": "western",
@@ -79,7 +79,7 @@
     {
       "slug": "dokumentumfilm",
       "name": "Dokumentumfilm",
-      "count": 4
+      "count": 5
     },
     {
       "slug": "animacio",
@@ -104,7 +104,7 @@
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 66
+      "count": 67
     },
     {
       "slug": "katasztrofafilmek",
@@ -122,7 +122,14 @@
       "count": 129
     }
   ],
-  "newly_added": [],
+  "newly_added": [
+    {
+      "id": "tmdb-207659",
+      "title": "Nazi Concentration Camps",
+      "year": 1945,
+      "added_at": "2026-12-02T22:16:30Z"
+    }
+  ],
   "broken_sources": [],
   "duplicates": [
     {
@@ -2313,5 +2320,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 12456365
+  "database_size_bytes": 12469894
 }

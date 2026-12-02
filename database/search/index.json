@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.02.1612",
-  "total_items": 1207,
+  "version": "2026.12.02.2216",
+  "total_items": 1208,
   "chunk_size": 50,
   "chunks": [
     {
@@ -125,8 +125,8 @@
     },
     {
       "path": "search/chunks/chunk-025.json",
-      "count": 7,
-      "bytes": 3742
+      "count": 8,
+      "bytes": 4538
     }
   ],
   "facets": {
@@ -204,6 +204,7 @@
       1951,
       1947,
       1946,
+      1945,
       1942,
       1940,
       1938,

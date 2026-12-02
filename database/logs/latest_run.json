@@ -1,16 +1,16 @@
 {
   "mode": "incremental",
-  "timestamp": "2026-12-02T16:12:12Z",
-  "catalog_version": "2026.12.02.1612",
-  "total_movies": 1207,
-  "new_movies_added": 0,
+  "timestamp": "2026-12-02T22:16:30Z",
+  "catalog_version": "2026.12.02.2216",
+  "total_movies": 1208,
+  "new_movies_added": 1,
   "filtered_out_count": 0,
   "validation": {
     "checked": 0,
     "ok": 0,
     "degraded": 0,
     "unavailable": 0,
-    "skipped_fresh": 1379
+    "skipped_fresh": 1380
   },
   "demo_mode": false
 }

@@ -58655,6 +58655,63 @@
         "GB"
       ],
       "original_language": "en"
+    },
+    "207659": {
+      "tmdb_id": 207659,
+      "hungarian_title": "Nazi Concentration Camps",
+      "original_title": "Nazi Concentration Camps",
+      "year": 1945,
+      "genres": [
+        "Dokumentum",
+        "Történelmi",
+        "Háborús"
+      ],
+      "overview": "(Angol nyelvű ismertető): Produced and presented as evidence at the Nuremberg war crimes trial of Hermann Göring and twenty other Nazi leaders, this film consists primarily of dead and surviving prisoners and of facilities used to kill and torture during the World War II.",
+      "runtime": 59,
+      "rating": 7.7,
+      "vote_count": 62,
+      "popularity": 0.63,
+      "certification": "KN",
+      "director": "George Stevens",
+      "cast": [
+        "Dwight D. Eisenhower",
+        "Jack Taylor",
+        "Omar N. Bradley",
+        "George S. Patton",
+        "Hayden Sears",
+        "Herman Bolker",
+        "Adolf Wahlmann",
+        "Karl Willig"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/ihhIITb37XmCPf6ST31fkToUjei.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/ihhIITb37XmCPf6ST31fkToUjei.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/cNRVhZ2PFUnqaDNPZW7qbjxImbP.jpg",
+      "keywords": [
+        "nazi",
+        "concentration camp",
+        "world war ii",
+        "nsdap (nazi party)",
+        "1940s",
+        "documentary short"
+      ],
+      "tmdb_recommendations": [
+        31688,
+        23336,
+        21846,
+        41954,
+        428501,
+        22452,
+        1400789,
+        449758,
+        576017,
+        24458,
+        250761,
+        1251636
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en"
     }
   },
   "searches": {
@@ -118861,6 +118918,29 @@
         "vote_count": 2264
       }
     ],
-    "hu-HU||r đ t ƨoio": []
+    "hu-HU||r đ t ƨoio": [],
+    "hu-HU|1945|nazi concentration camps": [
+      {
+        "adult": false,
+        "backdrop_path": "/cNRVhZ2PFUnqaDNPZW7qbjxImbP.jpg",
+        "genre_ids": [
+          99,
+          36,
+          10752
+        ],
+        "id": 207659,
+        "title": "Nazi Concentration Camps",
+        "original_language": "en",
+        "original_title": "Nazi Concentration Camps",
+        "overview": "",
+        "popularity": 0.629,
+        "poster_path": "/ihhIITb37XmCPf6ST31fkToUjei.jpg",
+        "release_date": "1945-11-29",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.718,
+        "vote_count": 62
+      }
+    ]
   }
 }
