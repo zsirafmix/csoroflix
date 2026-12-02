@@ -1,4 +1,4 @@
-/* Giraffe Cinema - Accent-Insensitive Chunked Search & TV Virtual Keyboard (ES5) */
+/* CSOROFLIX - Accent-Insensitive Chunked Search & TV Virtual Keyboard (ES5) */
 (function (global) {
   "use strict";
 
@@ -32,7 +32,7 @@
   }
 
   function loadAllSearchEntries(cb) {
-    global.GiraffeCatalog.fetchEndpoint("search/index.json", {}, function (err, manifest) {
+    global.CsoroflixCatalog.fetchEndpoint("search/index.json", {}, function (err, manifest) {
       if (err || !manifest) {
         cb(err || { message: "Keresési index nem elérhető." }, null, []);
         return;
@@ -55,7 +55,7 @@
           if (remaining === 0 && !failed) cb(null, manifest, appendCustomEntries(all));
           return;
         }
-        global.GiraffeCatalog.fetchEndpoint(path, {}, function (cErr, chunkData) {
+        global.CsoroflixCatalog.fetchEndpoint(path, {}, function (cErr, chunkData) {
           if (cErr && !failed) {
             failed = true;
             cb(cErr, manifest, []);
@@ -74,7 +74,7 @@
   }
 
   function appendCustomEntries(entries) {
-    var customs = global.GiraffeStorage.getCustomMovies();
+    var customs = global.CsoroflixStorage.getCustomMovies();
     var out = entries.slice();
     for (var i = 0; i < customs.length; i++) {
       var m = customs[i];
@@ -123,7 +123,7 @@
     for (var i = 0; i < entries.length; i++) {
       var e = entries[i];
       var certWrap = { id: e.id, certification: e.cert };
-      if (!global.GiraffeStorage.passesProfileFilter(certWrap)) continue;
+      if (!global.CsoroflixStorage.passesProfileFilter(certWrap)) continue;
 
       if (tokens.length) {
         var okTokens = true;
@@ -261,7 +261,7 @@
         var idx = options.indexOf(state[field]);
         state[field] = options[(idx + 1) % options.length];
         renderSearchView(container, helpers);
-        global.GiraffeNav.focusById(btn.getAttribute("data-focus-id"));
+        global.CsoroflixNav.focusById(btn.getAttribute("data-focus-id"));
       };
     }
 
@@ -279,7 +279,7 @@
       resetBtn.onclick = function () {
         state = { query: "", genre: "", decade: "", minRating: 0, maxRuntime: 0, lang: "", subtitle: "", quality: "", cert: "" };
         renderSearchView(container, helpers);
-        global.GiraffeNav.focusById("vk-1-0");
+        global.CsoroflixNav.focusById("vk-1-0");
       };
     }
 
@@ -294,7 +294,7 @@
     });
   }
 
-  global.GiraffeSearch = {
+  global.CsoroflixSearch = {
     foldAccents: foldAccents,
     renderSearchView: renderSearchView,
     clearCache: function () {

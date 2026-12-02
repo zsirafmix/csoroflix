@@ -1,4 +1,4 @@
-/* Giraffe Cinema - Paginated JSON Catalog Client with Retry, Offline Cache & Demo Mode (ES5) */
+/* CSOROFLIX - Paginated JSON Catalog Client with Retry, Offline Cache & Demo Mode (ES5) */
 (function (global) {
   "use strict";
 
@@ -8,7 +8,7 @@
   var preloadQueue = [];
 
   function getBaseUrl() {
-    var settings = global.GiraffeStorage.getSettings();
+    var settings = global.CsoroflixStorage.getSettings();
     var url = (settings.catalogBaseUrl || "").replace(/^\s+|\s+$/g, "");
     if (url && url.charAt(url.length - 1) !== "/") {
       url += "/";
@@ -21,7 +21,7 @@
   }
 
   function getFromDemoBundle(relPath) {
-    var b = global.GIRAFFE_DEMO_BUNDLE;
+    var b = global.CSOROFLIX_DEMO_BUNDLE;
     if (!b) return null;
     if (relPath === "catalog.json") return b.catalog;
     if (relPath === "status.json") return b.status;
@@ -98,7 +98,7 @@
     // Check custom local movies first if requesting a movie detail
     if (relPath.indexOf("movies/") === 0) {
       var targetId = relPath.slice(7).replace(/\.json$/, "");
-      var customs = global.GiraffeStorage.getCustomMovies();
+      var customs = global.CsoroflixStorage.getCustomMovies();
       for (var i = 0; i < customs.length; i++) {
         if (customs[i].id === targetId) {
           cb(null, customs[i], { source: "local_custom" });
@@ -127,10 +127,10 @@
     var fullUrl = base + relPath + (forceRefresh ? "?_t=" + Date.now() : "");
     xhrJson(fullUrl, 1, 3, function (data) {
       memCache[relPath] = data;
-      global.GiraffeStorage.cacheSet(relPath, data);
+      global.CsoroflixStorage.cacheSet(relPath, data);
       cb(null, data, { source: "online", demo: !!data.demo_mode });
     }, function (err) {
-      var cached = global.GiraffeStorage.cacheGet(relPath);
+      var cached = global.CsoroflixStorage.cacheGet(relPath);
       if (cached) {
         memCache[relPath] = cached;
         cb(null, cached, { source: "offline_cache", offline: true, warning: err.message });
@@ -170,7 +170,7 @@
     pumpPreload();
   }
 
-  global.GiraffeCatalog = {
+  global.CsoroflixCatalog = {
     getBaseUrl: getBaseUrl,
     isDemoOnly: isDemoOnly,
     fetchEndpoint: fetchEndpoint,

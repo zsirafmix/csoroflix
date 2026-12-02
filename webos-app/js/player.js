@@ -1,4 +1,4 @@
-/* Giraffe Cinema - Videa Official Embed & PlayerAPI Controller (ES5) */
+/* CSOROFLIX - Videa Official Embed & PlayerAPI Controller (ES5) */
 (function (global) {
   "use strict";
 
@@ -94,8 +94,8 @@
     if (hasNext) btnNextSource.classList.remove("hidden");
     else btnNextSource.classList.add("hidden");
     errBox.classList.remove("hidden");
-    global.GiraffeNav.setScope("#playerErrorBox");
-    global.GiraffeNav.ensureFocus();
+    global.CsoroflixNav.setScope("#playerErrorBox");
+    global.CsoroflixNav.ensureFocus();
   }
 
   function updateApiProgressUI() {
@@ -107,7 +107,7 @@
     timelineFill.style.width = (dur > 0 ? Math.min(100, (cur / dur) * 100) : 0) + "%";
     btnToggle.textContent = apiPlayer.isPlaying() ? "SZÜNET" : "LEJÁTSZÁS";
     if (currentMovie) {
-      global.GiraffeStorage.savePlaybackPosition(currentMovie, cur, dur);
+      global.CsoroflixStorage.savePlaybackPosition(currentMovie, cur, dur);
     }
   }
 
@@ -142,7 +142,7 @@
       return;
     }
 
-    var settings = global.GiraffeStorage.getSettings();
+    var settings = global.CsoroflixStorage.getSettings();
     var apiKey = (settings.playerApiKey || "").replace(/^\s+|\s+$/g, "");
     var vcode = src.test_embed_vcode || src.vcode;
 
@@ -150,11 +150,11 @@
     frameHost.innerHTML = "";
 
     if (apiKey && (global.location.protocol === "http:" || global.location.protocol === "https:")) {
-      frameHost.innerHTML = '<div id="giraffeVideaApiMount" style="width:100%;height:100%;"></div>';
+      frameHost.innerHTML = '<div id="csoroflixVideaApiMount" style="width:100%;height:100%;"></div>';
       var mountPlayer = function () {
         try {
           apiPlayer = new global.VIDEA.VideaPlayer({
-            divToLoad: "giraffeVideaApiMount",
+            divToLoad: "csoroflixVideaApiMount",
             width: "100%",
             height: "100%",
             videoId: vcode,
@@ -169,8 +169,8 @@
                 }
                 player.playVideo();
                 progressTimer = setInterval(updateApiProgressUI, 2000);
-                global.GiraffeNav.setScope("#playerOverlay");
-                global.GiraffeNav.focusById("ply-toggle");
+                global.CsoroflixNav.setScope("#playerOverlay");
+                global.CsoroflixNav.focusById("ply-toggle");
               },
               onKeyError: function () {
                 // Gracefully fall back to standard official embed without broken API controls
@@ -189,12 +189,12 @@
       if (global.VIDEA && global.VIDEA.VideaPlayer && apiScriptLoadedForKey === apiKey) {
         mountPlayer();
       } else {
-        global.giraffePlayerApiReadyCallback = function () {
+        global.csoroflixPlayerApiReadyCallback = function () {
           apiScriptLoadedForKey = apiKey;
           mountPlayer();
         };
         var sc = document.createElement("script");
-        sc.src = "https://videa.hu/static/api/player_api_v1.0.3.js?key=" + encodeURIComponent(apiKey) + "&callback=giraffePlayerApiReadyCallback";
+        sc.src = "https://videa.hu/static/api/player_api_v1.0.3.js?key=" + encodeURIComponent(apiKey) + "&callback=csoroflixPlayerApiReadyCallback";
         sc.onerror = function () {
           mountStandardIframe(src);
         };
@@ -216,7 +216,7 @@
     iframe.setAttribute("webkitallowfullscreen", "webkitallowfullscreen");
     iframe.setAttribute("allow", "autoplay; fullscreen");
     iframe.onerror = function () {
-      if (global.GiraffeStorage.getSettings().autoOfferNextSource && currentMovie.sources.length > 1) {
+      if (global.CsoroflixStorage.getSettings().autoOfferNextSource && currentMovie.sources.length > 1) {
         showError("A videóforrás nem tölthető be", "Próbáljon meg másik elérhető videóváltozatot választani.");
       } else {
         showError("Videólejátszási hiba", "A Videa lejátszó betöltése sikertelen.");
@@ -226,14 +226,14 @@
 
     // Record watch start and fallback elapsed counter every 15s
     var fallbackElapsed = activeResumeSeconds || 0;
-    global.GiraffeStorage.savePlaybackPosition(currentMovie, fallbackElapsed, (currentMovie.runtime || 0) * 60);
+    global.CsoroflixStorage.savePlaybackPosition(currentMovie, fallbackElapsed, (currentMovie.runtime || 0) * 60);
     progressTimer = setInterval(function () {
       fallbackElapsed += 15;
-      global.GiraffeStorage.savePlaybackPosition(currentMovie, fallbackElapsed, (currentMovie.runtime || 0) * 60);
+      global.CsoroflixStorage.savePlaybackPosition(currentMovie, fallbackElapsed, (currentMovie.runtime || 0) * 60);
     }, 15000);
 
-    global.GiraffeNav.setScope("#playerOverlay");
-    global.GiraffeNav.focusById("ply-stop");
+    global.CsoroflixNav.setScope("#playerOverlay");
+    global.CsoroflixNav.focusById("ply-stop");
   }
 
   function open(movie, startSourceIndex, resumeSeconds, onClose) {
@@ -241,8 +241,8 @@
     sourceIdx = startSourceIndex || 0;
     onCloseCallback = onClose || null;
 
-    global.GiraffeCatalog.pauseBackgroundTasks();
-    global.GiraffeNav.pushFocus();
+    global.CsoroflixCatalog.pauseBackgroundTasks();
+    global.CsoroflixNav.pushFocus();
     overlay.classList.remove("hidden");
     startSource(resumeSeconds || 0);
   }
@@ -254,10 +254,10 @@
     apiReady = false;
     errBox.classList.add("hidden");
     overlay.classList.add("hidden");
-    global.GiraffeCatalog.resumeBackgroundTasks();
-    global.GiraffeNav.setScope(null);
-    if (!global.GiraffeNav.popFocus()) {
-      global.GiraffeNav.ensureFocus();
+    global.CsoroflixCatalog.resumeBackgroundTasks();
+    global.CsoroflixNav.setScope(null);
+    if (!global.CsoroflixNav.popFocus()) {
+      global.CsoroflixNav.ensureFocus();
     }
     if (onCloseCallback) onCloseCallback();
   }
@@ -370,7 +370,7 @@
     startSource(0);
   };
 
-  global.GiraffePlayer = {
+  global.CsoroflixPlayer = {
     open: open,
     close: close,
     isOpen: function () { return !overlay.classList.contains("hidden"); },

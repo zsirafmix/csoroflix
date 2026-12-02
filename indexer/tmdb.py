@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
-LOGGER = logging.getLogger("giraffe.tmdb")
+LOGGER = logging.getLogger("csoroflix.tmdb")
 
 TMDB_API_BASE = "https://api.themoviedb.org/3"
 TMDB_IMG_BASE = "https://image.tmdb.org/t/p"

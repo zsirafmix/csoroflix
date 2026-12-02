@@ -30,7 +30,7 @@ if [ -z "$ARES_PKG" ]; then
 fi
 
 echo "Használt csomagoló: $ARES_PKG"
-echo "=== 1. Giraffe Cinema IPK csomagolása ==="
+echo "=== 1. CSOROFLIX IPK csomagolása ==="
 "$ARES_PKG" -o "$DIST_DIR" "$ROOT_DIR/webos-app"
 
 echo "=== 2. Videa Kompatibilitási Teszt IPK csomagolása ==="

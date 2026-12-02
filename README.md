@@ -1,4 +1,4 @@
-# GIRAFFE CINEMA – LG webOS Smart TV filmnéző alkalmazás
+# CSOROFLIX – LG webOS Smart TV filmnéző alkalmazás
 
 Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű, alacsony hardverigényű, Netflix-inspirálta filmnéző alkalmazás LG webOS Smart TV készülékekhez.
 
@@ -25,7 +25,7 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű, alacsony har
 ## Gyors kipróbálás böngészőben (Demó mód)
 
 ```bash
-cd Giraffe-Cinema
+cd CSOROFLIX
 python3 -m http.server 8080
 ```
 

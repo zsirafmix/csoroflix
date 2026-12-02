@@ -1,4 +1,4 @@
-/* Giraffe Cinema - Main LG webOS TV Application Controller (ES5 compatible) */
+/* CSOROFLIX - Main LG webOS TV Application Controller (ES5 compatible) */
 (function (global) {
   "use strict";
 
@@ -58,7 +58,7 @@
   function updateBadges(meta) {
     var demoBadge = document.getElementById("demoModeBadge");
     var offlineBadge = document.getElementById("offlineBadge");
-    var isDemo = !!(meta && meta.demo) || global.GiraffeCatalog.isDemoOnly();
+    var isDemo = !!(meta && meta.demo) || global.CsoroflixCatalog.isDemoOnly();
     var isOffline = !!(meta && meta.offline) || (typeof navigator !== "undefined" && navigator.onLine === false);
     if (demoBadge) {
       if (isDemo) demoBadge.classList.remove("hidden");
@@ -82,10 +82,10 @@
       dimmerOverlay.classList.add("hidden");
     }
     if (dimTimer) clearTimeout(dimTimer);
-    var mins = global.GiraffeStorage.getSettings().autoDimMinutes || 0;
-    if (mins > 0 && !global.GiraffePlayer.isOpen()) {
+    var mins = global.CsoroflixStorage.getSettings().autoDimMinutes || 0;
+    if (mins > 0 && !global.CsoroflixPlayer.isOpen()) {
       dimTimer = setTimeout(function () {
-        if (!global.GiraffePlayer.isOpen()) {
+        if (!global.CsoroflixPlayer.isOpen()) {
           dimmerOverlay.classList.remove("hidden");
         }
       }, mins * 60000);
@@ -93,7 +93,7 @@
   }
 
   function showModal(title, htmlBody, buttons) {
-    global.GiraffeNav.pushFocus();
+    global.CsoroflixNav.pushFocus();
     modalTitleEl.textContent = title || "Értesítés";
     modalBodyEl.innerHTML = htmlBody || "";
     modalActionsEl.innerHTML = "";
@@ -107,20 +107,20 @@
       modalActionsEl.appendChild(b);
     }
     modalOverlay.classList.remove("hidden");
-    global.GiraffeNav.setScope("#modalOverlay");
-    global.GiraffeNav.focusById("modal-btn-0");
+    global.CsoroflixNav.setScope("#modalOverlay");
+    global.CsoroflixNav.focusById("modal-btn-0");
   }
 
   function closeModal() {
     modalOverlay.classList.add("hidden");
-    global.GiraffeNav.setScope(null);
-    if (!global.GiraffeNav.popFocus()) {
-      global.GiraffeNav.ensureFocus();
+    global.CsoroflixNav.setScope(null);
+    if (!global.CsoroflixNav.popFocus()) {
+      global.CsoroflixNav.ensureFocus();
     }
   }
 
   function getOrderedCategoryDefs(includeHidden) {
-    var prof = global.GiraffeStorage.getActiveProfile();
+    var prof = global.CsoroflixStorage.getActiveProfile();
     var order = prof.categoryOrder || [];
     var bySlug = {};
     var i;
@@ -145,7 +145,7 @@
   }
 
   function fallbackPosterSvg(title, movie) {
-    var t = String(title || "Giraffe Cinema").replace(/[&<>"]/g, "").slice(0, 22);
+    var t = String(title || "CSOROFLIX").replace(/[&<>"]/g, "").slice(0, 22);
     var yr = (movie && movie.year) ? String(movie.year) : "";
     var gn = (movie && movie.genres && movie.genres[0]) ? String(movie.genres[0]).replace(/[&<>"]/g, "").slice(0, 18) : "Teljes film";
     return "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -153,7 +153,7 @@
       '<rect width="100%" height="100%" fill="#161923"/>' +
       '<rect x="0" y="0" width="342" height="14" fill="#f5b82e"/>' +
       '<rect x="14" y="28" width="314" height="466" rx="16" fill="#1b1f2c" stroke="#f5b82e" stroke-width="3"/>' +
-      '<text x="30" y="72" fill="#f5b82e" font-family="sans-serif" font-size="20" font-weight="bold">GIRAFFE CINEMA</text>' +
+      '<text x="30" y="72" fill="#f5b82e" font-family="sans-serif" font-size="20" font-weight="bold">CSOROFLIX</text>' +
       '<text x="171" y="245" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="bold" text-anchor="middle">' + t + '</text>' +
       '<text x="171" y="305" fill="#f5b82e" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">' + yr + '</text>' +
       '<text x="171" y="455" fill="#d1d5db" font-family="sans-serif" font-size="20" text-anchor="middle">' + gn + '</text>' +
@@ -212,7 +212,7 @@
     if (pushHistory !== false && currentRoute) {
       viewStack.push({
         route: currentRoute,
-        focusId: global.GiraffeNav.getCurrentFocus() ? global.GiraffeNav.getCurrentFocus().getAttribute("data-focus-id") : null
+        focusId: global.CsoroflixNav.getCurrentFocus() ? global.CsoroflixNav.getCurrentFocus().getAttribute("data-focus-id") : null
       });
     }
     currentRoute = { name: name, params: params || {} };
@@ -228,8 +228,8 @@
       closeModal();
       return;
     }
-    if (global.GiraffePlayer.isOpen()) {
-      global.GiraffePlayer.close();
+    if (global.CsoroflixPlayer.isOpen()) {
+      global.CsoroflixPlayer.close();
       return;
     }
     if (viewStack.length > 0) {
@@ -247,7 +247,7 @@
   }
 
   function confirmExit() {
-    showModal("Kilépés", "<p>Biztosan ki szeretne lépni a Giraffe Cinema alkalmazásból?</p>", [
+    showModal("Kilépés", "<p>Biztosan ki szeretne lépni a CSOROFLIX alkalmazásból?</p>", [
       {
         label: "KILÉPÉS",
         primary: true,
@@ -278,11 +278,11 @@
       '</div>';
     document.getElementById("btnErrRetry").onclick = retryFn;
     document.getElementById("btnErrBack").onclick = goBack;
-    global.GiraffeNav.focusById("err-retry");
+    global.CsoroflixNav.focusById("err-retry");
   }
 
   function checkPinBeforeCategory(slug, onAllowed) {
-    var prof = global.GiraffeStorage.getActiveProfile();
+    var prof = global.CsoroflixStorage.getActiveProfile();
     if (!prof.lockedCategories[slug] || unlockedCategoriesSession[slug]) {
       onAllowed();
       return;
@@ -297,7 +297,7 @@
           primary: true,
           onClick: function () {
             var val = document.getElementById("pinUnlockInput").value;
-            if (global.GiraffeStorage.verifyPin(val)) {
+            if (global.CsoroflixStorage.verifyPin(val)) {
               unlockedCategoriesSession[slug] = true;
               closeModal();
               onAllowed();
@@ -309,27 +309,27 @@
         { label: "MÉGSE", onClick: closeModal }
       ]
     );
-    global.GiraffeNav.focusById("modal-pin-inp");
+    global.CsoroflixNav.focusById("modal-pin-inp");
   }
 
   function renderHome(restoreFocusId) {
     viewContainer.innerHTML = '<h1 class="page-title">Kezdőlap</h1><p class="info-text">Katalógus betöltése...</p>';
 
-    global.GiraffeCatalog.fetchEndpoint("featured.json", { allowDemoFallback: true }, function (fErr, featData, fMeta) {
+    global.CsoroflixCatalog.fetchEndpoint("featured.json", { allowDemoFallback: true }, function (fErr, featData, fMeta) {
       updateBadges(fMeta);
       if (fErr && !featData) {
         renderErrorCard("Nem érhető el az online katalógus", fErr.message, function () { renderHome(); });
         return;
       }
 
-      global.GiraffeCatalog.fetchEndpoint("latest.json", { allowDemoFallback: true }, function (lErr, latestData) {
-        global.GiraffeCatalog.fetchEndpoint("popular.json", { allowDemoFallback: true }, function (pErr, popData) {
-          global.GiraffeCatalog.fetchEndpoint("genres.json", { allowDemoFallback: true }, function (gErr, genresData) {
-            var featuredItems = (featData && featData.items) ? featData.items.filter(global.GiraffeStorage.passesProfileFilter) : [];
-            var latestItems = (latestData && latestData.items) ? latestData.items.filter(global.GiraffeStorage.passesProfileFilter) : [];
-            var popItems = (popData && popData.items) ? popData.items.filter(global.GiraffeStorage.passesProfileFilter) : [];
-            var prof = global.GiraffeStorage.getActiveProfile();
-            var customs = global.GiraffeStorage.getCustomMovies();
+      global.CsoroflixCatalog.fetchEndpoint("latest.json", { allowDemoFallback: true }, function (lErr, latestData) {
+        global.CsoroflixCatalog.fetchEndpoint("popular.json", { allowDemoFallback: true }, function (pErr, popData) {
+          global.CsoroflixCatalog.fetchEndpoint("genres.json", { allowDemoFallback: true }, function (gErr, genresData) {
+            var featuredItems = (featData && featData.items) ? featData.items.filter(global.CsoroflixStorage.passesProfileFilter) : [];
+            var latestItems = (latestData && latestData.items) ? latestData.items.filter(global.CsoroflixStorage.passesProfileFilter) : [];
+            var popItems = (popData && popData.items) ? popData.items.filter(global.CsoroflixStorage.passesProfileFilter) : [];
+            var prof = global.CsoroflixStorage.getActiveProfile();
+            var customs = global.CsoroflixStorage.getCustomMovies();
 
             viewContainer.innerHTML = "";
 
@@ -389,7 +389,7 @@
               } else if (cat.slug === "nepszeru") {
                 appendMovieRow(cat.name, cat.slug, popItems.slice(0, 12), null);
               } else if (cat.slug === "ajanlott") {
-                var recs = global.GiraffeRecommendations.rankForUser(dedupPool, 12);
+                var recs = global.CsoroflixRecommendations.rankForUser(dedupPool, 12);
                 appendMovieRow(cat.name, cat.slug, recs, null);
               } else if (cat.slug === "kedvencek") {
                 var favs = dedupPool.filter(function (m) { return prof.favorites.indexOf(m.id) !== -1; });
@@ -402,8 +402,8 @@
               }
             }
 
-            if (restoreFocusId && global.GiraffeNav.focusById(restoreFocusId)) return;
-            if (!global.GiraffeNav.focusById("hero-play")) global.GiraffeNav.ensureFocus();
+            if (restoreFocusId && global.CsoroflixNav.focusById(restoreFocusId)) return;
+            if (!global.CsoroflixNav.focusById("hero-play")) global.CsoroflixNav.ensureFocus();
           });
         });
       });
@@ -457,7 +457,7 @@
       track.appendChild(createMovieCard(items[i], slug + "-" + i));
       if (items[i].poster_url) preload.push(items[i].poster_url);
     }
-    global.GiraffeCatalog.preloadImages(preload);
+    global.CsoroflixCatalog.preloadImages(preload);
     sec.appendChild(track);
     viewContainer.appendChild(sec);
   }
@@ -466,12 +466,12 @@
   var genreRowsInFlight = 0;
 
   function pumpGenreRowQueue() {
-    if (global.GiraffePlayer.isOpen()) return;
+    if (global.CsoroflixPlayer.isOpen()) return;
     while (genreRowsInFlight < 3 && genreRowQueue.length > 0) {
       var task = genreRowQueue.shift();
       genreRowsInFlight++;
       (function (t) {
-        global.GiraffeCatalog.fetchEndpoint("genres/" + t.cat.slug + "/page-001.json", { allowDemoFallback: true }, function (err, pageData) {
+        global.CsoroflixCatalog.fetchEndpoint("genres/" + t.cat.slug + "/page-001.json", { allowDemoFallback: true }, function (err, pageData) {
           genreRowsInFlight--;
           pumpGenreRowQueue();
           if (!document.body.contains(t.placeholder)) return;
@@ -479,7 +479,7 @@
             if (t.placeholder.parentNode) t.placeholder.parentNode.removeChild(t.placeholder);
             return;
           }
-          var filtered = pageData.items.filter(global.GiraffeStorage.passesProfileFilter);
+          var filtered = pageData.items.filter(global.CsoroflixStorage.passesProfileFilter);
           if (!filtered.length) {
             if (t.placeholder.parentNode) t.placeholder.parentNode.removeChild(t.placeholder);
             return;
@@ -523,7 +523,7 @@
 
   function renderPaginatedGrid(title, endpoint, page, navRouteName, navParams) {
     viewContainer.innerHTML = '<h1 class="page-title">' + escapeHtml(title) + '</h1><p class="info-text">Betöltés...</p>';
-    global.GiraffeCatalog.fetchEndpoint(endpoint, { allowDemoFallback: true }, function (err, data, meta) {
+    global.CsoroflixCatalog.fetchEndpoint(endpoint, { allowDemoFallback: true }, function (err, data, meta) {
       updateBadges(meta);
       if (err || !data) {
         renderErrorCard("Hiba a lista betöltésekor", err ? err.message : "Ismeretlen hiba", function () {
@@ -531,7 +531,7 @@
         });
         return;
       }
-      var items = (data.items || []).filter(global.GiraffeStorage.passesProfileFilter);
+      var items = (data.items || []).filter(global.CsoroflixStorage.passesProfileFilter);
       var totalPages = data.total_pages || 1;
       var curPage = data.page || page || 1;
 
@@ -572,13 +572,13 @@
           };
         }
       }
-      global.GiraffeNav.ensureFocus();
+      global.CsoroflixNav.ensureFocus();
     });
   }
 
   function renderGenresHub() {
     viewContainer.innerHTML = '<h1 class="page-title">Műfajok és gyűjtemények</h1><p class="info-text">Betöltés...</p>';
-    global.GiraffeCatalog.fetchEndpoint("genres.json", { allowDemoFallback: true }, function (err, data) {
+    global.CsoroflixCatalog.fetchEndpoint("genres.json", { allowDemoFallback: true }, function (err, data) {
       if (err || !data) {
         renderErrorCard("Műfajok betöltése sikertelen", err ? err.message : "Hiba", renderGenresHub);
         return;
@@ -602,12 +602,12 @@
         })(c);
         grid.appendChild(b);
       }
-      global.GiraffeNav.ensureFocus();
+      global.CsoroflixNav.ensureFocus();
     });
   }
 
   function renderLocalCollection(title, ids, isHistory) {
-    var prof = global.GiraffeStorage.getActiveProfile();
+    var prof = global.CsoroflixStorage.getActiveProfile();
     if (isHistory) {
       viewContainer.innerHTML = '<h1 class="page-title">' + escapeHtml(title) + '</h1><div id="localGrid" class="movies-grid"></div>';
       var g = document.getElementById("localGrid");
@@ -618,7 +618,7 @@
       for (var i = 0; i < prof.history.length; i++) {
         g.appendChild(createMovieCard(prof.history[i], "hist-" + i));
       }
-      global.GiraffeNav.ensureFocus();
+      global.CsoroflixNav.ensureFocus();
       return;
     }
 
@@ -631,7 +631,7 @@
     var loaded = 0;
     for (var j = 0; j < ids.length && j < 30; j++) {
       (function (id, idx) {
-        global.GiraffeCatalog.fetchEndpoint("movies/" + id + ".json", { allowDemoFallback: true }, function (err, movie) {
+        global.CsoroflixCatalog.fetchEndpoint("movies/" + id + ".json", { allowDemoFallback: true }, function (err, movie) {
           if (!err && movie) {
             grid.appendChild(createMovieCard({
               id: movie.id,
@@ -642,7 +642,7 @@
               quality: movie.best_quality,
               poster_url: movie.poster_url
             }, "loc-" + idx));
-            if (loaded === 0) global.GiraffeNav.ensureFocus();
+            if (loaded === 0) global.CsoroflixNav.ensureFocus();
             loaded++;
           }
         });
@@ -657,7 +657,7 @@
 
   function renderMovieDetail(params) {
     viewContainer.innerHTML = '<h1 class="page-title">Filmadatlap betöltése...</h1>';
-    global.GiraffeCatalog.fetchEndpoint("movies/" + params.movieId + ".json", { allowDemoFallback: true }, function (err, movie) {
+    global.CsoroflixCatalog.fetchEndpoint("movies/" + params.movieId + ".json", { allowDemoFallback: true }, function (err, movie) {
       if (err || !movie) {
         renderErrorCard("A filmadatlap nem tölthető be", err ? err.message : "Hiányzó filmadat", function () {
           renderMovieDetail(params);
@@ -667,9 +667,9 @@
 
       var sources = movie.sources || [];
       var selectedSourceIdx = 0;
-      var resumeSec = global.GiraffeStorage.getPlaybackPosition(movie.id);
-      var isFav = global.GiraffeStorage.isFavorite(movie.id);
-      var isWl = global.GiraffeStorage.isWatchLater(movie.id);
+      var resumeSec = global.CsoroflixStorage.getPlaybackPosition(movie.id);
+      var isFav = global.CsoroflixStorage.isFavorite(movie.id);
+      var isWl = global.CsoroflixStorage.isWatchLater(movie.id);
 
       var sourcePills = "";
       for (var i = 0; i < sources.length; i++) {
@@ -724,7 +724,7 @@
         '</section>';
 
       function startPlayback(sec) {
-        global.GiraffePlayer.open(movie, selectedSourceIdx, sec, function () {
+        global.CsoroflixPlayer.open(movie, selectedSourceIdx, sec, function () {
           renderMovieDetail(params);
         });
       }
@@ -740,14 +740,14 @@
       }
 
       document.getElementById("btnDetFav").onclick = function () {
-        global.GiraffeStorage.toggleFavorite(movie.id);
+        global.CsoroflixStorage.toggleFavorite(movie.id);
         renderMovieDetail(params);
-        global.GiraffeNav.focusById("det-fav");
+        global.CsoroflixNav.focusById("det-fav");
       };
       document.getElementById("btnDetWl").onclick = function () {
-        global.GiraffeStorage.toggleWatchLater(movie.id);
+        global.CsoroflixStorage.toggleWatchLater(movie.id);
         renderMovieDetail(params);
-        global.GiraffeNav.focusById("det-wl");
+        global.CsoroflixNav.focusById("det-wl");
       };
       document.getElementById("btnDetAlt").onclick = function () {
         if (sources.length <= 1) {
@@ -771,11 +771,11 @@
             };
           })(picks[p]);
         }
-        global.GiraffeNav.focusById("pick-src-0");
+        global.CsoroflixNav.focusById("pick-src-0");
       };
       document.getElementById("btnDetReport").onclick = function () {
         var vc = sources[selectedSourceIdx] ? sources[selectedSourceIdx].vcode : "";
-        global.GiraffeStorage.reportBrokenSource(movie.id, vc, "Felhasználói hibajelentés TV-ről");
+        global.CsoroflixStorage.reportBrokenSource(movie.id, vc, "Felhasználói hibajelentés TV-ről");
         showModal("Hiba rögzítve", "<p>A hibajelentés helyben rögzítésre került. A központi adatbázist az automatikus napi ellenőrző is frissíti.</p>");
       };
       if (document.getElementById("btnDetAnother")) {
@@ -798,29 +798,29 @@
       if (params.autoPlay) {
         startPlayback(resumeSec > 10 ? resumeSec : 0);
       } else {
-        global.GiraffeNav.focusById(resumeSec > 10 ? "det-resume" : "det-play");
+        global.CsoroflixNav.focusById(resumeSec > 10 ? "det-resume" : "det-play");
       }
     });
   }
 
   function pickRandomMovie(mode) {
-    var prof = global.GiraffeStorage.getActiveProfile();
+    var prof = global.CsoroflixStorage.getActiveProfile();
     var targetEndpoint = "genres/all/page-001.json";
     if (mode === "horror") targetEndpoint = "genres/horror/page-001.json";
     else if (mode === "scifi") targetEndpoint = "genres/scifi/page-001.json";
     else if (mode === "akcio") targetEndpoint = "genres/akcio/page-001.json";
     else if (mode === "klasszikus") targetEndpoint = "genres/klasszikus-filmek/page-001.json";
 
-    global.GiraffeCatalog.fetchEndpoint(targetEndpoint, { allowDemoFallback: true }, function (err, data) {
+    global.CsoroflixCatalog.fetchEndpoint(targetEndpoint, { allowDemoFallback: true }, function (err, data) {
       if (err || !data || !data.items) {
         showModal("Nincs találat", "<p>Nem sikerült véletlenszerű filmet választani.</p>");
         return;
       }
-      var pool = data.items.filter(global.GiraffeStorage.passesProfileFilter);
+      var pool = data.items.filter(global.CsoroflixStorage.passesProfileFilter);
       if (mode === "favorites") {
         pool = pool.filter(function (m) { return prof.favorites.indexOf(m.id) !== -1; });
       } else if (mode === "unwatched") {
-        pool = pool.filter(function (m) { return !global.GiraffeStorage.isWatched(m.id); });
+        pool = pool.filter(function (m) { return !global.CsoroflixStorage.isWatched(m.id); });
       }
       if (!pool.length) {
         showModal("Üres választék", "<p>Ebben a szűrési módban jelenleg nincs választható film.</p>");
@@ -853,7 +853,7 @@
         return function () { pickRandomMovie(btn.getAttribute("data-rnd-mode")); };
       })(btns[b]);
     }
-    global.GiraffeNav.focusById("rnd-0");
+    global.CsoroflixNav.focusById("rnd-0");
   }
 
   function extractVideaCode(input) {
@@ -917,20 +917,20 @@
         best_quality: "ismeretlen",
         similar_movies: []
       };
-      global.GiraffeStorage.addCustomMovie(movieObj);
+      global.CsoroflixStorage.addCustomMovie(movieObj);
       showModal("Film hozzáadva", "<p>A film sikeresen bekerült a saját helyi listájába. Most megnyithatja a filmadatlapot.</p>", [
         { label: "FILMADATLAP MEGNYITÁSA", primary: true, onClick: function () { closeModal(); openMovieDetail(movieObj.id); } },
         { label: "BEZÁRÁS", onClick: closeModal }
       ]);
     };
-    global.GiraffeNav.focusById("add-url");
+    global.CsoroflixNav.focusById("add-url");
   }
 
   function renderServerStatusView() {
     viewContainer.innerHTML = '<h1 class="page-title">Szerverállapot</h1><p class="info-text">Állapot lekérdezése...</p>';
-    global.GiraffeCatalog.fetchEndpoint("status.json", { forceRefresh: true, allowDemoFallback: true }, function (err, st, meta) {
+    global.CsoroflixCatalog.fetchEndpoint("status.json", { forceRefresh: true, allowDemoFallback: true }, function (err, st, meta) {
       updateBadges(meta);
-      var baseUrl = global.GiraffeCatalog.getBaseUrl();
+      var baseUrl = global.CsoroflixCatalog.getBaseUrl();
       var onlineNet = (typeof navigator === "undefined" || navigator.onLine !== false);
       var pagesReachable = !!(meta && meta.source === "online");
       viewContainer.innerHTML =
@@ -947,7 +947,7 @@
           '<div style="margin-top:24px;"><button id="btnReloadDb" class="tv-btn tv-btn-primary focusable" data-focus-id="st-reload">ADATBÁZIS ÚJRATÖLTÉSE</button></div>' +
         '</div>';
       document.getElementById("btnReloadDb").onclick = reloadCatalog;
-      global.GiraffeNav.focusById("st-reload");
+      global.CsoroflixNav.focusById("st-reload");
     });
   }
 
@@ -955,7 +955,7 @@
     viewContainer.innerHTML =
       '<h1 class="page-title">Névjegy</h1>' +
       '<div class="panel-box">' +
-        '<p class="detail-overview"><strong>GIRAFFE CINEMA</strong> – Magyar nyelvű, alacsony erőforrásigényű LG webOS Smart TV filmkatalógus és videólejátszó.</p>' +
+        '<p class="detail-overview"><strong>CSOROFLIX</strong> – Magyar nyelvű, alacsony erőforrásigényű LG webOS Smart TV filmkatalógus és videólejátszó.</p>' +
         '<p class="info-text" style="margin-bottom:14px;">Alkalmazás verzió: <strong>' + APP_VERSION + '</strong></p>' +
         '<p class="info-text" style="margin-bottom:14px;"><strong>TMDB-forrásmegjelölés:</strong> Ez a termék a TMDB API-t használja a filmadatokhoz és plakátokhoz, de a TMDB nem támogatja és nem tanúsítja.</p>' +
         '<p class="info-text" style="margin-bottom:14px;"><strong>Videóforrás:</strong> A filmek közvetlenül a Videa.hu hivatalos, beágyazható lejátszóján keresztül jelennek meg; az alkalmazás nem tárol videófájlokat és nem kerül meg semmilyen technikai védelmet.</p>' +
@@ -964,8 +964,8 @@
   }
 
   function reloadCatalog() {
-    global.GiraffeCatalog.clearMemoryCache();
-    global.GiraffeSearch.clearCache();
+    global.CsoroflixCatalog.clearMemoryCache();
+    global.CsoroflixSearch.clearCache();
     navigate("home", {}, false);
   }
 
@@ -986,13 +986,13 @@
     else if (r.name === "genres") renderGenresHub();
     else if (r.name === "latest") renderPaginatedGrid("Új filmek", "latest.json", 1, "latest", {});
     else if (r.name === "popular") renderPaginatedGrid("Népszerű filmek", "popular.json", 1, "popular", {});
-    else if (r.name === "favorites") renderLocalCollection("Kedvenceim", global.GiraffeStorage.getActiveProfile().favorites, false);
-    else if (r.name === "watchlater") renderLocalCollection("Megnézendő filmek", global.GiraffeStorage.getActiveProfile().watchLater, false);
+    else if (r.name === "favorites") renderLocalCollection("Kedvenceim", global.CsoroflixStorage.getActiveProfile().favorites, false);
+    else if (r.name === "watchlater") renderLocalCollection("Megnézendő filmek", global.CsoroflixStorage.getActiveProfile().watchLater, false);
     else if (r.name === "history") renderLocalCollection("Filmnézési előzmények", [], true);
-    else if (r.name === "search") global.GiraffeSearch.renderSearchView(viewContainer, helpers);
+    else if (r.name === "search") global.CsoroflixSearch.renderSearchView(viewContainer, helpers);
     else if (r.name === "random") renderRandomView();
     else if (r.name === "addmovie") renderAddMovieView();
-    else if (r.name === "settings") global.GiraffeSettings.renderSettingsView(viewContainer, helpers);
+    else if (r.name === "settings") global.CsoroflixSettings.renderSettingsView(viewContainer, helpers);
     else if (r.name === "status") renderServerStatusView();
     else if (r.name === "about") renderAboutView();
     else if (r.name === "detail") renderMovieDetail(r.params);
@@ -1012,7 +1012,7 @@
   }
 
   function checkResumePrompt() {
-    var prof = global.GiraffeStorage.getActiveProfile();
+    var prof = global.CsoroflixStorage.getActiveProfile();
     if (!prof.history || !prof.history.length) return;
     var last = prof.history[0];
     if (last && last.position > 30 && (!last.duration || last.position / last.duration < 0.9)) {
@@ -1036,23 +1036,23 @@
   }
 
   function boot() {
-    global.GiraffeSettings.applyVisualSettings();
+    global.CsoroflixSettings.applyVisualSettings();
     initSidebar();
     updateClock();
     setInterval(updateClock, 30000);
 
-    global.GiraffeNav.setBackHandler(goBack);
-    global.GiraffeNav.setActivityHandler(resetDimTimer);
-    global.GiraffeNav.setMediaKeyHandler(function (kc) {
-      if (global.GiraffePlayer.handleMediaKey(kc)) return;
+    global.CsoroflixNav.setBackHandler(goBack);
+    global.CsoroflixNav.setActivityHandler(resetDimTimer);
+    global.CsoroflixNav.setMediaKeyHandler(function (kc) {
+      if (global.CsoroflixPlayer.handleMediaKey(kc)) return;
       if (kc === 403) navigate("search");
       else if (kc === 404) navigate("genres");
       else if (kc === 405) navigate("random");
       else if (kc === 406) navigate("favorites");
     });
 
-    var sleepMins = global.GiraffeStorage.getSettings().sleepTimerMinutes || 0;
-    if (sleepMins > 0) global.GiraffePlayer.setSleepTimer(sleepMins);
+    var sleepMins = global.CsoroflixStorage.getSettings().sleepTimerMinutes || 0;
+    if (sleepMins > 0) global.CsoroflixPlayer.setSleepTimer(sleepMins);
 
     resetDimTimer();
     navigate("home", {}, false);

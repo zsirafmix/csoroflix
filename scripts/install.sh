@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST_DIR="$ROOT_DIR/dist"
-DEFAULT_IPK="$DIST_DIR/hu.giraffecinema.tv_1.0.0_all.ipk"
+DEFAULT_IPK="$DIST_DIR/hu.csoroflix.tv_1.0.0_all.ipk"
 
 DEVICE_NAME="${1:-lgtv}"
 IPK_PATH="${2:-$DEFAULT_IPK}"
@@ -26,9 +26,9 @@ elif [ -x "/home/zsiraf/.gemini/antigravity/scratch/giraffe-webos/node_modules/.
   ARES_LAUNCH="$ARES_BIN_DIR/ares-launch"
 fi
 
-APP_ID="hu.giraffecinema.tv"
+APP_ID="hu.csoroflix.tv"
 if [[ "$IPK_PATH" == *"compattest"* ]]; then
-  APP_ID="hu.giraffecinema.compattest"
+  APP_ID="hu.csoroflix.compattest"
 fi
 
 echo "=== Telepítés az LG webOS TV-re ($APP_ID) ==="

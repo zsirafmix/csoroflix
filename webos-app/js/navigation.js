@@ -1,4 +1,4 @@
-/* Giraffe Cinema - Custom Spatial D-Pad & Magic Remote Focus Manager (ES5 compatible) */
+/* CSOROFLIX - Custom Spatial D-Pad & Magic Remote Focus Manager (ES5 compatible) */
 (function (global) {
   "use strict";
 
@@ -270,7 +270,7 @@
   document.addEventListener("keydown", handleKeyDown);
   bindMagicRemoteSync();
 
-  global.GiraffeNav = {
+  global.CsoroflixNav = {
     setFocus: setFocus,
     focusById: focusById,
     ensureFocus: ensureFocus,

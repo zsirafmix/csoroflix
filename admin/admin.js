@@ -1,5 +1,5 @@
 (function () {
-  var REPO_KEY = "giraffe_admin_repo";
+  var REPO_KEY = "csoroflix_admin_repo";
   var els = {
     demoBanner: document.getElementById("demoBanner"),
     statMovies: document.getElementById("statMovies"),
@@ -111,7 +111,7 @@
   }
 
   function updateGithubControls() {
-    var repo = (els.repoInput.value || "felhasznalo/Giraffe-Cinema").trim();
+    var repo = (els.repoInput.value || "felhasznalo/CSOROFLIX").trim();
     try { localStorage.setItem(REPO_KEY, repo); } catch (e) {}
     var action = els.actionSelect.value;
     var target = (els.targetInput.value || "").trim();

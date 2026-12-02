@@ -1,4 +1,4 @@
-/* Giraffe Cinema - Settings, Profiles, PIN Lock, Category Order & Watch Stats (ES5) */
+/* CSOROFLIX - Settings, Profiles, PIN Lock, Category Order & Watch Stats (ES5) */
 (function (global) {
   "use strict";
 
@@ -11,7 +11,7 @@
   }
 
   function applyVisualSettings() {
-    var s = global.GiraffeStorage.getSettings();
+    var s = global.CsoroflixStorage.getSettings();
     var body = document.body;
     body.classList.remove("ui-normal", "ui-large", "ui-xlarge", "oled-save", "high-contrast", "energy-save", "no-animations");
     body.classList.add("ui-" + (s.uiSize || "large"));
@@ -20,7 +20,7 @@
     if (s.energySave) body.classList.add("energy-save");
     if (s.disableAnimations) body.classList.add("no-animations");
 
-    var prof = global.GiraffeStorage.getActiveProfile();
+    var prof = global.CsoroflixStorage.getActiveProfile();
     var badge = document.getElementById("activeProfileBadge");
     if (badge) {
       badge.textContent = "Profil: " + prof.name + (prof.isChild ? " (Gyerek szűrő)" : "");
@@ -28,9 +28,9 @@
   }
 
   function renderSettingsView(container, helpers) {
-    var s = global.GiraffeStorage.getSettings();
-    var prof = global.GiraffeStorage.getActiveProfile();
-    var profiles = global.GiraffeStorage.listProfiles();
+    var s = global.CsoroflixStorage.getSettings();
+    var prof = global.CsoroflixStorage.getActiveProfile();
+    var profiles = global.CsoroflixStorage.listProfiles();
     var allCats = helpers.getAllCategoryDefs();
 
     var uiLabels = { normal: "Normál", large: "Nagy (ajánlott)", xlarge: "Extra nagy" };
@@ -98,7 +98,7 @@
       '<div class="panel-box">' +
         '<h2 class="category-title">Online katalógus és PIN-kód</h2>' +
         '<p class="info-text">GitHub Pages katalógus URL (üresen hagyva a beépített MINTAADATBÁZIS fut):</p>' +
-        '<input id="inpCatalogUrl" type="text" class="tv-input focusable" value="' + escapeHtml(s.catalogBaseUrl || "") + '" placeholder="https://felhasznalo.github.io/Giraffe-Cinema/database/" data-focus-id="set-cat-url">' +
+        '<input id="inpCatalogUrl" type="text" class="tv-input focusable" value="' + escapeHtml(s.catalogBaseUrl || "") + '" placeholder="https://felhasznalo.github.io/CSOROFLIX/database/" data-focus-id="set-cat-url">' +
         '<p class="info-text">Opcionális Videa PlayerAPI kulcs (csak engedélyezett webes domain esetén):</p>' +
         '<input id="inpPlayerApiKey" type="text" class="tv-input focusable" value="' + escapeHtml(s.playerApiKey || "") + '" placeholder="PlayerAPI kulcs (opcionális)" data-focus-id="set-api-key">' +
         '<p class="info-text">Kategóriazárolási PIN-kód (4 számjegy, alapértelmezett: 0000):</p>' +
@@ -118,24 +118,24 @@
     for (var pb = 0; pb < pBtns.length; pb++) {
       pBtns[pb].onclick = (function (btn) {
         return function () {
-          global.GiraffeStorage.switchProfile(btn.getAttribute("data-prof-id"));
+          global.CsoroflixStorage.switchProfile(btn.getAttribute("data-prof-id"));
           applyVisualSettings();
           renderSettingsView(container, helpers);
-          global.GiraffeNav.focusById(btn.getAttribute("data-focus-id"));
+          global.CsoroflixNav.focusById(btn.getAttribute("data-focus-id"));
         };
       })(pBtns[pb]);
     }
 
     document.getElementById("btnAddAdultProf").onclick = function () {
       var name = document.getElementById("newProfileName").value;
-      if (global.GiraffeStorage.createProfile(name, false)) {
+      if (global.CsoroflixStorage.createProfile(name, false)) {
         applyVisualSettings();
         renderSettingsView(container, helpers);
       }
     };
     document.getElementById("btnAddChildProf").onclick = function () {
       var name = document.getElementById("newProfileName").value;
-      if (global.GiraffeStorage.createProfile(name, true)) {
+      if (global.CsoroflixStorage.createProfile(name, true)) {
         applyVisualSettings();
         renderSettingsView(container, helpers);
       }
@@ -144,61 +144,61 @@
     function rerenderAndFocus(focusId) {
       applyVisualSettings();
       renderSettingsView(container, helpers);
-      global.GiraffeNav.focusById(focusId);
+      global.CsoroflixNav.focusById(focusId);
     }
 
     document.getElementById("btnUiSize").onclick = function () {
       var order = ["normal", "large", "xlarge"];
       var next = order[(order.indexOf(s.uiSize || "large") + 1) % order.length];
-      global.GiraffeStorage.updateSettings({ uiSize: next });
+      global.CsoroflixStorage.updateSettings({ uiSize: next });
       rerenderAndFocus("set-uisize");
     };
     document.getElementById("btnHighContrast").onclick = function () {
-      global.GiraffeStorage.updateSettings({ highContrast: !s.highContrast });
+      global.CsoroflixStorage.updateSettings({ highContrast: !s.highContrast });
       rerenderAndFocus("set-hc");
     };
     document.getElementById("btnOled").onclick = function () {
-      global.GiraffeStorage.updateSettings({ oledSave: !s.oledSave });
+      global.CsoroflixStorage.updateSettings({ oledSave: !s.oledSave });
       rerenderAndFocus("set-oled");
     };
     document.getElementById("btnEnergy").onclick = function () {
-      global.GiraffeStorage.updateSettings({ energySave: !s.energySave });
+      global.CsoroflixStorage.updateSettings({ energySave: !s.energySave });
       rerenderAndFocus("set-energy");
     };
     document.getElementById("btnNoAnim").onclick = function () {
-      global.GiraffeStorage.updateSettings({ disableAnimations: !s.disableAnimations });
+      global.CsoroflixStorage.updateSettings({ disableAnimations: !s.disableAnimations });
       rerenderAndFocus("set-anim");
     };
     document.getElementById("btnAutoDim").onclick = function () {
       var opts = [0, 5, 10, 20];
       var next = opts[(opts.indexOf(s.autoDimMinutes || 0) + 1) % opts.length];
-      global.GiraffeStorage.updateSettings({ autoDimMinutes: next });
+      global.CsoroflixStorage.updateSettings({ autoDimMinutes: next });
       rerenderAndFocus("set-dim");
     };
     document.getElementById("btnSetSleep").onclick = function () {
       var opts = [0, 15, 30, 60, 90];
       var next = opts[(opts.indexOf(s.sleepTimerMinutes || 0) + 1) % opts.length];
-      global.GiraffeStorage.updateSettings({ sleepTimerMinutes: next });
-      global.GiraffePlayer.setSleepTimer(next);
+      global.CsoroflixStorage.updateSettings({ sleepTimerMinutes: next });
+      global.CsoroflixPlayer.setSleepTimer(next);
       rerenderAndFocus("set-sleep");
     };
     document.getElementById("btnPreferHu").onclick = function () {
-      global.GiraffeStorage.updateSettings({ preferHungarianMovies: !s.preferHungarianMovies });
+      global.CsoroflixStorage.updateSettings({ preferHungarianMovies: !s.preferHungarianMovies });
       rerenderAndFocus("set-hu");
     };
     document.getElementById("btnHideWatched").onclick = function () {
-      global.GiraffeStorage.updateSettings({ hideWatched: !s.hideWatched });
+      global.CsoroflixStorage.updateSettings({ hideWatched: !s.hideWatched });
       rerenderAndFocus("set-hw");
     };
     document.getElementById("btnMaxAge").onclick = function () {
       var ages = [6, 12, 16, 18];
       var next = ages[(ages.indexOf(prof.maxAgeRating || 18) + 1) % ages.length];
       prof.maxAgeRating = next;
-      global.GiraffeStorage.save();
+      global.CsoroflixStorage.save();
       rerenderAndFocus("set-age");
     };
     document.getElementById("btnAutoNextSrc").onclick = function () {
-      global.GiraffeStorage.updateSettings({ autoOfferNextSource: !s.autoOfferNextSource });
+      global.CsoroflixStorage.updateSettings({ autoOfferNextSource: !s.autoOfferNextSource });
       rerenderAndFocus("set-ns");
     };
 
@@ -206,10 +206,10 @@
       var url = document.getElementById("inpCatalogUrl").value;
       var apiKey = document.getElementById("inpPlayerApiKey").value;
       var pin = document.getElementById("inpPinCode").value;
-      global.GiraffeStorage.updateSettings({ catalogBaseUrl: url, playerApiKey: apiKey });
-      if (pin) global.GiraffeStorage.setPinCode(pin);
-      global.GiraffeCatalog.clearMemoryCache();
-      global.GiraffeSearch.clearCache();
+      global.CsoroflixStorage.updateSettings({ catalogBaseUrl: url, playerApiKey: apiKey });
+      if (pin) global.CsoroflixStorage.setPinCode(pin);
+      global.CsoroflixCatalog.clearMemoryCache();
+      global.CsoroflixSearch.clearCache();
       helpers.showModal("Beállítások elmentve", "A katalógus és megjelenítési beállítások frissültek.", [
         { label: "RENDBEN", primary: true, onClick: function () { helpers.closeModal(); helpers.reloadCatalog(); } }
       ]);
@@ -228,14 +228,14 @@
         })(list[i]);
       }
     }
-    bindCatBtns("data-cat-up", function (slug) { global.GiraffeStorage.moveCategoryOrder(slug, -1, allSlugs); });
-    bindCatBtns("data-cat-down", function (slug) { global.GiraffeStorage.moveCategoryOrder(slug, 1, allSlugs); });
-    bindCatBtns("data-cat-hide", function (slug) { global.GiraffeStorage.toggleCategoryHidden(slug); });
-    bindCatBtns("data-cat-lock", function (slug) { global.GiraffeStorage.toggleCategoryLock(slug); });
-    bindCatBtns("data-cat-fav", function (slug) { global.GiraffeStorage.toggleFavoriteGenre(slug); });
+    bindCatBtns("data-cat-up", function (slug) { global.CsoroflixStorage.moveCategoryOrder(slug, -1, allSlugs); });
+    bindCatBtns("data-cat-down", function (slug) { global.CsoroflixStorage.moveCategoryOrder(slug, 1, allSlugs); });
+    bindCatBtns("data-cat-hide", function (slug) { global.CsoroflixStorage.toggleCategoryHidden(slug); });
+    bindCatBtns("data-cat-lock", function (slug) { global.CsoroflixStorage.toggleCategoryLock(slug); });
+    bindCatBtns("data-cat-fav", function (slug) { global.CsoroflixStorage.toggleFavoriteGenre(slug); });
   }
 
-  global.GiraffeSettings = {
+  global.CsoroflixSettings = {
     applyVisualSettings: applyVisualSettings,
     renderSettingsView: renderSettingsView
   };

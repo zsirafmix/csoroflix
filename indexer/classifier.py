@@ -1,4 +1,4 @@
-"""Genre, keyword, and special-collection classification for Giraffe Cinema."""
+"""Genre, keyword, and special-collection classification for CSOROFLIX."""
 
 from __future__ import annotations
 

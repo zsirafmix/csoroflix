@@ -1,10 +1,10 @@
-/* Giraffe Cinema - Lightweight Zero-AI Local Personalized Recommender (ES5) */
+/* CSOROFLIX - Lightweight Zero-AI Local Personalized Recommender (ES5) */
 (function (global) {
   "use strict";
 
   function rankForUser(candidates, limit) {
-    var prof = global.GiraffeStorage.getActiveProfile();
-    var settings = global.GiraffeStorage.getSettings();
+    var prof = global.CsoroflixStorage.getActiveProfile();
+    var settings = global.CsoroflixStorage.getSettings();
     var favSet = {};
     var favGenreSet = {};
     var historyGenreWeights = {};
@@ -23,7 +23,7 @@
     var scored = [];
     for (i = 0; i < candidates.length; i++) {
       var m = candidates[i];
-      if (!global.GiraffeStorage.passesProfileFilter(m)) continue;
+      if (!global.CsoroflixStorage.passesProfileFilter(m)) continue;
 
       var score = Number(m.rating || 0) * 1.2;
       var mCats = m.categories || [];
@@ -39,7 +39,7 @@
       }
 
       if (favSet[m.id]) score -= 1.0; // Prefer fresh discoveries in "Neked ajánljuk"
-      if (global.GiraffeStorage.isWatched(m.id)) score -= 3.5;
+      if (global.CsoroflixStorage.isWatched(m.id)) score -= 3.5;
 
       scored.push({ score: score, movie: m });
     }
@@ -54,7 +54,7 @@
     return out;
   }
 
-  global.GiraffeRecommendations = {
+  global.CsoroflixRecommendations = {
     rankForUser: rankForUser
   };
 })(window);

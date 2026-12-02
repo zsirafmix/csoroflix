@@ -1,4 +1,4 @@
-# GIRAFFE CINEMA – Rendszerarchitektúra, API-korlátok és továbbfejlesztés
+# CSOROFLIX – Rendszerarchitektúra, API-korlátok és továbbfejlesztés
 
 ## 1. Háromrétegű felépítés
 
@@ -29,6 +29,6 @@ A rendszer szétválasztott JSON-sémája miatt az alábbi bővítések az alapa
 - **Android TV / Android projektor / Asztali böngészőverzió**:
   - A `webos-app/` HTML5/CSS3/ES5 kódja már most szabványos billentyűzet- és egéreseményeket is kezel, így Android WebView / Capacitor vagy PWA csomagolással könnyen hordozható.
 - **Mobiltelefonos távvezérlés és QR-kódos párosítás**:
-  - Opcionális WebSocket / Peer-to-Peer jelzőcsatornával bővíthető, amely a `GiraffeNav` billentyű-eseményeit továbbítja anélkül, hogy az alapalkalmazás működéséhez külső szervert tenne kötelezővé.
+  - Opcionális WebSocket / Peer-to-Peer jelzőcsatornával bővíthető, amely a `CsoroflixNav` billentyű-eseményeit továbbítja anélkül, hogy az alapalkalmazás működéséhez külső szervert tenne kötelezővé.
 - **Opcionális Supabase-szinkronizálás több TV között**:
   - A `webos-app/js/storage.js` rétege mögé opcionális szinkronizáló adapter kapcsolható (a helyi `localStorage` marad az elsődleges gyors tároló).

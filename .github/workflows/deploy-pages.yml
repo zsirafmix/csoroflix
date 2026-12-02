@@ -40,7 +40,7 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>Giraffe Cinema – Online Katalógus</title>
+            <title>CSOROFLIX – Online Katalógus</title>
             <style>
               body { background:#0a0b0e; color:#fff; font-family:sans-serif; margin:0; padding:48px 24px; text-align:center; }
               .card { max-width:720px; margin:0 auto; background:#14161d; border:2px solid #f5b82e; border-radius:16px; padding:32px; }
@@ -51,7 +51,7 @@ jobs:
           </head>
           <body>
             <div class="card">
-              <h1>GIRAFFE CINEMA</h1>
+              <h1>CSOROFLIX</h1>
               <p>LG webOS Smart TV online filmkatalógus, böngészős demó és adminisztrátori áttekintő.</p>
               <p>
                 <a class="btn" href="./webos-app/index.html">Böngészős Demó Indítása</a>

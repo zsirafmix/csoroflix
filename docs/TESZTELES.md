@@ -1,9 +1,9 @@
-# GIRAFFE CINEMA – Tesztelési útmutató és ellenőrzőlista
+# CSOROFLIX – Tesztelési útmutató és ellenőrzőlista
 
 ## 1. Automatikus tesztek futtatása
 
 ```bash
-cd Giraffe-Cinema
+cd CSOROFLIX
 ./scripts/build.sh
 ```
 
@@ -19,7 +19,7 @@ A szkript automatikusan ellenőrzi:
 
 **Fontos:** Egyetlen funkciót se tekintsünk működőnek a célkészüléken való tényleges tesztelés előtt!
 
-1. Telepítse a `dist/hu.giraffecinema.compattest_1.0.0_all.ipk` csomagot a televízióra.
+1. Telepítse a `dist/hu.csoroflix.compattest_1.0.0_all.ipk` csomagot a televízióra.
 2. Indítsa el a TV-n, és ellenőrizze a diagnosztikai sávon:
    - `postMessage`, `Promise`, `localStorage`, `XMLHttpRequest`, `webOS TV` támogatottság.
 3. Kattintson a **Normál Iframe Betöltése** gombra, és ellenőrizze, hogy a Videa beágyazott lejátszó elindul-e.

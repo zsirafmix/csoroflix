@@ -114,7 +114,7 @@ jobs:
       - name: Frissített katalógus mentése (csak sikeres teszt után)
         if: steps.guard.outputs.should_run == 'true' && (github.event_name != 'schedule' || steps.dedup_day.outputs.run_now == 'true')
         run: |
-          git config user.name "Giraffe Cinema Bot"
+          git config user.name "CSOROFLIX Bot"
           git config user.email "actions@users.noreply.github.com"
           git add database/ indexer/state/ indexer/cache/ 2>/dev/null || git add database/
           if ! git diff --cached --quiet; then

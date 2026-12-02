@@ -1,9 +1,9 @@
-/* Giraffe Cinema - Local Storage, Multi-Profile, PIN Lock, History & Offline Cache (ES5 compatible) */
+/* CSOROFLIX - Local Storage, Multi-Profile, PIN Lock, History & Offline Cache (ES5 compatible) */
 (function (global) {
   "use strict";
 
-  var STORE_KEY = "giraffe_cinema_store_v1";
-  var CACHE_PREFIX = "giraffe_cinema_cache_";
+  var STORE_KEY = "csoroflix_store_v1";
+  var CACHE_PREFIX = "csoroflix_cache_";
   var memoryFallback = {};
 
   function safeGetRaw(key) {
@@ -48,7 +48,7 @@
   }
 
   function defaultState() {
-    var hostUrl = "https://zsirafmix.github.io/giraffe-cinema/database/";
+    var hostUrl = "https://zsirafmix.github.io/csoroflix/database/";
     try {
       if (global.location && (global.location.protocol === "http:" || global.location.protocol === "https:")) {
         var p = global.location.pathname || "/";
@@ -394,7 +394,7 @@
     return true;
   }
 
-  global.GiraffeStorage = {
+  global.CsoroflixStorage = {
     getState: function () { return state; },
     save: function () { saveState(state); },
     getActiveProfile: getActiveProfile,

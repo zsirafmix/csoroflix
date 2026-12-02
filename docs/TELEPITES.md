@@ -1,4 +1,4 @@
-# GIRAFFE CINEMA – Teljes magyar nyelvű telepítési útmutató
+# CSOROFLIX – Teljes magyar nyelvű telepítési útmutató
 
 Ez az útmutató lépésről lépésre bemutatja a rendszer teljes beüzemelését nulla forintos havi költséggel, Ubuntu Linux munkaállomás segítségével.
 
@@ -8,19 +8,19 @@ Ez az útmutató lépésről lépésre bemutatja a rendszer teljes beüzemelés�
 
 1. Nyissa meg a [github.com](https://github.com) oldalt, és kattintson a **Sign up** gombra (ha még nincs fiókja).
 2. Bejelentkezés után kattintson a jobb felső sarokban a **+** ikonra → **New repository**.
-3. Adja meg a tároló nevét, például: `Giraffe-Cinema`.
+3. Adja meg a tároló nevét, például: `CSOROFLIX`.
 4. Válassza a **Public** (nyilvános) beállítást, hogy a GitHub Pages és a GitHub Actions ingyenesen működjön.
 5. Kattintson a **Create repository** gombra.
 
 ## 2. Projekt feltöltése a GitHubra
 
-Ubuntu Linux terminálban a `Giraffe-Cinema` mappában:
+Ubuntu Linux terminálban a `CSOROFLIX` mappában:
 
 ```bash
 git init -b main
 git add .
-git commit -m "Giraffe Cinema kezdeti verzió"
-git remote add origin https://github.com/FELHASZNALONEV/Giraffe-Cinema.git
+git commit -m "CSOROFLIX kezdeti verzió"
+git remote add origin https://github.com/FELHASZNALONEV/CSOROFLIX.git
 git push -u origin main
 ```
 
@@ -57,7 +57,7 @@ git push -u origin main
 ## 7. Online katalógus URL-jének beállítása
 
 A közzététel után az online katalógus címe általában:
-`https://FELHASZNALONEV.github.io/Giraffe-Cinema/database/`
+`https://FELHASZNALONEV.github.io/CSOROFLIX/database/`
 
 Ezt a címet kell megadni a TV alkalmazásban a **Beállítások** → **GitHub Pages katalógus URL** mezőben, majd kattintani a **Mentés és adatbázis újratöltése** gombra.
 
@@ -109,20 +109,20 @@ ares-device-info --device lgtv
 
 1. Először futtassa az ellenőrző buildet és csomagolást:
    ```bash
-   cd Giraffe-Cinema
+   cd CSOROFLIX
    chmod +x scripts/*.sh
    ./scripts/build.sh
    ./scripts/package.sh
    ```
    Ez elkészíti a két csomagot a `dist/` mappában:
-   - `dist/hu.giraffecinema.compattest_1.0.0_all.ipk` (első lépésként ajánlott Videa-kompatibilitási tesztalkalmazás)
-   - `dist/hu.giraffecinema.tv_1.0.0_all.ipk` (teljes Giraffe Cinema alkalmazás)
+   - `dist/hu.csoroflix.compattest_1.0.0_all.ipk` (első lépésként ajánlott Videa-kompatibilitási tesztalkalmazás)
+   - `dist/hu.csoroflix.tv_1.0.0_all.ipk` (teljes CSOROFLIX alkalmazás)
 
 2. Telepítés a televízióra:
    ```bash
-   ./scripts/install.sh lgtv dist/hu.giraffecinema.compattest_1.0.0_all.ipk
+   ./scripts/install.sh lgtv dist/hu.csoroflix.compattest_1.0.0_all.ipk
    # A kompatibilitási teszt sikere után:
-   ./scripts/install.sh lgtv dist/hu.giraffecinema.tv_1.0.0_all.ipk
+   ./scripts/install.sh lgtv dist/hu.csoroflix.tv_1.0.0_all.ipk
    ```
 
 ## 12. Alkalmazás frissítése
@@ -131,7 +131,7 @@ Módosítás után egyszerűen futtassa újra:
 ```bash
 ./scripts/build.sh && ./scripts/package.sh && ./scripts/install.sh lgtv
 ```
-Az újabb telepítés megtartja a TV-n a `localStorage`-ban tárolt helyi adatokat (kedvencek, profilok, beállítások), amíg az `appinfo.json` fájlban az `"id": "hu.giraffecinema.tv"` változatlan marad.
+Az újabb telepítés megtartja a TV-n a `localStorage`-ban tárolt helyi adatokat (kedvencek, profilok, beállítások), amíg az `appinfo.json` fájlban az `"id": "hu.csoroflix.tv"` változatlan marad.
 
 ## 13. Fejlesztői mód érvényességének kezelése
 
@@ -141,10 +141,10 @@ Az LG webOS Developer Mode munkamenete jellemzően ~1000 óráig aktív. A lejá
 
 - **TV-alkalmazás távoli konzolja (Web Inspector):**
   ```bash
-  ares-inspect --device lgtv --app hu.giraffecinema.tv --open
+  ares-inspect --device lgtv --app hu.csoroflix.tv --open
   ```
 - **Telepített alkalmazások listázása:**
   ```bash
   ares-install --device lgtv --list
   ```
-- **Ha a PlayerAPI nem indul `file://` originről:** a `Giraffe Cinema` automatikusan átvált a szabványos, API-kulcs nélküli hivatalos Videa beágyazásra (`https://videa.hu/player?v=...`), és elrejti a nem támogatott API-gombokat.
+- **Ha a PlayerAPI nem indul `file://` originről:** a `CSOROFLIX` automatikusan átvált a szabványos, API-kulcs nélküli hivatalos Videa beágyazásra (`https://videa.hu/player?v=...`), és elrejti a nem támogatott API-gombokat.

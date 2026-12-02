@@ -268,7 +268,7 @@ def generate_catalog(
     _write_pretty_json(os.path.join(staging, "status.json"), status_payload)
 
     catalog_manifest = {
-        "name": "Giraffe Cinema Online Katalógus",
+        "name": "CSOROFLIX Online Katalógus",
         "version": catalog_version,
         "updated_at": now_iso,
         "demo_mode": demo_mode,

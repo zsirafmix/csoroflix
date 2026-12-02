@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, user-scalable=no">
-  <title>Giraffe Cinema – Videa Lejátszási Kompatibilitási Teszt</title>
+  <title>CSOROFLIX – Videa Lejátszási Kompatibilitási Teszt</title>
   <script src="webOSTV.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -81,7 +81,7 @@
   </style>
 </head>
 <body>
-  <h1>GIRAFFE CINEMA – Videa Kompatibilitási Tesztalkalmazás</h1>
+  <h1>CSOROFLIX – Videa Kompatibilitási Tesztalkalmazás</h1>
   <p>Első lépésű webOS eszköz- és böngészőmotor-teszt a Videa beágyazott lejátszó és a távirányító ellenőrzéséhez.</p>
 
   <div class="grid" style="margin-top: 20px;">
@@ -196,7 +196,7 @@
         }
         setApiButtonsEnabled(false);
         playerBox.innerHTML = '<div id="videa_api_target"></div>';
-        window.giraffeCompatApiLoaded = function () {
+        window.csoroflixCompatApiLoaded = function () {
           try {
             activePlayer = new window.VIDEA.VideaPlayer({
               divToLoad: "videa_api_target",
@@ -219,7 +219,7 @@
           }
         };
         var s = document.createElement("script");
-        s.src = "https://videa.hu/static/api/player_api_v1.0.3.js?key=" + encodeURIComponent(apiKey) + "&callback=giraffeCompatApiLoaded";
+        s.src = "https://videa.hu/static/api/player_api_v1.0.3.js?key=" + encodeURIComponent(apiKey) + "&callback=csoroflixCompatApiLoaded";
         s.onerror = function () {
           log("Nem sikerült betölteni a Videa PlayerAPI szkriptet.");
         };

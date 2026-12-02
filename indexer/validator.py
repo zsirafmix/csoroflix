@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
-LOGGER = logging.getLogger("giraffe.validator")
+LOGGER = logging.getLogger("csoroflix.validator")
 
 
 def utc_now_iso() -> str:
@@ -34,7 +34,7 @@ class SourceValidator:
         self.recheck_days = recheck_days
         self.failure_threshold = failure_threshold
         self.session = requests.Session()
-        self.session.headers.update({"User-Agent": "GiraffeCinemaValidator/1.0"})
+        self.session.headers.update({"User-Agent": "CsoroflixValidator/1.0"})
 
     def check_source(self, source: Dict[str, Any]) -> Tuple[bool, str]:
         """Verify that a Videa embed URL returns HTTP 200 and looks playable."""

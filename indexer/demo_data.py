@@ -373,9 +373,9 @@ def _render_demo_poster(out_path: str, title: str, year: Any, palette: tuple[str
     draw.rectangle([0, h - 14, w, h], fill=accent_hex)
     draw.rounded_rectangle([18, 32, w - 18, h - 32], radius=16, outline=accent_hex, width=3)
 
-    # Minimalist giraffe emblem at top-right
+    # Minimalist CSOROFLIX emblem at top-right
     draw.ellipse([w - 72, 48, w - 34, 86], fill=accent_hex)
-    draw.text((w - 60, 56), "GC", fill="#0a0b0e")
+    draw.text((w - 60, 56), "CF", fill="#0a0b0e")
 
     try:
         font_title = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
@@ -444,7 +444,7 @@ def build_demo_movies(poster_dirs: List[str]) -> List[Dict[str, Any]]:
             },
             confidence=1.0,
         )
-        vcode = f"GCdemo{idx + 1:02d}VideaTest"
+        vcode = f"CFdemo{idx + 1:02d}VideaTest"
         playable_test_vcode = spec["vcode"]
         movie = {
             "id": spec["id"],

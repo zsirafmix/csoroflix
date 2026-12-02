@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import requests
 from bs4 import BeautifulSoup
 
-LOGGER = logging.getLogger("giraffe.videa")
+LOGGER = logging.getLogger("csoroflix.videa")
 
 VIDEA_BASE = "https://videa.hu"
 VIDEA_OEMBED_URL = "https://videa.hu/oembed/"
@@ -283,7 +283,7 @@ class VideaClient:
         allowed_origin: str = "",
         request_delay: float = 1.2,
         timeout: int = 15,
-        user_agent: str = "GiraffeCinemaIndexer/1.0 (+https://github.com)",
+        user_agent: str = "CsoroflixIndexer/1.0 (+https://github.com)",
     ) -> None:
         self.openapi_key = (openapi_key or "").strip()
         self.allowed_origin = (allowed_origin or "").strip()

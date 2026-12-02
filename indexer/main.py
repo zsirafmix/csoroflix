@@ -1,4 +1,4 @@
-"""Main orchestrator for Giraffe Cinema incremental film indexing & catalog generation."""
+"""Main orchestrator for CSOROFLIX incremental film indexing & catalog generation."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-LOGGER = logging.getLogger("giraffe.main")
+LOGGER = logging.getLogger("csoroflix.main")
 
 
 def load_json_file(path: str, default: Any) -> Any:
@@ -407,7 +407,7 @@ def cmd_import_json(json_path: str) -> int:
 
 
 def parse_args(argv: List[str]) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Giraffe Cinema Filmindexelő")
+    p = argparse.ArgumentParser(description="CSOROFLIX Filmindexelő")
     p.add_argument("--db-dir", default=DEFAULT_DB_DIR, help="Kimeneti adatbázis könyvtár")
     p.add_argument("--demo", action="store_true", help="Mintaadatbázis generálása")
     p.add_argument("--full", action="store_true", help="Teljes újraindexelés és ellenőrzés")
