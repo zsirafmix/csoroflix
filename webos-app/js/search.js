@@ -177,11 +177,15 @@
   ];
 
   function renderSearchView(container, helpers) {
+    var isMobile = !!global.CSOROFLIX_IS_MOBILE;
     container.innerHTML =
       '<h1 class="page-title">Keresés és szűrés</h1>' +
       '<div class="search-layout">' +
         '<div class="search-left">' +
-          '<div id="searchQueryDisplay" class="search-display">' + (state.query ? escapeHtml(state.query) : '<span style="color:#9ca3af">Írjon be filmcímet, színészt, rendezőt vagy évet...</span>') + '</div>' +
+          (isMobile
+            ? '<input id="mobileSearchInput" type="text" class="tv-input" value="' + escapeHtml(state.query) + '" placeholder="Írjon be filmcímet, színészt, rendezőt vagy évet...">'
+            : '<div id="searchQueryDisplay" class="search-display">' + (state.query ? escapeHtml(state.query) : '<span style="color:#9ca3af">Írjon be filmcímet, színészt, rendezőt vagy évet...</span>') + '</div>'
+          ) +
           '<div id="vkContainer"></div>' +
           '<div class="filter-row">' +
             '<button id="fltGenre" class="tv-btn focusable" data-focus-id="flt-genre">Műfaj: ' + (state.genre || "Mind") + '</button>' +
@@ -241,6 +245,14 @@
       for (var i = 0; i < limited.length; i++) {
         gridEl.appendChild(helpers.createMovieCard(limited[i], "search-" + i));
       }
+    }
+
+    var mobileInp = document.getElementById("mobileSearchInput");
+    if (mobileInp) {
+      mobileInp.addEventListener("input", function () {
+        state.query = mobileInp.value || "";
+        refreshResults();
+      });
     }
 
     var vkButtons = vk.querySelectorAll(".vk-key");

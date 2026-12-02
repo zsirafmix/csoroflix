@@ -13,8 +13,9 @@
   function applyVisualSettings() {
     var s = global.CsoroflixStorage.getSettings();
     var body = document.body;
-    body.classList.remove("ui-normal", "ui-large", "ui-xlarge", "oled-save", "high-contrast", "energy-save", "no-animations");
+    body.classList.remove("ui-normal", "ui-large", "ui-xlarge", "oled-save", "high-contrast", "energy-save", "no-animations", "mobile-mode");
     body.classList.add("ui-" + (s.uiSize || "large"));
+    if (global.CSOROFLIX_IS_MOBILE) body.classList.add("mobile-mode");
     if (s.oledSave) body.classList.add("oled-save");
     if (s.highContrast) body.classList.add("high-contrast");
     if (s.energySave) body.classList.add("energy-save");

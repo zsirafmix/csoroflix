@@ -225,6 +225,11 @@
   }
 
   function goBack() {
+    var sb = document.getElementById("sidebar");
+    if (sb && sb.classList.contains("drawer-open")) {
+      closeMobileDrawer();
+      return;
+    }
     if (!modalOverlay.classList.contains("hidden")) {
       closeModal();
       return;
@@ -1147,17 +1152,39 @@
     else if (r.name === "detail") renderMovieDetail(r.params);
   }
 
+  function openMobileDrawer() {
+    var sb = document.getElementById("sidebar");
+    var bd = document.getElementById("drawerBackdrop");
+    if (sb) sb.classList.add("drawer-open");
+    if (bd) bd.classList.remove("hidden");
+  }
+
+  function closeMobileDrawer() {
+    var sb = document.getElementById("sidebar");
+    var bd = document.getElementById("drawerBackdrop");
+    if (sb) sb.classList.remove("drawer-open");
+    if (bd) bd.classList.add("hidden");
+  }
+
   function initSidebar() {
     var navItems = document.querySelectorAll("#sidebarNav .nav-item");
     for (var i = 0; i < navItems.length; i++) {
       navItems[i].onclick = (function (btn) {
         return function () {
+          closeMobileDrawer();
           var target = btn.getAttribute("data-nav");
           if (target === "exit") confirmExit();
           else navigate(target, {});
         };
       })(navItems[i]);
     }
+
+    var menuBtn = document.getElementById("btnMobileMenu");
+    var searchBtn = document.getElementById("btnMobileSearch");
+    var backdrop = document.getElementById("drawerBackdrop");
+    if (menuBtn) menuBtn.onclick = openMobileDrawer;
+    if (searchBtn) searchBtn.onclick = function () { closeMobileDrawer(); navigate("search", {}); };
+    if (backdrop) backdrop.onclick = closeMobileDrawer;
   }
 
   function checkResumePrompt() {

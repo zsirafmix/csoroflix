@@ -842,24 +842,386 @@ body.energy-save .poster-card img {
   color: #9ca3af;
 }
 
-/* Responsive fallback for narrow tablet/phone viewports */
-@media (max-width: 1200px) {
-  .main-stage {
-    padding: 24px 28px;
-  }
-  .sidebar {
-    width: 86px;
-    padding: 24px 10px;
-  }
-  .sidebar.expanded {
-    width: 300px;
-    padding: 24px 16px;
-  }
-  .search-layout,
-  .detail-top {
-    flex-direction: column;
-  }
-  .search-left {
-    width: 100%;
-  }
+/* Mobile Top Header & Drawer Backdrop (visible in mobile-mode) */
+.mobile-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #0e1016;
+  border-bottom: 2px solid var(--border-soft);
+  margin: -12px -14px 12px;
+  position: sticky;
+  top: -12px;
+  z-index: 30;
+}
+
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.mobile-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--border-soft);
+  background: #1b202d;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 45;
+}
+
+/* Mobile Phone / Compact Touch Layout */
+body.mobile-mode .mobile-top-header {
+  display: flex !important;
+}
+
+body.mobile-mode .sidebar {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  bottom: 0;
+  width: 270px;
+  padding: 20px 14px;
+  z-index: 50;
+  transition: left 0.18s ease-out;
+}
+
+body.mobile-mode .sidebar.drawer-open {
+  left: 0;
+}
+
+body.mobile-mode .sidebar .brand-labels {
+  display: flex;
+}
+
+body.mobile-mode .sidebar .nav-txt {
+  display: inline;
+}
+
+body.mobile-mode .brand-icon {
+  width: 40px;
+  height: 40px;
+}
+
+body.mobile-mode .brand-name { font-size: 20px; }
+body.mobile-mode .brand-sub { font-size: 13px; }
+body.mobile-mode .sidebar-brand { min-height: 46px; margin-bottom: 12px; }
+
+body.mobile-mode .nav-item {
+  min-height: 46px;
+  padding: 8px 12px;
+  font-size: 16px;
+  gap: 12px;
+  border-radius: 10px;
+  border-width: 2px;
+}
+
+body.mobile-mode .nav-ico {
+  width: 26px;
+  font-size: 20px;
+}
+
+body.mobile-mode .main-stage {
+  width: 100%;
+  padding: 12px 14px 28px;
+}
+
+body.mobile-mode .top-status-bar {
+  margin-bottom: 12px;
+  min-height: 28px;
+}
+
+body.mobile-mode .pill {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+body.mobile-mode .clock-text {
+  font-size: 13px;
+}
+
+body.mobile-mode .page-title {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+body.mobile-mode .category-title {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+body.mobile-mode .info-text {
+  font-size: 14px;
+}
+
+body.mobile-mode .tv-btn {
+  min-height: 42px;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  border-width: 2px;
+}
+
+body.mobile-mode .tv-btn-primary,
+body.mobile-mode .tv-btn-accent {
+  min-height: 46px;
+  padding: 10px 18px;
+}
+
+body.mobile-mode .hero-banner {
+  min-height: 210px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  border-width: 2px;
+}
+
+body.mobile-mode .hero-scrim {
+  padding: 16px;
+}
+
+body.mobile-mode .hero-title {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+body.mobile-mode .hero-meta {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+body.mobile-mode .hero-overview {
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.mobile-mode .hero-actions {
+  gap: 8px;
+}
+
+body.mobile-mode .category-row {
+  margin-bottom: 18px;
+}
+
+body.mobile-mode .row-header {
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+body.mobile-mode .row-track {
+  gap: 10px;
+  padding: 6px 2px 10px;
+}
+
+body.mobile-mode .movies-grid {
+  gap: 10px;
+  padding: 6px 0 18px;
+}
+
+body.mobile-mode .poster-card {
+  width: 118px;
+  border-radius: 10px;
+  border-width: 2px;
+}
+
+body.mobile-mode .poster-img-wrap {
+  height: 172px;
+}
+
+body.mobile-mode .poster-badges {
+  top: 5px; left: 5px; right: 5px;
+}
+
+body.mobile-mode .card-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-width: 1px;
+}
+
+body.mobile-mode .poster-body {
+  padding: 8px;
+}
+
+body.mobile-mode .poster-title {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+body.mobile-mode .poster-sub {
+  font-size: 11px;
+}
+
+body.mobile-mode .detail-screen {
+  border-radius: 14px;
+  padding: 12px;
+  border-width: 2px;
+}
+
+body.mobile-mode .detail-scrim {
+  padding: 14px;
+  border-radius: 12px;
+}
+
+body.mobile-mode .detail-top {
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+body.mobile-mode .detail-poster {
+  width: 130px;
+  height: 195px;
+  border-radius: 10px;
+}
+
+body.mobile-mode .detail-title {
+  font-size: 22px;
+}
+
+body.mobile-mode .detail-orig {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+body.mobile-mode .detail-overview {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+body.mobile-mode .detail-actions {
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+body.mobile-mode .search-layout {
+  flex-direction: column;
+  gap: 14px;
+}
+
+body.mobile-mode .search-left {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+body.mobile-mode .search-display {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+body.mobile-mode .vk-grid {
+  display: none;
+}
+
+body.mobile-mode .filter-row {
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+body.mobile-mode .panel-box {
+  padding: 14px;
+  border-radius: 12px;
+  border-width: 2px;
+  margin-bottom: 14px;
+}
+
+body.mobile-mode .tv-input {
+  min-height: 44px;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border-width: 2px;
+}
+
+body.mobile-mode .settings-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 0;
+}
+
+body.mobile-mode .player-hud {
+  padding: 14px 16px;
+}
+
+body.mobile-mode .player-title {
+  font-size: 18px;
+}
+
+body.mobile-mode .player-meta {
+  font-size: 12px;
+}
+
+body.mobile-mode .player-time {
+  font-size: 13px;
+  min-width: 54px;
+}
+
+body.mobile-mode .player-controls {
+  gap: 6px;
+}
+
+body.mobile-mode .player-error-box {
+  width: 92%;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+body.mobile-mode .player-error-box h2 {
+  font-size: 19px;
+}
+
+body.mobile-mode .error-message-text,
+body.mobile-mode .error-banner {
+  font-size: 14px;
+  padding: 12px;
+}
+
+body.mobile-mode .modal-overlay {
+  padding: 16px;
+}
+
+body.mobile-mode .modal-card {
+  padding: 18px;
+  border-radius: 14px;
+  border-width: 2px;
+}
+
+body.mobile-mode .modal-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+body.mobile-mode .modal-body {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+body.mobile-mode .focusable:focus,
+body.mobile-mode .focusable.is-focused {
+  transform: none;
+  border-width: 2px !important;
+  box-shadow: 0 0 0 2px rgba(245, 184, 46, 0.35);
 }

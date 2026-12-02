@@ -2,13 +2,33 @@
 <html lang="hu">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta id="appViewportMeta" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>CSOROFLIX</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/webOSTV.js"></script>
+  <script>
+    (function () {
+      var isTv = false;
+      try {
+        if (window.CsoroflixAndroid && window.CsoroflixAndroid.getDeviceInfoJson) {
+          isTv = !!JSON.parse(window.CsoroflixAndroid.getDeviceInfoJson()).isTv;
+        } else if (window.webOS && window.webOS.platform && window.webOS.platform.tv) {
+          isTv = true;
+        } else if (window.screen && window.screen.width >= 1280 && !("ontouchstart" in window)) {
+          isTv = true;
+        }
+      } catch (e) {}
+      var vp = document.getElementById("appViewportMeta");
+      if (isTv && vp) {
+        vp.setAttribute("content", "width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no");
+      }
+      window.CSOROFLIX_IS_MOBILE = !isTv;
+    })();
+  </script>
 </head>
 <body class="ui-large">
   <div id="appRoot" class="app-shell">
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
     <!-- Collapsible Left Sidebar -->
     <aside id="sidebar" class="sidebar" aria-label="Főmenü">
       <div class="sidebar-brand">
@@ -85,6 +105,15 @@
 
     <!-- Main TV Viewport -->
     <main id="mainStage" class="main-stage">
+      <div id="mobileTopHeader" class="mobile-top-header hidden">
+        <button id="btnMobileMenu" class="mobile-icon-btn" type="button" aria-label="Menü megnyitása">&#9776;</button>
+        <div class="mobile-brand">
+          <img src="assets/csoroflix-logo.svg" alt="CSOROFLIX" width="28" height="28">
+          <span>CSOROFLIX</span>
+        </div>
+        <button id="btnMobileSearch" class="mobile-icon-btn" type="button" aria-label="Keresés">&#128269;</button>
+      </div>
+
       <div id="topStatusBar" class="top-status-bar">
         <div class="top-status-left">
           <span id="demoModeBadge" class="pill pill-demo hidden">MINTAADATBÁZIS</span>
