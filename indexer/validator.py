@@ -37,10 +37,20 @@ class SourceValidator:
         self.session.headers.update({"User-Agent": "CsoroflixValidator/1.0"})
 
     def check_source(self, source: Dict[str, Any]) -> Tuple[bool, str]:
-        """Verify that a Videa embed URL returns HTTP 200 and looks playable."""
-        vcode = source.get("vcode", "")
-        embed_url = source.get("embed_url") or f"https://videa.hu/player?v={vcode}"
+        """Verify that a Videa embed URL or direct MP4/HLS stream URL is reachable."""
+        stream_type = source.get("stream_type", "iframe")
+        embed_url = source.get("embed_url") or f"https://videa.hu/player?v={source.get('vcode', '')}"
         try:
+            if stream_type == "video":
+                resp = self.session.head(embed_url, timeout=self.timeout, allow_redirects=True)
+                if resp.status_code in (200, 206):
+                    return True, "ok"
+                if resp.status_code == 405:
+                    resp = self.session.get(embed_url, headers={"Range": "bytes=0-63"}, timeout=self.timeout, allow_redirects=True)
+                    if resp.status_code in (200, 206):
+                        return True, "ok"
+                return False, f"http_{resp.status_code}"
+
             resp = self.session.get(embed_url, timeout=self.timeout, allow_redirects=True)
             if resp.status_code == 200:
                 body_lower = resp.text[:4000].lower()

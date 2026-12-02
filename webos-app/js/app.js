@@ -11,6 +11,7 @@
     { slug: "ajanlott", name: "Neked ajánljuk", special: true },
     { slug: "kedvencek", name: "Kedvenceim", special: true },
     { slug: "megnezendo", name: "Megnézendő filmek", special: true },
+    { slug: "kozvetlen-lejatszas", name: "TV-n közvetlenül lejátszható (MP4 / Internet Archive)" },
     { slug: "horror", name: "Horror" },
     { slug: "scifi", name: "Sci-fi" },
     { slug: "akcio", name: "Akció" },
@@ -863,33 +864,179 @@
     return m ? m[1] : null;
   }
 
+  function extractArchiveId(input) {
+    var m = String(input || "").match(/archive\.org\/(?:details|download)\/([A-Za-z0-9._-]+)/i);
+    return m ? m[1] : null;
+  }
+
+  function isDirectMediaUrl(input) {
+    return /^https?:\/\/.+\.(mp4|webm|m3u8)(\?|#|$)/i.test(String(input || "").replace(/^\s+|\s+$/g, ""));
+  }
+
+  function resolveArchiveAndSave(archiveId, userTitle, userYear) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "https://archive.org/metadata/" + encodeURIComponent(archiveId), true);
+    xhr.timeout = 10000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status < 200 || xhr.status >= 300) {
+        showModal("Internet Archive hiba", "<p>Nem sikerült lekérni az Internet Archive film adatait (HTTP " + xhr.status + ").</p>");
+        return;
+      }
+      try {
+        var data = JSON.parse(xhr.responseText);
+        var files = data.files || [];
+        var best = null;
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          if (f.name && /\.mp4$/i.test(f.name) && !/sample|trailer/i.test(f.name)) {
+            if (!best || Number(f.height || 0) > Number(best.height || 0)) best = f;
+          }
+        }
+        if (!best) {
+          showModal("Nincs MP4 fájl", "<p>Ehhez az Internet Archive tételhez nem található közvetlenül lejátszható MP4 videófájl.</p>");
+          return;
+        }
+        var meta = data.metadata || {};
+        var rawTitle = userTitle || (Array.isArray(meta.title) ? meta.title[0] : meta.title) || archiveId;
+        var yMatch = String(meta.year || meta.date || "").match(/(19\d{2}|20\d{2})/);
+        var yr = !isNaN(userYear) ? userYear : (yMatch ? parseInt(yMatch[1], 10) : null);
+        var mp4Url = "https://archive.org/download/" + encodeURIComponent(archiveId) + "/" + encodeURIComponent(best.name);
+        var thumb = "https://archive.org/services/img/" + encodeURIComponent(archiveId);
+        var movieObj = {
+          id: "local-arc-" + archiveId.slice(0, 24),
+          tmdb_id: null,
+          hungarian_title: rawTitle,
+          original_title: rawTitle,
+          year: yr,
+          genres: ["Közvetlen MP4", "Internet Archive"],
+          categories: ["kozvetlen-lejatszas"],
+          overview: "Közvetlenül lejátszható MP4 film az Internet Archive gyűjteményéből.",
+          runtime: Math.round(Number(best.length || 0) / 60),
+          rating: 0,
+          certification: "KN",
+          director: "Internet Archive",
+          cast: [],
+          poster_url: thumb,
+          poster_large_url: thumb,
+          backdrop_url: thumb,
+          sources: [{
+            vcode: "",
+            provider: "archive",
+            stream_type: "video",
+            label: "Közvetlen MP4 (Internet Archive)",
+            watch_url: "https://archive.org/details/" + encodeURIComponent(archiveId),
+            embed_url: mp4Url,
+            language: "eredeti",
+            subtitles: "nincs",
+            quality: Number(best.height || 0) >= 700 ? "720p" : "480p",
+            status: "available"
+          }],
+          available_languages: ["eredeti"],
+          subtitles: ["nincs"],
+          best_quality: Number(best.height || 0) >= 700 ? "720p" : "480p",
+          similar_movies: []
+        };
+        global.CsoroflixStorage.addCustomMovie(movieObj);
+        showModal("MP4 film hozzáadva", "<p>Az Internet Archive MP4 film bekerült a listába és teljes képernyőn lejátszható a TV-n.</p>", [
+          { label: "LEJÁTSZÁS TELJES KÉPERNYŐN", primary: true, onClick: function () { closeModal(); openMovieDetail(movieObj.id, { autoPlay: true }); } },
+          { label: "FILMADATLAP", onClick: function () { closeModal(); openMovieDetail(movieObj.id); } }
+        ]);
+      } catch (e) {
+        showModal("Feldolgozási hiba", "<p>Hibás JSON válasz érkezett az Internet Archive szerverétől.</p>");
+      }
+    };
+    xhr.send(null);
+  }
+
   function renderAddMovieView() {
     viewContainer.innerHTML =
-      '<h1 class="page-title">Film hozzáadása (Videa-link)</h1>' +
+      '<h1 class="page-title">Film hozzáadása (MP4 / NAS / Jellyfin / Archive / Videa)</h1>' +
       '<div class="panel-box">' +
-        '<p class="info-text" style="margin-bottom:14px;">Illesszen be egy hivatalos Videa-videóhivatkozást vagy 16 karakteres videóazonosítót. A film azonnal bekerül a saját helyi listájába. (Biztonsági okokból a TV alkalmazás nem tárol GitHub tokent; központi katalógusba történő felvételhez használja az adminisztrátori GitHub Actions munkafolyamatot.)</p>' +
-        '<input id="addVideaUrl" type="text" class="tv-input focusable" placeholder="https://videa.hu/videok/... vagy 16 karakteres azonosító" data-focus-id="add-url">' +
+        '<p class="info-text" style="margin-bottom:14px;">Illesszen be közvetlen <strong>.mp4 / .m3u8</strong> linket (saját NAS, Jellyfin stream), <strong>Internet Archive</strong> oldalt (<code>https://archive.org/details/...</code>), vagy <strong>Videa.hu</strong> linket. A közvetlen MP4/HLS és Internet Archive filmek ezen a webOS 4.x TV-n is azonnal elindulnak a teljes képernyős saját lejátszóban.</p>' +
+        '<input id="addVideaUrl" type="text" class="tv-input focusable" placeholder="https://...mp4 / .m3u8 / https://archive.org/details/... / https://videa.hu/..." data-focus-id="add-url">' +
         '<input id="addMovieTitle" type="text" class="tv-input focusable" placeholder="Film címe (pl. Saját filmem)" data-focus-id="add-title">' +
         '<div style="display:flex;gap:14px;flex-wrap:wrap;">' +
-          '<input id="addMovieYear" type="text" class="tv-input focusable" style="max-width:260px;" placeholder="Év (pl. 1998)" data-focus-id="add-year">' +
+          '<input id="addMovieYear" type="text" class="tv-input focusable" style="max-width:260px;" placeholder="Év (pl. 1959)" data-focus-id="add-year">' +
           '<button id="btnSaveCustomMovie" class="tv-btn tv-btn-primary focusable" data-focus-id="add-save">HOZZÁADÁS SAJÁT LISTÁHOZ</button>' +
+          '<button id="btnFillArchiveDemo" class="tv-btn focusable" data-focus-id="add-arc-demo">Minta Internet Archive MP4 betöltése</button>' +
         '</div>' +
       '</div>';
 
+    document.getElementById("btnFillArchiveDemo").onclick = function () {
+      document.getElementById("addVideaUrl").value = "https://archive.org/details/house_on_haunted_hill_ipod";
+      document.getElementById("addMovieTitle").value = "House on Haunted Hill (Közvetlen MP4)";
+      document.getElementById("addMovieYear").value = "1959";
+      global.CsoroflixNav.focusById("add-save");
+    };
+
     document.getElementById("btnSaveCustomMovie").onclick = function () {
-      var rawUrl = document.getElementById("addVideaUrl").value;
-      var vcode = extractVideaCode(rawUrl);
-      if (!vcode) {
-        showModal("Érvénytelen hivatkozás", "<p>Kérjük, érvényes Videa.hu linket (pl. https://videa.hu/player?v=...) vagy 16 karakteres Videa azonosítót adjon meg.</p>");
+      var rawUrl = (document.getElementById("addVideaUrl").value || "").replace(/^\s+|\s+$/g, "");
+      var title = (document.getElementById("addMovieTitle").value || "").replace(/^\s+|\s+$/g, "");
+      var yearRaw = parseInt(document.getElementById("addMovieYear").value, 10);
+
+      if (isDirectMediaUrl(rawUrl)) {
+        var cleanTitle = title || "Közvetlen videófolyam";
+        var directId = "local-vid-" + new Date().getTime();
+        var directObj = {
+          id: directId,
+          tmdb_id: null,
+          hungarian_title: cleanTitle,
+          original_title: cleanTitle,
+          year: isNaN(yearRaw) ? null : yearRaw,
+          genres: ["Saját MP4 / NAS"],
+          categories: ["kozvetlen-lejatszas"],
+          overview: "Helyben hozzáadott közvetlen MP4/HLS videófolyam (NAS / Jellyfin / Internet).",
+          runtime: 0,
+          rating: 0,
+          certification: "KN",
+          director: "Saját forrás",
+          cast: [],
+          poster_url: "",
+          poster_large_url: "",
+          backdrop_url: "",
+          sources: [{
+            vcode: "",
+            provider: "direct",
+            stream_type: "video",
+            label: "Közvetlen MP4 / HLS (TV lejátszó)",
+            watch_url: rawUrl,
+            embed_url: rawUrl,
+            language: "magyar",
+            subtitles: "ismeretlen",
+            quality: "HD",
+            status: "available"
+          }],
+          available_languages: ["magyar"],
+          subtitles: ["ismeretlen"],
+          best_quality: "HD",
+          similar_movies: []
+        };
+        global.CsoroflixStorage.addCustomMovie(directObj);
+        showModal("Film hozzáadva", "<p>A közvetlen MP4/HLS forrás elmentve. Teljes képernyőn indítható a saját lejátszóval.</p>", [
+          { label: "LEJÁTSZÁS TELJES KÉPERNYŐN", primary: true, onClick: function () { closeModal(); openMovieDetail(directObj.id, { autoPlay: true }); } },
+          { label: "FILMADATLAP", onClick: function () { closeModal(); openMovieDetail(directObj.id); } }
+        ]);
         return;
       }
-      var title = (document.getElementById("addMovieTitle").value || "").replace(/^\s+|\s+$/g, "") || ("Videa film (" + vcode + ")");
-      var yearRaw = parseInt(document.getElementById("addMovieYear").value, 10);
+
+      var arcId = extractArchiveId(rawUrl);
+      if (arcId) {
+        resolveArchiveAndSave(arcId, title, yearRaw);
+        return;
+      }
+
+      var vcode = extractVideaCode(rawUrl);
+      if (!vcode) {
+        showModal("Érvénytelen hivatkozás", "<p>Adjon meg közvetlen <code>.mp4</code> / <code>.m3u8</code> linket, Internet Archive linket (<code>https://archive.org/details/...</code>), vagy Videa.hu azonosítót.</p>");
+        return;
+      }
+      var finalTitle = title || ("Videa film (" + vcode + ")");
       var movieObj = {
         id: "local-" + vcode,
         tmdb_id: null,
-        hungarian_title: title,
-        original_title: title,
+        hungarian_title: finalTitle,
+        original_title: finalTitle,
         year: isNaN(yearRaw) ? null : yearRaw,
         genres: ["Saját lista"],
         categories: ["egyeb"],
@@ -1043,6 +1190,7 @@
 
     global.CsoroflixNav.setBackHandler(goBack);
     global.CsoroflixNav.setActivityHandler(resetDimTimer);
+    global.CsoroflixNav.setPlayerKeyInterceptor(global.CsoroflixPlayer.handleNavKey);
     global.CsoroflixNav.setMediaKeyHandler(function (kc) {
       if (global.CsoroflixPlayer.handleMediaKey(kc)) return;
       if (kc === 403) navigate("search");

@@ -27,6 +27,8 @@
   var btnSleep = document.getElementById("btnPlySleep");
   var btnStop = document.getElementById("btnPlyStop");
   var btnNextSource = document.getElementById("btnPlyNextSource");
+  var btnOpenBrowser = document.getElementById("btnPlyOpenBrowser");
+  var btnForceEmbed = document.getElementById("btnPlyForceEmbed");
   var btnRetry = document.getElementById("btnPlyRetry");
   var btnErrBack = document.getElementById("btnPlyErrBack");
 
@@ -34,6 +36,7 @@
   var sourceIdx = 0;
   var apiPlayer = null;
   var apiReady = false;
+  var nativeVideoEl = null;
   var apiScriptLoadedForKey = "";
   var hudTimer = null;
   var progressTimer = null;
@@ -41,6 +44,24 @@
   var sleepEndTs = 0;
   var onCloseCallback = null;
   var activeResumeSeconds = 0;
+  var forceLegacyVideaOnce = false;
+
+  function getChromeMajorVersion() {
+    var m = (navigator.userAgent || "").match(/Chrome\/(\d+)/i);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function isLegacyVideaBlockedEngine() {
+    var ver = getChromeMajorVersion();
+    return ver > 0 && ver < 68;
+  }
+
+  function isDirectVideoSource(src) {
+    if (!src) return false;
+    if (src.stream_type === "video") return true;
+    var u = String(src.embed_url || src.watch_url || "").toLowerCase();
+    return /\.(mp4|webm|m3u8)(\?|#|$)/.test(u);
+  }
 
   function formatTime(sec) {
     var s = Math.max(0, Math.floor(sec || 0));
@@ -87,12 +108,23 @@
     return url;
   }
 
-  function showError(title, message) {
+  function showError(title, message, opts) {
+    opts = opts || {};
     errTitle.textContent = title || "Lejátszási hiba";
     errMsg.textContent = message || "A videóforrás jelenleg nem indítható el.";
     var hasNext = currentMovie && currentMovie.sources && currentMovie.sources.length > 1;
-    if (hasNext) btnNextSource.classList.remove("hidden");
+    if (hasNext && !opts.hideNext) btnNextSource.classList.remove("hidden");
     else btnNextSource.classList.add("hidden");
+
+    if (opts.showBrowserLaunch && btnOpenBrowser) btnOpenBrowser.classList.remove("hidden");
+    else if (btnOpenBrowser) btnOpenBrowser.classList.add("hidden");
+
+    if (opts.showForceEmbed && btnForceEmbed) btnForceEmbed.classList.remove("hidden");
+    else if (btnForceEmbed) btnForceEmbed.classList.add("hidden");
+
+    if (opts.hideRetry) btnRetry.classList.add("hidden");
+    else btnRetry.classList.remove("hidden");
+
     errBox.classList.remove("hidden");
     global.CsoroflixNav.setScope("#playerErrorBox");
     global.CsoroflixNav.ensureFocus();
@@ -116,11 +148,12 @@
     errBox.classList.add("hidden");
     apiPlayer = null;
     apiReady = false;
+    nativeVideoEl = null;
     setApiControlsVisible(false);
 
     var sources = (currentMovie && currentMovie.sources) ? currentMovie.sources : [];
     if (!sources.length) {
-      showError("Nincs elérhető forrás", "Ehhez a filmhez jelenleg nem található aktív Videa videóforrás.");
+      showError("Nincs elérhető forrás", "Ehhez a filmhez jelenleg nem található aktív videóforrás.");
       return;
     }
     if (sourceIdx >= sources.length) sourceIdx = 0;
@@ -142,12 +175,29 @@
       return;
     }
 
+    frameHost.innerHTML = "";
+
+    if (isDirectVideoSource(src)) {
+      mountNativeVideo(src);
+      showHud();
+      return;
+    }
+
+    if (isLegacyVideaBlockedEngine() && !forceLegacyVideaOnce) {
+      var watchUrl = src.watch_url || ("https://videa.hu/player?v=" + encodeURIComponent(src.test_embed_vcode || src.vcode || ""));
+      showError(
+        "Nem támogatott TV böngészőmotor (Chrome " + getChromeMajorVersion() + ")",
+        "A Videa.hu beágyazott lejátszója nem támogatja az LG webOS 4.x beépített böngészőmotorját (Chrome " +
+          getChromeMajorVersion() + "). Telefonon, PC-n vagy újabb TV-n megnyitható a https://zsirafmix.github.io/csoroflix/webos-app/index.html címen, illetve megpróbálhatja a TV rendszerböngészőjében: " + watchUrl,
+        { showBrowserLaunch: true, showForceEmbed: true, hideNext: true, hideRetry: true }
+      );
+      return;
+    }
+    forceLegacyVideaOnce = false;
+
     var settings = global.CsoroflixStorage.getSettings();
     var apiKey = (settings.playerApiKey || "").replace(/^\s+|\s+$/g, "");
     var vcode = src.test_embed_vcode || src.vcode;
-
-    // Reset frame host
-    frameHost.innerHTML = "";
 
     if (apiKey && (global.location.protocol === "http:" || global.location.protocol === "https:")) {
       frameHost.innerHTML = '<div id="csoroflixVideaApiMount" style="width:100%;height:100%;"></div>';
@@ -236,6 +286,67 @@
     global.CsoroflixNav.focusById("ply-stop");
   }
 
+  function mountNativeVideo(src) {
+    frameHost.innerHTML = "";
+    var vid = document.createElement("video");
+    vid.style.width = "100%";
+    vid.style.height = "100%";
+    vid.style.background = "#000000";
+    vid.style.objectFit = "contain";
+    vid.src = src.embed_url || src.watch_url;
+    vid.autoplay = true;
+    vid.preload = "auto";
+    vid.controls = false;
+    vid.setAttribute("playsinline", "playsinline");
+    nativeVideoEl = vid;
+
+    // Wrap native <video> with the same controller interface used by PlayerAPI
+    apiPlayer = {
+      playVideo: function () {
+        var p = vid.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      },
+      pauseVideo: function () { vid.pause(); },
+      isPlaying: function () { return !vid.paused && !vid.ended; },
+      seekTo: function (s) {
+        try { vid.currentTime = Math.max(0, s); } catch (e) {}
+      },
+      getCurrentTime: function () { return vid.currentTime || 0; },
+      getDuration: function () { return isFinite(vid.duration) ? vid.duration : 0; },
+      mute: function () { vid.muted = true; },
+      unMute: function () { vid.muted = false; },
+      getVersions: function () { return []; }
+    };
+    apiReady = true;
+    setApiControlsVisible(true);
+
+    vid.onloadedmetadata = function () {
+      if (activeResumeSeconds > 10 && isFinite(vid.duration) && activeResumeSeconds < vid.duration) {
+        vid.currentTime = activeResumeSeconds;
+      }
+      updateApiProgressUI();
+    };
+    vid.onplay = updateApiProgressUI;
+    vid.onpause = updateApiProgressUI;
+    vid.onended = function () {
+      if (currentMovie) {
+        global.CsoroflixStorage.markWatched(currentMovie.id, currentMovie.runtime || Math.round((vid.duration || 0) / 60));
+      }
+      showHud();
+    };
+    vid.onerror = function () {
+      showError("Videólejátszási hiba", "A közvetlen videófolyam nem tölthető be vagy nem támogatott formátumú.");
+    };
+    frameHost.appendChild(vid);
+    try {
+      var p = vid.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (e) {}
+    progressTimer = setInterval(updateApiProgressUI, 2000);
+    global.CsoroflixNav.setScope("#playerOverlay");
+    global.CsoroflixNav.focusById("ply-toggle");
+  }
+
   function open(movie, startSourceIndex, resumeSeconds, onClose) {
     currentMovie = movie;
     sourceIdx = startSourceIndex || 0;
@@ -244,11 +355,23 @@
     global.CsoroflixCatalog.pauseBackgroundTasks();
     global.CsoroflixNav.pushFocus();
     overlay.classList.remove("hidden");
+    try {
+      if (overlay.requestFullscreen) overlay.requestFullscreen();
+      else if (overlay.webkitRequestFullscreen) overlay.webkitRequestFullscreen();
+    } catch (e) {}
     startSource(resumeSeconds || 0);
   }
 
   function close() {
     clearPlaybackTimers();
+    if (nativeVideoEl) {
+      try { nativeVideoEl.pause(); nativeVideoEl.removeAttribute("src"); nativeVideoEl.load(); } catch (e) {}
+      nativeVideoEl = null;
+    }
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (e) {}
     frameHost.innerHTML = "";
     apiPlayer = null;
     apiReady = false;
@@ -364,6 +487,31 @@
   btnStop.onclick = close;
   btnErrBack.onclick = close;
   btnRetry.onclick = function () { startSource(activeResumeSeconds); };
+  if (btnForceEmbed) {
+    btnForceEmbed.onclick = function () {
+      forceLegacyVideaOnce = true;
+      startSource(activeResumeSeconds);
+    };
+  }
+  if (btnOpenBrowser) {
+    btnOpenBrowser.onclick = function () {
+      var sources = (currentMovie && currentMovie.sources) ? currentMovie.sources : [];
+      var src = sources[sourceIdx] || sources[0];
+      if (!src) return;
+      var targetUrl = src.watch_url || ("https://videa.hu/player?v=" + encodeURIComponent(src.test_embed_vcode || src.vcode || ""));
+      if (global.webOS && global.webOS.service && global.webOS.service.request) {
+        global.webOS.service.request("luna://com.webos.applicationManager", {
+          method: "launch",
+          parameters: { id: "com.webos.app.browser", params: { target: targetUrl } },
+          onFailure: function () {
+            try { global.open(targetUrl, "_blank"); } catch (e) {}
+          }
+        });
+      } else {
+        try { global.open(targetUrl, "_blank"); } catch (e) {}
+      }
+    };
+  }
   btnNextSource.onclick = function () {
     if (!currentMovie || !currentMovie.sources) return;
     sourceIdx = (sourceIdx + 1) % currentMovie.sources.length;
@@ -376,6 +524,26 @@
     isOpen: function () { return !overlay.classList.contains("hidden"); },
     showHud: showHud,
     setSleepTimer: setSleepTimer,
+    handleNavKey: function (kc) {
+      if (overlay.classList.contains("hidden") || !errBox.classList.contains("hidden")) return false;
+      if (hudEl.classList.contains("hud-hidden")) {
+        showHud();
+        if (apiReady && apiPlayer) {
+          if (kc === 37) { seekDelta(-10); return true; }
+          if (kc === 39) { seekDelta(10); return true; }
+          if (kc === 13) {
+            if (apiPlayer.isPlaying()) apiPlayer.pauseVideo();
+            else apiPlayer.playVideo();
+            updateApiProgressUI();
+            global.CsoroflixNav.focusById("ply-toggle");
+            return true;
+          }
+        }
+        global.CsoroflixNav.ensureFocus();
+        return true;
+      }
+      return false;
+    },
     handleMediaKey: function (kc) {
       if (overlay.classList.contains("hidden")) return false;
       showHud();

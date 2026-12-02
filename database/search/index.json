@@ -1,127 +1,132 @@
 {
-  "version": "2026.12.02.1609",
-  "total_items": 1189,
+  "version": "2026.12.02.1612",
+  "total_items": 1207,
   "chunk_size": 50,
   "chunks": [
     {
       "path": "search/chunks/chunk-001.json",
       "count": 50,
-      "bytes": 28553
+      "bytes": 28903
     },
     {
       "path": "search/chunks/chunk-002.json",
       "count": 50,
-      "bytes": 33151
+      "bytes": 33501
     },
     {
       "path": "search/chunks/chunk-003.json",
       "count": 50,
-      "bytes": 32366
+      "bytes": 32716
     },
     {
       "path": "search/chunks/chunk-004.json",
       "count": 50,
-      "bytes": 31232
+      "bytes": 31582
     },
     {
       "path": "search/chunks/chunk-005.json",
       "count": 50,
-      "bytes": 30708
+      "bytes": 31058
     },
     {
       "path": "search/chunks/chunk-006.json",
       "count": 50,
-      "bytes": 30737
+      "bytes": 31087
     },
     {
       "path": "search/chunks/chunk-007.json",
       "count": 50,
-      "bytes": 28058
+      "bytes": 28408
     },
     {
       "path": "search/chunks/chunk-008.json",
       "count": 50,
-      "bytes": 30243
+      "bytes": 30593
     },
     {
       "path": "search/chunks/chunk-009.json",
       "count": 50,
-      "bytes": 28657
+      "bytes": 29007
     },
     {
       "path": "search/chunks/chunk-010.json",
       "count": 50,
-      "bytes": 28945
+      "bytes": 29295
     },
     {
       "path": "search/chunks/chunk-011.json",
       "count": 50,
-      "bytes": 30544
+      "bytes": 30894
     },
     {
       "path": "search/chunks/chunk-012.json",
       "count": 50,
-      "bytes": 30703
+      "bytes": 31053
     },
     {
       "path": "search/chunks/chunk-013.json",
       "count": 50,
-      "bytes": 29971
+      "bytes": 30321
     },
     {
       "path": "search/chunks/chunk-014.json",
       "count": 50,
-      "bytes": 30620
+      "bytes": 30970
     },
     {
       "path": "search/chunks/chunk-015.json",
       "count": 50,
-      "bytes": 29844
+      "bytes": 30194
     },
     {
       "path": "search/chunks/chunk-016.json",
       "count": 50,
-      "bytes": 30567
+      "bytes": 30917
     },
     {
       "path": "search/chunks/chunk-017.json",
       "count": 50,
-      "bytes": 29212
+      "bytes": 29562
     },
     {
       "path": "search/chunks/chunk-018.json",
       "count": 50,
-      "bytes": 29870
+      "bytes": 30220
     },
     {
       "path": "search/chunks/chunk-019.json",
       "count": 50,
-      "bytes": 29793
+      "bytes": 30143
     },
     {
       "path": "search/chunks/chunk-020.json",
       "count": 50,
-      "bytes": 29580
+      "bytes": 29930
     },
     {
       "path": "search/chunks/chunk-021.json",
       "count": 50,
-      "bytes": 29366
+      "bytes": 29716
     },
     {
       "path": "search/chunks/chunk-022.json",
       "count": 50,
-      "bytes": 30015
+      "bytes": 30365
     },
     {
       "path": "search/chunks/chunk-023.json",
       "count": 50,
-      "bytes": 30378
+      "bytes": 30728
     },
     {
       "path": "search/chunks/chunk-024.json",
-      "count": 39,
-      "bytes": 23193
+      "count": 50,
+      "bytes": 29588
+    },
+    {
+      "path": "search/chunks/chunk-025.json",
+      "count": 7,
+      "bytes": 3742
     }
   ],
   "facets": {
@@ -192,10 +197,18 @@
       1963,
       1960,
       1959,
+      1957,
       1956,
+      1955,
       1954,
+      1951,
+      1947,
+      1946,
       1942,
-      1936
+      1940,
+      1938,
+      1936,
+      1930
     ],
     "decades": [
       2020,
@@ -245,42 +258,80 @@
       "1080p",
       "480p",
       "720p",
+      "SD",
       "ismeretlen"
     ],
     "genres": [
+      "1960s",
+      "Action",
+      "Adventure",
       "Akció",
+      "Alan Arkin",
       "Animációs",
       "Bűnügyi",
+      "Comedy",
       "Családi",
       "Dokumentum",
+      "Drama",
       "Dráma",
       "Fantasy",
+      "Film-Noir",
+      "Frank Sinatra",
       "Horror",
       "Háborús",
+      "James Gleason",
+      "John Wayne",
       "Kaland",
+      "Klasszikus",
+      "Laurel & Hardy",
+      "Laurel and Hardy",
+      "Mystery",
+      "Nancy Gates",
+      "Nazi",
+      "Oliver Hardy",
       "Rejtély",
       "Romantikus",
+      "Rutger Hauer",
+      "Sabu Dastagir",
       "Sci-Fi",
+      "Sobibor",
+      "Soviet",
+      "Stan Laurel",
+      "Sterling Hayden",
       "TV film",
       "Thriller",
       "Történelmi",
       "Vígjáték",
       "Western",
       "Zenei",
+      "action",
+      "adventure",
       "akciófilm",
       "animációs film",
+      "comedy",
+      "crime",
+      "drag Racing",
+      "drama",
       "dráma",
+      "fairy tale",
       "fantasy",
       "horror",
       "kalandfilm",
       "katasztrófafilm",
       "krimi",
+      "musical",
       "noir",
+      "pdmovies",
       "pszichothriller",
+      "public domain",
+      "romance",
       "romantikus film",
       "sci-fi",
+      "space",
+      "three stooges",
       "thriller",
       "vígjáték",
+      "western",
       "életrajzi film"
     ]
   }

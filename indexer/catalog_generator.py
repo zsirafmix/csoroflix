@@ -25,6 +25,8 @@ def _write_pretty_json(path: str, data: Any) -> None:
 
 def compact_movie_card(movie: Dict[str, Any]) -> Dict[str, Any]:
     """Produce a tiny card payload for paginated category lists (no large synopses)."""
+    active_sources = [s for s in movie.get("sources", []) if s.get("status", "available") != "unavailable"]
+    direct_playable = any(s.get("stream_type") == "video" for s in active_sources)
     return {
         "id": movie["id"],
         "tmdb_id": movie.get("tmdb_id"),
@@ -41,7 +43,8 @@ def compact_movie_card(movie: Dict[str, Any]) -> Dict[str, Any]:
         "languages": movie.get("available_languages", ["ismeretlen"]),
         "subtitles": movie.get("subtitles", ["ismeretlen"]),
         "quality": movie.get("best_quality", "ismeretlen"),
-        "source_count": len([s for s in movie.get("sources", []) if s.get("status", "available") != "unavailable"]),
+        "source_count": len(active_sources),
+        "direct_playable": direct_playable,
         "added_at": movie.get("added_at", ""),
         "availability": movie.get("availability_status", "available"),
         "demo": bool(movie.get("demo", False)),

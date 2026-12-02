@@ -25,7 +25,10 @@ def deduplicate_movies(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, An
     with multiple video sources, and flag near-duplicate titles for admin review.
     """
     by_key: Dict[str, Dict[str, Any]] = {}
-    seen_vcodes = set()
+    seen_source_keys = set()
+
+    def src_uid(src: Dict[str, Any]) -> str:
+        return src.get("vcode") or src.get("embed_url") or src.get("watch_url") or ""
 
     for rec in records:
         movie_id = rec["id"]
@@ -33,20 +36,20 @@ def deduplicate_movies(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, An
             merged = dict(rec)
             merged_sources: List[Dict[str, Any]] = []
             for src in rec.get("sources", []):
-                vc = src.get("vcode")
-                if vc and vc not in seen_vcodes:
-                    seen_vcodes.add(vc)
+                su = src_uid(src)
+                if su and su not in seen_source_keys:
+                    seen_source_keys.add(su)
                     merged_sources.append(dict(src))
             merged["sources"] = merged_sources
             by_key[movie_id] = merged
         else:
             existing = by_key[movie_id]
-            existing_vcodes = {s.get("vcode") for s in existing.get("sources", [])}
+            existing_keys = {src_uid(s) for s in existing.get("sources", [])}
             for src in rec.get("sources", []):
-                vc = src.get("vcode")
-                if vc and vc not in existing_vcodes:
-                    existing_vcodes.add(vc)
-                    seen_vcodes.add(vc)
+                su = src_uid(src)
+                if su and su not in existing_keys:
+                    existing_keys.add(su)
+                    seen_source_keys.add(su)
                     existing["sources"].append(dict(src))
             # Keep earliest added_at and latest last_checked
             if rec.get("added_at") and (not existing.get("added_at") or rec["added_at"] < existing["added_at"]):

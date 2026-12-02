@@ -112,7 +112,8 @@
     lang: "",
     subtitle: "",
     quality: "",
-    cert: ""
+    cert: "",
+    directOnly: false
   };
 
   function filterEntries(entries) {
@@ -147,6 +148,7 @@
       if (state.subtitle && (!e.sub || e.sub.indexOf(state.subtitle) === -1)) continue;
       if (state.quality && e.q !== state.quality) continue;
       if (state.cert && e.cert !== state.cert) continue;
+      if (state.directOnly && !e.dp) continue;
 
       out.push({
         id: e.id,
@@ -190,6 +192,7 @@
             '<button id="fltSub" class="tv-btn focusable" data-focus-id="flt-sub">Felirat: ' + (state.subtitle || "Mind") + '</button>' +
             '<button id="fltQual" class="tv-btn focusable" data-focus-id="flt-qual">Minőség: ' + (state.quality || "Mind") + '</button>' +
             '<button id="fltCert" class="tv-btn focusable" data-focus-id="flt-cert">Korhatár: ' + (state.cert || "Mind") + '</button>' +
+            '<button id="fltDirect" class="tv-btn focusable" data-focus-id="flt-direct">Csak TV MP4: ' + (state.directOnly ? "Igen" : "Mind") + '</button>' +
             '<button id="fltReset" class="tv-btn tv-btn-danger focusable" data-focus-id="flt-reset">Szűrők törlése</button>' +
           '</div>' +
         '</div>' +
@@ -273,11 +276,12 @@
     cycleOption("fltSub", "subtitle", ["", "magyar", "nincs"]);
     cycleOption("fltQual", "quality", ["", "4K", "1080p", "720p", "480p"]);
     cycleOption("fltCert", "cert", ["", "KN", "12", "16", "18"]);
+    cycleOption("fltDirect", "directOnly", [false, true]);
 
     var resetBtn = document.getElementById("fltReset");
     if (resetBtn) {
       resetBtn.onclick = function () {
-        state = { query: "", genre: "", decade: "", minRating: 0, maxRuntime: 0, lang: "", subtitle: "", quality: "", cert: "" };
+        state = { query: "", genre: "", decade: "", minRating: 0, maxRuntime: 0, lang: "", subtitle: "", quality: "", cert: "", directOnly: false };
         renderSearchView(container, helpers);
         global.CsoroflixNav.focusById("vk-1-0");
       };

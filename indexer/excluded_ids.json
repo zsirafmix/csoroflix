@@ -1,5 +1,12 @@
 {
   "description": "Kizárt Videa azonosítók (vcode) vagy filmazonosítók (movie_id), amelyeket az indexelő kihagy.",
   "excluded_vcodes": [],
-  "excluded_movie_ids": []
+  "excluded_movie_ids": [
+    "videa-diary-of-a-nudist-1961",
+    "videa-nazi-concentration-camps-1945",
+    "videa-reefer-madness-1938",
+    "videa-sex-madness-1938",
+    "videa-the-child-molester-1964-child",
+    "videa-the-naked-witch-thenak"
+  ]
 }

@@ -6,6 +6,7 @@ import unittest
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT_DIR, "indexer"))
 
+from archive import extract_archive_identifier, height_to_quality, pick_best_mp4_file
 from catalog_generator import generate_catalog
 from classifier import classify_movie
 from deduplicator import deduplicate_movies, make_movie_id
@@ -52,6 +53,22 @@ class TestVideaHelpers(unittest.TestCase):
 
         ok_movie, _ = is_full_movie_candidate("Indul a bakterház (1980) teljes film", 3960)
         self.assertTrue(ok_movie)
+
+    def test_archive_mp4_selection_and_id(self):
+        self.assertEqual(
+            extract_archive_identifier("https://archive.org/details/house_on_haunted_hill_ipod"),
+            "house_on_haunted_hill_ipod",
+        )
+        best = pick_best_mp4_file(
+            [
+                {"name": "trailer.mp4", "length": "120", "height": "720", "size": "5000000", "format": "MPEG4"},
+                {"name": "movie_512kb.mp4", "length": "4400", "height": "240", "size": "300000000", "format": "512Kb MPEG4"},
+                {"name": "movie.mp4", "length": "4400", "height": "720", "size": "850000000", "format": "MPEG4"},
+            ]
+        )
+        self.assertIsNotNone(best)
+        self.assertEqual(best["name"], "movie.mp4")
+        self.assertEqual(height_to_quality(best["height"]), "720p")
 
     def test_language_and_quality_detection(self):
         lang, sub = detect_language_and_subtitles("Valami film magyar szinkronnal 1080p", [])

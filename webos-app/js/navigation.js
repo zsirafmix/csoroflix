@@ -8,6 +8,7 @@
   var onBackHandler = null;
   var onMediaKeyHandler = null;
   var onActivityHandler = null;
+  var onPlayerKeyInterceptor = null;
   var sidebarEl = null;
   var lastKeyTime = 0;
 
@@ -199,6 +200,11 @@
       return;
     }
 
+    if (onPlayerKeyInterceptor && onPlayerKeyInterceptor(kc)) {
+      e.preventDefault();
+      return;
+    }
+
     // Media / Remote Transport Keys (LG webOS codes)
     // Play=415, Pause=19, Stop=413, Rewind=412, FastForward=417
     if (kc === 415 || kc === 19 || kc === 413 || kc === 412 || kc === 417) {
@@ -280,6 +286,7 @@
     setBackHandler: function (fn) { onBackHandler = fn; },
     setMediaKeyHandler: function (fn) { onMediaKeyHandler = fn; },
     setActivityHandler: function (fn) { onActivityHandler = fn; },
+    setPlayerKeyInterceptor: function (fn) { onPlayerKeyInterceptor = fn; },
     getCurrentFocus: function () { return currentFocusEl; }
   };
 })(window);

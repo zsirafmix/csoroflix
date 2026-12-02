@@ -6,11 +6,13 @@ import argparse
 import json
 import logging
 import os
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
+from archive import ArchiveClient, extract_archive_identifier
 from catalog_generator import generate_catalog
 from classifier import classify_movie
 from deduplicator import deduplicate_movies, make_movie_id
@@ -119,11 +121,16 @@ def run_demo_pipeline(db_dir: str) -> Dict[str, Any]:
     return summary
 
 
+def is_direct_stream_url(url: str) -> bool:
+    return bool(re.search(r"\.(mp4|webm|m3u8)(\?|#|$)", (url or "").strip(), re.I))
+
+
 def run_indexer_pipeline(
     db_dir: str,
     incremental: bool = True,
     max_discover: int = 30,
     max_validate: int = 60,
+    archive_limit: int = 20,
     fallback_demo_if_empty: bool = False,
 ) -> Dict[str, Any]:
     tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
@@ -147,14 +154,26 @@ def run_indexer_pipeline(
         for src in m.get("sources", [])
         if src.get("vcode")
     }
+    known_stream_urls = {
+        src.get("embed_url")
+        for m in existing_movies
+        for src in m.get("sources", [])
+        if src.get("embed_url")
+    }
 
     videa = VideaClient(openapi_key=videa_oapi_key, allowed_origin=videa_origin)
     tmdb = TMDBClient(api_key=tmdb_key, cache_path=os.path.join(INDEXER_DIR, "cache", "tmdb_cache.json"))
+    archive = ArchiveClient()
 
     # 1. Gather new URLs from curated list + optional lawful discovery
     discovered_entries: List[Dict[str, Any]] = []
+    direct_curated_entries: List[Dict[str, Any]] = []
     for item in curated.get("items", []):
         url = item.get("url") or ""
+        if is_direct_stream_url(url) or extract_archive_identifier(url):
+            if url not in known_stream_urls and item.get("embed_url", url) not in known_stream_urls:
+                direct_curated_entries.append({"url": url, "origin": "curated_direct", "overrides": item})
+            continue
         vc = extract_vcode(url)
         if vc and vc not in excluded_vcodes and vc not in known_vcodes:
             discovered_entries.append({"url": url, "origin": "curated", "overrides": item})
@@ -277,6 +296,119 @@ def run_indexer_pipeline(
         new_records.append(record)
         new_movie_ids.append(movie_id)
 
+    # Process Internet Archive & direct MP4/HLS sources (natively playable on LG webOS 4.x!)
+    archive_candidates: List[Dict[str, Any]] = []
+    for entry in direct_curated_entries:
+        ov = entry.get("overrides") or {}
+        url = entry["url"]
+        if is_direct_stream_url(url):
+            archive_candidates.append({
+                "identifier": ov.get("id") or f"direct-{abs(hash(url)) % 10000000}",
+                "title": ov.get("title") or "Közvetlen videó",
+                "year": ov.get("year"),
+                "description": ov.get("overview") or "Közvetlen MP4/HLS filmforrás (TV-n közvetlenül lejátszható).",
+                "subjects": ov.get("genres") or ["Klasszikus"],
+                "mp4_url": url,
+                "watch_url": url,
+                "thumbnail_url": ov.get("thumbnail_url") or "",
+                "quality": ov.get("quality") or "HD",
+                "runtime_minutes": int(ov.get("runtimeMinutes") or 0),
+                "tmdb_id": ov.get("tmdb_id"),
+                "language": ov.get("language") or "eredeti",
+                "subtitles": ov.get("subtitles") or "ismeretlen",
+            })
+        else:
+            arc_id = extract_archive_identifier(url)
+            if arc_id:
+                cand_arc = archive.fetch_movie_candidate(arc_id)
+                if cand_arc:
+                    archive_candidates.append(cand_arc)
+
+    if archive_limit > 0:
+        docs = archive.search_feature_films(rows=archive_limit, page=1)
+        for doc in docs:
+            arc_id = doc.get("identifier")
+            if not arc_id:
+                continue
+            if f"https://archive.org/download/{arc_id}/" in " ".join(known_stream_urls):
+                continue
+            cand_arc = archive.fetch_movie_candidate(arc_id)
+            if cand_arc and cand_arc["mp4_url"] not in known_stream_urls:
+                archive_candidates.append(cand_arc)
+
+    for ac in archive_candidates:
+        tmdb_details, confidence = tmdb.match_candidate(
+            ac["title"],
+            ac["title"],
+            ac.get("year"),
+            override_tmdb_id=ac.get("tmdb_id"),
+        )
+        merged_meta = tmdb_details or {
+            "tmdb_id": None,
+            "hungarian_title": ac["title"],
+            "original_title": ac["title"],
+            "year": ac.get("year"),
+            "genres": ac.get("subjects") or ["Klasszikus"],
+            "overview": ac.get("description") or "Közkinccsé vált / szabadon terjeszthető teljes film az Internet Archive gyűjteményéből.",
+            "runtime": ac.get("runtime_minutes") or 0,
+            "rating": 7.0,
+            "popularity": 25.0,
+            "certification": "KN",
+            "director": "Ismeretlen",
+            "cast": [],
+            "poster_url": ac.get("thumbnail_url") or "",
+            "poster_large_url": ac.get("thumbnail_url") or "",
+            "backdrop_url": ac.get("thumbnail_url") or "",
+            "keywords": ["public domain", "internet archive"],
+            "tmdb_recommendations": [],
+            "origin_countries": [],
+            "original_language": "en",
+        }
+        cls = classify_movie(merged_meta, confidence=confidence if tmdb_details else 0.85)
+        cats = list(cls["categories"])
+        if "kozvetlen-lejatszas" not in cats:
+            cats.insert(0, "kozvetlen-lejatszas")
+        movie_id = make_movie_id(merged_meta.get("tmdb_id"), merged_meta["hungarian_title"], merged_meta.get("year"), ac["identifier"][:16])
+        if movie_id in excluded_movie_ids:
+            continue
+        lang = ac.get("language") or "eredeti"
+        sub = ac.get("subtitles") or "nincs"
+        record = {
+            "id": movie_id,
+            **merged_meta,
+            "categories": cats,
+            "sources": [
+                {
+                    "vcode": "",
+                    "provider": "archive",
+                    "stream_type": "video",
+                    "label": f"Közvetlen MP4 ({ac['quality']}, Internet Archive)",
+                    "watch_url": ac["watch_url"],
+                    "embed_url": ac["mp4_url"],
+                    "language": lang,
+                    "subtitles": sub,
+                    "quality": ac["quality"],
+                    "status": "available",
+                    "consecutive_failures": 0,
+                    "last_checked": now_iso,
+                    "last_error": "",
+                }
+            ],
+            "available_languages": [lang],
+            "subtitles": [sub],
+            "qualities": [ac["quality"]],
+            "best_quality": ac["quality"],
+            "added_at": now_iso,
+            "last_checked": now_iso,
+            "availability_status": "available",
+            "uncertain": False,
+            "uncertain_reason": "",
+            "match_confidence": cls["match_confidence"],
+            "demo": False,
+        }
+        new_records.append(record)
+        new_movie_ids.append(movie_id)
+
     tmdb.save_cache()
 
     combined = [
@@ -330,10 +462,15 @@ def run_indexer_pipeline(
 
 def cmd_add_curated_url(url: str, tmdb_id: Optional[int] = None, title: str = "", language: str = "", quality: str = "") -> None:
     vc = extract_vcode(url)
-    if not vc:
-        raise ValueError(f"Érvénytelen Videa hivatkozás: {url}")
-    data = load_json_file(CURATED_FILE, {"description": "Engedélyezett Videa linkek", "items": []})
-    items = [it for it in data.get("items", []) if extract_vcode(it.get("url", "")) != vc]
+    arc_id = extract_archive_identifier(url)
+    direct = is_direct_stream_url(url)
+    if not vc and not arc_id and not direct:
+        raise ValueError(f"Érvénytelen filmhivatkozás (Videa, Internet Archive vagy közvetlen MP4/HLS URL szükséges): {url}")
+    data = load_json_file(CURATED_FILE, {"description": "Engedélyezett filmforrások", "items": []})
+    items = [
+        it for it in data.get("items", [])
+        if (not vc or extract_vcode(it.get("url", "")) != vc) and it.get("url") != url
+    ]
     entry: Dict[str, Any] = {"url": url, "added_at": utc_now_iso()}
     if tmdb_id:
         entry["tmdb_id"] = int(tmdb_id)
@@ -346,7 +483,7 @@ def cmd_add_curated_url(url: str, tmdb_id: Optional[int] = None, title: str = ""
     items.append(entry)
     data["items"] = items
     save_json_file(CURATED_FILE, data)
-    LOGGER.info("Added curated Videa link %s", vc)
+    LOGGER.info("Added curated link %s", vc or arc_id or url)
 
 
 def cmd_exclude_id(target_id: str) -> None:
@@ -414,6 +551,7 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     p.add_argument("--incremental", action="store_true", help="Inkrementális frissítés (alapértelmezett)")
     p.add_argument("--max-discover", type=int, default=30, help="Újonnan felderített videók max száma")
     p.add_argument("--max-validate", type=int, default=60, help="Ellenőrzött források max száma")
+    p.add_argument("--archive-limit", type=int, default=20, help="Internet Archive közvetlen MP4 filmek száma")
     p.add_argument("--fallback-demo", action="store_true", help="Mintaadatbázis használata, ha nincs még élő film")
     p.add_argument("--import-json", default="", help="Kurált filmek importálása JSON fájlból")
     p.add_argument("--add-url", default="", help="Engedélyezett Videa URL hozzáadása")
@@ -449,6 +587,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         incremental=not args.full,
         max_discover=args.max_discover,
         max_validate=args.max_validate,
+        archive_limit=args.archive_limit,
         fallback_demo_if_empty=args.fallback_demo,
     )
     return 0

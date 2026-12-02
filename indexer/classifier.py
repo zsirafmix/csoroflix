@@ -6,6 +6,7 @@ from typing import Any, Dict, List, Tuple
 
 # Ordered catalog categories displayed on TV (genre + special collections)
 CATEGORY_DEFINITIONS: List[Dict[str, str]] = [
+    {"slug": "kozvetlen-lejatszas", "name": "TV-n közvetlenül lejátszható (MP4 / Internet Archive)"},
     {"slug": "horror", "name": "Horror"},
     {"slug": "scifi", "name": "Sci-fi"},
     {"slug": "akcio", "name": "Akció"},

@@ -75,6 +75,7 @@ def generate_search_index(
                 "q": quality,
                 "p": m.get("poster_url", ""),
                 "s": len([src for src in m.get("sources", []) if src.get("status", "available") != "unavailable"]),
+                "dp": 1 if any(src.get("stream_type") == "video" for src in m.get("sources", [])) else 0,
             }
         )
 

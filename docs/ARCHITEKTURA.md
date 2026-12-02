@@ -14,10 +14,13 @@ A `https://videa.hu/developers` hivatalos dokumentáció és a `player_api_v1.0.
    - A `getCategoryVideos`, `getUserVideos` és `getProfileData` metódusok már nem támogatottak (*"API method no longer supported"*).
    - Működő végpontok: `video_data`, `search`, `channel_videos`, `tag_videos`, amelyekhez regisztrált OpenAPI kulcs és engedélyezett webhely-origin szükséges.
    - **Jogszerű alternatíva**: Az indexelő támogatja a hivatalos `robots.txt` szabályokat tiszteletben tartó nyilvános kategória/sitemap/oEmbed lekérdezést, valamint a kézzel vagy adminisztrátori GitHub Actions munkafolyamattal bővíthető `indexer/curated_links.json` listát.
-2. **Videa PlayerAPI (`player_api_v1.0.3.js`)**:
+2. **Videa PlayerAPI (`player_api_v1.0.3.js`) és webOS 4.x (`Chrome 53`) korlátozás**:
    - A `postMessage`-alapú vezérléshez (`playVideo`, `pauseVideo`, `seekTo`, `getCurrentTime`, `getDuration`, `getVersions`, `changeVersion`, `mute`/`unMute`) regisztrált `PlayerAPI` kulcs és a kulcshoz rendelt HTTPS domain szükséges.
-   - Csomagolt LG webOS alkalmazásban (`file://` origin) vagy kulcs nélküli futtatáskor a PlayerAPI `onKeyError` hibát adhat.
-   - **Megvalósított működő megoldás**: Amennyiben a PlayerAPI kulcs nincs megadva vagy az origin nem engedélyezett, az alkalmazás automatikusan átvált a hivatalos kulcsmentes Videa iframe beágyazásra (`https://videa.hu/player?v=VIDEO_ID`), elrejti a nem támogatott API-vezérlőgombokat (nincsenek működésképtelen gombok), és megtartja a működő műveleteket (forrásváltás, alvásidőzítő, leállítás, előzménymentés).
+   - **Fizikai készüléken igazolt korlátozás (`webOS TV Lite 4.4.3` / `linux/chrome 53.0.2785.34`)**: A Videa.hu beágyazott lejátszója (`https://videa.hu/player?v=...`) szerver/lejátszó oldalon elutasítja a `Chrome 53` motort (*„Az általad használt böngészőt [linux/chrome 53.0.2785.34] a Videa nem támogatja”*). A beépített `WebAppMgr` böngészőmotor a TV firmware részét képezi, külső alkalmazásból nem frissíthető, és a projekt biztonsági elvei alapján nem alkalmazunk User-Agent hamisítást vagy korlátozás-megkerülést.
+   - **Megvalósított működő megoldás**:
+     - Régebbi (`Chrome < 68`) TV-motor észlelésekor a `player.js` egyértelmű magyar nyelvű tájékoztatást jelenít meg, felajánlja a TV rendszerböngészőjében történő megnyitást (`com.webos.app.browser`) vagy a modern böngészős URL (`https://zsirafmix.github.io/csoroflix/webos-app/index.html`) használatát (PC-ről, telefonról, Android TV-ről, HDMI-ről vagy újabb webOS 5+/6+/22+ TV-ről).
+     - Közvetlen MP4/HLS/WebM videóforrásokhoz (pl. saját NAS, Jellyfin, Internet Archive) a `player.js` natív HTML5 `<video>` lejátszást is támogat teljes egyéni távirányítós kezelőfelülettel, amely webOS 4.x alatt is közvetlenül működik.
+     - Ha a PlayerAPI kulcs nincs megadva vagy az origin nem engedélyezett, az alkalmazás automatikusan elrejti a nem támogatott API-vezérlőgombokat (nincsenek működésképtelen gombok).
 
 ## 3. Továbbfejlesztési lehetőségek (moduláris bővítés)
 
