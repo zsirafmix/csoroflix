@@ -254,7 +254,9 @@
         primary: true,
         onClick: function () {
           closeModal();
-          if (global.webOS && global.webOS.platformBack) {
+          if (global.CsoroflixAndroid && global.CsoroflixAndroid.exitApp) {
+            global.CsoroflixAndroid.exitApp();
+          } else if (global.webOS && global.webOS.platformBack) {
             global.webOS.platformBack();
           } else if (global.PalmSystem && global.PalmSystem.platformBack) {
             global.PalmSystem.platformBack();
@@ -1189,6 +1191,10 @@
     setInterval(updateClock, 30000);
 
     global.CsoroflixNav.setBackHandler(goBack);
+    global.CsoroflixAndroidBack = goBack;
+    global.CsoroflixAndroidMediaKey = function (kc) {
+      global.CsoroflixPlayer.handleMediaKey(kc);
+    };
     global.CsoroflixNav.setActivityHandler(resetDimTimer);
     global.CsoroflixNav.setPlayerKeyInterceptor(global.CsoroflixPlayer.handleNavKey);
     global.CsoroflixNav.setMediaKeyHandler(function (kc) {

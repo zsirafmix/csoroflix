@@ -178,6 +178,27 @@
     frameHost.innerHTML = "";
 
     if (isDirectVideoSource(src)) {
+      if (global.CsoroflixAndroid && global.CsoroflixAndroid.playNativeVideo) {
+        var sleepMin = global.CsoroflixStorage.getSettings().sleepTimerMinutes || 0;
+        var streamUrl = src.embed_url || src.watch_url;
+        global.CsoroflixOnNativeVideoResult = function (mId, posSec, durSec, isCompleted) {
+          if (currentMovie && mId === currentMovie.id) {
+            global.CsoroflixStorage.savePlaybackPosition(currentMovie, posSec, durSec);
+            if (isCompleted) {
+              global.CsoroflixStorage.markWatched(currentMovie.id, currentMovie.runtime || Math.round(durSec / 60));
+            }
+          }
+          close();
+        };
+        global.CsoroflixAndroid.playNativeVideo(
+          currentMovie.id,
+          streamUrl,
+          currentMovie.hungarian_title || currentMovie.title || "CSOROFLIX",
+          Math.floor(activeResumeSeconds || 0),
+          sleepMin
+        );
+        return;
+      }
       mountNativeVideo(src);
       showHud();
       return;

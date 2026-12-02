@@ -11,10 +11,17 @@ __pycache__/
 .venv/
 venv/
 
-# Node / webOS csomagolás
+# Node / webOS / Android csomagolás
 node_modules/
 *.ipk
+*.apk
 .tmp_*
+android-app/.gradle/
+android-app/.kotlin/
+android-app/app/build/
+android-app/build/
+android-app/local.properties
+android-app/app/src/main/assets/www/
 
 # Átmeneti build fájlok
 database.staging/

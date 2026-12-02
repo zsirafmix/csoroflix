@@ -841,3 +841,25 @@ body.energy-save .poster-card img {
   font-size: calc(32px * var(--ui-scale));
   color: #9ca3af;
 }
+
+/* Responsive fallback for narrow tablet/phone viewports */
+@media (max-width: 1200px) {
+  .main-stage {
+    padding: 24px 28px;
+  }
+  .sidebar {
+    width: 86px;
+    padding: 24px 10px;
+  }
+  .sidebar.expanded {
+    width: 300px;
+    padding: 24px 16px;
+  }
+  .search-layout,
+  .detail-top {
+    flex-direction: column;
+  }
+  .search-left {
+    width: 100%;
+  }
+}

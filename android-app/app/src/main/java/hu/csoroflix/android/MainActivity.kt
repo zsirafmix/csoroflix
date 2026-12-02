@@ -1,0 +1,230 @@
+package hu.csoroflix.android
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.app.UiModeManager
+import android.content.Intent
+import android.content.res.Configuration
+import android.graphics.Color
+import android.os.Build
+import android.os.Bundle
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.webkit.WebViewAssetLoader
+import org.json.JSONObject
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var webView: WebView
+    private lateinit var fullscreenContainer: FrameLayout
+    private var customView: View? = null
+    private var customViewCallback: WebChromeClient.CustomViewCallback? = null
+
+    private val nativePlayerLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK && result.data != null) {
+            val movieId = result.data?.getStringExtra(NativeVideoActivity.EXTRA_MOVIE_ID).orEmpty()
+            val posSec = result.data?.getLongExtra(NativeVideoActivity.EXTRA_POSITION_SEC, 0L) ?: 0L
+            val durSec = result.data?.getLongExtra(NativeVideoActivity.EXTRA_DURATION_SEC, 0L) ?: 0L
+            val completed = result.data?.getBooleanExtra(NativeVideoActivity.EXTRA_COMPLETED, false) ?: false
+            val escapedId = JSONObject.quote(movieId)
+            runOnUiThread {
+                webView.evaluateJavascript(
+                    "if (window.CsoroflixOnNativeVideoResult) { window.CsoroflixOnNativeVideoResult($escapedId, $posSec, $durSec, $completed); }",
+                    null
+                )
+            }
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        webView = findViewById(R.id.csoroflixWebView)
+        fullscreenContainer = findViewById(R.id.fullscreenVideoContainer)
+
+        enableImmersiveMode()
+        configureWebView()
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (customView != null) {
+                    customViewCallback?.onCustomViewHidden()
+                    return
+                }
+                webView.evaluateJavascript(
+                    "(function(){ if (window.CsoroflixAndroidBack) { window.CsoroflixAndroidBack(); return 'ok'; } return 'none'; })()"
+                ) { res ->
+                    if (res == "\"none\"" || res == "null") {
+                        finish()
+                    }
+                }
+            }
+        })
+
+        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            enableImmersiveMode()
+        }
+    }
+
+    private fun enableImmersiveMode() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.hide(WindowInsetsCompat.Type.systemBars())
+        controller.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun configureWebView() {
+        val assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+
+        val settings = webView.settings
+        settings.javaScriptEnabled = true
+        settings.domStorageEnabled = true
+        settings.databaseEnabled = true
+        settings.mediaPlaybackRequiresUserGesture = false
+        settings.allowFileAccess = false
+        settings.useWideViewPort = true
+        settings.loadWithOverviewMode = true
+        settings.javaScriptCanOpenWindowsAutomatically = true
+        settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+
+        webView.setBackgroundColor(Color.parseColor("#0A0B0E"))
+        webView.addJavascriptInterface(AndroidBridge(), "CsoroflixAndroid")
+
+        webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView,
+                request: WebResourceRequest
+            ): WebResourceResponse? {
+                return assetLoader.shouldInterceptRequest(request.url)
+            }
+
+            override fun shouldOverrideUrlLoading(
+                view: WebView,
+                request: WebResourceRequest
+            ): Boolean {
+                // Keep all app, Videa, Archive.org and GitHub Pages navigations inside WebView
+                return false
+            }
+        }
+
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
+                if (view == null) return
+                if (customView != null) {
+                    callback?.onCustomViewHidden()
+                    return
+                }
+                customView = view
+                customViewCallback = callback
+                fullscreenContainer.addView(
+                    view,
+                    FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT
+                    )
+                )
+                fullscreenContainer.visibility = View.VISIBLE
+                webView.visibility = View.GONE
+                enableImmersiveMode()
+            }
+
+            override fun onHideCustomView() {
+                customView?.let { fullscreenContainer.removeView(it) }
+                customView = null
+                customViewCallback = null
+                fullscreenContainer.visibility = View.GONE
+                webView.visibility = View.VISIBLE
+                enableImmersiveMode()
+            }
+        }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            val mappedWebOsKey = when (event.keyCode) {
+                KeyEvent.KEYCODE_MEDIA_PLAY -> 415
+                KeyEvent.KEYCODE_MEDIA_PAUSE -> 19
+                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> 415
+                KeyEvent.KEYCODE_MEDIA_STOP -> 413
+                KeyEvent.KEYCODE_MEDIA_REWIND -> 412
+                KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> 417
+                else -> 0
+            }
+            if (mappedWebOsKey != 0) {
+                webView.evaluateJavascript(
+                    "if (window.CsoroflixAndroidMediaKey) { window.CsoroflixAndroidMediaKey($mappedWebOsKey); }",
+                    null
+                )
+                return true
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    override fun onDestroy() {
+        webView.destroy()
+        super.onDestroy()
+    }
+
+    inner class AndroidBridge {
+        @JavascriptInterface
+        fun playNativeVideo(movieId: String, streamUrl: String, title: String, resumeSeconds: Int, sleepMinutes: Int) {
+            val intent = Intent(this@MainActivity, NativeVideoActivity::class.java).apply {
+                putExtra(NativeVideoActivity.EXTRA_MOVIE_ID, movieId)
+                putExtra(NativeVideoActivity.EXTRA_STREAM_URL, streamUrl)
+                putExtra(NativeVideoActivity.EXTRA_TITLE, title)
+                putExtra(NativeVideoActivity.EXTRA_RESUME_SEC, resumeSeconds.toLong())
+                putExtra(NativeVideoActivity.EXTRA_SLEEP_MIN, sleepMinutes)
+            }
+            runOnUiThread {
+                nativePlayerLauncher.launch(intent)
+            }
+        }
+
+        @JavascriptInterface
+        fun getDeviceInfoJson(): String {
+            val uiMode = (getSystemService(UI_MODE_SERVICE) as? UiModeManager)?.currentModeType
+            val isTv = uiMode == Configuration.UI_MODE_TYPE_TELEVISION
+            return JSONObject().apply {
+                put("platform", "android")
+                put("isTv", isTv)
+                put("model", Build.MODEL ?: "Android")
+                put("manufacturer", Build.MANUFACTURER ?: "")
+                put("sdkInt", Build.VERSION.SDK_INT)
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun exitApp() {
+            runOnUiThread { finishAffinity() }
+        }
+    }
+}

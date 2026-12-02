@@ -12,15 +12,26 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű, alacsony har
 
 ## Könyvtárstruktúra
 
-- `webos-app/` – Az LG webOS Smart TV alkalmazás forráskódja (`HTML5`, `CSS3`, natív ES5 `JavaScript`)
-- `player-compat-test/` – Első lépésként elkészített minimális Videa-lejátszási kompatibilitási tesztalkalmazás
-- `indexer/` – Moduláris Python filmindexelő, TMDB-azonosító, duplikációszűrő és keresőindex-generáló
+- `webos-app/` – A TV és webes kezelőfelület forráskódja (`HTML5`, `CSS3`, natív ES5 `JavaScript`)
+- `android-app/` – Natív **Android & Android TV / Google TV / Projektor** alkalmazás (`Kotlin`, `WebViewAssetLoader`, `Media3 ExoPlayer` teljes képernyős MP4/HLS lejátszáshoz és modern Chromium WebView Videa lejátszáshoz)
+- `player-compat-test/` – Minimális Videa-lejátszási kompatibilitási tesztalkalmazás
+- `indexer/` – Moduláris Python filmindexelő (Videa + Internet Archive + TMDB), duplikációszűrő és keresőindex-generáló
 - `database/` – Lapozott JSON-adatbázis (`catalog.json`, `status.json`, `genres/`, `movies/`, `search/`)
 - `admin/` – Asztali és mobilböngészőből használható statikus adminisztrációs áttekintő felület
 - `.github/workflows/` – Napi automatikus frissítés (`daily-update.yml`), GitHub Pages közzététel (`deploy-pages.yml`) és hitelesített adminisztrátori műveletek (`admin-curate.yml`)
-- `scripts/` – Ubuntu Linux build, IPK-csomagoló és TV-telepítő szkriptek (`build.sh`, `package.sh`, `install.sh`)
+- `scripts/` – Ubuntu Linux build, Android APK, IPK-csomagoló és TV-telepítő szkriptek (`build.sh`, `build-android.sh`, `package.sh`, `install.sh`)
 - `tests/` – Automatizált Python és szintaktikai/biztonsági tesztek
 - `docs/` – Részletes magyar nyelvű telepítési, tesztelési és architektúra-dokumentáció
+
+## Android / Android TV APK készítése
+
+```bash
+cd CSOROFLIX
+chmod +x scripts/*.sh
+./scripts/build-android.sh
+```
+
+A kész APK itt jön létre: `dist/CSOROFLIX-android-v1.0.0.apk` (telepíthető telefonra, tabletre, Android TV-re, Google TV stickre és projektorra `adb install -r dist/CSOROFLIX-android-v1.0.0.apk` paranccsal).
 
 ## Gyors kipróbálás böngészőben (Demó mód)
 
