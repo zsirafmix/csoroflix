@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T22:16:38Z",
-  "catalog_version": "2026.12.02.2216",
+  "generated_at": "2026-12-02T23:56:44Z",
+  "catalog_version": "2026.12.02.2356",
   "demo_mode": false,
   "total_movies": 1208,
   "available_sources": 1380,
@@ -122,14 +122,7 @@
       "count": 129
     }
   ],
-  "newly_added": [
-    {
-      "id": "tmdb-207659",
-      "title": "Nazi Concentration Camps",
-      "year": 1945,
-      "added_at": "2026-12-02T22:16:30Z"
-    }
-  ],
+  "newly_added": [],
   "broken_sources": [],
   "duplicates": [
     {
