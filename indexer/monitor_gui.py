@@ -510,7 +510,7 @@ class IndexerMonitorWindow(QMainWindow):
         self.txt_status_json.setReadOnly(True)
         self.txt_status_json.setMaximumHeight(220)
         lay.addWidget(self.txt_status_json, 1)
-        self.tabs.addTab(w, "1. Élő Konzol & Állapot")
+        self.tabs.addTab(w, "1. Élő Konzol && Állapot")
 
     def _build_tab_runs_history(self) -> None:
         w = QWidget()
@@ -574,7 +574,7 @@ class IndexerMonitorWindow(QMainWindow):
 
         splitter.setSizes([380, 320])
         lay.addWidget(splitter)
-        self.tabs.addTab(w, "2. Futási Naplók & GitHub Actions")
+        self.tabs.addTab(w, "2. Futási Naplók && GitHub Actions")
 
     def _build_tab_movies_inspector(self) -> None:
         w = QWidget()
@@ -631,7 +631,7 @@ class IndexerMonitorWindow(QMainWindow):
         splitter.setSizes([450, 260])
 
         lay.addWidget(splitter)
-        self.tabs.addTab(w, "3. Filmadatbázis & Források")
+        self.tabs.addTab(w, "3. Filmadatbázis && Források")
 
     def _build_tab_videa_dryrun(self) -> None:
         w = QWidget()
@@ -666,7 +666,7 @@ class IndexerMonitorWindow(QMainWindow):
         self.tbl_dry.setColumnWidth(5, 80)
         self.tbl_dry.setAlternatingRowColors(True)
         lay.addWidget(self.tbl_dry)
-        self.tabs.addTab(w, "4. Élő Videa Szűrő & Száraz Teszt")
+        self.tabs.addTab(w, "4. Élő Videa Szűrő && Száraz Teszt")
 
     def _build_tab_genres_and_config(self) -> None:
         w = QWidget()
@@ -688,7 +688,7 @@ class IndexerMonitorWindow(QMainWindow):
         right.addWidget(self.txt_config_summary)
         lay.addLayout(right, 1)
 
-        self.tabs.addTab(w, "5. Műfajok, Cache & Jelentés")
+        self.tabs.addTab(w, "5. Műfajok, Cache && Jelentés")
 
     def _on_auto_interval_changed(self) -> None:
         idx = self.cmb_auto.currentIndex()
@@ -1092,6 +1092,19 @@ class IndexerMonitorWindow(QMainWindow):
                 QMessageBox.warning(self, "Workflow hiba", res.stderr or res.stdout)
         except Exception as exc:
             QMessageBox.warning(self, "Hiba", str(exc))
+
+    def closeEvent(self, event: Any) -> None:
+        self.auto_timer.stop()
+        if self.indexer_proc and self.indexer_proc.state() != QProcess.ProcessState.NotRunning:
+            self.indexer_proc.terminate()
+            self.indexer_proc.waitForFinished(1500)
+        for thread in list(self.worker_threads):
+            try:
+                thread.quit()
+                thread.wait(3000)
+            except Exception:
+                pass
+        super().closeEvent(event)
 
 
 def main() -> int:
