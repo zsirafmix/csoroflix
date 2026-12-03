@@ -35,7 +35,7 @@ Ez végrehajtja:
 A szkript lépései:
 1. Szinkronizálja a `webos-app/` tartalmát az `android-app/app/src/main/assets/www/` mappába.
 2. Lefuttatja a Gradle egységteszteket és debug APK fordítást (`./gradlew testDebugUnitTest assembleDebug`).
-3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.4.apk`.
+3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.5.apk`.
 
 ---
 
@@ -57,13 +57,13 @@ python3 main.py --mode incremental
 ```bash
 ANDROID_HOME=~/Android/Sdk ~/Android/Sdk/emulator/emulator -avd Pixel_8_Pro -no-snapshot -no-window -no-audio -gpu swiftshader_indirect &
 ~/Android/Sdk/platform-tools/adb wait-for-device
-~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.4.apk
+~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.5.apk
 ~/Android/Sdk/platform-tools/adb shell am start -n hu.csoroflix.android/.MainActivity
 ~/Android/Sdk/platform-tools/adb exec-out screencap -p > screenshot.png
 ```
 
 ### Átküldés LocalSend CLI / HTTP v2 segítségével
-Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap tanúsítványával közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.4.apk` proxy megkerülésével.
+Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap tanúsítványával közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.5.apk` proxy megkerülésével.
 
 ---
 
@@ -88,3 +88,17 @@ python3 indexer/monitor_gui.py
 ```
 
 Előfeltétel: `PySide6` (`pip install PySide6`).
+
+---
+
+## 8. Indavideo.hu magyar hangos és feliratos filmindexelő
+
+A nyilvános címkeoldalak (`teljes_film`, `magyar_szinkron`, `magyarul`, `magyar_film`, `magyar_feliratos`, `magyar_felirat`, `feliratos`, `hunsub`) és a film kategória (`browse?category=film`) alapján automatikusan gyűjti az 50 percnél hosszabb magyar szinkronos/nyelvű és magyar feliratos mozifilmeket a `robots.txt` (`Crawl-Delay: 10`) szabályainak betartásával:
+
+```bash
+# Önálló teszt/futtatás:
+python3 indexer/indavideo.py --limit 10 --min-minutes 50
+
+# Vagy a fő indexelő részeként:
+python3 indexer/main.py --incremental --indavideo-limit 12
+```

@@ -10,7 +10,16 @@ from archive import extract_archive_identifier, height_to_quality, pick_best_mp4
 from catalog_generator import generate_catalog
 from classifier import classify_movie
 from deduplicator import deduplicate_movies, make_movie_id
+from indavideo import (
+    IndavideoClient,
+    clean_indavideo_title,
+    detect_indavideo_language_and_subtitles,
+    extract_indavideo_id,
+    is_indavideo_movie_candidate,
+    is_indavideo_url,
+)
 from search_generator import fold_accents, generate_search_index
+from validator import SourceValidator
 from videa import (
     VideaClient,
     clean_upload_title,
@@ -204,6 +213,91 @@ class TestClassificationDeduplicationAndCatalog(unittest.TestCase):
             self.assertEqual(manifest["total_items"], 30)
             self.assertEqual(len(manifest["chunks"]), 2)
             self.assertTrue(os.path.exists(os.path.join(res["staging_dir"], "genres", "akcio", "page-002.json")))
+
+
+class TestIndavideoIndexer(unittest.TestCase):
+    def test_indavideo_id_and_url_detection(self):
+        self.assertTrue(is_indavideo_url("https://indavideo.hu/video/Herkules_a_vilag_ura"))
+        self.assertTrue(is_indavideo_url("https://embed.indavideo.hu/player/video/b3e728771e"))
+        self.assertFalse(is_indavideo_url("https://videa.hu/videok/film-o64aW2jFDuIpyjeh"))
+        self.assertEqual(extract_indavideo_id("https://indavideo.hu/video/Herkules_a_vilag_ura"), "Herkules_a_vilag_ura")
+        self.assertEqual(extract_indavideo_id("https://embed.indavideo.hu/player/video/B3E728771E?autostart=1"), "b3e728771e")
+
+    def test_indavideo_hungarian_audio_and_subtitle_detection(self):
+        lang_dub, sub_dub, kind_dub = detect_indavideo_language_and_subtitles(
+            "Your Name - Teljes film magyar SZINKRONNAL",
+            tags=["teljes film", "magyar szinkron"],
+        )
+        self.assertEqual(lang_dub, "magyar")
+        self.assertEqual(kind_dub, "magyar_hang")
+
+        lang_sub, sub_sub, kind_sub = detect_indavideo_language_and_subtitles(
+            "Bakemono no Ko (Film) [Magyar Feliratos]",
+            tags=["anime", "magyar feliratos", "japan"],
+            description="Online filmek magyarul is az oldalon",
+        )
+        self.assertEqual(lang_sub, "eredeti")
+        self.assertEqual(sub_sub, "magyar")
+        self.assertEqual(kind_sub, "magyar_felirat")
+
+        _, _, kind_none = detect_indavideo_language_and_subtitles("Random Foreign Video (2025)", tags=["action"])
+        self.assertEqual(kind_none, "")
+
+        cleaned = clean_indavideo_title("Arcmás Faces in the Crowd amerikai-francia thriller 2011( 18)")
+        self.assertEqual(cleaned["year_guess"], 2011)
+
+    def test_indavideo_movie_filtering_and_card_parsing(self):
+        ok_film, _ = is_indavideo_movie_candidate("Herkules, a világ ura (1983)", 5977, min_duration_seconds=3000)
+        self.assertTrue(ok_film)
+
+        ok_ep, _ = is_indavideo_movie_candidate("Fiúk A Klubból [2/04.] - A Pride hete", 3200, min_duration_seconds=3000)
+        self.assertFalse(ok_ep)
+
+        ok_ep2, _ = is_indavideo_movie_candidate("Egy éjszaka meséje 58resz", 3500, min_duration_seconds=3000)
+        self.assertFalse(ok_ep2)
+
+        ok_short, _ = is_indavideo_movie_candidate("Holdfény (2016) magyar feliratos előzetes", 116, min_duration_seconds=3000)
+        self.assertFalse(ok_short)
+
+        sample_html = """
+        <div class="items">
+          <div class="item TYPE_8">
+            <div class="item_inner">
+              <a class="image thumb_1" href="https://indavideo.hu/video/Bakemono_no_Ko_Film_Magyar_Feliratos"
+                 imageoriginal="//pics.indavideo.hu/videos/002/527/978/3-1.jpg"></a>
+              <div class="duration">1:59:06</div>
+              <a class="title" href="https://indavideo.hu/video/Bakemono_no_Ko_Film_Magyar_Feliratos">
+                Bakemono no Ko (Film) [Magyar Feliratos]
+              </a>
+            </div>
+          </div>
+        </div>
+        """
+        cards = IndavideoClient.parse_listing_cards(sample_html, source_tag="magyar_feliratos")
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["duration"], 7146)
+        self.assertEqual(cards[0]["thumbnail_url"], "https://pics.indavideo.hu/videos/002/527/978/3-1.jpg")
+        self.assertEqual(cards[0]["source_tag"], "magyar_feliratos")
+
+    def test_indavideo_deleted_embed_validation_and_id_prefix(self):
+        mid = make_movie_id(None, "Herkules a világ ura", 1983, "53e7271dcd", prefix="indavideo")
+        self.assertEqual(mid, "indavideo-herkules-a-vilag-ura-1983")
+
+        class FakeResp:
+            def __init__(self, code, text):
+                self.status_code = code
+                self.text = text
+
+        val = SourceValidator()
+        val.session.get = lambda *a, **kw: FakeResp(200, "<script>_gaq.push(['_trackEvent', 'Player', 'Nincs ilyen video']);</script>")
+        ok_dead, reason = val.check_source({"provider": "indavideo", "embed_url": "https://embed.indavideo.hu/player/video/0000000000"})
+        self.assertFalse(ok_dead)
+        self.assertEqual(reason, "video_deleted_page")
+
+        val.session.get = lambda *a, **kw: FakeResp(200, "<html><title>indavideó - Bakemono</title><body>player</body></html>")
+        ok_live, reason_live = val.check_source({"provider": "indavideo", "embed_url": "https://embed.indavideo.hu/player/video/b3e728771e"})
+        self.assertTrue(ok_live)
+        self.assertEqual(reason_live, "ok")
 
 
 if __name__ == "__main__":

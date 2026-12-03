@@ -8,15 +8,16 @@ from typing import Any, Dict, List, Tuple
 from tmdb import normalize_for_match, title_similarity
 
 
-def make_movie_id(tmdb_id: Any, title: str, year: Any, fallback_vcode: str) -> str:
+def make_movie_id(tmdb_id: Any, title: str, year: Any, fallback_vcode: str, prefix: str = "videa") -> str:
     if tmdb_id:
         return f"tmdb-{tmdb_id}"
     slug = re.sub(r"[^a-z0-9]+", "-", normalize_for_match(title)).strip("-")[:48]
+    clean_prefix = re.sub(r"[^a-z0-9]+", "", (prefix or "videa").lower()) or "videa"
     if slug and year:
-        return f"videa-{slug}-{year}"
+        return f"{clean_prefix}-{slug}-{year}"
     if slug:
-        return f"videa-{slug}-{fallback_vcode[:6].lower()}"
-    return f"videa-{fallback_vcode.lower()}"
+        return f"{clean_prefix}-{slug}-{fallback_vcode[:6].lower()}"
+    return f"{clean_prefix}-{fallback_vcode.lower()}"
 
 
 def deduplicate_movies(records: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:

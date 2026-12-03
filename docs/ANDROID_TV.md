@@ -19,11 +19,11 @@ Ez a dokumentáció a **CSOROFLIX** Android TV-s (televíziók, Chromecast with 
 2. Csatlakozzon a TV IP-címére és telepítse az APK-t:
    ```bash
    adb connect <TV_IP_CIME>:5555
-   adb install -r dist/CSOROFLIX-android-v1.0.4.apk
+   adb install -r dist/CSOROFLIX-android-v1.0.5.apk
    ```
 
 ### B) Fájlátvitellel (pl. Send Files to TV / LocalSend / USB pendrive)
-1. Küldje át a `dist/CSOROFLIX-android-v1.0.4.apk` fájlt a TV-re.
+1. Küldje át a `dist/CSOROFLIX-android-v1.0.5.apk` fájlt a TV-re.
 2. Nyissa meg a TV-n egy fájlkezelőből (pl. *File Commander*, *X-plore*), és engedélyezze az ismeretlen alkalmazások telepítését.
 
 ---

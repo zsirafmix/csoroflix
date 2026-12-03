@@ -60,7 +60,12 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.4.apk`.
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.5.apk`.
+
+Önálló Indavideo.hu (magyar hangos és magyar feliratos teljes filmek) indexelés futtatása:
+```bash
+python3 indexer/indavideo.py --limit 10 --min-minutes 50
+```
 
 Asztali grafikus indexelő-figyelő indítása Linuxon (`PySide6`):
 ```bash

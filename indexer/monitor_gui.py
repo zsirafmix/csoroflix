@@ -715,6 +715,8 @@ class IndexerMonitorWindow(QMainWindow):
         new_cnt = latest_run.get("new_movies_added", status.get("new_movies_count", 0))
         disc = latest_run.get("discovery", {})
         disc_txt = f"{disc.get('category_candidates', 0)} kat / {disc.get('openapi_candidates', 0)} API"
+        if disc.get("indavideo_candidates"):
+            disc_txt += f" / {disc.get('indavideo_candidates', 0)} inda"
         if disc.get("openapi_disabled"):
             disc_txt += " (API off)"
 

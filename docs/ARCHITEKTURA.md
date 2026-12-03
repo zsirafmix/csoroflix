@@ -26,9 +26,9 @@ A `https://videa.hu/developers` hivatalos dokumentáció és a `player_api_v1.0.
 
 A rendszer szétválasztott JSON-sémája miatt az alábbi bővítések az alapalkalmazás átírása nélkül hozzáadhatók:
 
-- **Új videóforrások (Internet Archive, saját NAS, Jellyfin)**:
-  - Az `indexer/` mappába új adapter modul (pl. `archive.py`, `jellyfin.py`) illeszthető, amely ugyanazt a `sources[]` objektumsémát (`embed_url`, `stream_type`, `quality`, `language`, `status`) állítja elő.
-  - A `webos-app/js/player.js` a `sources[i].stream_type` alapján eldöntheti, hogy iframe-et vagy natív HTML5 `<video>` elemet indít.
+- **Új videóforrások (Indavideo.hu, Internet Archive, saját NAS, Jellyfin)**:
+  - Az `indexer/` mappába illesztett `indavideo.py` (magyar szinkronos és magyar feliratos teljes filmek `robots.txt` / `Crawl-Delay: 10` betartásával) és `archive.py` adapterek ugyanazt a `sources[]` objektumsémát (`embed_url`, `stream_type`, `quality`, `language`, `subtitles`, `status`) állítják elő.
+  - A `webos-app/js/player.js` a `sources[i].stream_type` és `provider` alapján eldönti, hogy Videa PlayerAPI-t, szabványos `iframe`-et (`https://embed.indavideo.hu/player/video/...`) vagy natív HTML5 `<video>` elemet indít.
 - **Android TV / Android projektor / Asztali böngészőverzió**:
   - A `webos-app/` HTML5/CSS3/ES5 kódja már most szabványos billentyűzet- és egéreseményeket is kezel, így Android WebView / Capacitor vagy PWA csomagolással könnyen hordozható.
 - **Mobiltelefonos távvezérlés és QR-kódos párosítás**:

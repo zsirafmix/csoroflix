@@ -17,6 +17,7 @@ from catalog_generator import generate_catalog
 from classifier import classify_movie
 from deduplicator import deduplicate_movies, make_movie_id
 from demo_data import build_demo_movies
+from indavideo import IndavideoClient, extract_indavideo_id, is_indavideo_url
 from search_generator import generate_search_index
 from tmdb import TMDBClient
 from validator import SourceValidator, utc_now_iso
@@ -131,6 +132,7 @@ def run_indexer_pipeline(
     max_discover: int = 30,
     max_validate: int = 60,
     archive_limit: int = 20,
+    indavideo_limit: int = 10,
     fallback_demo_if_empty: bool = False,
 ) -> Dict[str, Any]:
     tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
@@ -160,16 +162,31 @@ def run_indexer_pipeline(
         for src in m.get("sources", [])
         if src.get("embed_url")
     }
+    known_indavideo_urls = {
+        u
+        for m in existing_movies
+        for src in m.get("sources", [])
+        if src.get("provider") == "indavideo" or is_indavideo_url(src.get("watch_url", "")) or is_indavideo_url(src.get("embed_url", ""))
+        for u in (src.get("watch_url"), src.get("embed_url"), src.get("provider_id"))
+        if u
+    }
 
     videa = VideaClient(openapi_key=videa_oapi_key, allowed_origin=videa_origin)
+    indavideo = IndavideoClient()
     tmdb = TMDBClient(api_key=tmdb_key, cache_path=os.path.join(INDEXER_DIR, "cache", "tmdb_cache.json"))
     archive = ArchiveClient()
 
     # 1. Gather new URLs from curated list + optional lawful discovery
     discovered_entries: List[Dict[str, Any]] = []
     direct_curated_entries: List[Dict[str, Any]] = []
+    indavideo_curated_entries: List[Dict[str, Any]] = []
     for item in curated.get("items", []):
         url = item.get("url") or ""
+        if is_indavideo_url(url):
+            ind_id = extract_indavideo_id(url)
+            if url not in known_indavideo_urls and (not ind_id or ind_id not in known_indavideo_urls):
+                indavideo_curated_entries.append({"url": url, "origin": "curated_indavideo", "overrides": item})
+            continue
         if is_direct_stream_url(url) or extract_archive_identifier(url):
             if url not in known_stream_urls and item.get("embed_url", url) not in known_stream_urls:
                 direct_curated_entries.append({"url": url, "origin": "curated_direct", "overrides": item})
@@ -181,6 +198,7 @@ def run_indexer_pipeline(
     discovery_stats: Dict[str, Any] = {
         "openapi_candidates": 0,
         "category_candidates": 0,
+        "indavideo_candidates": 0,
         "openapi_disabled": False,
     }
 
@@ -440,6 +458,112 @@ def run_indexer_pipeline(
         new_records.append(record)
         new_movie_ids.append(movie_id)
 
+    # Process Indavideo.hu Hungarian-dubbed & Hungarian-subtitled feature films
+    indavideo_candidates = []
+    for entry in indavideo_curated_entries:
+        cand_in = indavideo.build_candidate(
+            entry["url"],
+            source_origin=entry["origin"],
+            overrides=entry.get("overrides") or {},
+        )
+        if cand_in:
+            indavideo_candidates.append(cand_in)
+
+    if indavideo_limit > 0:
+        ind_discovered = indavideo.discover_movie_candidates(
+            limit=indavideo_limit,
+            pages_per_source=2,
+            min_duration_seconds=3000,
+            skip_urls=known_indavideo_urls | {e["url"] for e in indavideo_curated_entries},
+        )
+        indavideo_candidates.extend(ind_discovered)
+
+    for ic in indavideo_candidates:
+        if not ic.is_full_movie or not ic.video_hash:
+            filtered_out.append({"vcode": ic.provider_id, "title": ic.raw_title, "reason": ic.filter_reason or "invalid_indavideo"})
+            continue
+        if ic.embed_url in known_indavideo_urls or ic.watch_url in known_indavideo_urls or ic.provider_id in known_indavideo_urls:
+            continue
+
+        override_tmdb = overrides.get(ic.provider_id) or overrides.get(ic.slug)
+        tmdb_details, confidence = tmdb.match_candidate(
+            ic.hungarian_title_guess,
+            ic.original_title_guess,
+            ic.year_guess,
+            override_tmdb_id=override_tmdb,
+        )
+        merged_meta = tmdb_details or {
+            "tmdb_id": None,
+            "hungarian_title": ic.hungarian_title_guess,
+            "original_title": ic.original_title_guess or ic.hungarian_title_guess,
+            "year": ic.year_guess,
+            "genres": [],
+            "overview": ic.description or "Teljes film az Indavideo kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+            "runtime": ic.duration_seconds // 60 if ic.duration_seconds else 0,
+            "rating": 0.0,
+            "popularity": 12.0,
+            "certification": "KN",
+            "director": "Ismeretlen",
+            "cast": [],
+            "poster_url": ic.thumbnail_url,
+            "poster_large_url": ic.thumbnail_url,
+            "backdrop_url": ic.thumbnail_url,
+            "keywords": ic.tags[:12],
+            "tmdb_recommendations": [],
+            "origin_countries": [],
+            "original_language": "hu" if ic.language == "magyar" else "",
+        }
+        cls = classify_movie(merged_meta, confidence=confidence)
+        movie_id = make_movie_id(
+            merged_meta.get("tmdb_id"),
+            merged_meta["hungarian_title"],
+            merged_meta.get("year"),
+            ic.provider_id,
+            prefix="indavideo",
+        )
+        if movie_id in excluded_movie_ids:
+            continue
+
+        lang_label = "magyar szinkron" if ic.language == "magyar" else f"{ic.language} / magyar felirat"
+        record = {
+            "id": movie_id,
+            **merged_meta,
+            "categories": cls["categories"],
+            "sources": [
+                {
+                    "vcode": "",
+                    "provider": "indavideo",
+                    "provider_id": ic.provider_id,
+                    "stream_type": "iframe",
+                    "label": f"Indavideo ({ic.quality}, {lang_label})",
+                    "watch_url": ic.watch_url,
+                    "embed_url": ic.embed_url,
+                    "language": ic.language,
+                    "subtitles": ic.subtitles,
+                    "quality": ic.quality,
+                    "status": "available",
+                    "consecutive_failures": 0,
+                    "last_checked": now_iso,
+                    "last_error": "",
+                }
+            ],
+            "available_languages": [ic.language],
+            "subtitles": [ic.subtitles],
+            "qualities": [ic.quality],
+            "best_quality": ic.quality,
+            "added_at": now_iso,
+            "last_checked": now_iso,
+            "availability_status": "available",
+            "uncertain": cls["uncertain"],
+            "uncertain_reason": cls["uncertain_reason"],
+            "match_confidence": cls["match_confidence"],
+            "demo": False,
+        }
+        new_records.append(record)
+        new_movie_ids.append(movie_id)
+        discovery_stats["indavideo_candidates"] += 1
+        known_indavideo_urls.update({ic.embed_url, ic.watch_url, ic.provider_id})
+
     tmdb.save_cache()
 
     combined = [
@@ -495,9 +619,10 @@ def run_indexer_pipeline(
 def cmd_add_curated_url(url: str, tmdb_id: Optional[int] = None, title: str = "", language: str = "", quality: str = "") -> None:
     vc = extract_vcode(url)
     arc_id = extract_archive_identifier(url)
+    ind_id = extract_indavideo_id(url) if is_indavideo_url(url) else None
     direct = is_direct_stream_url(url)
-    if not vc and not arc_id and not direct:
-        raise ValueError(f"Érvénytelen filmhivatkozás (Videa, Internet Archive vagy közvetlen MP4/HLS URL szükséges): {url}")
+    if not vc and not arc_id and not ind_id and not direct:
+        raise ValueError(f"Érvénytelen filmhivatkozás (Videa, Indavideo, Internet Archive vagy közvetlen MP4/HLS URL szükséges): {url}")
     data = load_json_file(CURATED_FILE, {"description": "Engedélyezett filmforrások", "items": []})
     items = [
         it for it in data.get("items", [])
@@ -584,6 +709,7 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     p.add_argument("--max-discover", type=int, default=30, help="Újonnan felderített videók max száma")
     p.add_argument("--max-validate", type=int, default=60, help="Ellenőrzött források max száma")
     p.add_argument("--archive-limit", type=int, default=20, help="Internet Archive közvetlen MP4 filmek száma")
+    p.add_argument("--indavideo-limit", type=int, default=10, help="Indavideo magyar / magyar feliratos filmek száma")
     p.add_argument("--fallback-demo", action="store_true", help="Mintaadatbázis használata, ha nincs még élő film")
     p.add_argument("--import-json", default="", help="Kurált filmek importálása JSON fájlból")
     p.add_argument("--add-url", default="", help="Engedélyezett Videa URL hozzáadása")
@@ -620,6 +746,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         max_discover=args.max_discover,
         max_validate=args.max_validate,
         archive_limit=args.archive_limit,
+        indavideo_limit=args.indavideo_limit,
         fallback_demo_if_empty=args.fallback_demo,
     )
     return 0

@@ -54,7 +54,12 @@ class SourceValidator:
             resp = self.session.get(embed_url, timeout=self.timeout, allow_redirects=True)
             if resp.status_code == 200:
                 body_lower = resp.text[:4000].lower()
-                if "a videó nem található" in body_lower or "törölve lett" in body_lower:
+                if (
+                    "a videó nem található" in body_lower
+                    or "törölve lett" in body_lower
+                    or "nincs ilyen video" in body_lower
+                    or "video_box/no.jpg" in body_lower
+                ):
                     return False, "video_deleted_page"
                 return True, "ok"
             if resp.status_code in (404, 410):

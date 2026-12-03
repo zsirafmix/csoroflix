@@ -63,6 +63,14 @@
     return /\.(mp4|webm|m3u8)(\?|#|$)/.test(u);
   }
 
+  function isVideaSource(src) {
+    if (!src || isDirectVideoSource(src)) return false;
+    if (src.provider === "indavideo") return false;
+    var u = String(src.embed_url || src.watch_url || "").toLowerCase();
+    if (u.indexOf("indavideo.hu") !== -1) return false;
+    return true;
+  }
+
   function formatTime(sec) {
     var s = Math.max(0, Math.floor(sec || 0));
     var h = Math.floor(s / 3600);
@@ -108,6 +116,8 @@
     if (url.indexOf("//") === 0) url = "https:" + url;
     if (url.indexOf("videa.hu") !== -1 && url.indexOf("autoplay=") === -1) {
       url += (url.indexOf("?") !== -1 ? "&" : "?") + "autoplay=1";
+    } else if (url.indexOf("indavideo.hu") !== -1 && url.indexOf("autostart=") === -1) {
+      url += (url.indexOf("?") !== -1 ? "&" : "?") + "autostart=1";
     }
     return url;
   }
@@ -204,6 +214,12 @@
         return;
       }
       mountNativeVideo(src);
+      showHud();
+      return;
+    }
+
+    if (!isVideaSource(src)) {
+      mountStandardIframe(src);
       showHud();
       return;
     }
