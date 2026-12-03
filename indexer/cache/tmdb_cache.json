@@ -59628,6 +59628,561 @@
         "JP"
       ],
       "original_language": "ja"
+    },
+    "40058": {
+      "tmdb_id": 40058,
+      "hungarian_title": "The Burning Moon",
+      "original_title": "The Burning Moon",
+      "year": 1992,
+      "genres": [
+        "Horror"
+      ],
+      "overview": "(Angol nyelvű ismertető): A delinquent brother reads his kid sister two bedtime stories after injecting himself with heroin. These disturbingly morbid stories focus on a serial killing blind date and a murderous, psychotic priest.",
+      "runtime": 98,
+      "rating": 5.8,
+      "vote_count": 53,
+      "popularity": 0.47,
+      "certification": "NR",
+      "director": "Olaf Ittenbach",
+      "cast": [
+        "Bernd Muggenthaler",
+        "Beate Neumeyer",
+        "Andrea Arbter",
+        "Ellen Fischer",
+        "Olaf Ittenbach",
+        "Ronald Fuhrmann",
+        "Kurt Nauder",
+        "Helmut Neumeyer"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/kbLuLbzy8jnp4dQIdJXvAJwF7yh.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/kbLuLbzy8jnp4dQIdJXvAJwF7yh.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/lFNqSPK1EZZBoCfDUl65BGunCoe.jpg",
+      "keywords": [
+        "hell",
+        "gore",
+        "serial killer",
+        "torture",
+        "maniac",
+        "bedtime story",
+        "wicked priest"
+      ],
+      "tmdb_recommendations": [
+        11587,
+        756999,
+        715123,
+        2662,
+        9064,
+        1029281,
+        26774,
+        480100,
+        675531,
+        377,
+        590164,
+        42114
+      ],
+      "origin_countries": [
+        "DE"
+      ],
+      "original_language": "de"
+    },
+    "9411": {
+      "tmdb_id": 9411,
+      "hungarian_title": "Letaszítva",
+      "original_title": "Fallen",
+      "year": 1998,
+      "genres": [
+        "Bűnügyi",
+        "Dráma",
+        "Thriller",
+        "Fantasy"
+      ],
+      "overview": "Lenyűgözően hideg és nyugtalanító képi megoldásaival a műfaj egyik kiemelkedő filmjét láthatjuk. John Hobbes nyomozó és társa, Jonesy fellélegeznek, amikor kivégzik az általuk elfogott démonikus gyilkosságsorozat tettesét. Napokkal később ismerősök és ismeretlen emberek egyaránt azt a dallamot éneklik Hobbesnak cinikusan, amit a halálraítélt dúdolt neki a gázkamrából. A rémtettek ráadásul tovább folytatódnak és kísértetiesen hasonlítanak ez előzőekhez. Ekkor kezdődnek Hobbes lidércnyomásos napjai: egyre több gyanús jel utal arra, hogy neki is köze lehet az újabb gyilkosságokhoz. Az őrjítő jelenség nyomában eljut a fekete mágia tiltott világáig. A nyomozó megismerkedik egy teológiaprofesszorral, aki nemcsak természetfeletti erők hatására gyanakszik, hanem az esetek hátterében magának az ördögnek a jelenlétét véli felfedezni. Hobbes kénytelen szembenézni azzal, hogy az egyetemes gonosz korlátlan és örök.",
+      "runtime": 124,
+      "rating": 6.8,
+      "vote_count": 1748,
+      "popularity": 6.14,
+      "certification": "18",
+      "director": "Gregory Hoblit",
+      "cast": [
+        "Denzel Washington",
+        "John Goodman",
+        "Donald Sutherland",
+        "Embeth Davidtz",
+        "James Gandolfini",
+        "Elias Koteas",
+        "Gabriel Casseus",
+        "Robert Joy"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/fTBVTbEHGowLGAe8xXcRcs6ZzjI.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/fTBVTbEHGowLGAe8xXcRcs6ZzjI.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/oooPzQZU7Y2GZU3qZFgewqGUEbe.jpg",
+      "keywords": [
+        "police",
+        "angel",
+        "psychopath",
+        "riddle",
+        "detective",
+        "supernatural",
+        "bible",
+        "murder",
+        "curse",
+        "serial killer",
+        "religion",
+        "execution",
+        "series of murders",
+        "devil",
+        "family",
+        "evil",
+        "neo-noir"
+      ],
+      "tmdb_recommendations": [
+        862552,
+        1043565,
+        36373,
+        457962,
+        807,
+        13389,
+        46041,
+        395458,
+        70577,
+        169917,
+        3594,
+        6105
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en"
+    },
+    "9257": {
+      "tmdb_id": 9257,
+      "hungarian_title": "S.W.A.T. - Különleges kommandó",
+      "original_title": "S.W.A.T.",
+      "year": 2003,
+      "genres": [
+        "Akció",
+        "Thriller",
+        "Bűnügyi"
+      ],
+      "overview": "Brian (Jeremy Renner) és Jim (Colin Farrell) a rendőrség elit osztagának a tagjait egy rosszul sikerült túszmentő akció miatt felfüggesztik. Brian megsértődve távozik, míg Jim inkább vállalja a megalázó lefokozást, csakhogy az egység közelében maradhasson. Az alkalom hamarosan el is jön Hondo őrmester (Samuel L. Jackson) személyében, aki egy újonnan létrehozott egységhez hívja. Alex Montelt (Olivier Martinez), a hírhedt drogbárót közben sittre vágják Los Angelesben. A dörzsölt maffiózó azonban alaposan feladja a leckét a rendőrségnek, amikor hatalmas összeget ajánl fel azoknak, akik kiszabadítják.",
+      "runtime": 117,
+      "rating": 6.2,
+      "vote_count": 2845,
+      "popularity": 7.72,
+      "certification": "16",
+      "director": "Clark Johnson",
+      "cast": [
+        "Samuel L. Jackson",
+        "Colin Farrell",
+        "Michelle Rodriguez",
+        "LL Cool J",
+        "Josh Charles",
+        "Jeremy Renner",
+        "Brian Van Holt",
+        "Olivier Martinez"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/5FFX2vZqA2PKniM9DnuHrGV3lG4.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/5FFX2vZqA2PKniM9DnuHrGV3lG4.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/dfSAFTqNLfB3YAs9Ppy13EUaNYI.jpg",
+      "keywords": [
+        "s.w.a.t.",
+        "liberation",
+        "transport of prisoners",
+        "special unit",
+        "los angeles, california"
+      ],
+      "tmdb_recommendations": [
+        461053,
+        9618,
+        4959,
+        848123,
+        1024627,
+        1601243,
+        809314,
+        1439112,
+        1007427,
+        1293162,
+        1172009,
+        10413
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en"
+    },
+    "971511": {
+      "tmdb_id": 971511,
+      "hungarian_title": "Nagy Ő karácsonyra",
+      "original_title": "Must Love Christmas",
+      "year": 2022,
+      "genres": [
+        "TV film",
+        "Vígjáték",
+        "Romantikus",
+        "Fantasy"
+      ],
+      "overview": "A karácsonyi témájú regényeiről híres, romantikus regényírónő szerelmi háromszögbe keveredik gyermekkori szerelmével és egy riporterrel. R3",
+      "runtime": 85,
+      "rating": 5.8,
+      "vote_count": 26,
+      "popularity": 1.2,
+      "certification": "KN",
+      "director": "Martin Wood",
+      "cast": [
+        "Neal Bledsoe",
+        "Liza Lapira",
+        "Nathan Witte",
+        "Ian Collins",
+        "Simone Bailly",
+        "Adam Beauchesne",
+        "BJ Harrison",
+        "Lossen Chambers"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/1RRtHcbpfyiK4frOVsdux7cLNod.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/1RRtHcbpfyiK4frOVsdux7cLNod.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/ou3PlMNBW7SUSExG4c6JZukBrNQ.jpg",
+      "keywords": [
+        "holiday",
+        "christmas"
+      ],
+      "tmdb_recommendations": [
+        961769,
+        1175674,
+        239347,
+        971503,
+        149032,
+        1150521,
+        551701,
+        363483,
+        746039,
+        630921,
+        878424,
+        550025
+      ],
+      "origin_countries": [
+        "US",
+        "CA"
+      ],
+      "original_language": "en"
+    },
+    "376244": {
+      "tmdb_id": 376244,
+      "hungarian_title": "Fagyos viszony",
+      "original_title": "A Frosty Affair",
+      "year": 2015,
+      "genres": [
+        "Kaland",
+        "Vígjáték",
+        "Romantikus",
+        "TV film"
+      ],
+      "overview": "Kate Carter a kisvárosi tanárnő, a városba készül az esküvőjére. Miután hóviharba keveredik, kénytelen együtt utazni egy Redford nevű idegennel, akinek hatására megkérdőjelezi jövőbeli terveit.",
+      "runtime": 96,
+      "rating": 5.6,
+      "vote_count": 28,
+      "popularity": 1.23,
+      "certification": "14A",
+      "director": "Dylan Pearce",
+      "cast": [
+        "Jewel Staite",
+        "Shawn Roberts",
+        "Cindy Busby",
+        "Shaun Johnston",
+        "Mark Meer",
+        "Belinda Cornish",
+        "Christopher Craddock",
+        "Kirsten Wendlandt"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/sPvzPFsEcIvRSLovJ9Kmdf1UZZL.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/sPvzPFsEcIvRSLovJ9Kmdf1UZZL.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/vBSLlsShxtIwC3zQfymWUrarm6k.jpg",
+      "keywords": [],
+      "tmdb_recommendations": [
+        16174,
+        400190,
+        173557,
+        525452,
+        1028935,
+        366018,
+        881853,
+        829400,
+        60821,
+        961769,
+        457840,
+        627478
+      ],
+      "origin_countries": [
+        "CA"
+      ],
+      "original_language": "en"
+    },
+    "21381": {
+      "tmdb_id": 21381,
+      "hungarian_title": "Les mémés cannibales",
+      "original_title": "Les mémés cannibales",
+      "year": 1988,
+      "genres": [
+        "Vígjáték",
+        "Horror"
+      ],
+      "overview": "(Angol nyelvű ismertető): A large family gathers in the country side for their very elderly grannies' birthday. One gift happens to be from their ostracized, black sheep nephew, and upon opening it, the two loveable grannies turn into rabid, flesh-eating monsters.",
+      "runtime": 96,
+      "rating": 5.2,
+      "vote_count": 69,
+      "popularity": 0.51,
+      "certification": "R",
+      "director": "Emmanuel Kervyn",
+      "cast": [
+        "Catherine Aymerie",
+        "Caroline Braekman",
+        "Richard Cotica",
+        "Danielle Daven",
+        "Patricia Davia",
+        "Robert Du Bois",
+        "Florine Elslande",
+        "Anne-Marie Fox"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/e7M2Ptj3unacWHjFO8YKLCB4iej.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/e7M2Ptj3unacWHjFO8YKLCB4iej.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/1jDKZPZTpNGpTs5XIM0z3QbuNGi.jpg",
+      "keywords": [
+        "belgium",
+        "gore",
+        "priest",
+        "demon",
+        "inheritance fight",
+        "old woman",
+        "dybbuk box",
+        "rabid",
+        "low budget",
+        "french horror"
+      ],
+      "tmdb_recommendations": [
+        25625,
+        968051,
+        1405742,
+        24924,
+        2662,
+        70448,
+        24925,
+        576004,
+        14262,
+        1481603,
+        930600,
+        9871
+      ],
+      "origin_countries": [
+        "BE",
+        "FR"
+      ],
+      "original_language": "en"
+    },
+    "17006": {
+      "tmdb_id": 17006,
+      "hungarian_title": "Nyasgem!",
+      "original_title": "I'm Gonna Git You Sucka",
+      "year": 1988,
+      "genres": [
+        "Vígjáték",
+        "Akció",
+        "Bűnügyi"
+      ],
+      "overview": "A \"Csupasz pisztoly\" stílusú vígjáték amelynek témája a bandák között dúló városi háborúskodás.",
+      "runtime": 88,
+      "rating": 6.4,
+      "vote_count": 230,
+      "popularity": 3.24,
+      "certification": "R",
+      "director": "Keenen Ivory Wayans",
+      "cast": [
+        "Keenen Ivory Wayans",
+        "Bernie Casey",
+        "Antonio Fargas",
+        "Steve James",
+        "Isaac Hayes",
+        "Jim Brown",
+        "Ja'net DuBois",
+        "Dawnn Lewis"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/ntD6tdS07c8b8uAdUwpbgKeBAmy.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/ntD6tdS07c8b8uAdUwpbgKeBAmy.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/z3tAdLDRWqoMgtl349aStimMtIs.jpg",
+      "keywords": [
+        "hero",
+        "pimp",
+        "ghetto",
+        "black humor",
+        "clowning",
+        "blaxploitation cinema"
+      ],
+      "tmdb_recommendations": [
+        59917,
+        22029,
+        33152,
+        18257,
+        591237,
+        24804,
+        1217602,
+        1077280,
+        879444,
+        342521,
+        22048,
+        32081
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en"
+    },
+    "754": {
+      "tmdb_id": 754,
+      "hungarian_title": "Ál/Arc",
+      "original_title": "Face/Off",
+      "year": 1997,
+      "genres": [
+        "Akció",
+        "Bűnügyi",
+        "Sci-Fi"
+      ],
+      "overview": "Sean Archer FBI-ügynök élete legőrültebb akcióját hajtja végre, amikor orvosi beavatkozással arcot cserél gyűlölt ellenségével, a kómába esett Castor Troy-jal. A megszállott ügynök így próbálja kiszedni a kegyetlen terrorista öccséből, hová rejtették a várost fenyegető bombát. Csakhogy időközben az arc nélküli Troy magához tér és bosszúra éhesen Archer arcával távozik a kórházból.",
+      "runtime": 138,
+      "rating": 7.1,
+      "vote_count": 6272,
+      "popularity": 14.53,
+      "certification": "18",
+      "director": "吴宇森",
+      "cast": [
+        "John Travolta",
+        "Nicolas Cage",
+        "Joan Allen",
+        "Alessandro Nivola",
+        "Gina Gershon",
+        "Dominique Swain",
+        "Nick Cassavetes",
+        "Harve Presnell"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/5iBBIz9Dx8w7TIEdmWNqiRuj7wO.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/5iBBIz9Dx8w7TIEdmWNqiRuj7wO.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/tsSWHgaFlzzkp3o976juBZbmcs2.jpg",
+      "keywords": [
+        "prison",
+        "biological weapon",
+        "prisoner",
+        "bomb",
+        "undercover",
+        "psychopath",
+        "fbi",
+        "mexican standoff",
+        "face transplant",
+        "prison escape",
+        "flashback",
+        "revenge",
+        "tragedy",
+        "organized crime",
+        "shootout",
+        "boat chase",
+        "los angeles, california",
+        "doctor",
+        "sibling",
+        "disguise",
+        "blunt",
+        "vendetta",
+        "surgery",
+        "criminal gang",
+        "golden gun",
+        "archvillain",
+        "bullet ballet",
+        "archenemy",
+        "brother brother relationship",
+        "maximum security prison",
+        "fbi agent"
+      ],
+      "tmdb_recommendations": [
+        534490,
+        1089,
+        738652,
+        302156,
+        9846,
+        9569,
+        156022,
+        17814,
+        10431,
+        9546,
+        400535,
+        8374
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en"
+    },
+    "31685": {
+      "tmdb_id": 31685,
+      "hungarian_title": "A Notre Dame-i toronyőr",
+      "original_title": "The Hunchback of Notre Dame",
+      "year": 1939,
+      "genres": [
+        "Dráma",
+        "Romantikus",
+        "Horror"
+      ],
+      "overview": "A korábbi címszereplőkkel ellentétben Charles Laughton Quasimodó-alakítása nem a szörnyszülött külsőségeire koncentrál, hanem a figurát belülről, tudatosan építi fel. A színész vonzódása a groteszkhez, maszkírozó képessége, valamint a túlzásoktól való tartózkodása - végletes, ám sokrétű és mélyen emberi figurát teremt. A szörny nyomorúságos alakja, motyogó hangja, torz arca mögött az esendő embert ábrázolja. Gesztusaival, arcjátékával olyan alakítást nyújt, melynek részletei csak filmvásznon bontakoznak ki igazán.",
+      "runtime": 113,
+      "rating": 7.3,
+      "vote_count": 234,
+      "popularity": 4.6,
+      "certification": "KN",
+      "director": "William Dieterle",
+      "cast": [
+        "Charles Laughton",
+        "Cedric Hardwicke",
+        "Thomas Mitchell",
+        "Maureen O'Hara",
+        "Edmond O'Brien",
+        "Alan Marshal",
+        "Walter Hampden",
+        "Harry Davenport"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/m6fsyHeqSQs4tktk9q3awgo7IzF.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/m6fsyHeqSQs4tktk9q3awgo7IzF.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/mt1RJGw7LvAoIGflIqYG87u84Xq.jpg",
+      "keywords": [
+        "sibling relationship",
+        "paris, france",
+        "based on novel or book",
+        "unrequited love",
+        "racism",
+        "black and white",
+        "kindness",
+        "hunchback",
+        "notre dame cathedral",
+        "bell ringing",
+        "beggar clan",
+        "physical deformity",
+        "sanctuary",
+        "bell ringer",
+        "15th century",
+        "gypsy woman",
+        "church asylum"
+      ],
+      "tmdb_recommendations": [
+        4415,
+        137321,
+        17920,
+        43386,
+        37950,
+        17474,
+        25095,
+        18804,
+        80,
+        964,
+        11121,
+        25736
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en"
     }
   },
   "searches": {
@@ -120930,6 +121485,858 @@
     "hu-HU||a szerelem osvenyei 120 125": [],
     "hu-HU||ο ιος του πατερα επεισοδιο 26 27": [],
     "hu-HU||ο ιος του πατερα επεισοδιο 22 23 24": [],
-    "hu-HU||ο ιος του πατερα επεισοδιο 20 21": []
+    "hu-HU||ο ιος του πατερα επεισοδιο 20 21": [],
+    "hu-HU||pandp03": [],
+    "hu-HU|1992|the burning moon": [
+      {
+        "adult": false,
+        "backdrop_path": "/lFNqSPK1EZZBoCfDUl65BGunCoe.jpg",
+        "genre_ids": [
+          27
+        ],
+        "id": 40058,
+        "title": "The Burning Moon",
+        "original_language": "de",
+        "original_title": "The Burning Moon",
+        "overview": "",
+        "popularity": 0.4657,
+        "poster_path": "/kbLuLbzy8jnp4dQIdJXvAJwF7yh.jpg",
+        "release_date": "1992-02-26",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.84,
+        "vote_count": 53
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          99
+        ],
+        "id": 602709,
+        "title": "The Making of Burning Moon",
+        "original_language": "de",
+        "original_title": "The Making of Burning Moon",
+        "overview": "",
+        "popularity": 0.1395,
+        "poster_path": "/pFy6SDFPS94pSKP3i0o82c8oiU6.jpg",
+        "release_date": "1992-01-01",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.0,
+        "vote_count": 1
+      }
+    ],
+    "hu-HU||superbadavagymiertcikiaszex2007 mp4": [],
+    "hu-HU|2001|p t": [
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          99
+        ],
+        "id": 490161,
+        "title": "S.P.I.T.: Squeegee Punks In Traffic",
+        "original_language": "en",
+        "original_title": "S.P.I.T.: Squeegee Punks In Traffic",
+        "overview": "",
+        "popularity": 0.2163,
+        "poster_path": "/tCzYtVY1ASgKVOst9pJl54BmaG.jpg",
+        "release_date": "2001-01-01",
+        "softcore": false,
+        "video": false,
+        "vote_average": 8.0,
+        "vote_count": 1
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/4f8JBqvWyPObKTrjvJnp9BeOUyY.jpg",
+        "genre_ids": [
+          35
+        ],
+        "id": 2609,
+        "title": "Repülők, vonatok, autók",
+        "original_language": "en",
+        "original_title": "Planes, Trains and Automobiles",
+        "overview": "Neal Page reklámfőnök csak haza akar repülni Chicagóba, hogy a családjával töltse a Hálaadást.De Neal Page osztályrésze a balszerencse. A balszerencse, akit Del Griffithnek hívnak, és egy nagyszájú, ugyanakkor szeretnivaló ügynök, aki elviszi Nealt egy az egész országot átívelő ábrándkergetésre, és Neil ezért nem kóstolhatja meg a pulykáját.Steve Martin és John Candy abszolút csodálatosak a két fickó szerepében, akiknek remek érzékük van ahhoz, hogy csak tovább rontsák a szörnyű helyzetet. Ha valami fájdalmas, vicces, vagy simán csak totálisan őrült, az mind megtörténik Neallel és Dellel a filmben. Minden utazó rémálma benne van ebben a valóra vált komédiában.",
+        "popularity": 9.8824,
+        "poster_path": "/sImX8vCYCDq5U4IDkzjwY7iFJ7I.jpg",
+        "release_date": "1987-11-25",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.256,
+        "vote_count": 2391
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/hNyPB1vdp3FKRzdIIs6qJUJg9Ht.jpg",
+        "genre_ids": [
+          35,
+          14
+        ],
+        "id": 30145,
+        "title": "El milagro de P. Tinto",
+        "original_language": "es",
+        "original_title": "El milagro de P. Tinto",
+        "overview": "",
+        "popularity": 1.0802,
+        "poster_path": "/rcADIJ08E0m95gI1BZGN7ZjJqxg.jpg",
+        "release_date": "1998-12-18",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.886,
+        "vote_count": 127
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          80,
+          28
+        ],
+        "id": 1453051,
+        "title": "TOKYO G.P.",
+        "original_language": "ja",
+        "original_title": "TOKYO G.P.",
+        "overview": "",
+        "popularity": 0.424,
+        "poster_path": "/fpjc666w8G1eGVysHQJdZrFvvI3.jpg",
+        "release_date": "2001-08-18",
+        "softcore": false,
+        "video": false,
+        "vote_average": 0.0,
+        "vote_count": 0
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          18,
+          10770
+        ],
+        "id": 675543,
+        "title": "Les p'tits gars Ladouceur",
+        "original_language": "fr",
+        "original_title": "Les p'tits gars Ladouceur",
+        "overview": "",
+        "popularity": 0.471,
+        "poster_path": "/4ZFykwJkQhvcM9KHMAUprKnzwwN.jpg",
+        "release_date": "2001-02-10",
+        "softcore": false,
+        "video": false,
+        "vote_average": 9.1,
+        "vote_count": 4
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          18,
+          28,
+          53
+        ],
+        "id": 82140,
+        "title": "Zsarubanda",
+        "original_language": "en",
+        "original_title": "L.A.P.D.: To Protect And To Serve",
+        "overview": "A Los Angeles-i rendőrség kapitánya dühöngve tapasztalja, hogy az egyik legjobb tisztje megtagadja parancsait, és emiatt egy bankrablásnál halálos lövöldözés tör ki. Nehéz döntés elé kerül,elnéző marad vagy teljesíti kötelességét. A mindeddig tisztességes nyomozónak most választania kell, átlépi-e azt a határt, ami elválasztja egymástól a rendőrt és a bűnözőt...",
+        "popularity": 1.0525,
+        "poster_path": "/clzcZkeN3ukYy2rM8NIHngmeTEj.jpg",
+        "release_date": "2001-10-09",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.9,
+        "vote_count": 11
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          28,
+          12,
+          16,
+          35
+        ],
+        "id": 1050197,
+        "title": "No P in the O.O.L.",
+        "original_language": "en",
+        "original_title": "No P in the O.O.L.",
+        "overview": "",
+        "popularity": 0.7834,
+        "poster_path": "/5RRTrXFWfDkvZZGRWXi1m9IHQrr.jpg",
+        "release_date": "2001-07-20",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.333,
+        "vote_count": 3
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/nO8lpaJLo1UVIXL7eM5ewwudvtY.jpg",
+        "genre_ids": [
+          14,
+          27,
+          53
+        ],
+        "id": 10836,
+        "title": "Dagon - Az elveszett sziget",
+        "original_language": "en",
+        "original_title": "Dagon",
+        "overview": "Paul Marsh és barátnője hajótörést szenvednek Spanyolország partjainál. A partmenti halászfalu, Imboca lakosságához fordulnak segítségért. Ám segítség helyett egy valóra vált rémálom kellős közepébe csöppennek. Amikor leszáll az éj, a helyiek egyenként tűnnek el, s különös, nem emberi teremtmények tűnnek fel a semmiből. Paul rájön, hogy a falubeliek Dagonhoz, a tenger szörnyű istenéhez imádkoznak. A rémisztő istenség teremtményei azok, akik megszállják a várost...",
+        "popularity": 2.3693,
+        "poster_path": "/u9znKBLWcgbPUjMfKzmnUOwy4ZM.jpg",
+        "release_date": "2001-10-12",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.104,
+        "vote_count": 518
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/gi15b6N5cI0NqdWO6KpxqFasw02.jpg",
+        "genre_ids": [
+          35
+        ],
+        "id": 55580,
+        "title": "Tinto Brass postafiókja",
+        "original_language": "it",
+        "original_title": "Fermo posta Tinto Brass",
+        "overview": "Ez a film olyan levelek, fényképek és videokazetták sorozata, amelyeket a nők gyakran küldenek be bizonyos újságoknak. A film az ő történetmesélésük (a pszichológusok által a fantáziájuknak adott elnevezés) vizualizálásával mutatja be ezeknek a nőknek a vallomásait, titkos vágyait, kalandjait, visszaemlékezéseit, álmait, vágyait és fantáziáit. Nyílt titok, hogy a legtöbb nő tiltott viszonyokról, titkos szeretőkről és elkapkodott találkozásokról álmodik, de amikor arra kerül a sor, nincs elég bátorságuk ahhoz, hogy megvalósítsák álmaikat.",
+        "popularity": 2.085,
+        "poster_path": "/oVF9vgMY5W7aMC1HJStlIm95FQt.jpg",
+        "release_date": "1995-08-30",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.0,
+        "vote_count": 134
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/4zW1naRVReZqa9lfyLTmXnqchiI.jpg",
+        "genre_ids": [
+          28,
+          80,
+          18
+        ],
+        "id": 9989,
+        "title": "Bízd a hackerre!",
+        "original_language": "en",
+        "original_title": "Antitrust",
+        "overview": "Milonak minden lehetõsége megvan arra, hogy a komputeripar csúcsára kerüljön. A tehetséges programozó olyan technika fejlesztésével foglalkozik, amit a világ minden táján, az összes nagyvállalat keres: ez a digitális konvergencia, amellyel összekapcsolható a digitális kommunikáció minden eszköze: a telefon, a mobil, a televízió és a számítógép. Milo szeretne bevonulni a történelembe. Ha a fejlesztés sikerül, megváltoztatja az emberek életmódját.",
+        "popularity": 2.5166,
+        "poster_path": "/2twoqFvHJc5tvJHKmnoI3OR1MPX.jpg",
+        "release_date": "2001-01-11",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.036,
+        "vote_count": 604
+      }
+    ],
+    "hu-HU||ο ιος του πατερα επεισοδιο 3 και 4": [],
+    "hu-HU|2013|a wall street farkasa dd5 1": [],
+    "hu-HU||a wall street farkasa dd5 1": [],
+    "hu-HU||ο ιος του πατερα επεισοδιο 1 και 2": [],
+    "hu-HU|1998|letaszitva": [
+      {
+        "adult": false,
+        "backdrop_path": "/oooPzQZU7Y2GZU3qZFgewqGUEbe.jpg",
+        "genre_ids": [
+          80,
+          18,
+          53,
+          14
+        ],
+        "id": 9411,
+        "title": "Letaszítva",
+        "original_language": "en",
+        "original_title": "Fallen",
+        "overview": "Lenyűgözően hideg és nyugtalanító képi megoldásaival a műfaj egyik kiemelkedő filmjét láthatjuk. John Hobbes nyomozó és társa, Jonesy fellélegeznek, amikor kivégzik az általuk elfogott démonikus gyilkosságsorozat tettesét. Napokkal később ismerősök és ismeretlen emberek egyaránt azt a dallamot éneklik Hobbesnak cinikusan, amit a halálraítélt dúdolt neki a gázkamrából. A rémtettek ráadásul tovább folytatódnak és kísértetiesen hasonlítanak ez előzőekhez. Ekkor kezdődnek Hobbes lidércnyomásos napjai: egyre több gyanús jel utal arra, hogy neki is köze lehet az újabb gyilkosságokhoz. Az őrjítő jelenség nyomában eljut a fekete mágia tiltott világáig. A nyomozó megismerkedik egy teológiaprofesszorral, aki nemcsak természetfeletti erők hatására gyanakszik, hanem az esetek hátterében magának az ördögnek a jelenlétét véli felfedezni. Hobbes kénytelen szembenézni azzal, hogy az egyetemes gonosz korlátlan és örök.",
+        "popularity": 6.145,
+        "poster_path": "/fTBVTbEHGowLGAe8xXcRcs6ZzjI.jpg",
+        "release_date": "1998-01-16",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.828,
+        "vote_count": 1748
+      }
+    ],
+    "hu-HU||z ƙø 2ø26 1ø8ø": [],
+    "hu-HU|2026|gohan 10bit aac5 1": [],
+    "hu-HU||gohan 10bit aac5 1": [],
+    "hu-HU||gyutt ƙ zdtuƙ 2ø22 72ø": [],
+    "hu-HU|2021|unnepi vonatozas cindy busby": [],
+    "hu-HU||unnepi vonatozas cindy busby": [],
+    "hu-HU|2021|a szerelem a befuto cindy busby": [],
+    "hu-HU||a szerelem a befuto cindy busby": [],
+    "hu-HU|1992|segitotarsak eredeti szinkron": [],
+    "hu-HU||segitotarsak eredeti szinkron": [],
+    "hu-HU||s w": [
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [],
+        "id": 658506,
+        "title": "S.W. Metaxu-seq.01",
+        "original_language": "pt",
+        "original_title": "S.W. Metaxu-seq.01",
+        "overview": "",
+        "popularity": 0.2374,
+        "poster_path": "/zxzPj2Nq2aRo91zZ6A5kVQPTBbE.jpg",
+        "release_date": "2013-01-01",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.8,
+        "vote_count": 2
+      },
+      {
+        "adult": false,
+        "backdrop_path": null,
+        "genre_ids": [
+          16,
+          28,
+          878
+        ],
+        "id": 437525,
+        "title": "警察戦車隊 TANK S.W.A.T.",
+        "original_language": "ja",
+        "original_title": "警察戦車隊 TANK S.W.A.T.",
+        "overview": "",
+        "popularity": 1.0792,
+        "poster_path": "/xufFmVpFWlSjBEhXzXoKs4nSLun.jpg",
+        "release_date": "2006-03-24",
+        "softcore": false,
+        "video": false,
+        "vote_average": 1.3,
+        "vote_count": 3
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/4BtL2vvEufDXDP4u6xQjjQ1Y2aT.jpg",
+        "genre_ids": [
+          28,
+          80,
+          18,
+          53
+        ],
+        "id": 1419406,
+        "title": "A sötétség peremén",
+        "original_language": "zh",
+        "original_title": "捕风追影",
+        "overview": "A történet középpontjában Wong Tak Chung áll, egy visszavonult megfigyelési szakember, akit már rég maga mögött hagyott a szolgálat, amikor a rendőrség kénytelen újra elővenni. A város hiába van tele kamerákkal, arcfelismerő rendszerekkel és mindenféle korszerű eszközzel, egy profi bűnözői csapat mégis gond nélkül átsiklik a hálón.",
+        "popularity": 33.3518,
+        "poster_path": "/vIoURIf7SS9olSdX0G90PdDGya6.jpg",
+        "release_date": "2025-08-16",
+        "softcore": false,
+        "video": false,
+        "vote_average": 8.362,
+        "vote_count": 1643
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/m4TUa2ciEWSlk37rOsjiSIvZDXE.jpg",
+        "genre_ids": [
+          16,
+          10751,
+          14,
+          12
+        ],
+        "id": 129,
+        "title": "Chihiro szellemországban",
+        "original_language": "ja",
+        "original_title": "千と千尋の神隠し",
+        "overview": "Chihiro, a tízéves, önfejű kislány meg van győződve arról, hogy az egész világ körülötte forog - épp ezért képtelen belenyugodni abba, hogy szüleivel új városba költözik és csalódottságát meg sem próbálja leplezni az utazás alatt. Amikor az erdőben eltévedve egy különös zsákutca végére érnek, a kis család rábukkan egy sötét alagútra, amelynek másik végén szellemváros fogadja őket. Az üres utcákon fejedelmi lakomától roskadoznak az asztalok: az éhes szülők mohón a finom ételekre vetik magukat, ám hamarosan disznóvá változnak, amikor a városban felbukkannak a valódi vacsoravendégek. Az eldugott mesevilág lakói ősi istenek és más csodalények, uralkodója pedig Yubaba, a gonosz boszorkány. Chihiro csak akkor mentheti meg szüleit, ha hasznossá teszi magát Szellemországban és munkát talál magának a banya hatalmas fürdőházában.",
+        "popularity": 43.577,
+        "poster_path": "/2bZSC3KJcVLLTE9beTI21Nd0v6E.jpg",
+        "release_date": "2001-07-20",
+        "softcore": false,
+        "video": false,
+        "vote_average": 8.536,
+        "vote_count": 19334
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/dfSAFTqNLfB3YAs9Ppy13EUaNYI.jpg",
+        "genre_ids": [
+          28,
+          53,
+          80
+        ],
+        "id": 9257,
+        "title": "S.W.A.T. - Különleges kommandó",
+        "original_language": "en",
+        "original_title": "S.W.A.T.",
+        "overview": "Brian (Jeremy Renner) és Jim (Colin Farrell) a rendőrség elit osztagának a tagjait egy rosszul sikerült túszmentő akció miatt felfüggesztik. Brian megsértődve távozik, míg Jim inkább vállalja a megalázó lefokozást, csakhogy az egység közelében maradhasson. Az alkalom hamarosan el is jön Hondo őrmester (Samuel L. Jackson) személyében, aki egy újonnan létrehozott egységhez hívja. Alex Montelt (Olivier Martinez), a hírhedt drogbárót közben sittre vágják Los Angelesben. A dörzsölt maffiózó azonban alaposan feladja a leckét a rendőrségnek, amikor hatalmas összeget ajánl fel azoknak, akik kiszabadítják.",
+        "popularity": 7.7179,
+        "poster_path": "/5FFX2vZqA2PKniM9DnuHrGV3lG4.jpg",
+        "release_date": "2003-08-08",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.159,
+        "vote_count": 2845
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/p5ozvmdgsmbWe0H8Xk7Rc8SCwAB.jpg",
+        "genre_ids": [
+          16,
+          12,
+          35,
+          10751
+        ],
+        "id": 1022789,
+        "title": "Agymanók 2.",
+        "original_language": "en",
+        "original_title": "Inside Out 2",
+        "overview": "A Disney és a Pixar új filmjében visszatérünk Riley fejébe, aki immáron tinédzser! A Főhadiszállás egy napon komoly átalakításokon esik át, hogy helyet kaphasson benne valami egészen váratlan: új érzelmek! Derűben, Bánatban, Haragban, Majréban és Undorban, akik így együtt már jó ideje navigálnak sikerrel, vegyes érzések kezdenek kavarogni, amikor felbukkan Feszkó. Ráadásul úgy tűnik, nem egyedül van.",
+        "popularity": 23.2968,
+        "poster_path": "/AiHpMRMsxFTjWhrQoOujdyQxt5C.jpg",
+        "release_date": "2024-06-11",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.536,
+        "vote_count": 7216
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/dF2c20sRDgySZLaLS2OUerL07sz.jpg",
+        "genre_ids": [
+          12,
+          14,
+          18,
+          10749
+        ],
+        "id": 18239,
+        "title": "Alkonyat: Újhold",
+        "original_language": "en",
+        "original_title": "The Twilight Saga: New Moon",
+        "overview": "Edward és Bella boldogságát beárnyékolják a lány tizennyolcadik születésnapján történt események. Edward kénytelen belátni, hogy a szerelme nincs biztonságban mellette. Elhatározza, hogy szakít a lánnyal, és a családjával együtt elköltöznek a városból. A csalódott Bellát a gyerekkori barátja, Jacob segíti át a nehézségeken. Eközben egyre közelebb kerülnek egymáshoz. A fiúnak azonban van egy titka, a titokzatos Quileute indián törzs tagja. Kiderül, hogy Jacob vérfarkas, a vámpírok legfőbb ellensége. Ettől kezdve nemcsak Bella, hanem Edward élete is veszélyben van.",
+        "popularity": 14.958,
+        "poster_path": "/fEcB0IRb7xmQ2Hs0WrsQ6SAtFSC.jpg",
+        "release_date": "2009-11-18",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.975,
+        "vote_count": 10053
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/p1Ag7etCR5yUvElhwZmWsMo5IFu.jpg",
+        "genre_ids": [
+          10402,
+          10751,
+          18
+        ],
+        "id": 1559980,
+        "title": "Karácsonyi gospel",
+        "original_language": "en",
+        "original_title": "The Gospel of Christmas",
+        "overview": "Egy nehéz sorsú New York-i környéken egy lelkész mély hite komoly próbák elé kerül, miközben minden erejével azon van, hogy megmentse örökölt családi templomát. Karácsony előtt állva hitén és imáin keresztül nemcsak a saját belső démonaival, hanem egy hatalmas ellenséggel is megküzd, hogy megóvja szeretteit, a templomot és a helyi közösséget.",
+        "popularity": 6.3947,
+        "poster_path": "/ihbN6lNDXKe6w9xE6IBFMVF2Rkr.jpg",
+        "release_date": "2026-11-11",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.0,
+        "vote_count": 31
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/rQaHA74pevnGsxcKGaoZVGWe9TC.jpg",
+        "genre_ids": [
+          16,
+          18,
+          10751,
+          10402,
+          14
+        ],
+        "id": 508442,
+        "title": "Lelki ismeretek",
+        "original_language": "en",
+        "original_title": "Soul",
+        "overview": "Joe Gardner középiskolai tanár, aki szereti a jazz zenét. Egy balesetben a lelke elszakad a testétől és egy olyan központba kerül, ahol a lelkek fejlődnek és szenvedélyeket szereznek, mielőtt újjászületnek. Joe-nak segítséget kell szereznie a többi képzésben részt vevő lélektől, például 22-től, egy lélektől, aki örök időket töltött a Te szemináriumon, hogy visszatérjen a Földre.",
+        "popularity": 16.4775,
+        "poster_path": "/njC2dOFSkWRuZrnV3gDhP6ShIaa.jpg",
+        "release_date": "2020-12-25",
+        "softcore": false,
+        "video": false,
+        "vote_average": 8.083,
+        "vote_count": 11969
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/klH8ti8LUaEhktnjdHb1RW8Yq6w.jpg",
+        "genre_ids": [
+          35
+        ],
+        "id": 5825,
+        "title": "Karácsonyi vakáció",
+        "original_language": "en",
+        "original_title": "National Lampoon's Christmas Vacation",
+        "overview": "Az Amerikai vakáció és Európai vakáció című filmekből jól ismert Griswold család újabb, karácsonyi kalandjaival ismerkedhetünk meg. Az egész család kész az év legmeghittebb ünnepére, a karácsonyra. A család sürög forog, vásárol és csomagol. Mindenki kitűnő ajándékokat vett szeretteinek és azon vannak, hogy sikerüljön titokban tartani azokat. Ismerve a Griswold családot tudható, közeleg a katasztrófa. Ahol a Griswoldok megjelennek onnan az emberek azonnal menekülni kezdenek, mert körülöttük minden leomlik, összedől, kigyullad, elpusztul. Vajon képes-e egy család romba dönteni a karácsonyt?",
+        "popularity": 19.4787,
+        "poster_path": "/iPFJhYJDDP0f5vinikOaitLrX3D.jpg",
+        "release_date": "1989-11-30",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.227,
+        "vote_count": 2870
+      }
+    ],
+    "hu-HU||mntrsdrms995720": [],
+    "hu-HU|2022|nagy o karacsonyra": [
+      {
+        "adult": false,
+        "backdrop_path": "/ou3PlMNBW7SUSExG4c6JZukBrNQ.jpg",
+        "genre_ids": [
+          10770,
+          35,
+          10749,
+          14
+        ],
+        "id": 971511,
+        "title": "Nagy Ő karácsonyra",
+        "original_language": "en",
+        "original_title": "Must Love Christmas",
+        "overview": "A karácsonyi témájú regényeiről híres, romantikus regényírónő szerelmi háromszögbe keveredik gyermekkori szerelmével és egy riporterrel. R3",
+        "popularity": 1.2026,
+        "poster_path": "/1RRtHcbpfyiK4frOVsdux7cLNod.jpg",
+        "release_date": "2022-12-11",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.8,
+        "vote_count": 26
+      }
+    ],
+    "hu-HU|1992|demonic toys demoni jatekok director cut": [],
+    "hu-HU||demonic toys demoni jatekok director cut": [],
+    "hu-HU||p0rt4l0k": [],
+    "hu-HU|2015|fagyos viszony": [
+      {
+        "adult": false,
+        "backdrop_path": "/vBSLlsShxtIwC3zQfymWUrarm6k.jpg",
+        "genre_ids": [
+          12,
+          35,
+          10749,
+          10770
+        ],
+        "id": 376244,
+        "title": "Fagyos viszony",
+        "original_language": "en",
+        "original_title": "A Frosty Affair",
+        "overview": "Kate Carter a kisvárosi tanárnő, a városba készül az esküvőjére. Miután hóviharba keveredik, kénytelen együtt utazni egy Redford nevű idegennel, akinek hatására megkérdőjelezi jövőbeli terveit.",
+        "popularity": 1.2311,
+        "poster_path": "/sPvzPFsEcIvRSLovJ9Kmdf1UZZL.jpg",
+        "release_date": "2015-10-03",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.6,
+        "vote_count": 28
+      }
+    ],
+    "hu-HU|2026|karacsonyi kabulat vigjatek romantikus fantasy ts": [],
+    "hu-HU||karacsonyi kabulat vigjatek romantikus fantasy ts": [],
+    "hu-HU||arafta 2 evad 31 resz": [],
+    "hu-HU|1988|rabid grannies les memes cannibales": [
+      {
+        "adult": false,
+        "backdrop_path": "/1jDKZPZTpNGpTs5XIM0z3QbuNGi.jpg",
+        "genre_ids": [
+          35,
+          27
+        ],
+        "id": 21381,
+        "title": "Les mémés cannibales",
+        "original_language": "en",
+        "original_title": "Les mémés cannibales",
+        "overview": "",
+        "popularity": 0.5066,
+        "poster_path": "/e7M2Ptj3unacWHjFO8YKLCB4iej.jpg",
+        "release_date": "1988-12-12",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.152,
+        "vote_count": 69
+      }
+    ],
+    "hu-HU|2015|завръщането бг субтитри": [],
+    "hu-HU||завръщането бг субтитри": [],
+    "hu-HU||ƒal ɱogott 2ø22 72ø": [],
+    "hu-HU||teskilatbg195": [],
+    "hu-HU|1988|nyasgem": [
+      {
+        "adult": false,
+        "backdrop_path": "/z3tAdLDRWqoMgtl349aStimMtIs.jpg",
+        "genre_ids": [
+          35,
+          28,
+          80
+        ],
+        "id": 17006,
+        "title": "Nyasgem!",
+        "original_language": "en",
+        "original_title": "I'm Gonna Git You Sucka",
+        "overview": "A \"Csupasz pisztoly\" stílusú vígjáték amelynek témája a bandák között dúló városi háborúskodás.",
+        "popularity": 3.242,
+        "poster_path": "/ntD6tdS07c8b8uAdUwpbgKeBAmy.jpg",
+        "release_date": "1988-11-10",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.369,
+        "vote_count": 230
+      }
+    ],
+    "hu-HU||face": [
+      {
+        "adult": false,
+        "backdrop_path": "/tsSWHgaFlzzkp3o976juBZbmcs2.jpg",
+        "genre_ids": [
+          28,
+          80,
+          878
+        ],
+        "id": 754,
+        "title": "Ál/Arc",
+        "original_language": "en",
+        "original_title": "Face/Off",
+        "overview": "Sean Archer FBI-ügynök élete legőrültebb akcióját hajtja végre, amikor orvosi beavatkozással arcot cserél gyűlölt ellenségével, a kómába esett Castor Troy-jal. A megszállott ügynök így próbálja kiszedni a kegyetlen terrorista öccséből, hová rejtették a várost fenyegető bombát. Csakhogy időközben az arc nélküli Troy magához tér és bosszúra éhesen Archer arcával távozik a kórházból.",
+        "popularity": 14.5278,
+        "poster_path": "/5iBBIz9Dx8w7TIEdmWNqiRuj7wO.jpg",
+        "release_date": "1997-06-27",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.063,
+        "vote_count": 6272
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/6wk73hNnSHqvIbxWHFb9WLRgvNn.jpg",
+        "genre_ids": [
+          27,
+          53,
+          18
+        ],
+        "id": 157115,
+        "title": "Jug Face",
+        "original_language": "en",
+        "original_title": "Jug Face",
+        "overview": "A belterjes közösség, mely az erdőben tengeti mindennapjait, szinte teljesen a civilizációtól mentesen, egy kút irányítása alatt éli életét. A helyszín egyfajta szakrális jelkép, amely élet és halál ura: áldozatokért cserébe meggyógyítja a betegségtől szenvedőket. A főszereplő lány egy fiúval él át boldog pásztorórát, azonban kiderül, hogy rövidesen egy szomszéd család nagy tohonya fiához kell “csatlakoznia”, hogy utódokat szülhessen, lehetőleg minél többet. Miután kiderül, hogy terhes lesz, teljesen átértékelődik a világ számára és ebben van egy segítőtársa, a kissé bolond fazekas, akinek látomásai vannak, s így készít olyan edényeket, amiken emberek arca látható – a kút éppen kinek a vérét szeretné.",
+        "popularity": 0.5946,
+        "poster_path": "/tBNRzn69tdvQPiKNNu5RA3WcMx9.jpg",
+        "release_date": "2013-08-09",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.273,
+        "vote_count": 203
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/4vkJmo7wqtEzJ2aCsHVJH16jOss.jpg",
+        "genre_ids": [
+          53,
+          80
+        ],
+        "id": 842934,
+        "title": "Pókerarc",
+        "original_language": "en",
+        "original_title": "Poker Face",
+        "overview": "Jake, a techmilliárdos összehívja gyermekkori barátait miami birtokára, hogy egy olyan pókerjátszmába kezdjenek, ahol minden eddiginél nagyobb a tét. Ezek a barátok viszont egy valamiben közösek: egyszerűen gyűlölik Jake-t, aki egy mesteri játékos/tervező, és aki ezúttal egy mesteri tervet eszelt ki, amelynek célja, hogy igazságot szolgáltasson mindannyiuknak. Jake azonban azon kapja magát, hogy újra átgondolja a stratégiáját, amikor a miami kúriáját egy veszélyes betörő veszi birtokba, akinek korábbi munkái mind gyilkossággal és gyújtogatással végződtek.",
+        "popularity": 3.1497,
+        "poster_path": "/c17PPjceaagGuhYMmi0QH4duntd.jpg",
+        "release_date": "2022-11-16",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.567,
+        "vote_count": 466
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/piT1WWJlC0ebUVpAWI1SBwg2Vdq.jpg",
+        "genre_ids": [
+          35,
+          10749,
+          18
+        ],
+        "id": 19316,
+        "title": "Jó, rossz, meg ami közte van",
+        "original_language": "en",
+        "original_title": "Saving Face",
+        "overview": "Mikor a 48 éves, csinos özvegy, Hwei-Lan Gao bejelenti, hogy terhes, apja - akitől a szülői megértésnél semmi sem áll távolabb - csaknem kitagadja lányát. Nem is engedi haza, amíg Hwei-Lan be nem tudja bizonyítani, hogy a szeplőtelen fogantatás létezik? vagy azonnal férjhez nem megy. Így a késői kismama csak Wiltől, a már felnőtt lányától kérhet segítséget. A menő manhattani orvosnő azonban nem repes az örömtől, hiszen anyja helyett inkább új szeretőjét, Vivet látná szívesen lakótársként otthonában. Azért Wil megteszi, amit egy engedelmes leánygyermeknek tennie kell: felkutatja a város partiképes, facér urait, és randit szervez nekik a várandós Hwei-Lannal.",
+        "popularity": 2.8033,
+        "poster_path": "/7XbbgkKi4nEMOu9iwiANXpjKKhe.jpg",
+        "release_date": "2004-09-12",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.3,
+        "vote_count": 287
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/yjlXPFU5TsmPtyPRWmGC1Jkkoqo.jpg",
+        "genre_ids": [
+          35
+        ],
+        "id": 13168,
+        "title": "Besütizve",
+        "original_language": "en",
+        "original_title": "Smiley Face",
+        "overview": "A film egy marihuána-imádó lány, Jane (Anna Faris) egyetlen napjának történetét meséli el, aki a napi rendes fűadagjára véletlenül rátölti a lakótársa füves sütijét. Jane, teljesen beállva, megpróbál másik adag sütit készíteni, elmenni egy meghallgatásra, befizetni a villanyszámlát, nehogy kikapcsolják az áramot és kifizetni a dílert, nehogy elvigye az ágyát. Miközben megpróbál pénzt szerezni és megúszni, hogy letartóztassák, valahogyan hozzákerül a kommunista kiáltvány eredeti példánya, amellyel végül egy óriáskeréken köt ki.",
+        "popularity": 2.9426,
+        "poster_path": "/6SEl3SNdubKCFJPMtP9wP4sD9Go.jpg",
+        "release_date": "2007-11-16",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.076,
+        "vote_count": 356
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/9VJh0YPms8QM8GYDvt5wtmRsCU5.jpg",
+        "genre_ids": [
+          35,
+          10749,
+          10402
+        ],
+        "id": 13320,
+        "title": "Mókás arc",
+        "original_language": "en",
+        "original_title": "Funny Face",
+        "overview": "Dick Avery, a divatfotós új és különleges arcot keres a párizsi divatbemutatóra. Véletlenül veszi észre Jo Stockton-t, aki egy könyvesboltban eladónő. Jo-t nem érdekli a fotózás, annál inkább szeretne viszont találkozni egy különleges szekta vezetőjével, aki Párizsban él. Dick megígéri, hogy elviszi Jo-t a szekta filozófus vezetőjéhez, ha részt vesz a divatbemutatón. A problémák akkor kezdődnek, amikor a lány Párizsban valóban találkozik a filozófusa, és ez pokollá teszi az egész divatbemutatót...",
+        "popularity": 2.5009,
+        "poster_path": "/bHh6FX8mQyASTof2MtIuCjfHm0B.jpg",
+        "release_date": "1957-02-13",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.0,
+        "vote_count": 769
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/qOe7JSx1ucYs1pRvddzDbsSc05g.jpg",
+        "genre_ids": [
+          80,
+          18,
+          53
+        ],
+        "id": 26124,
+        "title": "Face",
+        "original_language": "en",
+        "original_title": "Face",
+        "overview": "",
+        "popularity": 1.4757,
+        "poster_path": "/egPYnvwTRTzoEAQ7zC6mRzOfFcW.jpg",
+        "release_date": "1997-09-26",
+        "softcore": false,
+        "video": false,
+        "vote_average": 6.3,
+        "vote_count": 83
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/4qTuhQTKWzHUx5tw3kE2TxW2cux.jpg",
+        "genre_ids": [
+          18,
+          80
+        ],
+        "id": 1938,
+        "title": "Angyalarc",
+        "original_language": "en",
+        "original_title": "Angel Face",
+        "overview": "Miután Frank leszerel a hadseregből, beáll sofőrnek az egyik kórházhoz. Így kerül kapcsolatba a végzet asszonyával, aki elfoglalja régi barátnőjének helyét, új állást szerez Franknek, és mellesleg belekeveri egy gyilkossági ügybe.",
+        "popularity": 1.8498,
+        "poster_path": "/BEbNqbILT5nuLXqaQHOlIvrcHb.jpg",
+        "release_date": "1953-01-02",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.1,
+        "vote_count": 198
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/ceVaixg5VUfx8j0N81FT0hRayRm.jpg",
+        "genre_ids": [
+          35,
+          878,
+          12,
+          10402
+        ],
+        "id": 501979,
+        "title": "Bill és Ted - Arccal a zenébe",
+        "original_language": "en",
+        "original_title": "Bill & Ted Face the Music",
+        "overview": "2020-at írunk, amikor az időutazó, wannabe rocksztárok, Bill (Alex Winter) és Ted (Keanu Reeves) élik az átlagos középkorúak mindennapi életét: dolgozni járnak, gyereket nevelnek. Ám máig nem sikerült megírniuk azt a megjövendölt dalt, ami egyesítené a széthullóban levő világot, így a Földet katasztrófa fenyegeti. Ez az utolsó esélyük, hogy beteljesítsék rock and roll sorsukat, ami egyúttal a bolygó valóságának megmentését is jelenti, ezért a már fáradékony és nem éppen fiatal legjobb barátok új kalandra indulnak. Elutaznak a jövőbe, hogy jövőbeli énjüktől kérjenek segítséget a dal megírásához, amivel elkerülhető az emberiség pusztulása. Útjuk során segítségükre sietnek lányaik, néhány történelmi személyiség és pár zenei legenda is.",
+        "popularity": 5.2541,
+        "poster_path": "/s7Tx2OujO62rD8GB3s9Vi6OaFnF.jpg",
+        "release_date": "2020-08-27",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.88,
+        "vote_count": 1158
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/ykA6EZ1sONECr1z7a5j7BEzdwYy.jpg",
+        "genre_ids": [
+          18
+        ],
+        "id": 27449,
+        "title": "Baby Face",
+        "original_language": "en",
+        "original_title": "Baby Face",
+        "overview": "",
+        "popularity": 1.3599,
+        "poster_path": "/ul4BLZAXepOQRwUtORmvEpZ4KW4.jpg",
+        "release_date": "1933-07-13",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.271,
+        "vote_count": 168
+      }
+    ],
+    "hu-HU||a notre dame i toronyor quasimodo": [
+      {
+        "adult": false,
+        "backdrop_path": "/bCvvGF2QljUG5MpSaTCAC1VMbvy.jpg",
+        "genre_ids": [
+          16,
+          10751,
+          35,
+          10749
+        ],
+        "id": 12448,
+        "title": "A Notre Dame-i toronyőr 2. - A harang rejtélye",
+        "original_language": "en",
+        "original_title": "The Hunchback of Notre Dame II",
+        "overview": "A rút, ám szeretni való Quasimodo és barátai ezúttal egy gonosz cirkuszigazgató, Sarousch ördögi tervét kell meghiúsítsák. A varázsláshoz is értő Sarousch a katedrális híres harangját, a La Fidele-t akarja megkaparintani, amelyhez asszisztense, Madellaine, Quasimodo új barátjának segítéségét is kikényszeríti. Amikor azonban Esmeralda kisfia, Zephyr is Sarousch útjába áll, Quasimodo kizárólag nemes szívére hallgatva, barátai megfontolt tanácsaira fittyet hányva elindul, hogy megmentse pajtását és a drágaköves harangot...",
+        "popularity": 6.1135,
+        "poster_path": "/4aidtCfFqowARiJF6Qrdr0tYgkE.jpg",
+        "release_date": "2002-02-06",
+        "softcore": false,
+        "video": false,
+        "vote_average": 5.4,
+        "vote_count": 871
+      },
+      {
+        "adult": false,
+        "backdrop_path": "/mt1RJGw7LvAoIGflIqYG87u84Xq.jpg",
+        "genre_ids": [
+          18,
+          10749,
+          27
+        ],
+        "id": 31685,
+        "title": "A Notre Dame-i toronyőr",
+        "original_language": "en",
+        "original_title": "The Hunchback of Notre Dame",
+        "overview": "A korábbi címszereplőkkel ellentétben Charles Laughton Quasimodó-alakítása nem a szörnyszülött külsőségeire koncentrál, hanem a figurát belülről, tudatosan építi fel. A színész vonzódása a groteszkhez, maszkírozó képessége, valamint a túlzásoktól való tartózkodása - végletes, ám sokrétű és mélyen emberi figurát teremt. A szörny nyomorúságos alakja, motyogó hangja, torz arca mögött az esendő embert ábrázolja. Gesztusaival, arcjátékával olyan alakítást nyújt, melynek részletei csak filmvásznon bontakoznak ki igazán.",
+        "popularity": 4.6003,
+        "poster_path": "/m6fsyHeqSQs4tktk9q3awgo7IzF.jpg",
+        "release_date": "1939-08-31",
+        "softcore": false,
+        "video": false,
+        "vote_average": 7.329,
+        "vote_count": 234
+      }
+    ]
   }
 }

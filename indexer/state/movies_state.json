@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T16:03:17Z",
+  "updated_at": "2026-12-03T16:17:26Z",
   "movies": [
     {
       "id": "videa-nvaz-0-2007",
@@ -114181,6 +114181,19 @@
           "consecutive_failures": 0,
           "last_checked": "2026-12-03T16:03:17Z",
           "last_error": ""
+        },
+        {
+          "vcode": "yejO67O4nKetw4MI",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/csajos-hetvege-2026-film-animacio-yejO67O4nKetw4MI",
+          "embed_url": "https://videa.hu/player?v=yejO67O4nKetw4MI",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
         }
       ],
       "available_languages": [
@@ -114194,7 +114207,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-03T16:03:17Z",
-      "last_checked": "2026-12-03T16:03:17Z",
+      "last_checked": "2026-12-03T16:17:26Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -115921,6 +115934,2045 @@
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító",
       "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-pandp03-am6qhr",
+      "tmdb_id": null,
+      "hungarian_title": "PandP03",
+      "original_title": "PandP03",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 55,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3892821.2453324.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3892821.2453324.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3892821.2453324.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "am6QhRtkcOE053xq",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/pandp03-film-animacio-am6QhRtkcOE053xq",
+          "embed_url": "https://videa.hu/player?v=am6QhRtkcOE053xq",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "tmdb-40058",
+      "tmdb_id": 40058,
+      "hungarian_title": "The Burning Moon",
+      "original_title": "The Burning Moon",
+      "year": 1992,
+      "genres": [
+        "Horror"
+      ],
+      "overview": "(Angol nyelvű ismertető): A delinquent brother reads his kid sister two bedtime stories after injecting himself with heroin. These disturbingly morbid stories focus on a serial killing blind date and a murderous, psychotic priest.",
+      "runtime": 98,
+      "rating": 5.8,
+      "vote_count": 53,
+      "popularity": 0.47,
+      "certification": "NR",
+      "director": "Olaf Ittenbach",
+      "cast": [
+        "Bernd Muggenthaler",
+        "Beate Neumeyer",
+        "Andrea Arbter",
+        "Ellen Fischer",
+        "Olaf Ittenbach",
+        "Ronald Fuhrmann",
+        "Kurt Nauder",
+        "Helmut Neumeyer"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/kbLuLbzy8jnp4dQIdJXvAJwF7yh.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/kbLuLbzy8jnp4dQIdJXvAJwF7yh.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/lFNqSPK1EZZBoCfDUl65BGunCoe.jpg",
+      "keywords": [
+        "hell",
+        "gore",
+        "serial killer",
+        "torture",
+        "maniac",
+        "bedtime story",
+        "wicked priest"
+      ],
+      "tmdb_recommendations": [
+        11587,
+        756999,
+        715123,
+        2662,
+        9064,
+        1029281,
+        26774,
+        480100,
+        675531,
+        377,
+        590164,
+        42114
+      ],
+      "origin_countries": [
+        "DE"
+      ],
+      "original_language": "de",
+      "categories": [
+        "horror",
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "skaQkGpzG8IzUs9R",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/the-burning-moon-1992-body-horror-slasher-g-skaQkGpzG8IzUs9R",
+          "embed_url": "https://videa.hu/player?v=skaQkGpzG8IzUs9R",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false
+    },
+    {
+      "id": "videa-superbadavagymiertcikiaszex2007-mp4-td4awz",
+      "tmdb_id": null,
+      "hungarian_title": "superbadavagymiertcikiaszex2007.mp4",
+      "original_title": "superbadavagymiertcikiaszex2007.mp4",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 118,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3892804.2205379.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3892804.2205379.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3892804.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "Td4awz1ZegbMZ9Wc",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/superbadavagymiertcikiaszex2007.mp4-2007-amerikai-bill-hader-Td4awz1ZegbMZ9Wc",
+          "embed_url": "https://videa.hu/player?v=Td4awz1ZegbMZ9Wc",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-p-t-2001",
+      "tmdb_id": null,
+      "hungarian_title": "P T",
+      "original_title": "P T",
+      "year": 2001,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 81,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3891390.2524469.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3891390.2524469.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3891390.2524469.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "yBF7ozJrKukceZJl",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/p-t-2001-film-animacio-yBF7ozJrKukceZJl",
+          "embed_url": "https://videa.hu/player?v=yBF7ozJrKukceZJl",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.39166666666666666,
+      "demo": false
+    },
+    {
+      "id": "videa-3-4-yyckiv",
+      "tmdb_id": null,
+      "hungarian_title": "Ο ιός του πατέρα Επεισόδιο 3 και 4",
+      "original_title": "Ο ιός του πατέρα Επεισόδιο 3 και 4",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 55,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3891403.2302125.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3891403.2302125.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3891403.2302125.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "yycKiVPG7zjrc6si",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/3-4-film-animation-yycKiVPG7zjrc6si",
+          "embed_url": "https://videa.hu/player?v=yycKiVPG7zjrc6si",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-a-wall-street-farkasa-dd5-1-2013",
+      "tmdb_id": null,
+      "hungarian_title": "A Wall Street farkasa DD5.1",
+      "original_title": "A Wall Street farkasa DD5.1",
+      "year": 2013,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 179,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891355.2301320.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891355.2301320.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891355.2301320.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "7eX2MTclzTyxhiL0",
+          "label": "Videa (1080p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/a-wall-street-farkasa-2013-film-animacio-filmlovas-mpi-7eX2MTclzTyxhiL0",
+          "embed_url": "https://videa.hu/player?v=7eX2MTclzTyxhiL0",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-1-2-4jbsei",
+      "tmdb_id": null,
+      "hungarian_title": "Ο ιός του πατέρα Επεισόδιο 1 και 2",
+      "original_title": "Ο ιός του πατέρα Επεισόδιο 1 και 2",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 59,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3891394.2302125.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3891394.2302125.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3891394.2302125.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "4JBseiPQnWiEhBre",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/1-2-film-animation-4JBseiPQnWiEhBre",
+          "embed_url": "https://videa.hu/player?v=4JBseiPQnWiEhBre",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "tmdb-9411",
+      "tmdb_id": 9411,
+      "hungarian_title": "Letaszítva",
+      "original_title": "Fallen",
+      "year": 1998,
+      "genres": [
+        "Bűnügyi",
+        "Dráma",
+        "Thriller",
+        "Fantasy"
+      ],
+      "overview": "Lenyűgözően hideg és nyugtalanító képi megoldásaival a műfaj egyik kiemelkedő filmjét láthatjuk. John Hobbes nyomozó és társa, Jonesy fellélegeznek, amikor kivégzik az általuk elfogott démonikus gyilkosságsorozat tettesét. Napokkal később ismerősök és ismeretlen emberek egyaránt azt a dallamot éneklik Hobbesnak cinikusan, amit a halálraítélt dúdolt neki a gázkamrából. A rémtettek ráadásul tovább folytatódnak és kísértetiesen hasonlítanak ez előzőekhez. Ekkor kezdődnek Hobbes lidércnyomásos napjai: egyre több gyanús jel utal arra, hogy neki is köze lehet az újabb gyilkosságokhoz. Az őrjítő jelenség nyomában eljut a fekete mágia tiltott világáig. A nyomozó megismerkedik egy teológiaprofesszorral, aki nemcsak természetfeletti erők hatására gyanakszik, hanem az esetek hátterében magának az ördögnek a jelenlétét véli felfedezni. Hobbes kénytelen szembenézni azzal, hogy az egyetemes gonosz korlátlan és örök.",
+      "runtime": 124,
+      "rating": 6.8,
+      "vote_count": 1748,
+      "popularity": 6.14,
+      "certification": "18",
+      "director": "Gregory Hoblit",
+      "cast": [
+        "Denzel Washington",
+        "John Goodman",
+        "Donald Sutherland",
+        "Embeth Davidtz",
+        "James Gandolfini",
+        "Elias Koteas",
+        "Gabriel Casseus",
+        "Robert Joy"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/fTBVTbEHGowLGAe8xXcRcs6ZzjI.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/fTBVTbEHGowLGAe8xXcRcs6ZzjI.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/oooPzQZU7Y2GZU3qZFgewqGUEbe.jpg",
+      "keywords": [
+        "police",
+        "angel",
+        "psychopath",
+        "riddle",
+        "detective",
+        "supernatural",
+        "bible",
+        "murder",
+        "curse",
+        "serial killer",
+        "religion",
+        "execution",
+        "series of murders",
+        "devil",
+        "family",
+        "evil",
+        "neo-noir"
+      ],
+      "tmdb_recommendations": [
+        862552,
+        1043565,
+        36373,
+        457962,
+        807,
+        13389,
+        46041,
+        395458,
+        70577,
+        169917,
+        3594,
+        6105
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "bunugyi",
+        "drama",
+        "thriller",
+        "fantasy"
+      ],
+      "sources": [
+        {
+          "vcode": "kUglrs9VN8AjK1ep",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/letaszitva-1998-film-animacio-kUglrs9VN8AjK1ep",
+          "embed_url": "https://videa.hu/player?v=kUglrs9VN8AjK1ep",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false
+    },
+    {
+      "id": "videa-z-2-26-1-8-m8ynsx",
+      "tmdb_id": null,
+      "hungarian_title": "Ź$@ƙø$ 2Ø26 1Ø8Ø",
+      "original_title": "Ź$@ƙø$ 2Ø26 1Ø8Ø",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 113,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3891350.2433504.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3891350.2433504.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3891350.2433504.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "M8YNSx9DsX3NEYLc",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/226-18-film-animacio-M8YNSx9DsX3NEYLc",
+          "embed_url": "https://videa.hu/player?v=M8YNSx9DsX3NEYLc",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-gohan-10bit-aac5-1-2026",
+      "tmdb_id": null,
+      "hungarian_title": "Gohan. . . . .10bit.AAC5.1",
+      "original_title": "Gohan. . . . .10bit.AAC5.1",
+      "year": 2026,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 140,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891354.2539484.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891354.2539484.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891354.2539484.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "WVNOONAoXZsDyRj7",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/gohan.2026.720p.webrip.x265.10bit.aac5.1-film-animation-WVNOONAoXZsDyRj7",
+          "embed_url": "https://videa.hu/player?v=WVNOONAoXZsDyRj7",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-gyutt-zdtu-2-22-72-ckczt1",
+      "tmdb_id": null,
+      "hungarian_title": "€gyůtt ƙ€zdtůƙ 2Ø22 72Ø",
+      "original_title": "€gyůtt ƙ€zdtůƙ 2Ø22 72Ø",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 97,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3891315.2433504.2",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3891315.2433504.2",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3891315.2433504.2",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "CKczT1pzGIIFI17Y",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/gytt-zdt-222-72-film-animacio-CKczT1pzGIIFI17Y",
+          "embed_url": "https://videa.hu/player?v=CKczT1pzGIIFI17Y",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-unnepi-vonatozas-cindy-busby-2021",
+      "tmdb_id": null,
+      "hungarian_title": "Ünnepi vonatozás (Cindy Busby",
+      "original_title": "Ünnepi vonatozás (Cindy Busby",
+      "year": 2021,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 82,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891337.2660110.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891337.2660110.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891337.2660110.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "wuj5wUtgkfzLbqtl",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/unnepi-vonatozas-cindy-busby-2021-film-animacio-romantikus-vigjatek-wuj5wUtgkfzLbqtl",
+          "embed_url": "https://videa.hu/player?v=wuj5wUtgkfzLbqtl",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-a-szerelem-a-befuto-cindy-busby-2021",
+      "tmdb_id": null,
+      "hungarian_title": "A szerelem a befutó (Cindy Busby",
+      "original_title": "A szerelem a befutó (Cindy Busby",
+      "year": 2021,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 86,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891321.2660110.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891321.2660110.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891321.2660110.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "0AfdGqPL0OU9RMUP",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/a-szerelem-befuto-cindy-busby-film-animacio-romantikus-vigjatek-0AfdGqPL0OU9RMUP",
+          "embed_url": "https://videa.hu/player?v=0AfdGqPL0OU9RMUP",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-segitotarsak-eredeti-szinkron-1992",
+      "tmdb_id": null,
+      "hungarian_title": "Segítőtársak (Eredeti Szinkron)",
+      "original_title": "Segítőtársak (Eredeti Szinkron)",
+      "year": 1992,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 101,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3866431.2602437.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3866431.2602437.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3866431.2602437.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "2r5bCkC2tR1DaJGO",
+          "label": "Videa (ismeretlen, magyar)",
+          "watch_url": "https://videa.hu/videok/film-animacio/segitotarsak-1992-eredeti-szinkron-akciofilm-kalandfilm-vigjate-2r5bCkC2tR1DaJGO",
+          "embed_url": "https://videa.hu/player?v=2r5bCkC2tR1DaJGO",
+          "language": "magyar",
+          "subtitles": "nincs",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "magyar"
+      ],
+      "subtitles": [
+        "nincs"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "tmdb-9257",
+      "tmdb_id": 9257,
+      "hungarian_title": "S.W.A.T. - Különleges kommandó",
+      "original_title": "S.W.A.T.",
+      "year": 2003,
+      "genres": [
+        "Akció",
+        "Thriller",
+        "Bűnügyi"
+      ],
+      "overview": "Brian (Jeremy Renner) és Jim (Colin Farrell) a rendőrség elit osztagának a tagjait egy rosszul sikerült túszmentő akció miatt felfüggesztik. Brian megsértődve távozik, míg Jim inkább vállalja a megalázó lefokozást, csakhogy az egység közelében maradhasson. Az alkalom hamarosan el is jön Hondo őrmester (Samuel L. Jackson) személyében, aki egy újonnan létrehozott egységhez hívja. Alex Montelt (Olivier Martinez), a hírhedt drogbárót közben sittre vágják Los Angelesben. A dörzsölt maffiózó azonban alaposan feladja a leckét a rendőrségnek, amikor hatalmas összeget ajánl fel azoknak, akik kiszabadítják.",
+      "runtime": 117,
+      "rating": 6.2,
+      "vote_count": 2845,
+      "popularity": 7.72,
+      "certification": "16",
+      "director": "Clark Johnson",
+      "cast": [
+        "Samuel L. Jackson",
+        "Colin Farrell",
+        "Michelle Rodriguez",
+        "LL Cool J",
+        "Josh Charles",
+        "Jeremy Renner",
+        "Brian Van Holt",
+        "Olivier Martinez"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/5FFX2vZqA2PKniM9DnuHrGV3lG4.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/5FFX2vZqA2PKniM9DnuHrGV3lG4.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/dfSAFTqNLfB3YAs9Ppy13EUaNYI.jpg",
+      "keywords": [
+        "s.w.a.t.",
+        "liberation",
+        "transport of prisoners",
+        "special unit",
+        "los angeles, california"
+      ],
+      "tmdb_recommendations": [
+        461053,
+        9618,
+        4959,
+        848123,
+        1024627,
+        1601243,
+        809314,
+        1439112,
+        1007427,
+        1293162,
+        1172009,
+        10413
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "akcio",
+        "thriller",
+        "bunugyi"
+      ],
+      "sources": [
+        {
+          "vcode": "1dZ9yREeSK4VKfpH",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/s.w.-film-animacio-1dZ9yREeSK4VKfpH",
+          "embed_url": "https://videa.hu/player?v=1dZ9yREeSK4VKfpH",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Alacsony TMDB-egyezési pontszám (0.61)",
+      "match_confidence": 0.615,
+      "demo": false
+    },
+    {
+      "id": "videa-mntrsdrms995720-77hrkx",
+      "tmdb_id": null,
+      "hungarian_title": "MNTRSDRMS995720",
+      "original_title": "MNTRSDRMS995720",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 103,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891289.2535279.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891289.2535279.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891289.2535279.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "77Hrkx1r9YdVRG7r",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/mntrsdrms995720-77Hrkx1r9YdVRG7r",
+          "embed_url": "https://videa.hu/player?v=77Hrkx1r9YdVRG7r",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "tmdb-971511",
+      "tmdb_id": 971511,
+      "hungarian_title": "Nagy Ő karácsonyra",
+      "original_title": "Must Love Christmas",
+      "year": 2022,
+      "genres": [
+        "TV film",
+        "Vígjáték",
+        "Romantikus",
+        "Fantasy"
+      ],
+      "overview": "A karácsonyi témájú regényeiről híres, romantikus regényírónő szerelmi háromszögbe keveredik gyermekkori szerelmével és egy riporterrel. R3",
+      "runtime": 85,
+      "rating": 5.8,
+      "vote_count": 26,
+      "popularity": 1.2,
+      "certification": "KN",
+      "director": "Martin Wood",
+      "cast": [
+        "Neal Bledsoe",
+        "Liza Lapira",
+        "Nathan Witte",
+        "Ian Collins",
+        "Simone Bailly",
+        "Adam Beauchesne",
+        "BJ Harrison",
+        "Lossen Chambers"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/1RRtHcbpfyiK4frOVsdux7cLNod.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/1RRtHcbpfyiK4frOVsdux7cLNod.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/ou3PlMNBW7SUSExG4c6JZukBrNQ.jpg",
+      "keywords": [
+        "holiday",
+        "christmas"
+      ],
+      "tmdb_recommendations": [
+        961769,
+        1175674,
+        239347,
+        971503,
+        149032,
+        1150521,
+        551701,
+        363483,
+        746039,
+        630921,
+        878424,
+        550025
+      ],
+      "origin_countries": [
+        "US",
+        "CA"
+      ],
+      "original_language": "en",
+      "categories": [
+        "vigjatek",
+        "romantikus",
+        "fantasy"
+      ],
+      "sources": [
+        {
+          "vcode": "f7qGU57IJDG8ABg6",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/nagy-o-karacsonyra-2022-film-animacio-romantikus-fantasy-vigjatek-f7qGU57IJDG8ABg6",
+          "embed_url": "https://videa.hu/player?v=f7qGU57IJDG8ABg6",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false
+    },
+    {
+      "id": "videa-demonic-toys-demoni-jatekok-director-cut-1992",
+      "tmdb_id": null,
+      "hungarian_title": "Demonic Toys (Démoni játékok) Director Cut",
+      "original_title": "Demonic Toys (Démoni játékok) Director Cut",
+      "year": 1992,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 82,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891259.2686690.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891259.2686690.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891259.2686690.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "DZNkOeUzD9uhZwYe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/demonic-toys-1992-demoni-jatekok-horror-fantasy-mystery-DZNkOeUzD9uhZwYe",
+          "embed_url": "https://videa.hu/player?v=DZNkOeUzD9uhZwYe",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-p0rt4l0k-kuyp0x",
+      "tmdb_id": null,
+      "hungarian_title": "P0rt4l0k",
+      "original_title": "P0rt4l0k",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 88,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3891241.2531979.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3891241.2531979.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3891241.2531979.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "KuYp0xQDSYPmqYja",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/p0rt4l0k-film-animacio-KuYp0xQDSYPmqYja",
+          "embed_url": "https://videa.hu/player?v=KuYp0xQDSYPmqYja",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "tmdb-376244",
+      "tmdb_id": 376244,
+      "hungarian_title": "Fagyos viszony",
+      "original_title": "A Frosty Affair",
+      "year": 2015,
+      "genres": [
+        "Kaland",
+        "Vígjáték",
+        "Romantikus",
+        "TV film"
+      ],
+      "overview": "Kate Carter a kisvárosi tanárnő, a városba készül az esküvőjére. Miután hóviharba keveredik, kénytelen együtt utazni egy Redford nevű idegennel, akinek hatására megkérdőjelezi jövőbeli terveit.",
+      "runtime": 96,
+      "rating": 5.6,
+      "vote_count": 28,
+      "popularity": 1.23,
+      "certification": "14A",
+      "director": "Dylan Pearce",
+      "cast": [
+        "Jewel Staite",
+        "Shawn Roberts",
+        "Cindy Busby",
+        "Shaun Johnston",
+        "Mark Meer",
+        "Belinda Cornish",
+        "Christopher Craddock",
+        "Kirsten Wendlandt"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/sPvzPFsEcIvRSLovJ9Kmdf1UZZL.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/sPvzPFsEcIvRSLovJ9Kmdf1UZZL.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/vBSLlsShxtIwC3zQfymWUrarm6k.jpg",
+      "keywords": [],
+      "tmdb_recommendations": [
+        16174,
+        400190,
+        173557,
+        525452,
+        1028935,
+        366018,
+        881853,
+        829400,
+        60821,
+        961769,
+        457840,
+        627478
+      ],
+      "origin_countries": [
+        "CA"
+      ],
+      "original_language": "en",
+      "categories": [
+        "kaland",
+        "vigjatek",
+        "romantikus"
+      ],
+      "sources": [
+        {
+          "vcode": "QwkLM82LcBz5uJXW",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/fagyos-viszony-2015-film-animacio-romantikus-kaland-vigjatek-QwkLM82LcBz5uJXW",
+          "embed_url": "https://videa.hu/player?v=QwkLM82LcBz5uJXW",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false
+    },
+    {
+      "id": "videa-karacsonyi-kabulat-vigjatek-romantikus-fantasy-t-2026",
+      "tmdb_id": null,
+      "hungarian_title": "Karácsonyi kábulat (Vígjáték-Romantikus fantasy ts",
+      "original_title": "Karácsonyi kábulat (Vígjáték-Romantikus fantasy ts",
+      "year": 2026,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 107,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891178.2510630.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891178.2510630.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3891178.2510630.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "cD7wEFeRl2vzsQdh",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/karacsonyi-kabulat-hd-vigjatek-romantikus-film-animacio-cD7wEFeRl2vzsQdh",
+          "embed_url": "https://videa.hu/player?v=cD7wEFeRl2vzsQdh",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-arafta-2-evad-31-resz-2cdwmq",
+      "tmdb_id": null,
+      "hungarian_title": "Arafta 2. évad 31. rész",
+      "original_title": "Arafta 2. évad 31. rész",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 131,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891044.2621020.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891044.2621020.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3891044.2621020.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "2CDWmQQBCa9ebECL",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/arafta-2.-evad-31.-resz-bosszu-film-animacio-2CDWmQQBCa9ebECL",
+          "embed_url": "https://videa.hu/player?v=2CDWmQQBCa9ebECL",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "tmdb-21381",
+      "tmdb_id": 21381,
+      "hungarian_title": "Les mémés cannibales",
+      "original_title": "Les mémés cannibales",
+      "year": 1988,
+      "genres": [
+        "Vígjáték",
+        "Horror"
+      ],
+      "overview": "(Angol nyelvű ismertető): A large family gathers in the country side for their very elderly grannies' birthday. One gift happens to be from their ostracized, black sheep nephew, and upon opening it, the two loveable grannies turn into rabid, flesh-eating monsters.",
+      "runtime": 96,
+      "rating": 5.2,
+      "vote_count": 69,
+      "popularity": 0.51,
+      "certification": "R",
+      "director": "Emmanuel Kervyn",
+      "cast": [
+        "Catherine Aymerie",
+        "Caroline Braekman",
+        "Richard Cotica",
+        "Danielle Daven",
+        "Patricia Davia",
+        "Robert Du Bois",
+        "Florine Elslande",
+        "Anne-Marie Fox"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/e7M2Ptj3unacWHjFO8YKLCB4iej.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/e7M2Ptj3unacWHjFO8YKLCB4iej.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/1jDKZPZTpNGpTs5XIM0z3QbuNGi.jpg",
+      "keywords": [
+        "belgium",
+        "gore",
+        "priest",
+        "demon",
+        "inheritance fight",
+        "old woman",
+        "dybbuk box",
+        "rabid",
+        "low budget",
+        "french horror"
+      ],
+      "tmdb_recommendations": [
+        25625,
+        968051,
+        1405742,
+        24924,
+        2662,
+        70448,
+        24925,
+        576004,
+        14262,
+        1481603,
+        930600,
+        9871
+      ],
+      "origin_countries": [
+        "BE",
+        "FR"
+      ],
+      "original_language": "en",
+      "categories": [
+        "vigjatek",
+        "horror",
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "ZYUZYs36LSO3hj9F",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/rabid-grannies-1988-les-memes-monster-horror-dark-comedy-f-ZYUZYs36LSO3hj9F",
+          "embed_url": "https://videa.hu/player?v=ZYUZYs36LSO3hj9F",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 0.952,
+      "demo": false
+    },
+    {
+      "id": "videa-ulkz6rlt7lph7lkj",
+      "tmdb_id": null,
+      "hungarian_title": "Завръщането Бг субтитри",
+      "original_title": "Завръщането Бг субтитри",
+      "year": 2015,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 150,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3890904.2583575.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3890904.2583575.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3890904.2583575.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "uLKz6RLt7LpH7lKJ",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/2015-uLKz6RLt7LpH7lKJ",
+          "embed_url": "https://videa.hu/player?v=uLKz6RLt7LpH7lKJ",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-al-ogott-2-22-72-gvmw0i",
+      "tmdb_id": null,
+      "hungarian_title": "Ƒal ɱögött 2Ø22 72Ø",
+      "original_title": "Ƒal ɱögött 2Ø22 72Ø",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 121,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3890870.2433504.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3890870.2433504.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3890870.2433504.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "gvmw0I8bYlhbRBp4",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/al-ogott-222-72-gvmw0I8bYlhbRBp4",
+          "embed_url": "https://videa.hu/player?v=gvmw0I8bYlhbRBp4",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "videa-teskilatbg195-gxe6zc",
+      "tmdb_id": null,
+      "hungarian_title": "TeşkilatBG195",
+      "original_title": "TeşkilatBG195",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 120,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3890831.2300675.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3890831.2300675.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3890831.2300675.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "GXE6zC0PNkZyHoQw",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/tekilatbg195-GXE6zC0PNkZyHoQw",
+          "embed_url": "https://videa.hu/player?v=GXE6zC0PNkZyHoQw",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false
+    },
+    {
+      "id": "tmdb-17006",
+      "tmdb_id": 17006,
+      "hungarian_title": "Nyasgem!",
+      "original_title": "I'm Gonna Git You Sucka",
+      "year": 1988,
+      "genres": [
+        "Vígjáték",
+        "Akció",
+        "Bűnügyi"
+      ],
+      "overview": "A \"Csupasz pisztoly\" stílusú vígjáték amelynek témája a bandák között dúló városi háborúskodás.",
+      "runtime": 88,
+      "rating": 6.4,
+      "vote_count": 230,
+      "popularity": 3.24,
+      "certification": "R",
+      "director": "Keenen Ivory Wayans",
+      "cast": [
+        "Keenen Ivory Wayans",
+        "Bernie Casey",
+        "Antonio Fargas",
+        "Steve James",
+        "Isaac Hayes",
+        "Jim Brown",
+        "Ja'net DuBois",
+        "Dawnn Lewis"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/ntD6tdS07c8b8uAdUwpbgKeBAmy.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/ntD6tdS07c8b8uAdUwpbgKeBAmy.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/z3tAdLDRWqoMgtl349aStimMtIs.jpg",
+      "keywords": [
+        "hero",
+        "pimp",
+        "ghetto",
+        "black humor",
+        "clowning",
+        "blaxploitation cinema"
+      ],
+      "tmdb_recommendations": [
+        59917,
+        22029,
+        33152,
+        18257,
+        591237,
+        24804,
+        1217602,
+        1077280,
+        879444,
+        342521,
+        22048,
+        32081
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "vigjatek",
+        "akcio",
+        "bunugyi",
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "JY5q00hJRKdyIENp",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/nyasgem-1988-JY5q00hJRKdyIENp",
+          "embed_url": "https://videa.hu/player?v=JY5q00hJRKdyIENp",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false
+    },
+    {
+      "id": "tmdb-754",
+      "tmdb_id": 754,
+      "hungarian_title": "Ál/Arc",
+      "original_title": "Face/Off",
+      "year": 1997,
+      "genres": [
+        "Akció",
+        "Bűnügyi",
+        "Sci-Fi"
+      ],
+      "overview": "Sean Archer FBI-ügynök élete legőrültebb akcióját hajtja végre, amikor orvosi beavatkozással arcot cserél gyűlölt ellenségével, a kómába esett Castor Troy-jal. A megszállott ügynök így próbálja kiszedni a kegyetlen terrorista öccséből, hová rejtették a várost fenyegető bombát. Csakhogy időközben az arc nélküli Troy magához tér és bosszúra éhesen Archer arcával távozik a kórházból.",
+      "runtime": 138,
+      "rating": 7.1,
+      "vote_count": 6272,
+      "popularity": 14.53,
+      "certification": "18",
+      "director": "吴宇森",
+      "cast": [
+        "John Travolta",
+        "Nicolas Cage",
+        "Joan Allen",
+        "Alessandro Nivola",
+        "Gina Gershon",
+        "Dominique Swain",
+        "Nick Cassavetes",
+        "Harve Presnell"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/5iBBIz9Dx8w7TIEdmWNqiRuj7wO.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/5iBBIz9Dx8w7TIEdmWNqiRuj7wO.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/tsSWHgaFlzzkp3o976juBZbmcs2.jpg",
+      "keywords": [
+        "prison",
+        "biological weapon",
+        "prisoner",
+        "bomb",
+        "undercover",
+        "psychopath",
+        "fbi",
+        "mexican standoff",
+        "face transplant",
+        "prison escape",
+        "flashback",
+        "revenge",
+        "tragedy",
+        "organized crime",
+        "shootout",
+        "boat chase",
+        "los angeles, california",
+        "doctor",
+        "sibling",
+        "disguise",
+        "blunt",
+        "vendetta",
+        "surgery",
+        "criminal gang",
+        "golden gun",
+        "archvillain",
+        "bullet ballet",
+        "archenemy",
+        "brother brother relationship",
+        "maximum security prison",
+        "fbi agent"
+      ],
+      "tmdb_recommendations": [
+        534490,
+        1089,
+        738652,
+        302156,
+        9846,
+        9569,
+        156022,
+        17814,
+        10431,
+        9546,
+        400535,
+        8374
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "akcio",
+        "bunugyi",
+        "scifi"
+      ],
+      "sources": [
+        {
+          "vcode": "0JIgZbtLvP9PDJnH",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/face-0JIgZbtLvP9PDJnH",
+          "embed_url": "https://videa.hu/player?v=0JIgZbtLvP9PDJnH",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 0.742,
+      "demo": false
+    },
+    {
+      "id": "tmdb-31685",
+      "tmdb_id": 31685,
+      "hungarian_title": "A Notre Dame-i toronyőr",
+      "original_title": "The Hunchback of Notre Dame",
+      "year": 1939,
+      "genres": [
+        "Dráma",
+        "Romantikus",
+        "Horror"
+      ],
+      "overview": "A korábbi címszereplőkkel ellentétben Charles Laughton Quasimodó-alakítása nem a szörnyszülött külsőségeire koncentrál, hanem a figurát belülről, tudatosan építi fel. A színész vonzódása a groteszkhez, maszkírozó képessége, valamint a túlzásoktól való tartózkodása - végletes, ám sokrétű és mélyen emberi figurát teremt. A szörny nyomorúságos alakja, motyogó hangja, torz arca mögött az esendő embert ábrázolja. Gesztusaival, arcjátékával olyan alakítást nyújt, melynek részletei csak filmvásznon bontakoznak ki igazán.",
+      "runtime": 113,
+      "rating": 7.3,
+      "vote_count": 234,
+      "popularity": 4.6,
+      "certification": "KN",
+      "director": "William Dieterle",
+      "cast": [
+        "Charles Laughton",
+        "Cedric Hardwicke",
+        "Thomas Mitchell",
+        "Maureen O'Hara",
+        "Edmond O'Brien",
+        "Alan Marshal",
+        "Walter Hampden",
+        "Harry Davenport"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/m6fsyHeqSQs4tktk9q3awgo7IzF.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/m6fsyHeqSQs4tktk9q3awgo7IzF.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/mt1RJGw7LvAoIGflIqYG87u84Xq.jpg",
+      "keywords": [
+        "sibling relationship",
+        "paris, france",
+        "based on novel or book",
+        "unrequited love",
+        "racism",
+        "black and white",
+        "kindness",
+        "hunchback",
+        "notre dame cathedral",
+        "bell ringing",
+        "beggar clan",
+        "physical deformity",
+        "sanctuary",
+        "bell ringer",
+        "15th century",
+        "gypsy woman",
+        "church asylum"
+      ],
+      "tmdb_recommendations": [
+        4415,
+        137321,
+        17920,
+        43386,
+        37950,
+        17474,
+        25095,
+        18804,
+        80,
+        964,
+        11121,
+        25736
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "drama",
+        "romantikus",
+        "horror",
+        "klasszikus-filmek"
+      ],
+      "sources": [
+        {
+          "vcode": "VYy1mdKvYNI9JEVB",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/a-notre-dame-i-toronyor-VYy1mdKvYNI9JEVB",
+          "embed_url": "https://videa.hu/player?v=VYy1mdKvYNI9JEVB",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-03T16:17:26Z",
+          "last_error": ""
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-03T16:17:26Z",
+      "last_checked": "2026-12-03T16:17:26Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 0.881,
       "demo": false
     }
   ]

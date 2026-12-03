@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T16:03:50Z",
-  "catalog_version": "2026.12.03.1603",
+  "generated_at": "2026-12-03T16:17:43Z",
+  "catalog_version": "2026.12.03.1617",
   "demo_mode": false,
-  "total_movies": 1258,
-  "available_sources": 1430,
+  "total_movies": 1287,
+  "available_sources": 1460,
   "broken_sources_count": 0,
   "genre_stats": [
     {
@@ -14,47 +14,47 @@
     {
       "slug": "horror",
       "name": "Horror",
-      "count": 706
+      "count": 709
     },
     {
       "slug": "scifi",
       "name": "Sci-fi",
-      "count": 503
+      "count": 504
     },
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 334
+      "count": 337
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 391
+      "count": 393
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 152
+      "count": 156
     },
     {
       "slug": "fantasy",
       "name": "Fantasy",
-      "count": 81
+      "count": 83
     },
     {
       "slug": "kaland",
       "name": "Kaland",
-      "count": 173
+      "count": 174
     },
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 226
+      "count": 246
     },
     {
       "slug": "bunugyi",
       "name": "Bűnügyi",
-      "count": 60
+      "count": 64
     },
     {
       "slug": "misztikus",
@@ -74,7 +74,7 @@
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 20
+      "count": 23
     },
     {
       "slug": "dokumentumfilm",
@@ -99,12 +99,12 @@
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 260
+      "count": 265
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 69
+      "count": 70
     },
     {
       "slug": "katasztrofafilmek",
@@ -124,304 +124,184 @@
   ],
   "newly_added": [
     {
-      "id": "tmdb-9452",
-      "title": "Bulworth - Nyomd a sódert!",
-      "year": 1998,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-33518",
-      "title": "Az aligátor",
-      "year": 1980,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-322",
-      "title": "Titokzatos folyó",
-      "year": 2003,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-344186",
-      "title": "8 mm",
-      "year": 2010,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-350025-1023-lv3jfg",
-      "title": "350025 1023",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-660000",
-      "title": "Elveszett illúziók",
-      "year": 2021,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-dr-goldfoot-es-a-bikinimasina-vigjatek-parodia-a-1965",
-      "title": "Dr. Goldfoot és a bikinimasina vígjáték paródia, angol nyelven)",
-      "year": 1965,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-9372",
-      "title": "Super Size Me",
-      "year": 2004,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-balna-llas-l0q64x",
-      "title": "Bálna llás",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-javier-ambrossi-es-javier-calvo-a-fekete-golyo-2026",
-      "title": "Javier Ambrossi és Javier Calvo: A fekete golyó",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-a-l-interieur-bluray-dts-ctrl-ehgcdt",
-      "title": "A L'interieur Bluray Dts -Ctrl",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-a-masik-mami-nem-s-hang-2026",
-      "title": "A másik mami Nem s hang",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-30871",
-      "title": "Voci dal profondo",
-      "year": 1991,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-bg-subs-scent-of-a-woman-bluray-10bit-tigole-1992",
-      "title": "[BG Subs] Scent Of A Woman Bluray 10Bit Tigole)",
-      "year": 1992,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-autotolvajok-amzn-h265-ddp5-1-eng-sub-lajos32-2025",
-      "title": "Autótolvajok. .AMZN. . .H265.DDP5.1.ENG. SUB-Lajos32",
-      "year": 2025,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-zsakos-amzn-h265-ddp5-1-lajos32-2026",
-      "title": "Zsákos. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-54-55-kwzmua",
-      "title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 54 & 55",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-1616675",
-      "title": "Titkok",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-bg-audio-inside-out-2-bluray-ac3-dual-siso-2024",
-      "title": "[BG Audio] Inside Out 2 Bluray Ac3 Dual-Siso",
-      "year": 2024,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-egy-hajon-bosszu-kaland-1-o-35-p-2026",
-      "title": "Egy hajón bosszú. . ‧ Kaland ‧ 1 ó 35 p",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-640",
-      "title": "Kapj el, ha tudsz!",
-      "year": 2002,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-1270339",
-      "title": "Vétlen áldozatok",
-      "year": 2025,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
       "id": "tmdb-1341138",
       "title": "Csajos hétvége",
       "year": 2026,
       "added_at": "2026-12-03T16:03:17Z"
     },
     {
-      "id": "tmdb-1064375",
-      "title": "Paradoxon hatás",
-      "year": 2024,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-299534",
-      "title": "Bosszúállók: Végjáték",
-      "year": 2019,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-magnum-p-i-temporada-1-omubri",
-      "title": "Magnum, P.I. - Temporada 1",
+      "id": "videa-pandp03-am6qhr",
+      "title": "PandP03",
       "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-the-ting-wives-hindi-season-2-complete-netflix-d-2026",
-      "title": "The ting Wives Hindi Season 2 Complete Netflix Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
+      "id": "tmdb-40058",
+      "title": "The Burning Moon",
+      "year": 1992,
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-nightborn-hindi-dubbed-amzn-downloadlink-2026",
-      "title": "Nightborn Hindi Dubbed AMZN Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-street-fighter-hindi-dubbed-amzn-downloadlink-2026",
-      "title": "Street Fighter Hindi Dubbed AMZN Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-april-x-hindi-dubbed-downloadlink-2026",
-      "title": "April X Hindi Dubbed Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-tyson-fury-nf-hindi-aac5-1-english-aac5-1-av1-do-2026",
-      "title": "Tyson Fury NF Hindi AAC5 1-English AAC5 1 AV1 Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-the-child-nf-multi-aac5-1-av1-downloadlink-2026",
-      "title": "The Child NF Multi AAC5 1 AV1 Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-the-chback-soul-of-paris-nf-multi-aac5-1-av1-dow-2026",
-      "title": "The chback Soul of Paris NF Multi AAC5 1 AV1 Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-sense-and-sensibility-hin-eng-esub-downloadlink-2026",
-      "title": "Sense and Sensibility HIN-ENG ESub Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-trinity-hindi-season-1-complete-netflix-download-2026",
-      "title": "Trinity Hindi Season 1 Complete Netflix Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-dalliance-hindi-season-1-complete-jiohotstar-dow-2026",
-      "title": "Dalliance Hindi Season 1 Complete JioHotstar Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-in-a-holidaze-nf-multi-aac5-1-av1-downloadlink-2026",
-      "title": "In a Holidaze NF Multi AAC5 1 AV1 Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-the-man-with-the-bag-hin-eng-esub-downloadlink-2026",
-      "title": "The Man with the Bag HIN-ENG ESub Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-inside-out-tv-bgaudio-5rff-2015",
-      "title": "Inside.Out. . TV.BGAUDIO.5rFF",
-      "year": 2015,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-77660",
-      "title": "Az ötödik pecsét",
-      "year": 1976,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "tmdb-80974",
-      "title": "Ebihal és a bálnák",
-      "year": 1988,
-      "added_at": "2026-12-03T16:03:17Z"
-    },
-    {
-      "id": "videa-46-47-48-7akz44",
-      "title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 46, 47 & 48",
+      "id": "videa-superbadavagymiertcikiaszex2007-mp4-td4awz",
+      "title": "superbadavagymiertcikiaszex2007.mp4",
       "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "tmdb-1785299",
-      "title": "RISE 146",
+      "id": "videa-p-t-2001",
+      "title": "P T",
+      "year": 2001,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-3-4-yyckiv",
+      "title": "Ο ιός του πατέρα Επεισόδιο 3 και 4",
+      "year": null,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-a-wall-street-farkasa-dd5-1-2013",
+      "title": "A Wall Street farkasa DD5.1",
+      "year": 2013,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-1-2-4jbsei",
+      "title": "Ο ιός του πατέρα Επεισόδιο 1 και 2",
+      "year": null,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "tmdb-9411",
+      "title": "Letaszítva",
+      "year": 1998,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-z-2-26-1-8-m8ynsx",
+      "title": "Ź$@ƙø$ 2Ø26 1Ø8Ø",
+      "year": null,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-gohan-10bit-aac5-1-2026",
+      "title": "Gohan. . . . .10bit.AAC5.1",
+      "year": 2026,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-gyutt-zdtu-2-22-72-ckczt1",
+      "title": "€gyůtt ƙ€zdtůƙ 2Ø22 72Ø",
+      "year": null,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-unnepi-vonatozas-cindy-busby-2021",
+      "title": "Ünnepi vonatozás (Cindy Busby",
       "year": 2021,
-      "added_at": "2026-12-03T16:03:17Z"
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-43-44-45-5vhv2z",
-      "title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 43, 44 & 45",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "id": "videa-a-szerelem-a-befuto-cindy-busby-2021",
+      "title": "A szerelem a befutó (Cindy Busby",
+      "year": 2021,
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-a-szerelem-osvenyei-133-139-odh43o",
-      "title": "A szerelem ösvényei 133 -139",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "id": "videa-segitotarsak-eredeti-szinkron-1992",
+      "title": "Segítőtársak (Eredeti Szinkron)",
+      "year": 1992,
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-a-szerelem-osvenyei-126-132-5gqmqw",
-      "title": "A szerelem ösvényei 126 -132",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "id": "tmdb-9257",
+      "title": "S.W.A.T. - Különleges kommandó",
+      "year": 2003,
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-a-szerelem-osvenyei-120-125-8q6gsg",
-      "title": "A szerelem ösvényei 120-125",
+      "id": "videa-mntrsdrms995720-77hrkx",
+      "title": "MNTRSDRMS995720",
       "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-26-27-t1urua",
-      "title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 26 & 27",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "id": "tmdb-971511",
+      "title": "Nagy Ő karácsonyra",
+      "year": 2022,
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-22-23-24-sqbkdm",
-      "title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 22, 23 & 24",
-      "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "id": "videa-demonic-toys-demoni-jatekok-director-cut-1992",
+      "title": "Demonic Toys (Démoni játékok) Director Cut",
+      "year": 1992,
+      "added_at": "2026-12-03T16:17:26Z"
     },
     {
-      "id": "videa-20-21-bog1au",
-      "title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 20 & 21",
+      "id": "videa-p0rt4l0k-kuyp0x",
+      "title": "P0rt4l0k",
       "year": null,
-      "added_at": "2026-12-03T16:03:17Z"
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "tmdb-376244",
+      "title": "Fagyos viszony",
+      "year": 2015,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-karacsonyi-kabulat-vigjatek-romantikus-fantasy-t-2026",
+      "title": "Karácsonyi kábulat (Vígjáték-Romantikus fantasy ts",
+      "year": 2026,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-arafta-2-evad-31-resz-2cdwmq",
+      "title": "Arafta 2. évad 31. rész",
+      "year": null,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "tmdb-21381",
+      "title": "Les mémés cannibales",
+      "year": 1988,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-ulkz6rlt7lph7lkj",
+      "title": "Завръщането Бг субтитри",
+      "year": 2015,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-al-ogott-2-22-72-gvmw0i",
+      "title": "Ƒal ɱögött 2Ø22 72Ø",
+      "year": null,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "videa-teskilatbg195-gxe6zc",
+      "title": "TeşkilatBG195",
+      "year": null,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "tmdb-17006",
+      "title": "Nyasgem!",
+      "year": 1988,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "tmdb-754",
+      "title": "Ál/Arc",
+      "year": 1997,
+      "added_at": "2026-12-03T16:17:26Z"
+    },
+    {
+      "id": "tmdb-31685",
+      "title": "A Notre Dame-i toronyőr",
+      "year": 1939,
+      "added_at": "2026-12-03T16:17:26Z"
     }
   ],
   "broken_sources": [],
@@ -826,6 +706,13 @@
       "similarity": 0.896
     },
     {
+      "movie_a_id": "videa-43-44-45-5vhv2z",
+      "movie_a_title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 43, 44 & 45",
+      "movie_b_id": "videa-3-4-yyckiv",
+      "movie_b_title": "Ο ιός του πατέρα Επεισόδιο 3 και 4",
+      "similarity": 0.899
+    },
+    {
       "movie_a_id": "videa-26-27-t1urua",
       "movie_a_title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 26 & 27",
       "movie_b_id": "videa-22-23-24-sqbkdm",
@@ -845,6 +732,13 @@
       "movie_b_id": "videa-20-21-bog1au",
       "movie_b_title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 20 & 21",
       "similarity": 0.896
+    },
+    {
+      "movie_a_id": "videa-3-4-yyckiv",
+      "movie_a_title": "Ο ιός του πατέρα Επεισόδιο 3 και 4",
+      "movie_b_id": "videa-1-2-4jbsei",
+      "movie_b_title": "Ο ιός του πατέρα Επεισόδιο 1 και 2",
+      "similarity": 0.941
     }
   ],
   "uncertain_identifications": [
@@ -2905,6 +2799,153 @@
       "year": null,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pandp03-am6qhr",
+      "title": "PandP03",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-superbadavagymiertcikiaszex2007-mp4-td4awz",
+      "title": "superbadavagymiertcikiaszex2007.mp4",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-p-t-2001",
+      "title": "P T",
+      "year": 2001,
+      "confidence": 0.39166666666666666,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-3-4-yyckiv",
+      "title": "Ο ιός του πατέρα Επεισόδιο 3 και 4",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-wall-street-farkasa-dd5-1-2013",
+      "title": "A Wall Street farkasa DD5.1",
+      "year": 2013,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-1-2-4jbsei",
+      "title": "Ο ιός του πατέρα Επεισόδιο 1 και 2",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-z-2-26-1-8-m8ynsx",
+      "title": "Ź$@ƙø$ 2Ø26 1Ø8Ø",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-gohan-10bit-aac5-1-2026",
+      "title": "Gohan. . . . .10bit.AAC5.1",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-gyutt-zdtu-2-22-72-ckczt1",
+      "title": "€gyůtt ƙ€zdtůƙ 2Ø22 72Ø",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-unnepi-vonatozas-cindy-busby-2021",
+      "title": "Ünnepi vonatozás (Cindy Busby",
+      "year": 2021,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-szerelem-a-befuto-cindy-busby-2021",
+      "title": "A szerelem a befutó (Cindy Busby",
+      "year": 2021,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-segitotarsak-eredeti-szinkron-1992",
+      "title": "Segítőtársak (Eredeti Szinkron)",
+      "year": 1992,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-9257",
+      "title": "S.W.A.T. - Különleges kommandó",
+      "year": 2003,
+      "confidence": 0.615,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.61)"
+    },
+    {
+      "id": "videa-mntrsdrms995720-77hrkx",
+      "title": "MNTRSDRMS995720",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-demonic-toys-demoni-jatekok-director-cut-1992",
+      "title": "Demonic Toys (Démoni játékok) Director Cut",
+      "year": 1992,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-p0rt4l0k-kuyp0x",
+      "title": "P0rt4l0k",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-karacsonyi-kabulat-vigjatek-romantikus-fantasy-t-2026",
+      "title": "Karácsonyi kábulat (Vígjáték-Romantikus fantasy ts",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-arafta-2-evad-31-resz-2cdwmq",
+      "title": "Arafta 2. évad 31. rész",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ulkz6rlt7lph7lkj",
+      "title": "Завръщането Бг субтитри",
+      "year": 2015,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-al-ogott-2-22-72-gvmw0i",
+      "title": "Ƒal ɱögött 2Ø22 72Ø",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-teskilatbg195-gxe6zc",
+      "title": "TeşkilatBG195",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
   "excluded_ids": [
@@ -2915,5 +2956,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 12931490
+  "database_size_bytes": 13201828
 }
