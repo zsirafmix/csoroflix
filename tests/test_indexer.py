@@ -117,6 +117,18 @@ class TestVideaHelpers(unittest.TestCase):
         self.assertFalse(ok2)
         self.assertEqual(reason2, "series_episode")
 
+    def test_okru_hungarian_filter(self):
+        from okru_core import is_hungarian_movie_text
+
+        ok_hu, _ = is_hungarian_movie_text("Protokoll (1984) - Teljes film", "Magyar szinkronnal")
+        ok_ru, reason_ru = is_hungarian_movie_text("Лучший фильм 2024", "описание")
+        ok_tr, reason_tr = is_hungarian_movie_text("Dune hivatalos előzetes trailer", "")
+        self.assertTrue(ok_hu)
+        self.assertFalse(ok_ru)
+        self.assertEqual(reason_ru, "cyrillic_title_or_desc")
+        self.assertFalse(ok_tr)
+        self.assertEqual(reason_tr, "trailer_or_clip")
+
 
 class TestClassificationDeduplicationAndCatalog(unittest.TestCase):
     def test_classifier_assigns_special_categories(self):

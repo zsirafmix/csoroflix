@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T16:17:43Z",
-  "catalog_version": "2026.12.03.1617",
+  "generated_at": "2026-12-03T16:26:45Z",
+  "catalog_version": "2026.12.03.1626",
   "demo_mode": false,
-  "total_movies": 1287,
-  "available_sources": 1460,
+  "total_movies": 1347,
+  "available_sources": 1520,
   "broken_sources_count": 0,
   "genre_stats": [
     {
@@ -49,7 +49,7 @@
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 246
+      "count": 287
     },
     {
       "slug": "bunugyi",
@@ -99,12 +99,12 @@
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 265
+      "count": 280
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 70
+      "count": 76
     },
     {
       "slug": "katasztrofafilmek",
@@ -124,184 +124,184 @@
   ],
   "newly_added": [
     {
-      "id": "tmdb-1341138",
-      "title": "Csajos hétvége",
+      "id": "videa-pandp06-9etfpk",
+      "title": "PandP06",
+      "year": null,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-igy-nottem-fel-2004",
+      "title": "Így nőttem fel",
+      "year": 2004,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-reszkessetek-betorok-3-wnbm8a",
+      "title": "Reszkessetek betörők 3",
+      "year": null,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-reszkessetek-betorok-2-0tgyf0",
+      "title": "Reszkessetek betörők 2",
+      "year": null,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-ruze-i-grijesi-43-epizoda-pqrcdm",
+      "title": "Ruže i grijesi 43 epizoda",
+      "year": null,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-reszkessetek-betorok-1-b20kaq",
+      "title": "Reszkessetek betörők 1",
+      "year": null,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-u74z4s-4-r3j73ly3s-sz1g37r3-j2qtt4",
+      "title": "U74z4s 4 r3j73ly3s sz1g37r3",
+      "year": null,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-alligator-ii-1991",
+      "title": "Alligator II",
+      "year": 1991,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-0-0-wxzxm3",
+      "title": "0.0",
+      "year": null,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-sotet-elmek-2018",
+      "title": "Sötét elmék",
+      "year": 2018,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-sose-halunk-meg-1993",
+      "title": "Sose halunk meg",
+      "year": 1993,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-maniakus-zsaru-2-eredeti-szinkron-1990",
+      "title": "Mániákus zsaru 2. Eredeti szinkron",
+      "year": 1990,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-a-facipo-faja-1978",
+      "title": "A facipő fája",
+      "year": 1978,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-popey-1980",
+      "title": "Popey",
+      "year": 1980,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-elmult-karacsonyok-baratnoi-2016",
+      "title": "Elmúlt karácsonyok barátnői",
+      "year": 2016,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-egy-hatas-alatt-allo-no-1974",
+      "title": "Egy hatás alatt álló nő",
+      "year": 1974,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-latszatelet-1959",
+      "title": "Látszatélet",
+      "year": 1959,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-nap-szena-erotika-1991",
+      "title": "Nap széna erotika",
+      "year": 1991,
+      "added_at": "2026-12-03T16:26:33Z"
+    },
+    {
+      "id": "videa-trauma-or-monsters-all-2026",
+      "title": "Trauma or Monsters All",
       "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-pandp03-am6qhr",
-      "title": "PandP03",
+      "id": "videa-m0d3l-c1t1z3n-h8p0on",
+      "title": "M0d3l C1t1z3n",
       "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "tmdb-40058",
-      "title": "The Burning Moon",
-      "year": 1992,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-superbadavagymiertcikiaszex2007-mp4-td4awz",
-      "title": "superbadavagymiertcikiaszex2007.mp4",
+      "id": "videa-alt-ustu-istanbul-23-bolum-sub-eh1hgs",
+      "title": "Altı Üstü Istanbul 23. Bölüm Sub",
       "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-p-t-2001",
-      "title": "P T",
-      "year": 2001,
-      "added_at": "2026-12-03T16:17:26Z"
+      "id": "videa-mtv1-furcsa-drama-december-29-1984",
+      "title": "MTV1 Furcsa dráma . december 29.]",
+      "year": 1984,
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-3-4-yyckiv",
-      "title": "Ο ιός του πατέρα Επεισόδιο 3 και 4",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
+      "id": "videa-utazas-a-multbol-1942",
+      "title": "Utazás a múltból",
+      "year": 1942,
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-a-wall-street-farkasa-dd5-1-2013",
-      "title": "A Wall Street farkasa DD5.1",
-      "year": 2013,
-      "added_at": "2026-12-03T16:17:26Z"
+      "id": "videa-veszelyes-vizeken-1994",
+      "title": "Veszélyes vizeken",
+      "year": 1994,
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-1-2-4jbsei",
-      "title": "Ο ιός του πατέρα Επεισόδιο 1 και 2",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "tmdb-9411",
-      "title": "Letaszítva",
-      "year": 1998,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-z-2-26-1-8-m8ynsx",
-      "title": "Ź$@ƙø$ 2Ø26 1Ø8Ø",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-gohan-10bit-aac5-1-2026",
-      "title": "Gohan. . . . .10bit.AAC5.1",
+      "id": "videa-bg-subs-way-of-the-warrior-kid-web-ddp5-1-atmos--2026",
+      "title": "[BG Subs] Way Of The Warrior Kid Web Ddp5 1 Atmos H 265-Frl",
       "year": 2026,
-      "added_at": "2026-12-03T16:17:26Z"
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-gyutt-zdtu-2-22-72-ckczt1",
-      "title": "€gyůtt ƙ€zdtůƙ 2Ø22 72Ø",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-unnepi-vonatozas-cindy-busby-2021",
-      "title": "Ünnepi vonatozás (Cindy Busby",
-      "year": 2021,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-a-szerelem-a-befuto-cindy-busby-2021",
-      "title": "A szerelem a befutó (Cindy Busby",
-      "year": 2021,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-segitotarsak-eredeti-szinkron-1992",
-      "title": "Segítőtársak (Eredeti Szinkron)",
-      "year": 1992,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "tmdb-9257",
-      "title": "S.W.A.T. - Különleges kommandó",
-      "year": 2003,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-mntrsdrms995720-77hrkx",
-      "title": "MNTRSDRMS995720",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "tmdb-971511",
-      "title": "Nagy Ő karácsonyra",
-      "year": 2022,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-demonic-toys-demoni-jatekok-director-cut-1992",
-      "title": "Demonic Toys (Démoni játékok) Director Cut",
-      "year": 1992,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-p0rt4l0k-kuyp0x",
-      "title": "P0rt4l0k",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "tmdb-376244",
-      "title": "Fagyos viszony",
-      "year": 2015,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-karacsonyi-kabulat-vigjatek-romantikus-fantasy-t-2026",
-      "title": "Karácsonyi kábulat (Vígjáték-Romantikus fantasy ts",
+      "id": "videa-www-darknetmovies-onion-cult-telugu-hq-rip-dd5-1-2026",
+      "title": "www Darknetmovies onion---Cult Telugu HQ Rip DD5 1 640Kbps AAC 2 0 3GB ESub",
       "year": 2026,
-      "added_at": "2026-12-03T16:17:26Z"
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-arafta-2-evad-31-resz-2cdwmq",
-      "title": "Arafta 2. évad 31. rész",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
+      "id": "videa-street-fighter-2026",
+      "title": "Street Fighter",
+      "year": 2026,
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "tmdb-21381",
-      "title": "Les mémés cannibales",
-      "year": 1988,
-      "added_at": "2026-12-03T16:17:26Z"
+      "id": "videa-quasimodo-parizs-lelke-2026",
+      "title": "QUASIMODO PÁRIZS LELKE",
+      "year": 2026,
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-ulkz6rlt7lph7lkj",
-      "title": "Завръщането Бг субтитри",
-      "year": 2015,
-      "added_at": "2026-12-03T16:17:26Z"
+      "id": "videa-psycho-holocaust-2009",
+      "title": "Psycho Holocaust",
+      "year": 2009,
+      "added_at": "2026-12-03T16:26:33Z"
     },
     {
-      "id": "videa-al-ogott-2-22-72-gvmw0i",
-      "title": "Ƒal ɱögött 2Ø22 72Ø",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "videa-teskilatbg195-gxe6zc",
-      "title": "TeşkilatBG195",
-      "year": null,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "tmdb-17006",
-      "title": "Nyasgem!",
-      "year": 1988,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "tmdb-754",
-      "title": "Ál/Arc",
-      "year": 1997,
-      "added_at": "2026-12-03T16:17:26Z"
-    },
-    {
-      "id": "tmdb-31685",
-      "title": "A Notre Dame-i toronyőr",
-      "year": 1939,
-      "added_at": "2026-12-03T16:17:26Z"
+      "id": "videa-balna-llas-2026",
+      "title": "Bálna llás",
+      "year": 2026,
+      "added_at": "2026-12-03T16:26:33Z"
     }
   ],
   "broken_sources": [],
@@ -347,6 +347,13 @@
       "movie_b_id": "videa-a-szerelem-osvenyei-120-125-8q6gsg",
       "movie_b_title": "A szerelem ösvényei 120-125",
       "similarity": 0.926
+    },
+    {
+      "movie_a_id": "tmdb-1035048",
+      "movie_a_title": "Halálszint felett",
+      "movie_b_id": "videa-halalszint-felett-2024",
+      "movie_b_title": "Halálszint felett",
+      "similarity": 1.0
     },
     {
       "movie_a_id": "tmdb-10585",
@@ -426,6 +433,27 @@
       "similarity": 0.947
     },
     {
+      "movie_a_id": "videa-reszkessetek-betorok-3-wnbm8a",
+      "movie_a_title": "Reszkessetek betörők 3",
+      "movie_b_id": "videa-reszkessetek-betorok-2-0tgyf0",
+      "movie_b_title": "Reszkessetek betörők 2",
+      "similarity": 0.955
+    },
+    {
+      "movie_a_id": "videa-reszkessetek-betorok-3-wnbm8a",
+      "movie_a_title": "Reszkessetek betörők 3",
+      "movie_b_id": "videa-reszkessetek-betorok-1-b20kaq",
+      "movie_b_title": "Reszkessetek betörők 1",
+      "similarity": 0.955
+    },
+    {
+      "movie_a_id": "videa-reszkessetek-betorok-2-0tgyf0",
+      "movie_a_title": "Reszkessetek betörők 2",
+      "movie_b_id": "videa-reszkessetek-betorok-1-b20kaq",
+      "movie_b_title": "Reszkessetek betörők 1",
+      "similarity": 0.955
+    },
+    {
       "movie_a_id": "tmdb-227719",
       "movie_a_title": "Az Almanach projekt",
       "movie_b_id": "videa-az-almanacht-projekt-2015",
@@ -438,6 +466,13 @@
       "movie_b_id": "videa-thirst-cd2-mypu9y",
       "movie_b_title": "THIRST cd2",
       "similarity": 0.9
+    },
+    {
+      "movie_a_id": "videa-balna-llas-l0q64x",
+      "movie_a_title": "Bálna llás",
+      "movie_b_id": "videa-balna-llas-2026",
+      "movie_b_title": "Bálna llás",
+      "similarity": 1.0
     },
     {
       "movie_a_id": "videa-vendeg-a-jovobol-1-resz-lusq2c",
@@ -508,6 +543,20 @@
       "movie_b_id": "videa-vendeg-a-jovobol-5-resz-cxd5qk",
       "movie_b_title": "Vendég a jövőből 5 rész",
       "similarity": 0.957
+    },
+    {
+      "movie_a_id": "tmdb-1270339",
+      "movie_a_title": "Vétlen áldozatok",
+      "movie_b_id": "videa-vetlen-aldozatok-2025",
+      "movie_b_title": "Vétlen áldozatok",
+      "similarity": 1.0
+    },
+    {
+      "movie_a_id": "videa-karacsonyi-kabulat-2026",
+      "movie_a_title": "Karácsonyi kábulat",
+      "movie_b_id": "videa-karacsonyi-kabulat-720-2026",
+      "movie_b_title": "Karácsonyi kábulat 720",
+      "similarity": 0.9
     },
     {
       "movie_a_id": "videa-csillagkozi-inv-zi0-1997",
@@ -685,6 +734,104 @@
       "similarity": 0.917
     },
     {
+      "movie_a_id": "videa-rocky-balboa-amzn-h265-ddp5-1-lajos32-2006",
+      "movie_a_title": "Rocky Balboa. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-5-amzn-h265-ddp5-1-lajos32-1990",
+      "movie_b_title": "Rocky 5. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.899
+    },
+    {
+      "movie_a_id": "videa-rocky-balboa-amzn-h265-ddp5-1-lajos32-2006",
+      "movie_a_title": "Rocky Balboa. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
+      "movie_b_title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.899
+    },
+    {
+      "movie_a_id": "videa-rocky-balboa-amzn-h265-ddp5-1-lajos32-2006",
+      "movie_a_title": "Rocky Balboa. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
+      "movie_b_title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.899
+    },
+    {
+      "movie_a_id": "videa-rocky-balboa-amzn-h265-ddp5-1-lajos32-2006",
+      "movie_a_title": "Rocky Balboa. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
+      "movie_b_title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.896
+    },
+    {
+      "movie_a_id": "videa-rocky-5-amzn-h265-ddp5-1-lajos32-1990",
+      "movie_a_title": "Rocky 5. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
+      "movie_b_title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.969
+    },
+    {
+      "movie_a_id": "videa-rocky-5-amzn-h265-ddp5-1-lajos32-1990",
+      "movie_a_title": "Rocky 5. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
+      "movie_b_title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.939
+    },
+    {
+      "movie_a_id": "videa-rocky-5-amzn-h265-ddp5-1-lajos32-1990",
+      "movie_a_title": "Rocky 5. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
+      "movie_b_title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.969
+    },
+    {
+      "movie_a_id": "videa-rocky-5-amzn-h265-ddp5-1-lajos32-1990",
+      "movie_a_title": "Rocky 5. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
+      "movie_b_title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.968
+    },
+    {
+      "movie_a_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
+      "movie_a_title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
+      "movie_b_title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.939
+    },
+    {
+      "movie_a_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
+      "movie_a_title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
+      "movie_b_title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.969
+    },
+    {
+      "movie_a_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
+      "movie_a_title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
+      "movie_b_title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.968
+    },
+    {
+      "movie_a_id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
+      "movie_a_title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
+      "movie_b_title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.939
+    },
+    {
+      "movie_a_id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
+      "movie_a_title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
+      "movie_b_title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.938
+    },
+    {
+      "movie_a_id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
+      "movie_a_title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "movie_b_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
+      "movie_b_title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "similarity": 0.968
+    },
+    {
       "movie_a_id": "videa-54-55-kwzmua",
       "movie_a_title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 54 & 55",
       "movie_b_id": "videa-43-44-45-5vhv2z",
@@ -739,6 +886,20 @@
       "movie_b_id": "videa-1-2-4jbsei",
       "movie_b_title": "Ο ιός του πατέρα Επεισόδιο 1 και 2",
       "similarity": 0.941
+    },
+    {
+      "movie_a_id": "videa-3-4-yyckiv",
+      "movie_a_title": "Ο ιός του πατέρα Επεισόδιο 3 και 4",
+      "movie_b_id": "videa-11-12-1c9qjg",
+      "movie_b_title": "Ο ιός του πατέρα Επεισόδιο 11 και 12",
+      "similarity": 0.914
+    },
+    {
+      "movie_a_id": "videa-1-2-4jbsei",
+      "movie_a_title": "Ο ιός του πατέρα Επεισόδιο 1 και 2",
+      "movie_b_id": "videa-11-12-1c9qjg",
+      "movie_b_title": "Ο ιός του πατέρα Επεισόδιο 11 και 12",
+      "similarity": 0.971
     }
   ],
   "uncertain_identifications": [
@@ -2946,6 +3107,426 @@
       "year": null,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-11-12-1c9qjg",
+      "title": "Ο ιός του πατέρα Επεισόδιο 11 και 12",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-zsakos-arnold-schwarzenegger-2026",
+      "title": "Zsákos. .Arnold Schwarzenegger",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rocky-balboa-amzn-h265-ddp5-1-lajos32-2006",
+      "title": "Rocky Balboa. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "year": 2006,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rocky-5-amzn-h265-ddp5-1-lajos32-1990",
+      "title": "Rocky 5. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "year": 1990,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
+      "title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "year": 1985,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
+      "title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "year": 1982,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
+      "title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "year": 1979,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
+      "title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "year": 1976,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-karacsonyi-kabulat-2026",
+      "title": "Karácsonyi kábulat",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-karacsonyi-kabulat-720-2026",
+      "title": "Karácsonyi kábulat 720",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-no-caminho-dublado-2025",
+      "title": "No Caminho Dublado",
+      "year": 2025,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-remeny-2026",
+      "title": "Remény",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-fonix-utja-1965",
+      "title": "A Főnix útja",
+      "year": 1965,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-bg-audio-1996",
+      "title": "[BG Audio] Щастливият Гилмор",
+      "year": 1996,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rk-ny-k-bul-l-tt-2-25-72-fnrxnb",
+      "title": "$@rk@nyøk Ƙ@bůl ƒ€l€tt 2Ø25 72Ø",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-elliott-a-sarkany-pete-s-dragon-2016",
+      "title": "Elliott, a sárkány Pete's Dragon",
+      "year": 2016,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-palasthy-gyorgy-egigero-fu-1979",
+      "title": "Palásthy György: Égigérő fű",
+      "year": 1979,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-c-t-g-2-26-72-pvd0vb",
+      "title": "Ç$@ɉø$ ɦ€ţѵ€ğ€ 2Ø26 72Ø",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-banker-2020",
+      "title": "The Banker",
+      "year": 2020,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-vetlen-aldozatok-2025",
+      "title": "Vétlen áldozatok",
+      "year": 2025,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-feher-csiga-2026",
+      "title": "Fehér csiga",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-halalszint-felett-2024",
+      "title": "Halálszint felett",
+      "year": 2024,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-susno-leto-1-epizoda-7jle8r",
+      "title": "Susno Leto 1 Epizoda",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-jing-kigyo-katonai-kinai-maffia-street-wanderers-2026",
+      "title": "Jing Kigyó katónái Kinai Maffia Street.Wanderers",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-cv1qk7lwzjueyd63",
+      "title": "Таблото",
+      "year": 2010,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-21761-jq8z0x",
+      "title": "21761",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ujraelt-szerelem-jen-lilley-2019",
+      "title": "Újraélt szerelem (Jen Lilley",
+      "year": 2019,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pillango-hatas-nhqabp",
+      "title": "Pillangó-hatás",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ujrakezdok-2009",
+      "title": "Újrakezdők",
+      "year": 2009,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-folytassa-cowboy-eredeti-szinkron-1965",
+      "title": "Folytassa, cowboy! (Eredeti Szinkron)",
+      "year": 1965,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pandp06-9etfpk",
+      "title": "PandP06",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-igy-nottem-fel-2004",
+      "title": "Így nőttem fel",
+      "year": 2004,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-reszkessetek-betorok-3-wnbm8a",
+      "title": "Reszkessetek betörők 3",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-reszkessetek-betorok-2-0tgyf0",
+      "title": "Reszkessetek betörők 2",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ruze-i-grijesi-43-epizoda-pqrcdm",
+      "title": "Ruže i grijesi 43 epizoda",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-reszkessetek-betorok-1-b20kaq",
+      "title": "Reszkessetek betörők 1",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-u74z4s-4-r3j73ly3s-sz1g37r3-j2qtt4",
+      "title": "U74z4s 4 r3j73ly3s sz1g37r3",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-alligator-ii-1991",
+      "title": "Alligator II",
+      "year": 1991,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-0-0-wxzxm3",
+      "title": "0.0",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-sotet-elmek-2018",
+      "title": "Sötét elmék",
+      "year": 2018,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-sose-halunk-meg-1993",
+      "title": "Sose halunk meg",
+      "year": 1993,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-maniakus-zsaru-2-eredeti-szinkron-1990",
+      "title": "Mániákus zsaru 2. Eredeti szinkron",
+      "year": 1990,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-facipo-faja-1978",
+      "title": "A facipő fája",
+      "year": 1978,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-popey-1980",
+      "title": "Popey",
+      "year": 1980,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-elmult-karacsonyok-baratnoi-2016",
+      "title": "Elmúlt karácsonyok barátnői",
+      "year": 2016,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-egy-hatas-alatt-allo-no-1974",
+      "title": "Egy hatás alatt álló nő",
+      "year": 1974,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-latszatelet-1959",
+      "title": "Látszatélet",
+      "year": 1959,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-nap-szena-erotika-1991",
+      "title": "Nap széna erotika",
+      "year": 1991,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-trauma-or-monsters-all-2026",
+      "title": "Trauma or Monsters All",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-m0d3l-c1t1z3n-h8p0on",
+      "title": "M0d3l C1t1z3n",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-alt-ustu-istanbul-23-bolum-sub-eh1hgs",
+      "title": "Altı Üstü Istanbul 23. Bölüm Sub",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-mtv1-furcsa-drama-december-29-1984",
+      "title": "MTV1 Furcsa dráma . december 29.]",
+      "year": 1984,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-utazas-a-multbol-1942",
+      "title": "Utazás a múltból",
+      "year": 1942,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-veszelyes-vizeken-1994",
+      "title": "Veszélyes vizeken",
+      "year": 1994,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-bg-subs-way-of-the-warrior-kid-web-ddp5-1-atmos--2026",
+      "title": "[BG Subs] Way Of The Warrior Kid Web Ddp5 1 Atmos H 265-Frl",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-www-darknetmovies-onion-cult-telugu-hq-rip-dd5-1-2026",
+      "title": "www Darknetmovies onion---Cult Telugu HQ Rip DD5 1 640Kbps AAC 2 0 3GB ESub",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-street-fighter-2026",
+      "title": "Street Fighter",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-quasimodo-parizs-lelke-2026",
+      "title": "QUASIMODO PÁRIZS LELKE",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-psycho-holocaust-2009",
+      "title": "Psycho Holocaust",
+      "year": 2009,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-balna-llas-2026",
+      "title": "Bálna llás",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
   "excluded_ids": [
@@ -2956,5 +3537,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 13201828
+  "database_size_bytes": 13720529
 }
