@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <group
+        android:translateX="18"
+        android:translateY="18"
+        android:scaleX="0.85"
+        android:scaleY="0.85">
+
+        <!-- Subtle Gold Ring -->
+        <path
+            android:fillColor="#0C111B"
+            android:strokeColor="#FFB800"
+            android:strokeWidth="6"
+            android:pathData="M48,22 H192 A26,26 0 0 1 218,48 V192 A26,26 0 0 1 192,218 H48 A26,26 0 0 1 22,192 V48 A26,26 0 0 1 48,22 Z" />
+
+        <!-- Tilted Top Clapper Arm -->
+        <group
+            android:pivotX="48"
+            android:pivotY="80"
+            android:rotation="-10">
+            <path
+                android:fillColor="#0C111B"
+                android:strokeColor="#FFB800"
+                android:strokeWidth="3.5"
+                android:pathData="M54,54 H184 A8,8 0 0 1 192,62 V71 A8,8 0 0 1 184,79 H54 A8,8 0 0 1 46,71 V62 A8,8 0 0 1 54,54 Z" />
+            <path android:fillColor="#FFB800" android:pathData="M58,56 L75,56 L64,77 L48,77 Z" />
+            <path android:fillColor="#FFB800" android:pathData="M91,56 L108,56 L97,77 L80,77 Z" />
+            <path android:fillColor="#FFB800" android:pathData="M124,56 L141,56 L130,77 L113,77 Z" />
+            <path android:fillColor="#FFB800" android:pathData="M157,56 L174,56 L163,77 L146,77 Z" />
+        </group>
+
+        <!-- Main Gold Body -->
+        <path
+            android:fillColor="#FFB800"
+            android:strokeColor="#0C111B"
+            android:strokeWidth="4"
+            android:pathData="M66,92 H174 A20,20 0 0 1 194,112 V172 A20,20 0 0 1 174,192 H66 A20,20 0 0 1 46,172 V112 A20,20 0 0 1 66,92 Z" />
+
+        <!-- Left & Right Sprocket Holes -->
+        <path android:fillColor="#0C111B" android:pathData="M55,104 h11 v15 h-11 z" />
+        <path android:fillColor="#0C111B" android:pathData="M55,129 h11 v15 h-11 z" />
+        <path android:fillColor="#0C111B" android:pathData="M55,154 h11 v15 h-11 z" />
+        <path android:fillColor="#0C111B" android:pathData="M174,104 h11 v15 h-11 z" />
+        <path android:fillColor="#0C111B" android:pathData="M174,129 h11 v15 h-11 z" />
+        <path android:fillColor="#0C111B" android:pathData="M174,154 h11 v15 h-11 z" />
+
+        <!-- Sunglasses -->
+        <path android:fillColor="#0C111B" android:pathData="M76,109 H164 V116 H76 Z" />
+        <path android:fillColor="#0C111B" android:pathData="M81,113 H116 L113,130 C111,138 104,142 95,142 C86,142 82,137 81,128 Z" />
+        <path android:fillColor="#0C111B" android:pathData="M124,113 H159 L159,128 C158,137 154,142 145,142 C136,142 129,138 127,130 Z" />
+
+        <!-- Glare -->
+        <path android:fillColor="#FFFFFF" android:pathData="M89,116 L97,116 L90,132 L85,132 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M100,116 L104,116 L97,132 L94,132 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M132,116 L140,116 L133,132 L128,132 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M143,116 L147,116 L140,132 L137,132 Z" />
+
+        <!-- Grin & Wheat Straw -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#0C111B"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round"
+            android:pathData="M98,156 Q120,172 145,155" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#0C111B"
+            android:strokeWidth="9"
+            android:strokeLineCap="round"
+            android:pathData="M138,159 L191,186" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFB800"
+            android:strokeWidth="4.5"
+            android:strokeLineCap="round"
+            android:pathData="M138,159 L191,186" />
+        <path android:fillColor="#FFB800" android:strokeColor="#0C111B" android:strokeWidth="2.5" android:pathData="M166,168 C170,161 178,162 180,167 C176,172 169,172 166,168 Z" />
+        <path android:fillColor="#FFB800" android:strokeColor="#0C111B" android:strokeWidth="2.5" android:pathData="M178,174 C183,167 191,168 193,174 C188,179 181,178 178,174 Z" />
+        <path android:fillColor="#FFB800" android:strokeColor="#0C111B" android:strokeWidth="2.5" android:pathData="M162,177 C166,184 173,187 177,184 C173,178 167,176 162,177 Z" />
+        <path android:fillColor="#FFB800" android:strokeColor="#0C111B" android:strokeWidth="2.5" android:pathData="M174,183 C178,190 185,193 189,190 C185,184 179,182 174,183 Z" />
+    </group>
+</vector>

@@ -188,13 +188,14 @@
   function handleKeyDown(e) {
     if (onActivityHandler) onActivityHandler();
     var kc = e.keyCode || e.which;
+    var keyName = e.key || "";
 
     // Allow native typing if an <input> / <select> is directly focused
     var activeTag = document.activeElement ? document.activeElement.tagName : "";
-    var isTextInput = activeTag === "INPUT" && document.activeElement.type === "text";
+    var isTextInput = activeTag === "INPUT" && (document.activeElement.type === "text" || document.activeElement.type === "password");
 
-    // Back keys: webOS Back (461), Escape (27), Backspace (8 when not typing)
-    if (kc === 461 || kc === 27 || (kc === 8 && !isTextInput)) {
+    // Back keys: webOS Back (461), Escape (27), Android BrowserBack/GoBack, Backspace (8 when not typing)
+    if (kc === 461 || kc === 27 || keyName === "Escape" || keyName === "BrowserBack" || keyName === "GoBack" || (kc === 8 && !isTextInput)) {
       e.preventDefault();
       if (onBackHandler) onBackHandler();
       return;
@@ -205,7 +206,7 @@
       return;
     }
 
-    // Media / Remote Transport Keys (LG webOS codes)
+    // Media / Remote Transport Keys (LG webOS & Android TV)
     // Play=415, Pause=19, Stop=413, Rewind=412, FastForward=417
     if (kc === 415 || kc === 19 || kc === 413 || kc === 412 || kc === 417) {
       e.preventDefault();
@@ -221,10 +222,10 @@
     }
 
     var dir = null;
-    if (kc === 37) dir = "left";
-    else if (kc === 38) dir = "up";
-    else if (kc === 39) dir = "right";
-    else if (kc === 40) dir = "down";
+    if (kc === 37 || keyName === "ArrowLeft") dir = "left";
+    else if (kc === 38 || keyName === "ArrowUp") dir = "up";
+    else if (kc === 39 || keyName === "ArrowRight") dir = "right";
+    else if (kc === 40 || keyName === "ArrowDown") dir = "down";
 
     if (dir) {
       if (isTextInput && (dir === "left" || dir === "right")) return;
@@ -244,8 +245,8 @@
       return;
     }
 
-    // Enter / OK (13) or Space (32 when not typing)
-    if (kc === 13 || (kc === 32 && !isTextInput)) {
+    // Enter / OK (13, 23 Android DPAD_CENTER, 160 NUMPAD_ENTER) or Space (32 when not typing)
+    if (kc === 13 || kc === 23 || kc === 160 || keyName === "Enter" || keyName === "Select" || (kc === 32 && !isTextInput)) {
       var focused = ensureFocus();
       if (focused && focused.tagName !== "INPUT" && focused.tagName !== "SELECT") {
         e.preventDefault();

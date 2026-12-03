@@ -100,8 +100,8 @@
       var targetId = relPath.slice(7).replace(/\.json$/, "");
       var customs = global.CsoroflixStorage.getCustomMovies();
       for (var i = 0; i < customs.length; i++) {
-        if (customs[i].id === targetId) {
-          cb(null, customs[i], { source: "local_custom" });
+        if (customs[i].id === targetId && (!isAndroidApp() || !isArchiveMovie(customs[i]))) {
+          cb(null, sanitizeForPlatform(relPath, customs[i]), { source: "local_custom" });
           return;
         }
       }
@@ -116,6 +116,7 @@
     if (!base) {
       var demoObj = getFromDemoBundle(relPath);
       if (demoObj) {
+        demoObj = sanitizeForPlatform(relPath, demoObj);
         memCache[relPath] = demoObj;
         cb(null, demoObj, { source: "demo", demo: true });
       } else {
@@ -126,23 +127,100 @@
 
     var fullUrl = base + relPath + (forceRefresh ? "?_t=" + Date.now() : "");
     xhrJson(fullUrl, 1, 3, function (data) {
-      memCache[relPath] = data;
-      global.CsoroflixStorage.cacheSet(relPath, data);
-      cb(null, data, { source: "online", demo: !!data.demo_mode });
+      var cleanData = sanitizeForPlatform(relPath, data);
+      memCache[relPath] = cleanData;
+      global.CsoroflixStorage.cacheSet(relPath, cleanData);
+      cb(null, cleanData, { source: "online", demo: !!cleanData.demo_mode });
     }, function (err) {
       var cached = global.CsoroflixStorage.cacheGet(relPath);
       if (cached) {
-        memCache[relPath] = cached;
-        cb(null, cached, { source: "offline_cache", offline: true, warning: err.message });
+        var cleanCached = sanitizeForPlatform(relPath, cached);
+        memCache[relPath] = cleanCached;
+        cb(null, cleanCached, { source: "offline_cache", offline: true, warning: err.message });
       } else {
         var demoFallback = getFromDemoBundle(relPath);
         if (demoFallback && options.allowDemoFallback) {
-          cb(null, demoFallback, { source: "demo_fallback", offline: true, demo: true, warning: err.message });
+          cb(null, sanitizeForPlatform(relPath, demoFallback), { source: "demo_fallback", offline: true, demo: true, warning: err.message });
         } else {
           cb(err);
         }
       }
     });
+  }
+
+  function isAndroidApp() {
+    return !!(global.CSOROFLIX_IS_ANDROID || global.CsoroflixAndroid);
+  }
+
+  function isArchiveSource(src) {
+    if (!src) return false;
+    if (String(src.provider || "").toLowerCase() === "archive") return true;
+    var u = (String(src.embed_url || "") + " " + String(src.watch_url || "") + " " + String(src.label || "")).toLowerCase();
+    return u.indexOf("archive.org") !== -1 || u.indexOf("internet archive") !== -1;
+  }
+
+  function isArchiveMovie(item) {
+    if (!item) return false;
+    var id = String(item.id || "").toLowerCase();
+    if (id.indexOf("archive-") === 0 || id.indexOf("local-arc-") === 0) return true;
+    var imgs = (String(item.poster_url || "") + " " + String(item.backdrop_url || "") + " " + String(item.poster_large_url || "")).toLowerCase();
+    if (imgs.indexOf("archive.org") !== -1) return true;
+    var cats = item.categories || [];
+    for (var i = 0; i < cats.length; i++) {
+      if (cats[i] === "kozvetlen-lejatszas") return true;
+    }
+    var gns = item.genres || [];
+    for (var g = 0; g < gns.length; g++) {
+      if (String(gns[g] || "").toLowerCase().indexOf("internet archive") !== -1) return true;
+    }
+    if (String(item.director || "").toLowerCase().indexOf("internet archive") !== -1) return true;
+    return false;
+  }
+
+  function cloneShallow(obj) {
+    var out = {};
+    for (var k in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, k)) out[k] = obj[k];
+    }
+    return out;
+  }
+
+  function sanitizeForPlatform(relPath, data) {
+    if (!data || !isAndroidApp()) return data;
+    var copy = cloneShallow(data);
+
+    // Movie detail JSON
+    if (relPath.indexOf("movies/") === 0 && copy.sources) {
+      var cleanSrcs = [];
+      for (var s = 0; s < copy.sources.length; s++) {
+        if (!isArchiveSource(copy.sources[s])) cleanSrcs.push(copy.sources[s]);
+      }
+      copy.sources = cleanSrcs;
+      if (copy.similar_movies && Array.isArray(copy.similar_movies)) {
+        copy.similar_movies = copy.similar_movies.filter(function (m) { return !isArchiveMovie(m); });
+      }
+      return copy;
+    }
+
+    // Categories / Genres list JSON
+    if (relPath === "genres.json" && Array.isArray(copy.categories)) {
+      copy.categories = copy.categories.filter(function (c) {
+        return c && c.slug !== "kozvetlen-lejatszas";
+      });
+      return copy;
+    }
+
+    // Standard paginated list or search chunk items
+    if (Array.isArray(copy.items)) {
+      copy.items = copy.items.filter(function (item) {
+        if (isArchiveMovie(item)) return false;
+        if (relPath.indexOf("search/") === 0 && Array.isArray(item.c) && item.c.indexOf("kozvetlen-lejatszas") !== -1) {
+          return false;
+        }
+        return true;
+      });
+    }
+    return copy;
   }
 
   function clearMemoryCache() {
@@ -173,6 +251,8 @@
   global.CsoroflixCatalog = {
     getBaseUrl: getBaseUrl,
     isDemoOnly: isDemoOnly,
+    isAndroidApp: isAndroidApp,
+    isArchiveMovie: isArchiveMovie,
     fetchEndpoint: fetchEndpoint,
     clearMemoryCache: clearMemoryCache,
     preloadImages: preloadImages,

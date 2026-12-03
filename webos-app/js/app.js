@@ -120,12 +120,23 @@
     }
   }
 
+  function hideSplashScreen() {
+    var sp = document.getElementById("splashScreen");
+    if (!sp || sp.classList.contains("splash-hidden")) return;
+    sp.classList.add("splash-hidden");
+    setTimeout(function () {
+      if (sp) sp.style.display = "none";
+    }, 320);
+  }
+
   function getOrderedCategoryDefs(includeHidden) {
     var prof = global.CsoroflixStorage.getActiveProfile();
     var order = prof.categoryOrder || [];
+    var isAndroid = !!(global.CSOROFLIX_IS_ANDROID || global.CsoroflixAndroid);
     var bySlug = {};
     var i;
     for (i = 0; i < ALL_CATEGORY_DEFS.length; i++) {
+      if (isAndroid && ALL_CATEGORY_DEFS[i].slug === "kozvetlen-lejatszas") continue;
       bySlug[ALL_CATEGORY_DEFS[i].slug] = ALL_CATEGORY_DEFS[i];
     }
     var result = [];
@@ -151,13 +162,13 @@
     var gn = (movie && movie.genres && movie.genres[0]) ? String(movie.genres[0]).replace(/[&<>"]/g, "").slice(0, 18) : "Teljes film";
     return "data:image/svg+xml;utf8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513">' +
-      '<rect width="100%" height="100%" fill="#161923"/>' +
-      '<rect x="0" y="0" width="342" height="14" fill="#f5b82e"/>' +
-      '<rect x="14" y="28" width="314" height="466" rx="16" fill="#1b1f2c" stroke="#f5b82e" stroke-width="3"/>' +
-      '<text x="30" y="72" fill="#f5b82e" font-family="sans-serif" font-size="20" font-weight="bold">CSOROFLIX</text>' +
+      '<rect width="100%" height="100%" fill="#0C111B"/>' +
+      '<rect x="0" y="0" width="342" height="12" fill="#FFB800"/>' +
+      '<rect x="14" y="26" width="314" height="468" rx="16" fill="#202B3D" stroke="#FFB800" stroke-width="3"/>' +
+      '<text x="30" y="72" fill="#FFB800" font-family="sans-serif" font-size="20" font-weight="bold">CSOROFLIX</text>' +
       '<text x="171" y="245" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="bold" text-anchor="middle">' + t + '</text>' +
-      '<text x="171" y="305" fill="#f5b82e" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">' + yr + '</text>' +
-      '<text x="171" y="455" fill="#d1d5db" font-family="sans-serif" font-size="20" text-anchor="middle">' + gn + '</text>' +
+      '<text x="171" y="305" fill="#FFB800" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">' + yr + '</text>' +
+      '<text x="171" y="455" fill="#CBD5E1" font-family="sans-serif" font-size="20" text-anchor="middle">' + gn + '</text>' +
       '</svg>'
     );
   }
@@ -320,12 +331,15 @@
     global.CsoroflixNav.focusById("modal-pin-inp");
   }
 
+  var activeHeroIdx = 0;
+
   function renderHome(restoreFocusId) {
     viewContainer.innerHTML = '<h1 class="page-title">Kezdőlap</h1><p class="info-text">Katalógus betöltése...</p>';
 
     global.CsoroflixCatalog.fetchEndpoint("featured.json", { allowDemoFallback: true }, function (fErr, featData, fMeta) {
       updateBadges(fMeta);
       if (fErr && !featData) {
+        hideSplashScreen();
         renderErrorCard("Nem érhető el az online katalógus", fErr.message, function () { renderHome(); });
         return;
       }
@@ -333,37 +347,89 @@
       global.CsoroflixCatalog.fetchEndpoint("latest.json", { allowDemoFallback: true }, function (lErr, latestData) {
         global.CsoroflixCatalog.fetchEndpoint("popular.json", { allowDemoFallback: true }, function (pErr, popData) {
           global.CsoroflixCatalog.fetchEndpoint("genres.json", { allowDemoFallback: true }, function (gErr, genresData) {
+            hideSplashScreen();
+            var isAndroid = global.CsoroflixCatalog.isAndroidApp();
             var featuredItems = (featData && featData.items) ? featData.items.filter(global.CsoroflixStorage.passesProfileFilter) : [];
             var latestItems = (latestData && latestData.items) ? latestData.items.filter(global.CsoroflixStorage.passesProfileFilter) : [];
             var popItems = (popData && popData.items) ? popData.items.filter(global.CsoroflixStorage.passesProfileFilter) : [];
             var prof = global.CsoroflixStorage.getActiveProfile();
             var customs = global.CsoroflixStorage.getCustomMovies();
+            if (isAndroid) {
+              customs = customs.filter(function (m) { return !global.CsoroflixCatalog.isArchiveMovie(m); });
+            }
+
+            // Supplement latestItems if filtering Archive removed most top entries
+            if (latestItems.length < 10) {
+              var seenLatest = {};
+              for (var li = 0; li < latestItems.length; li++) seenLatest[latestItems[li].id] = true;
+              var sup = featuredItems.concat(popItems);
+              for (var si = 0; si < sup.length && latestItems.length < 12; si++) {
+                if (!seenLatest[sup[si].id]) {
+                  seenLatest[sup[si].id] = true;
+                  latestItems.push(sup[si]);
+                }
+              }
+            }
 
             viewContainer.innerHTML = "";
 
-            // Hero Banner
-            var hero = featuredItems[0] || latestItems[0];
-            if (hero) {
-              var heroEl = document.createElement("section");
-              heroEl.className = "hero-banner";
-              heroEl.innerHTML =
-                '<img class="hero-bg" src="' + escapeHtml(hero.backdrop_url || hero.poster_url || "") + '" alt="">' +
-                '<div class="hero-scrim">' +
-                  '<div class="hero-meta">KIEMELT FILM • ' + escapeHtml(hero.year || "-") + ' • ★ ' + escapeHtml(hero.rating || "-") + ' • ' + escapeHtml((hero.genres || []).join(", ")) + (hero.demo ? ' • MINTAADAT' : '') + '</div>' +
-                  '<h1 class="hero-title">' + escapeHtml(hero.title || hero.hungarian_title) + '</h1>' +
-                  '<p class="hero-overview">' + escapeHtml(hero.overview || "Nyomja meg a Lejátszás vagy Részletek gombot a teljes filmadatlap megnyitásához.") + '</p>' +
-                  '<div class="hero-actions">' +
-                    '<button id="heroPlayBtn" class="tv-btn tv-btn-primary focusable" data-focus-id="hero-play">LEJÁTSZÁS</button>' +
-                    '<button id="heroDetailBtn" class="tv-btn focusable" data-focus-id="hero-detail">FILMADATLAP</button>' +
-                  '</div>' +
-                '</div>';
-              viewContainer.appendChild(heroEl);
-              document.getElementById("heroPlayBtn").onclick = function () {
-                openMovieDetail(hero.id, { autoPlay: true, movieFallback: hero });
+            // Hero Banner + Multi-Featured Carousel
+            var heroSlides = featuredItems.slice(0, 5);
+            if (!heroSlides.length) heroSlides = latestItems.slice(0, 5);
+            if (heroSlides.length > 0) {
+              if (activeHeroIdx >= heroSlides.length) activeHeroIdx = 0;
+              var heroHost = document.createElement("div");
+              heroHost.id = "heroHost";
+              viewContainer.appendChild(heroHost);
+
+              var paintHero = function (idx) {
+                activeHeroIdx = idx;
+                var hero = heroSlides[idx] || heroSlides[0];
+                var metaText = escapeHtml((hero.genres || []).slice(0, 2).join(", ") || "Film") +
+                  " • " + escapeHtml(hero.year || "-") +
+                  " • ★ " + escapeHtml(hero.rating || "-") +
+                  (hero.demo ? " • MINTA" : "");
+                var dotsHtml = "";
+                if (heroSlides.length > 1) {
+                  dotsHtml = '<div class="hero-dots">';
+                  for (var d = 0; d < heroSlides.length; d++) {
+                    dotsHtml += '<button class="hero-dot focusable' + (d === idx ? ' active' : '') + '" data-hero-dot="' + d + '" data-focus-id="hero-dot-' + d + '" aria-label="Kiemelt film ' + (d + 1) + '"></button>';
+                  }
+                  dotsHtml += '</div>';
+                }
+                heroHost.innerHTML =
+                  '<section class="hero-banner">' +
+                    '<img class="hero-bg" src="' + escapeHtml(hero.backdrop_url || hero.poster_url || "") + '" alt="">' +
+                    '<div class="hero-scrim">' +
+                      '<h1 class="hero-title">' + escapeHtml(hero.title || hero.hungarian_title) + '</h1>' +
+                      '<div class="hero-meta">' + metaText + '</div>' +
+                      '<p class="hero-overview">' + escapeHtml(hero.overview || "Indítsa el a lejátszást vagy tekintse meg a film részletes adatlapját.") + '</p>' +
+                      '<div class="hero-actions">' +
+                        '<button id="heroPlayBtn" class="tv-btn tv-btn-primary focusable" data-focus-id="hero-play">&#9654; LEJÁTSZÁS</button>' +
+                        '<button id="heroDetailBtn" class="tv-btn focusable" data-focus-id="hero-detail">&#9432; RÉSZLETEK</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</section>' +
+                  dotsHtml;
+
+                document.getElementById("heroPlayBtn").onclick = function () {
+                  openMovieDetail(hero.id, { autoPlay: true, movieFallback: hero });
+                };
+                document.getElementById("heroDetailBtn").onclick = function () {
+                  openMovieDetail(hero.id, { movieFallback: hero });
+                };
+                var dotBtns = heroHost.querySelectorAll("[data-hero-dot]");
+                for (var db = 0; db < dotBtns.length; db++) {
+                  dotBtns[db].onclick = (function (targetIdx) {
+                    return function () {
+                      paintHero(targetIdx);
+                      global.CsoroflixNav.focusById("hero-dot-" + targetIdx);
+                    };
+                  })(parseInt(dotBtns[db].getAttribute("data-hero-dot"), 10));
+                }
               };
-              document.getElementById("heroDetailBtn").onclick = function () {
-                openMovieDetail(hero.id, { movieFallback: hero });
-              };
+
+              paintHero(activeHeroIdx);
             }
 
             // Custom added local links row if user added any
@@ -391,7 +457,9 @@
               if (cat.slug === "kiemelt") {
                 appendMovieRow(cat.name, cat.slug, featuredItems.slice(0, 12), null);
               } else if (cat.slug === "folytasd") {
-                if (prof.history.length > 0) appendMovieRow(cat.name, cat.slug, prof.history.slice(0, 12), null);
+                var histItems = prof.history;
+                if (isAndroid) histItems = histItems.filter(function (m) { return !global.CsoroflixCatalog.isArchiveMovie(m); });
+                if (histItems.length > 0) appendMovieRow(cat.name, cat.slug, histItems.slice(0, 12), null);
               } else if (cat.slug === "ujonnan") {
                 appendMovieRow(cat.name, cat.slug, latestItems.slice(0, 12), null);
               } else if (cat.slug === "nepszeru") {
@@ -619,12 +687,16 @@
     if (isHistory) {
       viewContainer.innerHTML = '<h1 class="page-title">' + escapeHtml(title) + '</h1><div id="localGrid" class="movies-grid"></div>';
       var g = document.getElementById("localGrid");
-      if (!prof.history.length) {
+      var histList = prof.history || [];
+      if (global.CsoroflixCatalog.isAndroidApp()) {
+        histList = histList.filter(function (m) { return !global.CsoroflixCatalog.isArchiveMovie(m); });
+      }
+      if (!histList.length) {
         g.innerHTML = '<p class="info-text">Még nincs filmnézési előzmény ezen a profilon.</p>';
         return;
       }
-      for (var i = 0; i < prof.history.length; i++) {
-        g.appendChild(createMovieCard(prof.history[i], "hist-" + i));
+      for (var i = 0; i < histList.length; i++) {
+        g.appendChild(createMovieCard(histList[i], "hist-" + i));
       }
       global.CsoroflixNav.ensureFocus();
       return;
@@ -957,30 +1029,49 @@
   }
 
   function renderAddMovieView() {
+    var isAndroid = global.CsoroflixCatalog.isAndroidApp();
+    var titleText = isAndroid
+      ? "Film hozzáadása (Videa / Saját MP4 / HLS)"
+      : "Film hozzáadása (MP4 / NAS / Jellyfin / Archive / Videa)";
+    var helpText = isAndroid
+      ? 'Illesszen be <strong>Videa.hu</strong> linket/kódot vagy közvetlen <strong>.mp4 / .m3u8</strong> linket (pl. saját NAS, Jellyfin stream). A közvetlen videók a beépített ExoPlayerben, a Videa linkek teljes képernyőn indulnak.'
+      : 'Illesszen be közvetlen <strong>.mp4 / .m3u8</strong> linket (saját NAS, Jellyfin stream), <strong>Internet Archive</strong> oldalt (<code>https://archive.org/details/...</code>), vagy <strong>Videa.hu</strong> linket. A közvetlen MP4/HLS és Internet Archive filmek ezen a webOS 4.x TV-n is azonnal elindulnak a teljes képernyős saját lejátszóban.';
+    var placeholderText = isAndroid
+      ? "https://videa.hu/... vagy 16 karakteres Videa kód, esetleg https://...mp4 / .m3u8"
+      : "https://...mp4 / .m3u8 / https://archive.org/details/... / https://videa.hu/...";
+
     viewContainer.innerHTML =
-      '<h1 class="page-title">Film hozzáadása (MP4 / NAS / Jellyfin / Archive / Videa)</h1>' +
+      '<h1 class="page-title">' + titleText + '</h1>' +
       '<div class="panel-box">' +
-        '<p class="info-text" style="margin-bottom:14px;">Illesszen be közvetlen <strong>.mp4 / .m3u8</strong> linket (saját NAS, Jellyfin stream), <strong>Internet Archive</strong> oldalt (<code>https://archive.org/details/...</code>), vagy <strong>Videa.hu</strong> linket. A közvetlen MP4/HLS és Internet Archive filmek ezen a webOS 4.x TV-n is azonnal elindulnak a teljes képernyős saját lejátszóban.</p>' +
-        '<input id="addVideaUrl" type="text" class="tv-input focusable" placeholder="https://...mp4 / .m3u8 / https://archive.org/details/... / https://videa.hu/..." data-focus-id="add-url">' +
+        '<p class="info-text" style="margin-bottom:14px;">' + helpText + '</p>' +
+        '<input id="addVideaUrl" type="text" class="tv-input focusable" placeholder="' + placeholderText + '" data-focus-id="add-url">' +
         '<input id="addMovieTitle" type="text" class="tv-input focusable" placeholder="Film címe (pl. Saját filmem)" data-focus-id="add-title">' +
         '<div style="display:flex;gap:14px;flex-wrap:wrap;">' +
-          '<input id="addMovieYear" type="text" class="tv-input focusable" style="max-width:260px;" placeholder="Év (pl. 1959)" data-focus-id="add-year">' +
+          '<input id="addMovieYear" type="text" class="tv-input focusable" style="max-width:260px;" placeholder="Év (pl. 2024)" data-focus-id="add-year">' +
           '<button id="btnSaveCustomMovie" class="tv-btn tv-btn-primary focusable" data-focus-id="add-save">HOZZÁADÁS SAJÁT LISTÁHOZ</button>' +
-          '<button id="btnFillArchiveDemo" class="tv-btn focusable" data-focus-id="add-arc-demo">Minta Internet Archive MP4 betöltése</button>' +
+          (isAndroid ? '' : '<button id="btnFillArchiveDemo" class="tv-btn focusable" data-focus-id="add-arc-demo">Minta Internet Archive MP4 betöltése</button>') +
         '</div>' +
       '</div>';
 
-    document.getElementById("btnFillArchiveDemo").onclick = function () {
-      document.getElementById("addVideaUrl").value = "https://archive.org/details/house_on_haunted_hill_ipod";
-      document.getElementById("addMovieTitle").value = "House on Haunted Hill (Közvetlen MP4)";
-      document.getElementById("addMovieYear").value = "1959";
-      global.CsoroflixNav.focusById("add-save");
-    };
+    var arcDemoBtn = document.getElementById("btnFillArchiveDemo");
+    if (arcDemoBtn) {
+      arcDemoBtn.onclick = function () {
+        document.getElementById("addVideaUrl").value = "https://archive.org/details/house_on_haunted_hill_ipod";
+        document.getElementById("addMovieTitle").value = "House on Haunted Hill (Közvetlen MP4)";
+        document.getElementById("addMovieYear").value = "1959";
+        global.CsoroflixNav.focusById("add-save");
+      };
+    }
 
     document.getElementById("btnSaveCustomMovie").onclick = function () {
       var rawUrl = (document.getElementById("addVideaUrl").value || "").replace(/^\s+|\s+$/g, "");
       var title = (document.getElementById("addMovieTitle").value || "").replace(/^\s+|\s+$/g, "");
       var yearRaw = parseInt(document.getElementById("addMovieYear").value, 10);
+
+      if (isAndroid && extractArchiveId(rawUrl)) {
+        showModal("Nem támogatott forrás", "<p>Az Internet Archive forrás az Android verzióban ki lett kapcsolva. Adjon meg Videa.hu vagy közvetlen .mp4/.m3u8 linket.</p>");
+        return;
+      }
 
       if (isDirectMediaUrl(rawUrl)) {
         var cleanTitle = title || "Közvetlen videófolyam";
@@ -992,7 +1083,7 @@
           original_title: cleanTitle,
           year: isNaN(yearRaw) ? null : yearRaw,
           genres: ["Saját MP4 / NAS"],
-          categories: ["kozvetlen-lejatszas"],
+          categories: ["egyeb"],
           overview: "Helyben hozzáadott közvetlen MP4/HLS videófolyam (NAS / Jellyfin / Internet).",
           runtime: 0,
           rating: 0,
@@ -1006,7 +1097,7 @@
             vcode: "",
             provider: "direct",
             stream_type: "video",
-            label: "Közvetlen MP4 / HLS (TV lejátszó)",
+            label: "Közvetlen MP4 / HLS",
             watch_url: rawUrl,
             embed_url: rawUrl,
             language: "magyar",
@@ -1020,14 +1111,14 @@
           similar_movies: []
         };
         global.CsoroflixStorage.addCustomMovie(directObj);
-        showModal("Film hozzáadva", "<p>A közvetlen MP4/HLS forrás elmentve. Teljes képernyőn indítható a saját lejátszóval.</p>", [
+        showModal("Film hozzáadva", "<p>A közvetlen MP4/HLS forrás elmentve. Teljes képernyőn indítható a lejátszóval.</p>", [
           { label: "LEJÁTSZÁS TELJES KÉPERNYŐN", primary: true, onClick: function () { closeModal(); openMovieDetail(directObj.id, { autoPlay: true }); } },
           { label: "FILMADATLAP", onClick: function () { closeModal(); openMovieDetail(directObj.id); } }
         ]);
         return;
       }
 
-      var arcId = extractArchiveId(rawUrl);
+      var arcId = !isAndroid ? extractArchiveId(rawUrl) : null;
       if (arcId) {
         resolveArchiveAndSave(arcId, title, yearRaw);
         return;
@@ -1035,7 +1126,10 @@
 
       var vcode = extractVideaCode(rawUrl);
       if (!vcode) {
-        showModal("Érvénytelen hivatkozás", "<p>Adjon meg közvetlen <code>.mp4</code> / <code>.m3u8</code> linket, Internet Archive linket (<code>https://archive.org/details/...</code>), vagy Videa.hu azonosítót.</p>");
+        var errHtml = isAndroid
+          ? "<p>Adjon meg <strong>Videa.hu</strong> linket / 16 karakteres azonosítót vagy közvetlen <code>.mp4</code> / <code>.m3u8</code> linket.</p>"
+          : "<p>Adjon meg közvetlen <code>.mp4</code> / <code>.m3u8</code> linket, Internet Archive linket (<code>https://archive.org/details/...</code>), vagy Videa.hu azonosítót.</p>";
+        showModal("Érvénytelen hivatkozás", errHtml);
         return;
       }
       var finalTitle = title || ("Videa film (" + vcode + ")");
@@ -1090,7 +1184,7 @@
       viewContainer.innerHTML =
         '<h1 class="page-title">Szerverállapot</h1>' +
         '<div class="panel-box">' +
-          '<div class="settings-row"><span class="info-text">Állapot</span><strong class="info-text" style="color:#f5b82e;">' + (pagesReachable ? "Online (GitHub Pages)" : (meta && meta.demo ? "Demonstrációs (MINTAADATBÁZIS)" : "Offline / Gyorsítótár")) + '</strong></div>' +
+          '<div class="settings-row"><span class="info-text">Állapot</span><strong class="info-text" style="color:#FFB800;">' + (pagesReachable ? "Online (GitHub Pages)" : (meta && meta.demo ? "Demonstrációs (MINTAADATBÁZIS)" : "Offline / Gyorsítótár")) + '</strong></div>' +
           '<div class="settings-row"><span class="info-text">Internetkapcsolat</span><strong class="info-text">' + (onlineNet ? "Aktív" : "Nincs internetkapcsolat") + '</strong></div>' +
           '<div class="settings-row"><span class="info-text">GitHub Pages elérhetősége</span><strong class="info-text">' + (baseUrl ? (pagesReachable ? "Elérhető" : "Nem elérhető") : "Nincs beállítva (Demó mód)") + '</strong></div>' +
           '<div class="settings-row"><span class="info-text">Utolsó sikeres frissítés</span><strong class="info-text">' + escapeHtml(st ? st.last_successful_update : "-") + '</strong></div>' +
@@ -1106,14 +1200,17 @@
   }
 
   function renderAboutView() {
+    var platformDesc = global.CsoroflixCatalog.isAndroidApp()
+      ? (global.CSOROFLIX_IS_TV ? "Android TV / Google TV" : "Android")
+      : "Smart TV és Webes";
     viewContainer.innerHTML =
       '<h1 class="page-title">Névjegy</h1>' +
       '<div class="panel-box">' +
-        '<p class="detail-overview"><strong>CSOROFLIX</strong> – Magyar nyelvű, alacsony erőforrásigényű LG webOS Smart TV filmkatalógus és videólejátszó.</p>' +
+        '<p class="detail-overview"><strong>CSOROFLIX</strong> – Magyar nyelvű, alacsony erőforrásigényű ' + platformDesc + ' filmkatalógus és videólejátszó.</p>' +
         '<p class="info-text" style="margin-bottom:14px;">Alkalmazás verzió: <strong>' + APP_VERSION + '</strong></p>' +
         '<p class="info-text" style="margin-bottom:14px;"><strong>TMDB-forrásmegjelölés:</strong> Ez a termék a TMDB API-t használja a filmadatokhoz és plakátokhoz, de a TMDB nem támogatja és nem tanúsítja.</p>' +
         '<p class="info-text" style="margin-bottom:14px;"><strong>Videóforrás:</strong> A filmek közvetlenül a Videa.hu hivatalos, beágyazható lejátszóján keresztül jelennek meg; az alkalmazás nem tárol videófájlokat és nem kerül meg semmilyen technikai védelmet.</p>' +
-        '<p class="info-text"><strong>Helyi adatvédelem:</strong> A kedvencek, előzmények, profilok és beállítások kizárólag a televízión helyben tárolódnak.</p>' +
+        '<p class="info-text"><strong>Helyi adatvédelem:</strong> A kedvencek, előzmények, profilok és beállítások kizárólag az eszközön helyben tárolódnak.</p>' +
       '</div>';
   }
 
@@ -1236,6 +1333,7 @@
     if (sleepMins > 0) global.CsoroflixPlayer.setSleepTimer(sleepMins);
 
     resetDimTimer();
+    setTimeout(hideSplashScreen, 2500);
     navigate("home", {}, false);
     setTimeout(checkResumePrompt, 350);
   }

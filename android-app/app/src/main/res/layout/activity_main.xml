@@ -3,13 +3,13 @@
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0A0B0E">
+    android:background="#0C111B">
 
     <WebView
         android:id="@+id/csoroflixWebView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#0A0B0E"
+        android:background="#0C111B"
         android:focusable="true"
         android:focusableInTouchMode="true" />
 

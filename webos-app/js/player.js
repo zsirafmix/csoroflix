@@ -89,11 +89,12 @@
   function showHud() {
     hudEl.classList.remove("hud-hidden");
     if (hudTimer) clearTimeout(hudTimer);
+    var hideDelay = (global.CsoroflixAndroid && !apiReady) ? 2600 : 5000;
     hudTimer = setTimeout(function () {
       if (errBox.classList.contains("hidden")) {
         hudEl.classList.add("hud-hidden");
       }
-    }, 5000);
+    }, hideDelay);
   }
 
   function clearPlaybackTimers() {
@@ -105,6 +106,9 @@
     var vcode = src.test_embed_vcode || src.vcode || "";
     var url = src.embed_url || ("https://videa.hu/player?v=" + encodeURIComponent(vcode));
     if (url.indexOf("//") === 0) url = "https:" + url;
+    if (url.indexOf("videa.hu") !== -1 && url.indexOf("autoplay=") === -1) {
+      url += (url.indexOf("?") !== -1 ? "&" : "?") + "autoplay=1";
+    }
     return url;
   }
 
@@ -376,6 +380,9 @@
     global.CsoroflixCatalog.pauseBackgroundTasks();
     global.CsoroflixNav.pushFocus();
     overlay.classList.remove("hidden");
+    if (global.CsoroflixAndroid && global.CsoroflixAndroid.enterPlayerFullscreen) {
+      try { global.CsoroflixAndroid.enterPlayerFullscreen(); } catch (e) {}
+    }
     try {
       if (overlay.requestFullscreen) overlay.requestFullscreen();
       else if (overlay.webkitRequestFullscreen) overlay.webkitRequestFullscreen();
@@ -388,6 +395,9 @@
     if (nativeVideoEl) {
       try { nativeVideoEl.pause(); nativeVideoEl.removeAttribute("src"); nativeVideoEl.load(); } catch (e) {}
       nativeVideoEl = null;
+    }
+    if (global.CsoroflixAndroid && global.CsoroflixAndroid.exitPlayerFullscreen) {
+      try { global.CsoroflixAndroid.exitPlayerFullscreen(); } catch (e) {}
     }
     try {
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();

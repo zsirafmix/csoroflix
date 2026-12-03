@@ -1,0 +1,56 @@
+# CSOROFLIX – Windows, macOS és Webes Használati Útmutató
+
+Ez a leírás bemutatja a CSOROFLIX futtatását Windows és macOS rendszereken böngészőből, valamint az Android APK készítését és telepítését ezekről a rendszerekről.
+
+---
+
+## 1. Webes használat (Windows / macOS / Linux böngésző)
+
+### Online verzió (GitHub Pages)
+Nincs szükség semmilyen telepítésre; nyissa meg bármely modern böngészőben (Chrome, Edge, Safari, Firefox):
+- **Főalkalmazás**: `https://zsirafmix.github.io/csoroflix/webos-app/index.html`
+- **Adminisztrációs irányítópult**: `https://zsirafmix.github.io/csoroflix/admin/index.html`
+
+A webes felületen a billentyűzet nyilaival + `Enter` / `Esc` billentyűkkel ugyanúgy vezérelhető, mint egy TV távirányítójával, de egérrel/touchpaddal is teljes értékűen használható.
+
+### Helyi futtatás teszteléshez (Windows PowerShell / macOS Terminal)
+```bash
+git clone https://github.com/zsirafmix/csoroflix.git
+cd csoroflix
+python -m http.server 8080
+```
+*(macOS-en általában `python3 -m http.server 8080`)*  
+Nyissa meg: `http://localhost:8080/webos-app/index.html`
+
+---
+
+## 2. Android APK fordítása Windows és macOS alatt
+
+Előfeltételek: **JDK 17** és **Android Studio / Android SDK**.
+
+1. Másolja a `webos-app/` tartalmát a `android-app/app/src/main/assets/www/` mappába (kivéve az `appinfo.json` fájlt).
+2. Hozza létre az `android-app/local.properties` fájlt az SDK útvonalával:
+   - **Windows**: `sdk.dir=C:\\Users\\FELHASZNALO\\AppData\\Local\\Android\\Sdk`
+   - **macOS**: `sdk.dir=/Users/FELHASZNALO/Library/Android/sdk`
+3. Fordítás:
+   - **Windows (PowerShell)**:
+     ```powershell
+     cd android-app
+     .\gradlew.bat testDebugUnitTest assembleDebug
+     ```
+   - **macOS**:
+     ```bash
+     cd android-app
+     ./gradlew testDebugUnitTest assembleDebug
+     ```
+   A kimeneti APK itt jön létre: `android-app/app/build/outputs/apk/debug/app-debug.apk`.
+
+---
+
+## 3. Telepítés Android készülékre Windowsról vagy macOS-ről
+
+- **LocalSend alkalmazással**: Telepítse Windowsra vagy macOS-re a LocalSend desktop klienst ([localsend.org](https://localsend.org)), válassza ki az APK fájlt, és küldje át a telefonra vagy Android TV-re.
+- **ADB-vel**:
+  ```bash
+  adb install -r dist/CSOROFLIX-android-v1.0.0.apk
+  ```

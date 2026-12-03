@@ -1,7 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="CSOROFLIX logó">
-  <rect x="6" y="6" width="108" height="108" rx="22" fill="#14161d" stroke="#f5b82e" stroke-width="4"/>
-  <rect x="18" y="24" width="12" height="72" rx="4" fill="#ff7a18"/>
-  <rect x="90" y="24" width="12" height="72" rx="4" fill="#ff7a18"/>
-  <path d="M77 40 C68 31, 44 31, 37 46 C31 58, 31 62, 37 74 C44 89, 68 89, 77 80" fill="none" stroke="#f5b82e" stroke-width="12" stroke-linecap="round"/>
-  <polygon points="55,49 76,60 55,71" fill="#ff7a18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="CSOROFLIX logó">
+  <!-- Rounded App Badge -->
+  <rect x="10" y="10" width="220" height="220" rx="48" fill="#0C111B" stroke="#FFB800" stroke-width="8"/>
+
+  <!-- Tilted Top Clapper Arm (positioned cleanly inside border) -->
+  <g transform="rotate(-10 48 80)">
+    <rect x="46" y="54" width="146" height="25" rx="8" fill="#0C111B" stroke="#FFB800" stroke-width="3.5"/>
+    <polygon points="58,56 75,56 64,77 48,77" fill="#FFB800"/>
+    <polygon points="91,56 108,56 97,77 80,77" fill="#FFB800"/>
+    <polygon points="124,56 141,56 130,77 113,77" fill="#FFB800"/>
+    <polygon points="157,56 174,56 163,77 146,77" fill="#FFB800"/>
+    <circle cx="55" cy="66.5" r="3" fill="#0C111B"/>
+  </g>
+
+  <!-- Main Mascot Slate Body -->
+  <rect x="46" y="92" width="148" height="100" rx="20" fill="#FFB800" stroke="#0C111B" stroke-width="4"/>
+
+  <!-- Film Sprocket Holes Left & Right -->
+  <rect x="55" y="104" width="11" height="15" rx="3.5" fill="#0C111B"/>
+  <rect x="55" y="129" width="11" height="15" rx="3.5" fill="#0C111B"/>
+  <rect x="55" y="154" width="11" height="15" rx="3.5" fill="#0C111B"/>
+  <rect x="174" y="104" width="11" height="15" rx="3.5" fill="#0C111B"/>
+  <rect x="174" y="129" width="11" height="15" rx="3.5" fill="#0C111B"/>
+  <rect x="174" y="154" width="11" height="15" rx="3.5" fill="#0C111B"/>
+
+  <!-- Cool Sunglasses -->
+  <rect x="76" y="109" width="88" height="7" rx="3.5" fill="#0C111B"/>
+  <path d="M81 113 H116 L113 130 C111 138, 104 142, 95 142 C86 142, 82 137, 81 128 Z" fill="#0C111B"/>
+  <path d="M124 113 H159 L159 128 C158 137, 154 142, 145 142 C136 142, 129 138, 127 130 Z" fill="#0C111B"/>
+
+  <!-- Lens Glare Highlights -->
+  <polygon points="89,116 97,116 90,132 85,132" fill="#FFFFFF"/>
+  <polygon points="100,116 104,116 97,132 94,132" fill="#FFFFFF"/>
+  <polygon points="132,116 140,116 133,132 128,132" fill="#FFFFFF"/>
+  <polygon points="143,116 147,116 140,132 137,132" fill="#FFFFFF"/>
+
+  <!-- Confident Grin -->
+  <path d="M98 156 Q120 172 145 155" fill="none" stroke="#0C111B" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Wheat Straw in Mouth -->
+  <path d="M138 159 L191 186" stroke="#0C111B" stroke-width="9" stroke-linecap="round"/>
+  <path d="M138 159 L191 186" stroke="#FFB800" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M166 168 C170 161, 178 162, 180 167 C176 172, 169 172, 166 168 Z" fill="#FFB800" stroke="#0C111B" stroke-width="2.5"/>
+  <path d="M178 174 C183 167, 191 168, 193 174 C188 179, 181 178, 178 174 Z" fill="#FFB800" stroke="#0C111B" stroke-width="2.5"/>
+  <path d="M162 177 C166 184, 173 187, 177 184 C173 178, 167 176, 162 177 Z" fill="#FFB800" stroke="#0C111B" stroke-width="2.5"/>
+  <path d="M174 183 C178 190, 185 193, 189 190 C185 184, 179 182, 174 183 Z" fill="#FFB800" stroke="#0C111B" stroke-width="2.5"/>
 </svg>

@@ -1,0 +1,76 @@
+# CSOROFLIX – Linux (Ubuntu / Debian) Fejlesztői és Üzemeltetői Útmutató
+
+Ez a dokumentáció a teljes projekt Linux alatti fordítását, tesztelését, indexelését, emulátoros ellenőrzését és eszközökre történő telepítését írja le.
+
+---
+
+## 1. Szükséges eszközök telepítése (Ubuntu / Debian)
+
+```bash
+sudo apt update
+sudo apt install -y git python3 python3-pip nodejs npm openjdk-17-jdk imagemagick python3-pil
+```
+
+Android buildhez állítsa be az Android SDK-t (`android-app/local.properties` fájlban `sdk.dir=/utvonal/Android/Sdk`), és győződjön meg róla, hogy a Java 17 elérhető (a `scripts/build-android.sh` és az `android-app/gradle.properties` alapértelmezésben `/usr/lib/jvm/java-17-openjdk-amd64`-et használ).
+
+---
+
+## 2. Webes ellenőrzés és Python tesztek
+
+A gyökérkönyvtárból futtatva:
+```bash
+./scripts/build.sh
+```
+Ez végrehajtja:
+- Az összes `webos-app/js/*.js` és `admin/*.js` fájl szintaktikai ellenőrzését (`node --check`).
+- A teljes Python tesztkészletet (`unittest discover -s tests`), beleértve az adatbázis-érvényességet, lapozási limitet (≤ 30 elem/oldal), titok-/kulcsmentességi vizsgálatot és indexelő egységteszteket.
+
+---
+
+## 3. Android & Android TV APK fordítása
+
+```bash
+./scripts/build-android.sh
+```
+A szkript lépései:
+1. Szinkronizálja a `webos-app/` tartalmát az `android-app/app/src/main/assets/www/` mappába.
+2. Lefuttatja a Gradle egységteszteket és debug APK fordítást (`./gradlew testDebugUnitTest assembleDebug`).
+3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.0.apk`.
+
+---
+
+## 4. Python filmindexelő helyi futtatása
+
+```bash
+cd indexer
+pip install -r requirements.txt
+export TMDB_API_KEY="sajat_tmdb_kulcs"
+python3 main.py --mode incremental
+```
+*Fontos:* API-kulcsokat kizárólag környezeti változóból vagy GitHub Secrets-ből olvassunk be, soha ne tegyük bele a forráskódba vagy a `database/` fájlokba!
+
+---
+
+## 5. Tesztelés Android emulátorban és átküldés telefonra Linuxról
+
+### Fej nélküli (headless) emulátor + képernyőkép
+```bash
+ANDROID_HOME=~/Android/Sdk ~/Android/Sdk/emulator/emulator -avd Pixel_8_Pro -no-snapshot -no-window -no-audio -gpu swiftshader_indirect &
+~/Android/Sdk/platform-tools/adb wait-for-device
+~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.0.apk
+~/Android/Sdk/platform-tools/adb shell am start -n hu.csoroflix.android/.MainActivity
+~/Android/Sdk/platform-tools/adb exec-out screencap -p > screenshot.png
+```
+
+### Átküldés LocalSend CLI / HTTP v2 segítségével
+Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap tanúsítványával közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.0.apk` proxy megkerülésével.
+
+---
+
+## 6. Helyi HTTP tesztelés böngészőben
+
+```bash
+python3 -m http.server 8080
+```
+- Alkalmazás: `http://localhost:8080/webos-app/index.html`
+- Admin áttekintő: `http://localhost:8080/admin/index.html`

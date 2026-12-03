@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
-        android:background="#AA0A0B0E"
+        android:background="#CC0C111B"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="20dp">
@@ -56,12 +56,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:background="#CC0A0B0E"
+        android:background="#CC0C111B"
         android:paddingLeft="28dp"
         android:paddingTop="16dp"
         android:paddingRight="28dp"
         android:paddingBottom="16dp"
-        android:textColor="#F5B82E"
+        android:textColor="#FFB800"
         android:textSize="26sp"
         android:textStyle="bold"
         android:visibility="gone" />

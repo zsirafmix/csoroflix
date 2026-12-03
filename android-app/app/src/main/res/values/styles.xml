@@ -1,8 +1,11 @@
 <resources>
     <style name="Theme.Csoroflix" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowBackground">@color/csoroflix_bg</item>
         <item name="android:windowFullscreen">true</item>
-        <item name="android:colorPrimary">#F5B82E</item>
-        <item name="android:colorAccent">#FF7A18</item>
+        <item name="android:colorPrimary">#FFB800</item>
+        <item name="android:colorAccent">#FFB800</item>
+        <item name="android:statusBarColor">#0C111B</item>
+        <item name="android:navigationBarColor">#0C111B</item>
     </style>
+    <color name="csoroflix_bg">#0C111B</color>
 </resources>

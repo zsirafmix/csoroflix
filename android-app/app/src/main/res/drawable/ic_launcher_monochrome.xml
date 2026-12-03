@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <group
+        android:translateX="24"
+        android:translateY="24"
+        android:scaleX="0.80"
+        android:scaleY="0.80">
+
+        <group
+            android:pivotX="48"
+            android:pivotY="80"
+            android:rotation="-10">
+            <path
+                android:fillColor="#00000000"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="4"
+                android:pathData="M54,54 H184 A8,8 0 0 1 192,62 V71 A8,8 0 0 1 184,79 H54 A8,8 0 0 1 46,71 V62 A8,8 0 0 1 54,54 Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M58,56 L75,56 L64,77 L48,77 Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M91,56 L108,56 L97,77 L80,77 Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M124,56 L141,56 L130,77 L113,77 Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M157,56 L174,56 L163,77 L146,77 Z" />
+        </group>
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M66,92 H174 A20,20 0 0 1 194,112 V172 A20,20 0 0 1 174,192 H66 A20,20 0 0 1 46,172 V112 A20,20 0 0 1 66,92 Z" />
+
+        <path
+            android:fillColor="#000000"
+            android:pathData="M76,109 H164 V116 H159 V128 C158,137 154,142 145,142 C136,142 129,138 127,130 L124,116 H116 L113,130 C111,138 104,142 95,142 C86,142 82,137 81,128 V116 H76 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M89,116 L97,116 L90,132 L85,132 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M132,116 L140,116 L133,132 L128,132 Z" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#000000"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round"
+            android:pathData="M98,156 Q120,172 145,155" />
+    </group>
+</vector>

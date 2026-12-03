@@ -9,6 +9,7 @@
   <script>
     (function () {
       var isTv = false;
+      var isAndroid = !!(window.CsoroflixAndroid);
       try {
         if (window.CsoroflixAndroid && window.CsoroflixAndroid.getDeviceInfoJson) {
           isTv = !!JSON.parse(window.CsoroflixAndroid.getDeviceInfoJson()).isTv;
@@ -23,95 +24,115 @@
         vp.setAttribute("content", "width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no");
       }
       window.CSOROFLIX_IS_MOBILE = !isTv;
+      window.CSOROFLIX_IS_ANDROID = isAndroid;
+      window.CSOROFLIX_IS_TV = isTv;
     })();
   </script>
 </head>
 <body class="ui-large">
+  <!-- Branded Splash Screen -->
+  <div id="splashScreen" class="splash-screen" aria-hidden="true">
+    <div class="splash-center">
+      <img src="assets/csoroflix-logo.svg" alt="CSOROFLIX" class="splash-logo">
+      <div class="splash-wordmark">CSOROFLIX</div>
+      <div class="splash-spinner"></div>
+      <div class="splash-label">Betöltés...</div>
+    </div>
+    <svg class="splash-filmstrip" viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 82 Q 240 28, 470 58 T 820 34" fill="none" stroke="#FFB800" stroke-width="26" stroke-opacity="0.22"/>
+      <path d="M-20 82 Q 240 28, 470 58 T 820 34" fill="none" stroke="#0C111B" stroke-width="14" stroke-dasharray="14 14"/>
+    </svg>
+  </div>
+
   <div id="appRoot" class="app-shell">
     <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
-    <!-- Collapsible Left Sidebar -->
+
+    <!-- Left Sidebar (Always visible with labels on TV, Collapsible Drawer on Mobile) -->
     <aside id="sidebar" class="sidebar" aria-label="Főmenü">
       <div class="sidebar-brand">
         <img src="assets/csoroflix-logo.svg" alt="CSOROFLIX" class="brand-icon">
         <div class="brand-labels">
-          <span class="brand-name">CSORO</span>
-          <span class="brand-sub">FLIX</span>
+          <span class="brand-name">CSOROFLIX</span>
         </div>
       </div>
 
       <nav id="sidebarNav" class="sidebar-nav">
         <button class="nav-item focusable" data-nav="home" data-focus-id="nav-home">
-          <span class="nav-ico" aria-hidden="true">&#8962;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
           <span class="nav-txt">Kezdőlap</span>
         </button>
         <button class="nav-item focusable" data-nav="all" data-focus-id="nav-all">
-          <span class="nav-ico" aria-hidden="true">&#9783;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="3" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="21" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/></svg></span>
           <span class="nav-txt">Összes film</span>
         </button>
-        <button class="nav-item focusable" data-nav="search" data-focus-id="nav-search">
-          <span class="nav-ico" aria-hidden="true">&#128269;</span>
-          <span class="nav-txt">Keresés</span>
-        </button>
         <button class="nav-item focusable" data-nav="genres" data-focus-id="nav-genres">
-          <span class="nav-ico" aria-hidden="true">&#127916;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 2 8.5 12 14 22 8.5 12 3"/><polyline points="2 13 12 18.5 22 13"/><polyline points="2 17.5 12 23 22 17.5"/></svg></span>
           <span class="nav-txt">Műfajok</span>
         </button>
+        <button class="nav-item focusable" data-nav="search" data-focus-id="nav-search">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg></span>
+          <span class="nav-txt">Keresés</span>
+        </button>
         <button class="nav-item focusable" data-nav="latest" data-focus-id="nav-latest">
-          <span class="nav-ico" aria-hidden="true">&#10024;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.5 9 9 12 2"/></svg></span>
           <span class="nav-txt">Új filmek</span>
         </button>
         <button class="nav-item focusable" data-nav="popular" data-focus-id="nav-popular">
-          <span class="nav-ico" aria-hidden="true">&#9733;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg></span>
           <span class="nav-txt">Népszerű filmek</span>
         </button>
         <button class="nav-item focusable" data-nav="favorites" data-focus-id="nav-favorites">
-          <span class="nav-ico" aria-hidden="true">&#9829;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 7.5a5 5 0 0 0-8.8-3.2L12 5l-.1-.7a5 5 0 0 0-8.7 3.2c0 4.5 8.8 11.5 8.8 11.5s8.8-7 8.8-11.5z"/></svg></span>
           <span class="nav-txt">Kedvenceim</span>
         </button>
         <button class="nav-item focusable" data-nav="watchlater" data-focus-id="nav-watchlater">
-          <span class="nav-ico" aria-hidden="true">&#128278;</span>
-          <span class="nav-txt">Megnézendő filmek</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg></span>
+          <span class="nav-txt">Megnézendő</span>
         </button>
         <button class="nav-item focusable" data-nav="history" data-focus-id="nav-history">
-          <span class="nav-ico" aria-hidden="true">&#128337;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
           <span class="nav-txt">Előzmények</span>
         </button>
         <button class="nav-item focusable" data-nav="random" data-focus-id="nav-random">
-          <span class="nav-ico" aria-hidden="true">&#127922;</span>
-          <span class="nav-txt">Véletlenszerű film</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/></svg></span>
+          <span class="nav-txt">Véletlen film</span>
         </button>
         <button class="nav-item focusable" data-nav="addmovie" data-focus-id="nav-addmovie">
-          <span class="nav-ico" aria-hidden="true">&#10133;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
           <span class="nav-txt">Film hozzáadása</span>
         </button>
         <button class="nav-item focusable" data-nav="settings" data-focus-id="nav-settings">
-          <span class="nav-ico" aria-hidden="true">&#9881;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <span class="nav-txt">Beállítások</span>
         </button>
         <button class="nav-item focusable" data-nav="status" data-focus-id="nav-status">
-          <span class="nav-ico" aria-hidden="true">&#128225;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></span>
           <span class="nav-txt">Szerverállapot</span>
         </button>
         <button class="nav-item focusable" data-nav="about" data-focus-id="nav-about">
-          <span class="nav-ico" aria-hidden="true">&#8505;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8" r="0.8" fill="currentColor"/></svg></span>
           <span class="nav-txt">Névjegy</span>
         </button>
         <button class="nav-item focusable" data-nav="exit" data-focus-id="nav-exit">
-          <span class="nav-ico" aria-hidden="true">&#9211;</span>
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></span>
           <span class="nav-txt">Kilépés</span>
         </button>
       </nav>
     </aside>
 
-    <!-- Main TV Viewport -->
+    <!-- Main Viewport -->
     <main id="mainStage" class="main-stage">
       <div id="mobileTopHeader" class="mobile-top-header hidden">
-        <button id="btnMobileMenu" class="mobile-icon-btn" type="button" aria-label="Menü megnyitása">&#9776;</button>
+        <button id="btnMobileMenu" class="mobile-icon-btn" type="button" aria-label="Menü megnyitása">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
         <div class="mobile-brand">
-          <img src="assets/csoroflix-logo.svg" alt="CSOROFLIX" width="28" height="28">
+          <img src="assets/csoroflix-logo.svg" alt="CSOROFLIX" width="30" height="30">
           <span>CSOROFLIX</span>
         </div>
-        <button id="btnMobileSearch" class="mobile-icon-btn" type="button" aria-label="Keresés">&#128269;</button>
+        <button id="btnMobileSearch" class="mobile-icon-btn" type="button" aria-label="Keresés">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </button>
       </div>
 
       <div id="topStatusBar" class="top-status-bar">

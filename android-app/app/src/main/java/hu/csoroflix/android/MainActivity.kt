@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.UiModeManager
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
@@ -11,6 +13,7 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -81,6 +84,14 @@ class MainActivity : AppCompatActivity() {
         })
 
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+        webView.requestFocus()
+    }
+
+    private fun detectIsTvDevice(): Boolean {
+        val uiMode = (getSystemService(UI_MODE_SERVICE) as? UiModeManager)?.currentModeType
+        val isTvMode = uiMode == Configuration.UI_MODE_TYPE_TELEVISION
+        val hasTouch = packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
+        return isTvMode || !hasTouch
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -92,6 +103,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun enableImmersiveMode() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val lp = window.attributes
+            lp.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            window.attributes = lp
+        }
         val controller = WindowInsetsControllerCompat(window, window.decorView)
         controller.hide(WindowInsetsCompat.Type.systemBars())
         controller.systemBarsBehavior =
@@ -130,7 +147,7 @@ class MainActivity : AppCompatActivity() {
                 view: WebView,
                 request: WebResourceRequest
             ): Boolean {
-                // Keep all app, Videa, Archive.org and GitHub Pages navigations inside WebView
+                // Keep all app, Videa and GitHub Pages navigations inside WebView
                 return false
             }
         }
@@ -210,9 +227,30 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun enterPlayerFullscreen() {
+            runOnUiThread {
+                if (!detectIsTvDevice()) {
+                    requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                }
+                enableImmersiveMode()
+            }
+        }
+
+        @JavascriptInterface
+        fun exitPlayerFullscreen() {
+            runOnUiThread {
+                requestedOrientation = if (detectIsTvDevice()) {
+                    ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                } else {
+                    ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                }
+                enableImmersiveMode()
+            }
+        }
+
+        @JavascriptInterface
         fun getDeviceInfoJson(): String {
-            val uiMode = (getSystemService(UI_MODE_SERVICE) as? UiModeManager)?.currentModeType
-            val isTv = uiMode == Configuration.UI_MODE_TYPE_TELEVISION
+            val isTv = detectIsTvDevice()
             return JSONObject().apply {
                 put("platform", "android")
                 put("isTv", isTv)
