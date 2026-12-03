@@ -64,6 +64,18 @@ FULL_MOVIE_HINTS = (
     "egész film",
 )
 
+SERIES_EPISODE_RE = re.compile(
+    r"(?:"
+    r"\bs\d{1,2}\s*e\d{1,3}\b|"
+    r"\b\d{1,3}\.\s*(?:resz|rész|evad|évad)\b|"
+    r"\b\d{1,3}\s*(?:resz|rész|evad|évad)\b|"
+    r"\b(?:episode|ep\.?)\s*\d+\b|"
+    r"\bpart\s*[0-9ivx]+\b|"
+    r"_\d{1,3}_(?:fhd|hd|sd)\b"
+    r")",
+    re.I,
+)
+
 QUALITY_PATTERNS = [
     (re.compile(r"\b(?:2160p|4k|uhd)\b", re.I), "4K"),
     (re.compile(r"\b(?:1080p|full\s*hd|fhd)\b", re.I), "1080p"),
@@ -252,18 +264,27 @@ def clean_upload_title(raw_title: str) -> Dict[str, Any]:
     }
 
 
+def is_likely_series_episode(raw_title: str) -> bool:
+    """Detect TV/anime episode numbering patterns in upload titles."""
+    return bool(SERIES_EPISODE_RE.search(raw_title or ""))
+
+
 def is_full_movie_candidate(
     raw_title: str,
     duration_seconds: Optional[int],
     min_duration_seconds: int = 2700,
+    exclude_episodes: bool = False,
 ) -> Tuple[bool, str]:
-    """Distinguish full-length movies from trailers, clips, and short videos."""
+    """Distinguish full-length movies from trailers, clips, episodes, and short videos."""
     lower = (raw_title or "").lower()
     has_full_hint = any(hint in lower for hint in FULL_MOVIE_HINTS)
 
     for kw in TRAILER_KEYWORDS:
         if re.search(rf"\b{re.escape(kw)}\b", lower):
             return False, f"trailer_or_clip_keyword:{kw}"
+
+    if exclude_episodes and is_likely_series_episode(raw_title):
+        return False, "series_episode"
 
     if duration_seconds is not None:
         if duration_seconds < 600:
@@ -287,6 +308,7 @@ class VideaClient:
     ) -> None:
         self.openapi_key = (openapi_key or "").strip()
         self.allowed_origin = (allowed_origin or "").strip()
+        self._openapi_broken = False
         self.request_delay = max(0.5, float(request_delay))
         self.timeout = timeout
         self._last_req_ts = 0.0
@@ -355,7 +377,7 @@ class VideaClient:
 
     def fetch_openapi_video_data(self, vcode: str) -> Optional[Dict[str, Any]]:
         """Query official Videa OpenAPI video_data when VIDEA_OPENAPI_KEY is configured."""
-        if not self.openapi_key:
+        if not self.openapi_key or self._openapi_broken:
             return None
         params = json.dumps({"appId": self.openapi_key, "vcode": vcode}, ensure_ascii=True)
         url = f"{VIDEA_OAPI_BASE}video_data?params={urllib.parse.quote(params)}"
@@ -368,13 +390,17 @@ class VideaClient:
             return None
         data = resp.json()
         if "error" in data:
-            LOGGER.warning("Videa OpenAPI error for %s: %s", vcode, data.get("error"))
+            err = data.get("error")
+            LOGGER.warning("Videa OpenAPI error for %s: %s", vcode, err)
+            if isinstance(err, dict) and err.get("code") == 2:
+                self._openapi_broken = True
+                LOGGER.warning("Disabling Videa OpenAPI for remainder of run due to invalid appId.")
             return None
         return data
 
     def search_openapi_tag(self, tag: str, page: int = 1) -> List[Dict[str, Any]]:
         """Query official Videa OpenAPI tag_videos endpoint."""
-        if not self.openapi_key:
+        if not self.openapi_key or self._openapi_broken:
             return []
         params = json.dumps(
             {"appId": self.openapi_key, "name": tag, "sort": "upload_date", "hits": 10, "offset": max(0, page - 1)},
@@ -390,7 +416,11 @@ class VideaClient:
             return []
         data = resp.json()
         if "error" in data:
-            LOGGER.warning("Videa OpenAPI tag_videos error (%s): %s", tag, data.get("error"))
+            err = data.get("error")
+            LOGGER.warning("Videa OpenAPI tag_videos error (%s): %s", tag, err)
+            if isinstance(err, dict) and err.get("code") == 2:
+                self._openapi_broken = True
+                LOGGER.warning("Videa OpenAPI appId invalid; falling back to public category discovery.")
             return []
         return data.get("videos", [])
 
@@ -438,28 +468,126 @@ class VideaClient:
             "channel_name": author,
         }
 
+    @staticmethod
+    def parse_category_cards(html_text: str) -> List[Dict[str, Any]]:
+        """Parse video cards from a Videa category HTML page."""
+        soup = BeautifulSoup(html_text, "lxml")
+        cards: List[Dict[str, Any]] = []
+        seen = set()
+
+        for item in soup.select(".videa-video-list-item"):
+            link = item.select_one("h2.title a[href]") or item.select_one("a[href*='/videok/']")
+            if not link:
+                continue
+            href = urllib.parse.urljoin(VIDEA_BASE, link["href"])
+            vcode = item.get("data-item-id") or extract_vcode(href)
+            if not vcode or vcode in seen:
+                continue
+            seen.add(vcode)
+
+            title = (link.get("title") or link.get_text(" ", strip=True) or "").strip()
+            len_el = item.select_one(".length")
+            dur_sec = parse_duration_to_seconds(len_el.get_text(strip=True)) if len_el else None
+            img_box = item.select_one(".image-container")
+            thumb = (img_box.get("data-image") or "").strip() if img_box else ""
+            if thumb and thumb.startswith("//"):
+                thumb = "https:" + thumb
+            up_el = item.select_one(".uploader a:not(.uploader-logo)") or item.select_one(".uploader a")
+            channel = up_el.get_text(strip=True) if up_el else ""
+            hd_badge = bool(item.select_one(".hd-badge, .is-hd")) or " hd " in (" " + item.get_text(" ", strip=True).lower() + " ")
+
+            cards.append(
+                {
+                    "vcode": vcode,
+                    "url": href,
+                    "title": title,
+                    "duration": dur_sec,
+                    "thumbnail_url": thumb,
+                    "channel_name": channel,
+                    "quality": "720p" if hd_badge and detect_quality(title) == "ismeretlen" else None,
+                }
+            )
+
+        # Fallback link scan if markup lacks .videa-video-list-item wrappers
+        if not cards:
+            for a in soup.find_all("a", href=True):
+                href = urllib.parse.urljoin(VIDEA_BASE, a["href"])
+                vc = extract_vcode(href)
+                if "/videok/" in href and vc and vc not in seen:
+                    seen.add(vc)
+                    cards.append(
+                        {
+                            "vcode": vc,
+                            "url": href,
+                            "title": (a.get("title") or a.get_text(" ", strip=True) or "").strip(),
+                            "duration": None,
+                            "thumbnail_url": "",
+                            "channel_name": "",
+                            "quality": None,
+                        }
+                    )
+        return cards
+
+    def discover_category_candidates(
+        self,
+        category_url: str = f"{VIDEA_BASE}/kategoriak/film-animacio",
+        limit: int = 30,
+        max_pages: int = 12,
+        skip_vcodes: Optional[set] = None,
+        min_duration_seconds: int = 3300,
+    ) -> List[Dict[str, Any]]:
+        """Paginate public Videa category listings and return full-movie candidate dicts."""
+        results: List[Dict[str, Any]] = []
+        seen = set(skip_vcodes or set())
+
+        for page in range(1, max(1, int(max_pages)) + 1):
+            sep = "&" if "?" in category_url else "?"
+            page_url = category_url if page == 1 else f"{category_url}{sep}page={page}"
+            if not self.can_fetch(page_url):
+                break
+            try:
+                resp = self._get(page_url)
+                if resp.status_code != 200:
+                    LOGGER.warning("Category page %s returned HTTP %s", page_url, resp.status_code)
+                    break
+                cards = self.parse_category_cards(resp.text)
+                if not cards:
+                    break
+                for card in cards:
+                    vc = card["vcode"]
+                    if vc in seen:
+                        continue
+                    seen.add(vc)
+                    ok, _ = is_full_movie_candidate(
+                        card.get("title", ""),
+                        card.get("duration"),
+                        min_duration_seconds=min_duration_seconds,
+                        exclude_episodes=True,
+                    )
+                    if not ok:
+                        continue
+                    # Require duration >= min_duration_seconds on category listings unless explicitly marked full movie
+                    if card.get("duration") is None:
+                        continue
+                    results.append(card)
+                    if len(results) >= limit:
+                        return results
+            except Exception as exc:
+                LOGGER.warning("Category discovery error on %s: %s", page_url, exc)
+                break
+        return results
+
     def discover_from_category_pages(self, category_urls: Optional[List[str]] = None, limit: int = 40) -> List[str]:
         """Discover public video URLs from allowed Videa category pages."""
-        urls = category_urls or [f"{VIDEA_BASE}/videok/film-animacio"]
+        urls = category_urls or [f"{VIDEA_BASE}/kategoriak/film-animacio"]
         found: List[str] = []
         seen = set()
         for cat_url in urls:
-            if not self.can_fetch(cat_url):
-                continue
-            try:
-                resp = self._get(cat_url)
-                if resp.status_code != 200:
-                    continue
-                soup = BeautifulSoup(resp.text, "lxml")
-                for a in soup.find_all("a", href=True):
-                    href = urllib.parse.urljoin(VIDEA_BASE, a["href"])
-                    if "/videok/" in href and extract_vcode(href) and href not in seen:
-                        seen.add(href)
-                        found.append(href)
-                        if len(found) >= limit:
-                            return found
-            except Exception as exc:
-                LOGGER.warning("Category discovery error on %s: %s", cat_url, exc)
+            for card in self.discover_category_candidates(category_url=cat_url, limit=limit, max_pages=3, skip_vcodes=seen):
+                seen.add(card["vcode"])
+                found.append(card["url"])
+                if len(found) >= limit:
+                    return found
         return found
 
     def discover_from_sitemap(self, max_sitemaps: int = 1, max_urls: int = 50) -> List[str]:

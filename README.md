@@ -60,7 +60,7 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.0.apk`.
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.1.apk`.
 
 ---
 

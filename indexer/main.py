@@ -178,9 +178,17 @@ def run_indexer_pipeline(
         if vc and vc not in excluded_vcodes and vc not in known_vcodes:
             discovered_entries.append({"url": url, "origin": "curated", "overrides": item})
 
+    discovery_stats: Dict[str, Any] = {
+        "openapi_candidates": 0,
+        "category_candidates": 0,
+        "openapi_disabled": False,
+    }
+
     if max_discover > 0:
         if videa_oapi_key:
             for tag in ("teljes film", "magyar film", "teljesfilm"):
+                if videa._openapi_broken:
+                    break
                 for v in videa.search_openapi_tag(tag, page=1):
                     vc = v.get("vcode")
                     if vc and vc not in excluded_vcodes and vc not in known_vcodes:
@@ -195,11 +203,34 @@ def run_indexer_pipeline(
                                 },
                             }
                         )
-        else:
-            for url in videa.discover_from_category_pages(limit=max_discover):
-                vc = extract_vcode(url)
+                        discovery_stats["openapi_candidates"] += 1
+            discovery_stats["openapi_disabled"] = bool(videa._openapi_broken)
+
+        remaining_quota = max(0, max_discover - discovery_stats["openapi_candidates"])
+        if remaining_quota > 0:
+            skip_set = excluded_vcodes | known_vcodes | {extract_vcode(e["url"]) for e in discovered_entries if extract_vcode(e["url"])}
+            cat_cands = videa.discover_category_candidates(
+                limit=remaining_quota,
+                max_pages=max(10, min(25, max_discover)),
+                skip_vcodes=skip_set,
+            )
+            for card in cat_cands:
+                vc = card.get("vcode")
                 if vc and vc not in excluded_vcodes and vc not in known_vcodes:
-                    discovered_entries.append({"url": url, "origin": "category_page", "overrides": {}})
+                    discovered_entries.append(
+                        {
+                            "url": card["url"],
+                            "origin": "category_page",
+                            "overrides": {
+                                "title": card.get("title", ""),
+                                "duration": card.get("duration"),
+                                "thumbnail_url": card.get("thumbnail_url", ""),
+                                "channel_name": card.get("channel_name", ""),
+                                "quality": card.get("quality"),
+                            },
+                        }
+                    )
+                    discovery_stats["category_candidates"] += 1
 
     # Deduplicate pending discoveries by vcode
     pending_by_vcode: Dict[str, Dict[str, Any]] = {}
@@ -452,6 +483,7 @@ def run_indexer_pipeline(
         "total_movies": len(res["active_movies"]),
         "new_movies_added": len(new_movie_ids),
         "filtered_out_count": len(filtered_out),
+        "discovery": discovery_stats,
         "validation": val_stats,
         "demo_mode": False,
     }

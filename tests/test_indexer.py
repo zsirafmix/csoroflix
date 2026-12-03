@@ -12,11 +12,13 @@ from classifier import classify_movie
 from deduplicator import deduplicate_movies, make_movie_id
 from search_generator import fold_accents, generate_search_index
 from videa import (
+    VideaClient,
     clean_upload_title,
     detect_language_and_subtitles,
     detect_quality,
     extract_vcode,
     is_full_movie_candidate,
+    is_likely_series_episode,
 )
 
 
@@ -76,6 +78,44 @@ class TestVideaHelpers(unittest.TestCase):
         self.assertEqual(sub, "nincs")
         self.assertEqual(detect_quality("Valami film 1080p"), "1080p")
         self.assertEqual(detect_quality("Ismeretlen minőségű feltöltés"), "ismeretlen")
+
+    def test_category_card_parsing_and_episode_filter(self):
+        self.assertTrue(is_likely_series_episode("Alarm für Cobra 11 S50E05"))
+        self.assertTrue(is_likely_series_episode("Valami sorozat - 58. rész"))
+        self.assertFalse(is_likely_series_episode("Bulworth - Nyomd a sódert! 1998"))
+
+        sample_html = """
+        <div class="videa-video-list-item videa-list-item video" data-item-id="AbCdEfGh12345678">
+          <div class="image-container" data-image="https://videa.hu/static/thumb1.jpg">
+            <a href="https://videa.hu/videok/film-animacio/bulworth-AbCdEfGh12345678"></a>
+            <div class="length">01:48:09</div>
+          </div>
+          <div class="info-box">
+            <h2 class="title"><a href="https://videa.hu/videok/film-animacio/bulworth-AbCdEfGh12345678" title="Bulworth - Nyomd a sódert! 1998">Bulworth - Nyomd a sódert! 1998</a></h2>
+            <div class="uploader"><a href="/tagok/cult-1">Cult Movies</a></div>
+          </div>
+        </div>
+        <div class="videa-video-list-item videa-list-item video" data-item-id="ZzYyXxWw12345678">
+          <div class="image-container" data-image="https://videa.hu/static/thumb2.jpg">
+            <a href="https://videa.hu/videok/film-animacio/ep-ZzYyXxWw12345678"></a>
+            <div class="length">01:28:00</div>
+          </div>
+          <div class="info-box">
+            <h2 class="title"><a href="https://videa.hu/videok/film-animacio/ep-ZzYyXxWw12345678" title="Cobra 11 S50E05">Cobra 11 S50E05</a></h2>
+            <div class="uploader"><a href="/tagok/tv-2">Kobra</a></div>
+          </div>
+        </div>
+        """
+        cards = VideaClient.parse_category_cards(sample_html)
+        self.assertEqual(len(cards), 2)
+        self.assertEqual(cards[0]["vcode"], "AbCdEfGh12345678")
+        self.assertEqual(cards[0]["duration"], 6489)
+        self.assertEqual(cards[0]["channel_name"], "Cult Movies")
+        ok1, _ = is_full_movie_candidate(cards[0]["title"], cards[0]["duration"], exclude_episodes=True)
+        ok2, reason2 = is_full_movie_candidate(cards[1]["title"], cards[1]["duration"], exclude_episodes=True)
+        self.assertTrue(ok1)
+        self.assertFalse(ok2)
+        self.assertEqual(reason2, "series_episode")
 
 
 class TestClassificationDeduplicationAndCatalog(unittest.TestCase):
