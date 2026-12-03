@@ -60,7 +60,12 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.1.apk`.
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.2.apk`.
+
+Asztali grafikus indexelő-figyelő indítása Linuxon (`PySide6`):
+```bash
+./scripts/run-monitor.sh
+```
 
 ---
 

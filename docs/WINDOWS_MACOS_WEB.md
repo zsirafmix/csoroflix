@@ -52,5 +52,5 @@ Előfeltételek: **JDK 17** és **Android Studio / Android SDK**.
 - **LocalSend alkalmazással**: Telepítse Windowsra vagy macOS-re a LocalSend desktop klienst ([localsend.org](https://localsend.org)), válassza ki az APK fájlt, és küldje át a telefonra vagy Android TV-re.
 - **ADB-vel**:
   ```bash
-  adb install -r dist/CSOROFLIX-android-v1.0.1.apk
+  adb install -r dist/CSOROFLIX-android-v1.0.2.apk
   ```

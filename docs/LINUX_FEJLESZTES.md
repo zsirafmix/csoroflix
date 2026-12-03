@@ -35,7 +35,7 @@ Ez végrehajtja:
 A szkript lépései:
 1. Szinkronizálja a `webos-app/` tartalmát az `android-app/app/src/main/assets/www/` mappába.
 2. Lefuttatja a Gradle egységteszteket és debug APK fordítást (`./gradlew testDebugUnitTest assembleDebug`).
-3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.1.apk`.
+3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.2.apk`.
 
 ---
 
@@ -57,13 +57,13 @@ python3 main.py --mode incremental
 ```bash
 ANDROID_HOME=~/Android/Sdk ~/Android/Sdk/emulator/emulator -avd Pixel_8_Pro -no-snapshot -no-window -no-audio -gpu swiftshader_indirect &
 ~/Android/Sdk/platform-tools/adb wait-for-device
-~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.1.apk
+~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.2.apk
 ~/Android/Sdk/platform-tools/adb shell am start -n hu.csoroflix.android/.MainActivity
 ~/Android/Sdk/platform-tools/adb exec-out screencap -p > screenshot.png
 ```
 
 ### Átküldés LocalSend CLI / HTTP v2 segítségével
-Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap tanúsítványával közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.1.apk` proxy megkerülésével.
+Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap tanúsítványával közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.2.apk` proxy megkerülésével.
 
 ---
 
@@ -74,3 +74,17 @@ python3 -m http.server 8080
 ```
 - Alkalmazás: `http://localhost:8080/webos-app/index.html`
 - Admin áttekintő: `http://localhost:8080/admin/index.html`
+
+---
+
+## 7. Asztali grafikus Indexelő Figyelő (PySide6 Monitor)
+
+A helyi és GitHub Actions indexelő minden adatát, élő konzolját, futási naplóit, a teljes film-/forrásadatbázist, műfajstatisztikát és egy élő *száraz teszt* (Videa.hu kategóriaoldal-előnézet) nézetet kínáló grafikus alkalmazás indítása:
+
+```bash
+./scripts/run-monitor.sh
+# vagy közvetlenül:
+python3 indexer/monitor_gui.py
+```
+
+Előfeltétel: `PySide6` (`pip install PySide6`).
