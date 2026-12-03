@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T16:26:45Z",
-  "catalog_version": "2026.12.03.1626",
+  "generated_at": "2026-12-03T17:10:21Z",
+  "catalog_version": "2026.12.03.1710",
   "demo_mode": false,
-  "total_movies": 1347,
-  "available_sources": 1520,
+  "total_movies": 1357,
+  "available_sources": 1530,
   "broken_sources_count": 0,
   "genre_stats": [
     {
@@ -49,7 +49,7 @@
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 287
+      "count": 288
     },
     {
       "slug": "bunugyi",
@@ -94,7 +94,7 @@
     {
       "slug": "magyar-filmek",
       "name": "Magyar filmek",
-      "count": 4
+      "count": 13
     },
     {
       "slug": "retro-mozi",
@@ -124,184 +124,64 @@
   ],
   "newly_added": [
     {
-      "id": "videa-pandp06-9etfpk",
-      "title": "PandP06",
+      "id": "indavideo-herkules-a-vilag-ura-5e4f03",
+      "title": "Herkules, a világ ura",
       "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
+      "added_at": "2026-12-03T17:05:04Z"
     },
     {
-      "id": "videa-igy-nottem-fel-2004",
-      "title": "Így nőttem fel",
-      "year": 2004,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-reszkessetek-betorok-3-wnbm8a",
-      "title": "Reszkessetek betörők 3",
+      "id": "indavideo-bakemono-no-ko-film-b3e728",
+      "title": "Bakemono no Ko (Film)",
       "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
+      "added_at": "2026-12-03T17:05:04Z"
     },
     {
-      "id": "videa-reszkessetek-betorok-2-0tgyf0",
-      "title": "Reszkessetek betörők 2",
-      "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-ruze-i-grijesi-43-epizoda-pqrcdm",
-      "title": "Ruže i grijesi 43 epizoda",
-      "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-reszkessetek-betorok-1-b20kaq",
-      "title": "Reszkessetek betörők 1",
-      "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-u74z4s-4-r3j73ly3s-sz1g37r3-j2qtt4",
-      "title": "U74z4s 4 r3j73ly3s sz1g37r3",
-      "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-alligator-ii-1991",
-      "title": "Alligator II",
-      "year": 1991,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-0-0-wxzxm3",
-      "title": "0.0",
-      "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-sotet-elmek-2018",
-      "title": "Sötét elmék",
-      "year": 2018,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-sose-halunk-meg-1993",
-      "title": "Sose halunk meg",
-      "year": 1993,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-maniakus-zsaru-2-eredeti-szinkron-1990",
-      "title": "Mániákus zsaru 2. Eredeti szinkron",
-      "year": 1990,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-a-facipo-faja-1978",
-      "title": "A facipő fája",
-      "year": 1978,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-popey-1980",
-      "title": "Popey",
-      "year": 1980,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-elmult-karacsonyok-baratnoi-2016",
-      "title": "Elmúlt karácsonyok barátnői",
-      "year": 2016,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-egy-hatas-alatt-allo-no-1974",
-      "title": "Egy hatás alatt álló nő",
-      "year": 1974,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-latszatelet-1959",
-      "title": "Látszatélet",
-      "year": 1959,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-nap-szena-erotika-1991",
-      "title": "Nap széna erotika",
-      "year": 1991,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-trauma-or-monsters-all-2026",
-      "title": "Trauma or Monsters All",
+      "id": "indavideo-zenedoboz-december-2-2026",
+      "title": "Zenedoboz . December. 2",
       "year": 2026,
-      "added_at": "2026-12-03T16:26:33Z"
+      "added_at": "2026-12-03T17:05:04Z"
     },
     {
-      "id": "videa-m0d3l-c1t1z3n-h8p0on",
-      "title": "M0d3l C1t1z3n",
+      "id": "indavideo-arcmas-faces-in-the-crowd-merikai-francia-kanada-2011",
+      "title": "Arcmás Faces in the Crowd merikai-francia-kanadai thriller ( 18)",
+      "year": 2011,
+      "added_at": "2026-12-03T17:05:04Z"
+    },
+    {
+      "id": "indavideo-a-zsakos-ember-2026",
+      "title": "A - zsákos - ember",
+      "year": 2026,
+      "added_at": "2026-12-03T17:05:04Z"
+    },
+    {
+      "id": "indavideo-your-name-8fe293",
+      "title": "Your Name - !",
       "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
+      "added_at": "2026-12-03T17:05:04Z"
     },
     {
-      "id": "videa-alt-ustu-istanbul-23-bolum-sub-eh1hgs",
-      "title": "Altı Üstü Istanbul 23. Bölüm Sub",
+      "id": "indavideo-a-zsakos-ember-905bc4",
+      "title": "A - zsákos - ember",
       "year": null,
-      "added_at": "2026-12-03T16:26:33Z"
+      "added_at": "2026-12-03T17:05:04Z"
     },
     {
-      "id": "videa-mtv1-furcsa-drama-december-29-1984",
-      "title": "MTV1 Furcsa dráma . december 29.]",
-      "year": 1984,
-      "added_at": "2026-12-03T16:26:33Z"
+      "id": "indavideo-a-koszoruslanyok-bosszuja-64d204",
+      "title": "A koszorúslányok bosszúja",
+      "year": null,
+      "added_at": "2026-12-03T17:05:04Z"
     },
     {
-      "id": "videa-utazas-a-multbol-1942",
-      "title": "Utazás a múltból",
-      "year": 1942,
-      "added_at": "2026-12-03T16:26:33Z"
+      "id": "indavideo-limp-bizkit-results-may-vary-complete-edition-ci-c0eb88",
+      "title": "Limp Bizkit : Results May Vary Complete Edition című zenés albuma",
+      "year": null,
+      "added_at": "2026-12-03T17:05:04Z"
     },
     {
-      "id": "videa-veszelyes-vizeken-1994",
-      "title": "Veszélyes vizeken",
-      "year": 1994,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-bg-subs-way-of-the-warrior-kid-web-ddp5-1-atmos--2026",
-      "title": "[BG Subs] Way Of The Warrior Kid Web Ddp5 1 Atmos H 265-Frl",
-      "year": 2026,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-www-darknetmovies-onion-cult-telugu-hq-rip-dd5-1-2026",
-      "title": "www Darknetmovies onion---Cult Telugu HQ Rip DD5 1 640Kbps AAC 2 0 3GB ESub",
-      "year": 2026,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-street-fighter-2026",
-      "title": "Street Fighter",
-      "year": 2026,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-quasimodo-parizs-lelke-2026",
-      "title": "QUASIMODO PÁRIZS LELKE",
-      "year": 2026,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-psycho-holocaust-2009",
-      "title": "Psycho Holocaust",
-      "year": 2009,
-      "added_at": "2026-12-03T16:26:33Z"
-    },
-    {
-      "id": "videa-balna-llas-2026",
-      "title": "Bálna llás",
-      "year": 2026,
-      "added_at": "2026-12-03T16:26:33Z"
+      "id": "indavideo-candy-candy-1-181864",
+      "title": "Candy Candy 1",
+      "year": null,
+      "added_at": "2026-12-03T17:05:04Z"
     }
   ],
   "broken_sources": [],
@@ -347,6 +227,13 @@
       "movie_b_id": "videa-a-szerelem-osvenyei-120-125-8q6gsg",
       "movie_b_title": "A szerelem ösvényei 120-125",
       "similarity": 0.926
+    },
+    {
+      "movie_a_id": "indavideo-a-zsakos-ember-2026",
+      "movie_a_title": "A - zsákos - ember",
+      "movie_b_id": "indavideo-a-zsakos-ember-905bc4",
+      "movie_b_title": "A - zsákos - ember",
+      "similarity": 1.0
     },
     {
       "movie_a_id": "tmdb-1035048",
@@ -3527,6 +3414,76 @@
       "year": 2026,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-herkules-a-vilag-ura-5e4f03",
+      "title": "Herkules, a világ ura",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-bakemono-no-ko-film-b3e728",
+      "title": "Bakemono no Ko (Film)",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-zenedoboz-december-2-2026",
+      "title": "Zenedoboz . December. 2",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-arcmas-faces-in-the-crowd-merikai-francia-kanada-2011",
+      "title": "Arcmás Faces in the Crowd merikai-francia-kanadai thriller ( 18)",
+      "year": 2011,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-a-zsakos-ember-2026",
+      "title": "A - zsákos - ember",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-your-name-8fe293",
+      "title": "Your Name - !",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-a-zsakos-ember-905bc4",
+      "title": "A - zsákos - ember",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-a-koszoruslanyok-bosszuja-64d204",
+      "title": "A koszorúslányok bosszúja",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-limp-bizkit-results-may-vary-complete-edition-ci-c0eb88",
+      "title": "Limp Bizkit : Results May Vary Complete Edition című zenés albuma",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-candy-candy-1-181864",
+      "title": "Candy Candy 1",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
   "excluded_ids": [
@@ -3537,5 +3494,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 13720529
+  "database_size_bytes": 13806545
 }

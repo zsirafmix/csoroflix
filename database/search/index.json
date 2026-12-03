@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03.1626",
-  "total_items": 1347,
+  "version": "2026.12.03.1710",
+  "total_items": 1357,
   "chunk_size": 50,
   "chunks": [
     {
@@ -135,8 +135,13 @@
     },
     {
       "path": "search/chunks/chunk-027.json",
-      "count": 47,
-      "bytes": 21750
+      "count": 50,
+      "bytes": 23090
+    },
+    {
+      "path": "search/chunks/chunk-028.json",
+      "count": 7,
+      "bytes": 3609
     }
   ],
   "facets": {

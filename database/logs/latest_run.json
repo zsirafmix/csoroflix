@@ -1,13 +1,14 @@
 {
   "mode": "incremental",
-  "timestamp": "2026-12-03T16:26:33Z",
-  "catalog_version": "2026.12.03.1626",
-  "total_movies": 1347,
-  "new_movies_added": 30,
+  "timestamp": "2026-12-03T17:05:04Z",
+  "catalog_version": "2026.12.03.1710",
+  "total_movies": 1357,
+  "new_movies_added": 10,
   "filtered_out_count": 0,
   "discovery": {
     "openapi_candidates": 0,
-    "category_candidates": 30,
+    "category_candidates": 0,
+    "indavideo_candidates": 10,
     "openapi_disabled": false
   },
   "validation": {
@@ -15,7 +16,7 @@
     "ok": 0,
     "degraded": 0,
     "unavailable": 0,
-    "skipped_fresh": 1520
+    "skipped_fresh": 1530
   },
   "demo_mode": false
 }
