@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.8";
+  var APP_VERSION = "1.0.9";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
     { slug: "folytasd", name: "Folytasd a filmnézést", special: true },
@@ -943,6 +943,14 @@
     return m ? m[1] : null;
   }
 
+  function extractYoutubeId(input) {
+    var val = String(input || "").replace(/^\s+|\s+$/g, "");
+    var m = val.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    if (m) return m[1];
+    if (/^[A-Za-z0-9_-]{11}$/.test(val)) return val;
+    return null;
+  }
+
   function extractArchiveId(input) {
     var m = String(input || "").match(/archive\.org\/(?:details|download)\/([A-Za-z0-9._-]+)/i);
     return m ? m[1] : null;
@@ -1031,14 +1039,14 @@
   function renderAddMovieView() {
     var isAndroid = global.CsoroflixCatalog.isAndroidApp();
     var titleText = isAndroid
-      ? "Film hozzáadása (Videa / Saját MP4 / HLS)"
-      : "Film hozzáadása (MP4 / NAS / Jellyfin / Archive / Videa)";
+      ? "Film hozzáadása (Videa / Indavideo / YouTube / MP4)"
+      : "Film hozzáadása (MP4 / NAS / YouTube / Videa)";
     var helpText = isAndroid
-      ? 'Illesszen be <strong>Videa.hu</strong> linket/kódot vagy közvetlen <strong>.mp4 / .m3u8</strong> linket (pl. saját NAS, Jellyfin stream). A közvetlen videók a beépített ExoPlayerben, a Videa linkek teljes képernyőn indulnak.'
-      : 'Illesszen be közvetlen <strong>.mp4 / .m3u8</strong> linket (saját NAS, Jellyfin stream), <strong>Internet Archive</strong> oldalt (<code>https://archive.org/details/...</code>), vagy <strong>Videa.hu</strong> linket. A közvetlen MP4/HLS és Internet Archive filmek ezen a webOS 4.x TV-n is azonnal elindulnak a teljes képernyős saját lejátszóban.';
+      ? 'Illesszen be <strong>Videa.hu</strong> linket/kódot, <strong>YouTube</strong> videólinket vagy közvetlen <strong>.mp4 / .m3u8</strong> linket (pl. saját NAS, Jellyfin stream).'
+      : 'Illesszen be közvetlen <strong>.mp4 / .m3u8</strong> linket, <strong>YouTube</strong> videólinket, <strong>Internet Archive</strong> oldalt vagy <strong>Videa.hu</strong> linket.';
     var placeholderText = isAndroid
-      ? "https://videa.hu/... vagy 16 karakteres Videa kód, esetleg https://...mp4 / .m3u8"
-      : "https://...mp4 / .m3u8 / https://archive.org/details/... / https://videa.hu/...";
+      ? "Videa / YouTube link vagy közvetlen .mp4 / .m3u8 URL"
+      : "https://...mp4 / .m3u8 / YouTube / Archive / Videa link";
 
     viewContainer.innerHTML =
       '<h1 class="page-title">' + titleText + '</h1>' +
@@ -1124,11 +1132,59 @@
         return;
       }
 
+      var ytId = extractYoutubeId(rawUrl);
+      if (ytId) {
+        var ytTitle = title || ("YouTube film (" + ytId + ")");
+        var ytWatchBase = global.CsoroflixCrypto ? global.CsoroflixCrypto.decryptText("CSRX1:fGfFvPgTG6ObzlROy0bsHw==:9gYpN4NbNAE62ssZNAEj+Ml/8yLLlij7qyLFO8itHw8=:3jxDjMOK3ZABX5ihJ+isKvgPn7SAQVDTXd4+RJDWDxM=") : "";
+        var ytEmbedBase = global.CsoroflixCrypto ? global.CsoroflixCrypto.decryptText("CSRX1:8L352QUh+iggPbNzeYjCBQ==:8/YJFM+y95g7YEHuXjBC30OIR5v3Av5VxFW3spC6uxU=:kiI91iW62deMclGyAWiXHqWL/AkxIDUTzS4D2P9d") : "";
+        var ytObj = {
+          id: "local-yt-" + ytId,
+          tmdb_id: null,
+          hungarian_title: ytTitle,
+          original_title: ytTitle,
+          year: isNaN(yearRaw) ? null : yearRaw,
+          genres: ["Saját lista"],
+          categories: ["egyeb"],
+          overview: "A felhasználó által helyben hozzáadott YouTube-film.",
+          runtime: 0,
+          rating: 0,
+          certification: "KN",
+          director: "YouTube",
+          cast: [],
+          poster_url: "",
+          poster_large_url: "",
+          backdrop_url: "",
+          sources: [{
+            vcode: "",
+            provider: "youtube",
+            provider_id: ytId,
+            stream_type: "iframe",
+            label: "YouTube (beágyazott lejátszó)",
+            watch_url: ytWatchBase + ytId,
+            embed_url: ytEmbedBase + ytId,
+            language: "magyar",
+            subtitles: "ismeretlen",
+            quality: "HD",
+            status: "available"
+          }],
+          available_languages: ["magyar"],
+          subtitles: ["ismeretlen"],
+          best_quality: "HD",
+          similar_movies: []
+        };
+        global.CsoroflixStorage.addCustomMovie(ytObj);
+        showModal("YouTube film hozzáadva", "<p>A YouTube film sikeresen bekerült a helyi listába.</p>", [
+          { label: "LEJÁTSZÁS", primary: true, onClick: function () { closeModal(); openMovieDetail(ytObj.id, { autoPlay: true }); } },
+          { label: "FILMADATLAP", onClick: function () { closeModal(); openMovieDetail(ytObj.id); } }
+        ]);
+        return;
+      }
+
       var vcode = extractVideaCode(rawUrl);
       if (!vcode) {
         var errHtml = isAndroid
-          ? "<p>Adjon meg <strong>Videa.hu</strong> linket / 16 karakteres azonosítót vagy közvetlen <code>.mp4</code> / <code>.m3u8</code> linket.</p>"
-          : "<p>Adjon meg közvetlen <code>.mp4</code> / <code>.m3u8</code> linket, Internet Archive linket (<code>https://archive.org/details/...</code>), vagy Videa.hu azonosítót.</p>";
+          ? "<p>Adjon meg <strong>Videa.hu</strong> linket/kódot, <strong>YouTube</strong> videólinket vagy közvetlen <code>.mp4</code> / <code>.m3u8</code> linket.</p>"
+          : "<p>Adjon meg közvetlen <code>.mp4</code> / <code>.m3u8</code> linket, YouTube linket, Internet Archive linket, vagy Videa.hu azonosítót.</p>";
         showModal("Érvénytelen hivatkozás", errHtml);
         return;
       }

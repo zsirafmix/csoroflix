@@ -26,9 +26,9 @@ A `https://videa.hu/developers` hivatalos dokumentáció és a `player_api_v1.0.
 
 A rendszer szétválasztott JSON-sémája miatt az alábbi bővítések az alapalkalmazás átírása nélkül hozzáadhatók:
 
-- **Új videóforrások (Indavideo.hu, Internet Archive, saját NAS, Jellyfin)**:
-  - Az `indexer/` mappába illesztett `indavideo.py` (magyar szinkronos és magyar feliratos teljes filmek `robots.txt` / `Crawl-Delay: 10` betartásával) és `archive.py` adapterek ugyanazt a `sources[]` objektumsémát (`embed_url`, `stream_type`, `quality`, `language`, `subtitles`, `status`) állítják elő.
-  - A `webos-app/js/player.js` a `sources[i].stream_type` és `provider` alapján eldönti, hogy Videa PlayerAPI-t, szabványos `iframe`-et (`https://embed.indavideo.hu/player/video/...`) vagy natív HTML5 `<video>` elemet indít.
+- **Új videóforrások (Indavideo.hu, YouTube `@TE_MOZID`, VideoCentrum.hu, saját NAS/Jellyfin)**:
+  - Az `indexer/` mappába illesztett `indavideo.py` (magyar szinkronos és magyar feliratos teljes filmek `robots.txt` / `Crawl-Delay: 10` betartásával) és `youtube_source.py` (hivatalos **YouTube Data API v3** `@TE_MOZID` csatornákhoz + **YouTube `oEmbed`** + szabályos **VideoCentrum** `browse-*.html` felfedezés, YouTube `/results` és `/feeds` scraping nélkül) adapterek ugyanazt a `sources[]` objektumsémát (`embed_url`, `stream_type`, `quality`, `language`, `subtitles`, `status`) állítják elő.
+  - A `webos-app/js/player.js` a `sources[i].stream_type` és `provider` alapján eldönti, hogy Videa PlayerAPI-t, szabványos `iframe`-et (`https://embed.indavideo.hu/player/video/...` vagy `https://www.youtube.com/embed/...` `referrerpolicy="strict-origin-when-cross-origin"` beállítással, az Error 153 elkerüléséhez) vagy natív HTML5 `<video>` elemet indít. Az Internet Archive adaptert (`archive.py`) az Android/web kliensek már nem használják.
 - **Android TV / Android Mobil / Asztali böngészőverzió**:
   - Az `android-app/` natív Kotlin burkolata (`MainActivity.kt`, `NativeVideoActivity.kt`) teljes képernyős immersive módot, TV Leanback felismerést és `CookieManager` harmadik feles sütikezelést biztosít (a beágyazott GDPR-ablakok zavartalan kattinthatóságához az `iframe-mode` nem blokkoló felső gyorsmenüvel).
 - **Titkosítási réteg (`CSRX1` & `AndroidKeyStore`)**:

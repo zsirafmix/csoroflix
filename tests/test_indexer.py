@@ -11,6 +11,13 @@ from catalog_generator import generate_catalog
 from classifier import classify_movie
 from crypto_vault import decrypt_json, decrypt_text, encrypt_json, encrypt_text, seal_movie_card, seal_movie_detail
 from deduplicator import deduplicate_movies, make_movie_id
+from youtube_source import (
+    YouTubeDiscoveryClient,
+    clean_youtube_title,
+    extract_youtube_id,
+    is_youtube_url,
+)
+from validator import SourceValidator
 from indavideo import (
     IndavideoClient,
     clean_indavideo_title,
@@ -337,6 +344,115 @@ class TestCryptoVault(unittest.TestCase):
         sealed_card = seal_movie_card({"id": "c1", "title": "Kártya", "poster_url": "https://example.com/p.jpg"})
         self.assertNotIn("poster_url", sealed_card)
         self.assertIn("enc_links", sealed_card)
+
+
+class TestYouTubeAndVideoCentrum(unittest.TestCase):
+    def test_youtube_url_and_id_extraction(self):
+        self.assertTrue(is_youtube_url("https://www.youtube.com/watch?v=dQw4w9WgXcQ"))
+        self.assertTrue(is_youtube_url("https://youtu.be/dQw4w9WgXcQ"))
+        self.assertTrue(is_youtube_url("https://videocentrum.hu/browse-teljes-filmek-videos-1-date.html"))
+        self.assertFalse(is_youtube_url("https://videa.hu/videok/film"))
+
+        self.assertEqual(extract_youtube_id("dQw4w9WgXcQ"), "dQw4w9WgXcQ")
+        self.assertEqual(extract_youtube_id("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s"), "dQw4w9WgXcQ")
+        self.assertEqual(extract_youtube_id("https://youtu.be/dQw4w9WgXcQ"), "dQw4w9WgXcQ")
+        self.assertEqual(extract_youtube_id("https://www.youtube.com/embed/dQw4w9WgXcQ"), "dQw4w9WgXcQ")
+        self.assertEqual(extract_youtube_id("https://img.youtube.com/vi/dQw4w9WgXcQ/1.jpg"), "dQw4w9WgXcQ")
+        self.assertIsNone(extract_youtube_id("https://youtube.com/results?search_query=film"))
+
+    def test_clean_youtube_title_strips_te_mozid_tags(self):
+        info = clean_youtube_title("Árnyékosztag (2021) [Te Mozid] Teljes film magyarul")
+        self.assertEqual(info["year_guess"], 2021)
+        self.assertIn("Árnyékosztag", info["cleaned_title"])
+
+    def test_parse_videocentrum_cards_extracts_youtube_ids(self):
+        sample_html = """
+        <ul>
+          <li class="video">
+            <div class="video_i">
+              <a href="video-abc.html">
+                <img src="https://img.youtube.com/vi/AbCdEf12345/1.jpg" alt="A vándorló kastély - Teljes Film magyarul" />
+              </a>
+              <span class="song_name">A vándorló kastély</span>
+            </div>
+          </li>
+          <li class="video">
+            <img src="https://img.youtube.com/vi/AbCdEf12345/1.jpg" alt="Duplikalt" />
+          </li>
+        </ul>
+        """
+        cards = YouTubeDiscoveryClient.parse_videocentrum_cards(sample_html)
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["video_id"], "AbCdEf12345")
+        self.assertEqual(cards[0]["thumbnail_url"], "https://i.ytimg.com/vi/AbCdEf12345/hqdefault.jpg")
+        self.assertIn("A vándorló kastély", cards[0]["title"])
+
+    def test_build_candidate_with_te_mozid_oembed_and_filtering(self):
+        client = YouTubeDiscoveryClient(request_delay=0.05)
+
+        def fake_oembed(vid):
+            if vid == "ValidMovie1":
+                return {
+                    "title": "A sivatag harcosa (2019) Teljes film",
+                    "author_name": "TE MOZID",
+                    "thumbnail_url": "https://i.ytimg.com/vi/ValidMovie1/hqdefault.jpg",
+                }
+            return {
+                "title": "Legjobb előzetes (trailer) 2024",
+                "author_name": "Valaki",
+                "thumbnail_url": "",
+            }
+
+        client.fetch_oembed = fake_oembed
+
+        cand_ok = client.build_candidate("ValidMovie1", source_origin="youtube_channel:@TE_MOZID")
+        self.assertIsNotNone(cand_ok)
+        self.assertTrue(cand_ok.is_full_movie)
+        self.assertEqual(cand_ok.language, "magyar")
+        self.assertEqual(cand_ok.year_guess, 2019)
+        self.assertEqual(cand_ok.embed_url, "https://www.youtube.com/embed/ValidMovie1")
+
+        cand_trailer = client.build_candidate("TrailerId11")
+        self.assertIsNotNone(cand_trailer)
+        self.assertFalse(cand_trailer.is_full_movie)
+
+    def test_validator_checks_youtube_oembed(self):
+        validator = SourceValidator(timeout=5)
+
+        class FakeResp:
+            def __init__(self, code):
+                self.status_code = code
+                self.text = "{}"
+
+        calls = []
+
+        def fake_get(url, timeout=10, **kwargs):
+            calls.append(url)
+            return FakeResp(200 if "ValidMovie1" in url else 404)
+
+        validator.session.get = fake_get
+        ok, reason = validator.check_source(
+            {
+                "provider": "youtube",
+                "provider_id": "ValidMovie1",
+                "embed_url": "https://www.youtube.com/embed/ValidMovie1",
+                "stream_type": "iframe",
+            }
+        )
+        self.assertTrue(ok)
+        self.assertEqual(reason, "ok")
+        self.assertIn("youtube.com/oembed", calls[0])
+
+        bad_ok, bad_reason = validator.check_source(
+            {
+                "provider": "youtube",
+                "provider_id": "DeadVideo11",
+                "embed_url": "https://www.youtube.com/embed/DeadVideo11",
+                "stream_type": "iframe",
+            }
+        )
+        self.assertFalse(bad_ok)
+        self.assertEqual(bad_reason, "youtube_oembed_404")
 
 
 if __name__ == "__main__":

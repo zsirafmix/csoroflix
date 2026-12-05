@@ -7,10 +7,11 @@ cd CSOROFLIX
 ./scripts/build.sh
 ```
 
-A szkript automatikusan ellenőrzi (`20` Python teszt + JS szintaxis-vizsgálat):
+A szkript automatikusan ellenőrzi (`25` Python teszt + JS szintaxis-vizsgálat):
 - Minden `webos-app/js/*.js` és `admin/*.js` fájl ES5/JS szintaxisát (`node --check`).
 - A Videa URL/vcode kinyerést, cím-tisztítást, előzetes/klip szűrést (`indexer/videa.py`).
 - Az **Indavideo.hu** nyilvános címke-/kategória-szűrését (`magyar_hang` / `magyar_felirat`), `≥ 50` perces hossz-ellenőrzést és halott beágyazó-felismerést (`indexer/indavideo.py`, `validator.py`).
+- A **YouTube (`@TE_MOZID`, `oEmbed`, API v3)** és **VideoCentrum** kártyafeldolgozást, cím-tisztítást, előzetesszűrést és élő `oEmbed` validációt (`indexer/youtube_source.py`, `validator.py`).
 - Az **`AES-256-CTR + HMAC-SHA256`** titkosítási és manipuláció-észlelési teszteket, valamint hogy a `database/movies/*.json` és a `demo-bundle.js` nem tartalmaz titkosítatlan videólinkeket (`TestCryptoVault`, `test_movie_payloads_and_bundle_are_encrypted`).
 - A műfaj- és speciális gyűjtemény-besorolást (`indexer/classifier.py`).
 - A duplikáció-összevonást és több videóváltozat kezelését (`indexer/deduplicator.py`).
@@ -21,7 +22,7 @@ Android oldali egységtesztek és APK fordítás:
 ```bash
 ./scripts/build-android.sh
 ```
-Ellenőrzi a `PlayerUtilsTest` és a `SecurityAndUpdateTest` (Drive mappa `CSRX1` dekódolás, szemantikus verzió-összehasonlítás, valós `embeddedfolderview` HTML-feldolgozás) teszteket, és legyártja a `dist/CSOROFLIX-android-v1.0.8.apk` + `dist/csoroflix-update.json` csomagot.
+Ellenőrzi a `PlayerUtilsTest` és a `SecurityAndUpdateTest` (Drive mappa `CSRX1` dekódolás, szemantikus verzió-összehasonlítás, valós `embeddedfolderview` HTML-feldolgozás) teszteket, és legyártja a `dist/CSOROFLIX-android-v1.0.9.apk` + `dist/csoroflix-update.json` csomagot.
 
 ## 2. Első fejlesztési lépés: Videa-lejátszási kompatibilitási teszt a TV-n
 

@@ -38,6 +38,7 @@ git push -u origin main
 2. Bal oldalon válassza: **Secrets and variables** → **Actions**.
 3. Kattintson a **New repository secret** gombra, és vegye fel a következő titkokat:
    - `TMDB_API_KEY`: a TMDB v3 API-kulcsa (**kötelező** az éles adatbázis-gazdagításhoz).
+   - `YOUTUBE_API_KEY`: opcionális YouTube Data API v3 kulcs (szabványos `@TE_MOZID` csatorna- és hosszúfilm-kereséshez; enélkül VideoCentrum + hivatalos YouTube `oEmbed` működik).
    - `VIDEA_OPENAPI_KEY`: opcionális Videa OpenAPI kulcs (a `videa.hu/developers` oldalon igényelhető).
    - `VIDEA_ALLOWED_ORIGIN`: az OpenAPI kulcshoz a Videán engedélyezett webhely URL-je (pl. `https://felhasznalonev.github.io`).
 

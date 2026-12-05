@@ -35,7 +35,7 @@ Ez végrehajtja:
 A szkript lépései:
 1. Szinkronizálja a `webos-app/` tartalmát az `android-app/app/src/main/assets/www/` mappába.
 2. Lefuttatja a Gradle egységteszteket és debug APK fordítást (`./gradlew testDebugUnitTest assembleDebug`).
-3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.8.apk`, és legenerálja mellé a Google Drive OTA frissítési leírót (`dist/csoroflix-update.json` SHA-256 ellenőrzőösszeggel).
+3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.9.apk`, és legenerálja mellé a Google Drive OTA frissítési leírót (`dist/csoroflix-update.json` SHA-256 ellenőrzőösszeggel).
 
 ---
 
@@ -59,17 +59,17 @@ python3 main.py --reseal-only
 ```bash
 ANDROID_HOME=~/Android/Sdk ~/Android/Sdk/emulator/emulator -avd Pixel_8_Pro -no-snapshot -no-window -no-audio -gpu swiftshader_indirect &
 ~/Android/Sdk/platform-tools/adb wait-for-device
-~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.8.apk
+~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.9.apk
 ~/Android/Sdk/platform-tools/adb shell am start -n hu.csoroflix.android/.MainActivity
 ~/Android/Sdk/platform-tools/adb exec-out screencap -p > screenshot.png
 ```
 
 ### Átküldés LocalSend CLI / HTTP v2 segítségével
-Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap kliens tanúsítványával (`~/snap/localsend/43/.local/share/org.localsend.localsend_app/shared_preferences.json` `ls_security_context`) közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.8.apk` proxy megkerülésével (`trust_env=False`).
+Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap kliens tanúsítványával (`~/snap/localsend/43/.local/share/org.localsend.localsend_app/shared_preferences.json` `ls_security_context`) közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.9.apk` proxy megkerülésével (`trust_env=False`).
 
 ### Google Drive OTA mappa frissítése (`gdrive` CLI)
 ```bash
-gdrive mutate upload dist/CSOROFLIX-android-v1.0.8.apk --parent 1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA
+gdrive mutate upload dist/CSOROFLIX-android-v1.0.9.apk --parent 1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA
 gdrive mutate update <UPDATE_JSON_FILE_ID> dist/csoroflix-update.json
 ```
 
@@ -99,14 +99,15 @@ Előfeltétel: `PySide6` (`pip install PySide6`).
 
 ---
 
-## 8. Indavideo.hu magyar hangos és feliratos filmindexelő
+## 8. Indavideo.hu és YouTube (`@TE_MOZID`) / VideoCentrum filmindexelők
 
-A nyilvános címkeoldalak (`teljes_film`, `magyar_szinkron`, `magyarul`, `magyar_film`, `magyar_feliratos`, `magyar_felirat`, `feliratos`, `hunsub`) és a film kategória (`browse?category=film`) alapján automatikusan gyűjti az 50 percnél hosszabb magyar szinkronos/nyelvű és magyar feliratos mozifilmeket a `robots.txt` (`Crawl-Delay: 10`) szabályainak betartásával:
+Az Indavideo nyilvános címkeoldalai (`teljes_film`, `magyar_szinkron`, `magyarul`, `magyar_film`, `magyar_feliratos`, `magyar_felirat`, `feliratos`, `hunsub`, `robots.txt` `Crawl-Delay: 10`), valamint a **YouTube Data API v3 / hivatalos `oEmbed`** és a **VideoCentrum** (`browse-*.html`, YouTube `/results` és `/feeds` scraping nélkül) segítségével automatikusan gyűjti az 50 percnél hosszabb magyar szinkronos/nyelvű és magyar feliratos mozifilmeket:
 
 ```bash
 # Önálló teszt/futtatás:
 python3 indexer/indavideo.py --limit 10 --min-minutes 50
+python3 indexer/youtube_source.py --limit 10 --min-minutes 50
 
 # Vagy a fő indexelő részeként:
-python3 indexer/main.py --incremental --indavideo-limit 12
+python3 indexer/main.py --incremental --indavideo-limit 12 --youtube-limit 10
 ```

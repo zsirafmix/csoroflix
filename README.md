@@ -17,7 +17,7 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
   - **Elalvásidőzítő (`15–120 perc`)**: globális időzítő a menüsávból, lejáratkor automatikusan leállítja a filmet és elsötétíti a kijelzőt.
   - **Gyerek mód (PIN-záras)**: egy gombnyomásra csak a gyerekbarát műfajokat és `≤ 12` korhatárú filmeket engedi látszani; a kikapcsoláshoz 4 számjegyű PIN-kód szükséges (alapértelmezett: `0000`).
 - **Teljes képernyős lejátszás és GDPR-javítás**:
-  - A rendszer a **Videa.hu** és az **Indavideo.hu** (magyar szinkronos és magyar feliratos teljes mozifilmek) nyilvános beágyazható forrásait, valamint opcionális közvetlen `.mp4`/`.m3u8` streameket támogatja (**az Internet Archive forrás az Android verzióból ki lett véve**).
+  - A rendszer a **Videa.hu**, az **Indavideo.hu**, valamint a **YouTube (`@TE_MOZID`, YouTube Data API v3 + hivatalos `oEmbed`)** és a **VideoCentrum (`videocentrum.hu`)** nyilvános beágyazható forrásait (magyar szinkronos és magyar feliratos teljes mozifilmek), illetve opcionális közvetlen `.mp4`/`.m3u8` streameket támogatja (**az Internet Archive forrás az Android verzióból ki lett véve**).
   - Beépített harmadik feles sütikezelés (`CookieManager`) és nem blokkoló `iframe-mode` felső gyorsmenü (külső böngészőben nyitás + azonnali bezárás), így telefonon is kattinthatóak a videószolgáltatók GDPR-beleegyező ablakai.
   - Indításkor automatikus teljes képernyő (`enterPlayerFullscreen()`, fekvő tájolás és elrejtett rendszersávok) beágyazott lejátszásnál és natív **Media3 ExoPlayer** esetén is.
 - **Teljes link- és adattitkosítás (`AES-256-CTR + HMAC-SHA256` & `AndroidKeyStore`)**:
@@ -49,9 +49,9 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
 
 - `android-app/` – Natív **Android & Android TV** alkalmazás (`Kotlin`, `WebViewAssetLoader`, `Media3 ExoPlayer`, `CryptoVault`, `UpdateManager`, `FileProvider`, `tv_banner`)
 - `webos-app/` – Megosztott felületi réteg (`HTML5`, `CSS3`, ES5 `JavaScript` + `crypto.js`, SVG logó és titkosított demó csomag)
-- `indexer/` – Moduláris Python filmindexelő (`videa.py`, `indavideo.py`, `crypto_vault.py`), TMDB-gazdagító, duplikációszűrő és keresőindex-generáló
+- `indexer/` – Moduláris Python filmindexelő (`videa.py`, `indavideo.py`, `youtube_source.py`, `crypto_vault.py`), TMDB-gazdagító, duplikációszűrő és keresőindex-generáló
 - `database/` – Titkosított, lapozott JSON-adatbázis (`catalog.json`, `status.json`, `genres/`, `movies/`, `search/`)
-- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.8.apk`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
+- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.9.apk`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
 - `admin/` – Böngészős adminisztrációs áttekintő felület
 - `.github/workflows/` – Napi automatikus frissítés (`daily-update.yml`), GitHub Pages publikálás (`deploy-pages.yml`)
 - `scripts/` – Linux build és csomagoló szkriptek (`build.sh`, `build-android.sh`, `package.sh`, `install.sh`)
@@ -69,11 +69,12 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.8.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`).
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.9.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`).
 
-Önálló Indavideo.hu (magyar hangos és magyar feliratos teljes filmek) indexelés futtatása:
+Önálló Indavideo.hu és YouTube/VideoCentrum teljes film indexelés futtatása:
 ```bash
 python3 indexer/indavideo.py --limit 10 --min-minutes 50
+python3 indexer/youtube_source.py --limit 10 --min-minutes 50
 ```
 
 Meglévő katalógus + demó csomag újratitkosítása (`AES-256-CTR + HMAC-SHA256`):

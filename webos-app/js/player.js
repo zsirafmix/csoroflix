@@ -101,9 +101,9 @@
 
   function isVideaSource(src) {
     if (!src || isDirectVideoSource(src)) return false;
-    if (src.provider === "indavideo") return false;
+    if (src.provider === "indavideo" || src.provider === "youtube") return false;
     var u = String(src.embed_url || src.watch_url || "").toLowerCase();
-    if (u.indexOf("indavideo.hu") !== -1) return false;
+    if (u.indexOf("indavideo.hu") !== -1 || u.indexOf("youtube.com") !== -1 || u.indexOf("youtu.be") !== -1) return false;
     return true;
   }
 
@@ -158,6 +158,10 @@
       url += (url.indexOf("?") !== -1 ? "&" : "?") + "autoplay=1";
     } else if (url.indexOf("indavideo.hu") !== -1 && url.indexOf("autostart=") === -1) {
       url += (url.indexOf("?") !== -1 ? "&" : "?") + "autostart=1";
+    } else if (url.indexOf("youtube.com") !== -1 || url.indexOf("youtu.be") !== -1) {
+      if (url.indexOf("autoplay=") === -1) {
+        url += (url.indexOf("?") !== -1 ? "&" : "?") + "autoplay=1&rel=0&playsinline=1";
+      }
     }
     return url;
   }
@@ -351,7 +355,8 @@
     iframe.src = normalizeEmbedUrl(src);
     iframe.setAttribute("allowfullscreen", "allowfullscreen");
     iframe.setAttribute("webkitallowfullscreen", "webkitallowfullscreen");
-    iframe.setAttribute("allow", "autoplay; fullscreen");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen");
     iframe.onerror = function () {
       if (global.CsoroflixStorage.getSettings().autoOfferNextSource && currentMovie.sources.length > 1) {
         showError("A videóforrás nem tölthető be", "Próbáljon meg másik elérhető videóváltozatot választani.");

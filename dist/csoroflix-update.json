@@ -1,9 +1,9 @@
 {
-  "versionCode": 9,
-  "versionName": "1.0.8",
-  "apkFilename": "CSOROFLIX-android-v1.0.8.apk",
-  "sha256": "380af94a34983abf21d27368952879842092f0c8541b83f76f94ecb38f0a213e",
+  "versionCode": 10,
+  "versionName": "1.0.9",
+  "apkFilename": "CSOROFLIX-android-v1.0.9.apk",
+  "apkFileId": "1NUkzNuBl503Q9KBChWHpfSXGv-c5OA7p",
+  "sha256": "0ba99b1c0b08bf5a9262263a2a5ac87147bf9e8d7adf8ded3bcbe7cb98e55fbd",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "GDPR érintési/süti javítás, AES-256 link- és adattitkosítás, bal menüs Elalvásidőzítő és Gyerek mód, Google Drive automatikus frissítés.",
-  "apkFileId": "1EOHt3vNhV_SSENegWuia8EPA90TTbsPq"
+  "changelog": "YouTube (@TE_MOZID) & VideoCentrum teljes mozifilm források (Data API v3 + oEmbed), GDPR érintési/süti javítás, AES-256 titkosítás, Elalvásidőzítő és Gyerek mód."
 }

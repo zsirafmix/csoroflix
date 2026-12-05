@@ -22,6 +22,7 @@ from search_generator import generate_search_index
 from tmdb import TMDBClient
 from validator import SourceValidator, utc_now_iso
 from videa import VideaClient, extract_vcode
+from youtube_source import YouTubeDiscoveryClient, extract_youtube_id, is_youtube_url
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEXER_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -133,11 +134,13 @@ def run_indexer_pipeline(
     max_validate: int = 60,
     archive_limit: int = 20,
     indavideo_limit: int = 10,
+    youtube_limit: int = 10,
     fallback_demo_if_empty: bool = False,
 ) -> Dict[str, Any]:
     tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
     videa_oapi_key = os.environ.get("VIDEA_OPENAPI_KEY", "").strip()
     videa_origin = os.environ.get("VIDEA_ALLOWED_ORIGIN", "").strip()
+    youtube_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
 
     curated = load_json_file(CURATED_FILE, {"items": []})
     excluded = load_json_file(EXCLUDED_FILE, {"excluded_vcodes": [], "excluded_movie_ids": []})
@@ -170,9 +173,18 @@ def run_indexer_pipeline(
         for u in (src.get("watch_url"), src.get("embed_url"), src.get("provider_id"))
         if u
     }
+    known_youtube_ids = {
+        yt_id
+        for m in existing_movies
+        for src in m.get("sources", [])
+        if src.get("provider") == "youtube" or is_youtube_url(src.get("embed_url", ""))
+        for yt_id in (src.get("provider_id"), extract_youtube_id(src.get("embed_url", "")), extract_youtube_id(src.get("watch_url", "")))
+        if yt_id
+    }
 
     videa = VideaClient(openapi_key=videa_oapi_key, allowed_origin=videa_origin)
     indavideo = IndavideoClient()
+    youtube = YouTubeDiscoveryClient(api_key=youtube_key)
     tmdb = TMDBClient(api_key=tmdb_key, cache_path=os.path.join(INDEXER_DIR, "cache", "tmdb_cache.json"))
     archive = ArchiveClient()
 
@@ -180,12 +192,18 @@ def run_indexer_pipeline(
     discovered_entries: List[Dict[str, Any]] = []
     direct_curated_entries: List[Dict[str, Any]] = []
     indavideo_curated_entries: List[Dict[str, Any]] = []
+    youtube_curated_entries: List[Dict[str, Any]] = []
     for item in curated.get("items", []):
         url = item.get("url") or ""
         if is_indavideo_url(url):
             ind_id = extract_indavideo_id(url)
             if url not in known_indavideo_urls and (not ind_id or ind_id not in known_indavideo_urls):
                 indavideo_curated_entries.append({"url": url, "origin": "curated_indavideo", "overrides": item})
+            continue
+        if is_youtube_url(url):
+            yt_id = extract_youtube_id(url)
+            if yt_id and yt_id not in known_youtube_ids:
+                youtube_curated_entries.append({"url": url, "origin": "curated_youtube", "overrides": item})
             continue
         if is_direct_stream_url(url) or extract_archive_identifier(url):
             if url not in known_stream_urls and item.get("embed_url", url) not in known_stream_urls:
@@ -199,6 +217,7 @@ def run_indexer_pipeline(
         "openapi_candidates": 0,
         "category_candidates": 0,
         "indavideo_candidates": 0,
+        "youtube_candidates": 0,
         "openapi_disabled": False,
     }
 
@@ -564,6 +583,111 @@ def run_indexer_pipeline(
         discovery_stats["indavideo_candidates"] += 1
         known_indavideo_urls.update({ic.embed_url, ic.watch_url, ic.provider_id})
 
+    # Process YouTube (@TE_MOZID / API v3) & VideoCentrum full Hungarian feature films
+    yt_candidates = []
+    for entry in youtube_curated_entries:
+        yc_in = youtube.build_candidate(
+            entry["url"],
+            source_origin=entry["origin"],
+            overrides=entry.get("overrides") or {},
+        )
+        if yc_in:
+            yt_candidates.append(yc_in)
+
+    if youtube_limit > 0:
+        yt_discovered = youtube.discover_movie_candidates(
+            limit=youtube_limit,
+            min_duration_seconds=3000,
+            skip_ids=known_youtube_ids | {extract_youtube_id(e["url"]) for e in youtube_curated_entries if extract_youtube_id(e["url"])},
+        )
+        yt_candidates.extend(yt_discovered)
+
+    for yc in yt_candidates:
+        if not yc.is_full_movie or yc.video_id in known_youtube_ids:
+            if not yc.is_full_movie:
+                filtered_out.append({"vcode": yc.video_id, "title": yc.raw_title, "reason": yc.filter_reason or "invalid_youtube"})
+            continue
+
+        override_tmdb = overrides.get(yc.video_id)
+        tmdb_details, confidence = tmdb.match_candidate(
+            yc.hungarian_title_guess,
+            yc.original_title_guess,
+            yc.year_guess,
+            override_tmdb_id=override_tmdb,
+        )
+        merged_meta = tmdb_details or {
+            "tmdb_id": None,
+            "hungarian_title": yc.hungarian_title_guess,
+            "original_title": yc.original_title_guess or yc.hungarian_title_guess,
+            "year": yc.year_guess,
+            "genres": [],
+            "overview": yc.description[:400] or "Teljes magyar film a YouTube / VideoCentrum kínálatából.",
+            "runtime": yc.duration_seconds // 60 if yc.duration_seconds else 0,
+            "rating": 0.0,
+            "popularity": 14.0,
+            "certification": "KN",
+            "director": yc.channel_name or "Ismeretlen",
+            "cast": [],
+            "poster_url": yc.thumbnail_url,
+            "poster_large_url": yc.thumbnail_url,
+            "backdrop_url": yc.thumbnail_url,
+            "keywords": yc.tags[:12],
+            "tmdb_recommendations": [],
+            "origin_countries": [],
+            "original_language": "hu" if yc.language == "magyar" else "",
+        }
+        cls = classify_movie(merged_meta, confidence=confidence)
+        movie_id = make_movie_id(
+            merged_meta.get("tmdb_id"),
+            merged_meta["hungarian_title"],
+            merged_meta.get("year"),
+            yc.video_id,
+            prefix="youtube",
+        )
+        if movie_id in excluded_movie_ids:
+            continue
+
+        lang_label = "magyar szinkron" if yc.language == "magyar" else f"{yc.language} / magyar felirat"
+        src_name = yc.channel_name if "te mozid" in (yc.channel_name or "").lower() else "YouTube"
+        record = {
+            "id": movie_id,
+            **merged_meta,
+            "categories": cls["categories"],
+            "sources": [
+                {
+                    "vcode": "",
+                    "provider": "youtube",
+                    "provider_id": yc.video_id,
+                    "stream_type": "iframe",
+                    "label": f"{src_name} ({yc.quality}, {lang_label})",
+                    "watch_url": yc.watch_url,
+                    "embed_url": yc.embed_url,
+                    "language": yc.language,
+                    "subtitles": yc.subtitles,
+                    "quality": yc.quality,
+                    "status": "available",
+                    "consecutive_failures": 0,
+                    "last_checked": now_iso,
+                    "last_error": "",
+                }
+            ],
+            "available_languages": [yc.language],
+            "subtitles": [yc.subtitles],
+            "qualities": [yc.quality],
+            "best_quality": yc.quality,
+            "added_at": now_iso,
+            "last_checked": now_iso,
+            "availability_status": "available",
+            "uncertain": cls["uncertain"],
+            "uncertain_reason": cls["uncertain_reason"],
+            "match_confidence": cls["match_confidence"],
+            "demo": False,
+        }
+        new_records.append(record)
+        new_movie_ids.append(movie_id)
+        discovery_stats["youtube_candidates"] += 1
+        known_youtube_ids.add(yc.video_id)
+
     tmdb.save_cache()
 
     combined = [
@@ -620,9 +744,10 @@ def cmd_add_curated_url(url: str, tmdb_id: Optional[int] = None, title: str = ""
     vc = extract_vcode(url)
     arc_id = extract_archive_identifier(url)
     ind_id = extract_indavideo_id(url) if is_indavideo_url(url) else None
+    yt_id = extract_youtube_id(url) if is_youtube_url(url) else None
     direct = is_direct_stream_url(url)
-    if not vc and not arc_id and not ind_id and not direct:
-        raise ValueError(f"Érvénytelen filmhivatkozás (Videa, Indavideo, Internet Archive vagy közvetlen MP4/HLS URL szükséges): {url}")
+    if not vc and not arc_id and not ind_id and not yt_id and not direct:
+        raise ValueError(f"Érvénytelen filmhivatkozás (Videa, Indavideo, YouTube, Internet Archive vagy közvetlen MP4/HLS URL szükséges): {url}")
     data = load_json_file(CURATED_FILE, {"description": "Engedélyezett filmforrások", "items": []})
     items = [
         it for it in data.get("items", [])
@@ -801,6 +926,7 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     p.add_argument("--max-validate", type=int, default=60, help="Ellenőrzött források max száma")
     p.add_argument("--archive-limit", type=int, default=20, help="Internet Archive közvetlen MP4 filmek száma")
     p.add_argument("--indavideo-limit", type=int, default=10, help="Indavideo magyar / magyar feliratos filmek száma")
+    p.add_argument("--youtube-limit", type=int, default=10, help="YouTube (@TE_MOZID / API) és VideoCentrum filmek száma")
     p.add_argument("--fallback-demo", action="store_true", help="Mintaadatbázis használata, ha nincs még élő film")
     p.add_argument("--import-json", default="", help="Kurált filmek importálása JSON fájlból")
     p.add_argument("--add-url", default="", help="Engedélyezett Videa URL hozzáadása")
@@ -842,6 +968,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         max_validate=args.max_validate,
         archive_limit=args.archive_limit,
         indavideo_limit=args.indavideo_limit,
+        youtube_limit=args.youtube_limit,
         fallback_demo_if_empty=args.fallback_demo,
     )
     return 0

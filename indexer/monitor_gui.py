@@ -717,6 +717,8 @@ class IndexerMonitorWindow(QMainWindow):
         disc_txt = f"{disc.get('category_candidates', 0)} kat / {disc.get('openapi_candidates', 0)} API"
         if disc.get("indavideo_candidates"):
             disc_txt += f" / {disc.get('indavideo_candidates', 0)} inda"
+        if disc.get("youtube_candidates"):
+            disc_txt += f" / {disc.get('youtube_candidates', 0)} yt"
         if disc.get("openapi_disabled"):
             disc_txt += " (API off)"
 

@@ -8,6 +8,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
+from youtube_source import extract_youtube_id, is_youtube_url
+
 LOGGER = logging.getLogger("csoroflix.validator")
 
 
@@ -50,6 +52,16 @@ class SourceValidator:
                     if resp.status_code in (200, 206):
                         return True, "ok"
                 return False, f"http_{resp.status_code}"
+
+            if source.get("provider") == "youtube" or is_youtube_url(embed_url):
+                yt_id = source.get("provider_id") or extract_youtube_id(embed_url) or extract_youtube_id(source.get("watch_url", ""))
+                if not yt_id:
+                    return False, "invalid_youtube_id"
+                oe_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={yt_id}&format=json"
+                resp = self.session.get(oe_url, timeout=self.timeout)
+                if resp.status_code == 200:
+                    return True, "ok"
+                return False, f"youtube_oembed_{resp.status_code}"
 
             resp = self.session.get(embed_url, timeout=self.timeout, allow_redirects=True)
             if resp.status_code == 200:
