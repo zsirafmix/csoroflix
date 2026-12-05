@@ -1,9 +1,9 @@
 {
-  "versionCode": 11,
-  "versionName": "1.0.10",
-  "apkFilename": "CSOROFLIX-android-v1.0.10.apk",
-  "apkFileId": "1TWHmLTSKcxknejtZGmRnlatVDu3rh8mH",
-  "sha256": "8be9b6bbc4128c63c93110cc6daa0524f07e31fe47fcfae591ddb23955142f0b",
+  "versionCode": 12,
+  "versionName": "1.0.11",
+  "apkFilename": "CSOROFLIX-android-v1.0.11.apk",
+  "apkFileId": "1ZuHhm0h_BhczUsXjmTaYEKXslFbc0VDG",
+  "sha256": "ce86c8ee9c476d181908ec1064371847be1952d0ea18f6cc33eec5237a2e9e13",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Változó/forgó kiemelt Hero ajánló, legális kliensoldali WebView AdBlock és felugró-ablak blokkoló, YouTube (@TE_MOZID) & VideoCentrum támogatás."
+  "changelog": "Lejátszó felső gombok automatikus eltüntetése indítás után, Samsung One UI OTA + Google Drive vírusfigyelmeztetés-kezelés (PackageInstaller + letöltési folyamatjelző)."
 }

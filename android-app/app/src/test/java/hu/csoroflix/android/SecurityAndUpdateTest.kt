@@ -73,4 +73,24 @@ class SecurityAndUpdateTest {
         assertTrue(!AdBlocker.shouldBlockMainFrameNavigation("appassets.androidplatform.net", "https"))
         assertTrue(!AdBlocker.shouldBlockMainFrameNavigation("", "about"))
     }
+
+    @Test
+    fun parsesDriveVirusWarningFormUrlCorrectly() {
+        val sampleWarningHtml = """
+            <html><head><title>Google Drive - Virus scan warning</title></head><body>
+            <form id="download-form" action="https://drive.usercontent.google.com/download" method="get">
+              <input type="submit" value="Download anyway"/>
+              <input type="hidden" name="id" value="1TWHmLTSKcxknejtZGmRnlatVDu3rh8mH">
+              <input type="hidden" name="export" value="download">
+              <input type="hidden" name="confirm" value="t">
+              <input type="hidden" name="uuid" value="c611d242-5be0-431d-be0c-a9cd328359cf">
+            </form>
+            </body></html>
+        """.trimIndent()
+        val parsedUrl = UpdateManager.parseDriveVirusWarningFormUrl(sampleWarningHtml)
+        assertTrue(parsedUrl != null && parsedUrl.startsWith("https://drive.usercontent.google.com/download?"))
+        assertTrue(parsedUrl!!.contains("confirm=t"))
+        assertTrue(parsedUrl.contains("uuid=c611d242-5be0-431d-be0c-a9cd328359cf"))
+        assertTrue(parsedUrl.contains("id=1TWHmLTSKcxknejtZGmRnlatVDu3rh8mH"))
+    }
 }

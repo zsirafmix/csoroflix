@@ -98,6 +98,11 @@ class MainActivity : AppCompatActivity() {
         return isTvMode || !hasTouch
     }
 
+    override fun onResume() {
+        super.onResume()
+        UpdateManager(this).resumePendingInstallIfPermitted()
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {

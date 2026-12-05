@@ -20,12 +20,12 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
   - **Gyerek mód (PIN-záras)**: egy gombnyomásra csak a gyerekbarát műfajokat és `≤ 12` korhatárú filmeket engedi látszani; a kikapcsoláshoz 4 számjegyű PIN-kód szükséges (alapértelmezett: `0000`).
 - **Teljes képernyős lejátszás és GDPR-javítás**:
   - A rendszer a **Videa.hu**, az **Indavideo.hu**, valamint a **YouTube (`@TE_MOZID`, YouTube Data API v3 + hivatalos `oEmbed`)** és a **VideoCentrum (`videocentrum.hu`)** nyilvános beágyazható forrásait (magyar szinkronos és magyar feliratos teljes mozifilmek), illetve opcionális közvetlen `.mp4`/`.m3u8` streameket támogatja (**az Internet Archive forrás az Android verzióból ki lett véve**).
-  - Beépített harmadik feles sütikezelés (`CookieManager`) és nem blokkoló `iframe-mode` felső gyorsmenü (külső böngészőben nyitás + azonnali bezárás), így telefonon is kattinthatóak a videószolgáltatók GDPR-beleegyező ablakai.
+  - Beépített harmadik feles sütikezelés (`CookieManager`) és `3,5 mp` után automatikusan eltűnő, nem blokkoló `iframe-mode` felső gyorsmenü (külső böngészőben nyitás + azonnali bezárás, felső füllel bármikor visszahívható), így telefonon is kattinthatóak a videószolgáltatók GDPR-ablakai, utána pedig teljes a videókép.
   - Indításkor automatikus teljes képernyő (`enterPlayerFullscreen()`, fekvő tájolás és elrejtett rendszersávok) beágyazott lejátszásnál és natív **Media3 ExoPlayer** esetén is.
 - **Teljes link- és adattitkosítás (`AES-256-CTR + HMAC-SHA256` & `AndroidKeyStore`)**:
   - Minden filmforrás (`watch_url`, `embed_url`, `vcode`, borítólinkek) a `database/` és `demo-bundle.js` állományokban, a helyi `localStorage` adatok, valamint az Android natív beállítások/frissítési adatok is titkosítva tárolódnak (`CSRX1` és `AndroidKeyStore` `AES-256-GCM`).
 - **Automatikus Android frissítés Google Drive-ról**:
-  - Induláskor (és a *Névjegy* képernyőről kézzel is) ellenőrzi a kijelölt Google Drive frissítési mappát (`csoroflix-update.json` / `.apk`), letölti az újabb kiadást, és `FileProvider` segítségével elindítja a telepítést.
+  - Induláskor (és a *Névjegy* képernyőről kézzel is) ellenőrzi a kijelölt Google Drive frissítési mappát (`csoroflix-update.json` / `.apk`), letölti a fájlt (Drive vírusfigyelmeztető oldal `confirm=t` / `download-form` kezeléssel és SHA-256 ellenőrzéssel), majd Android **`PackageInstaller.Session`** segítségével (Samsung One UI-barát módon, `Unknown App Sources` engedély után automatikus folytatással) telepíti.
 - **Nulla forintos felhős háttérrendszer**: GitHub Actions (`daily-update.yml`) + GitHub Pages (`database/`) + TMDB gazdagítás.
 
 ---
@@ -53,7 +53,7 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
 - `webos-app/` – Megosztott felületi réteg (`HTML5`, `CSS3`, ES5 `JavaScript` + `crypto.js`, SVG logó és titkosított demó csomag)
 - `indexer/` – Moduláris Python filmindexelő (`videa.py`, `indavideo.py`, `youtube_source.py`, `crypto_vault.py`), TMDB-gazdagító, duplikációszűrő és keresőindex-generáló
 - `database/` – Titkosított, lapozott JSON-adatbázis (`catalog.json`, `status.json`, `genres/`, `movies/`, `search/`)
-- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.10.apk`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
+- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.11.apk`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
 - `admin/` – Böngészős adminisztrációs áttekintő felület
 - `.github/workflows/` – Napi automatikus frissítés (`daily-update.yml`), GitHub Pages publikálás (`deploy-pages.yml`)
 - `scripts/` – Linux build és csomagoló szkriptek (`build.sh`, `build-android.sh`, `package.sh`, `install.sh`)
@@ -71,7 +71,7 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.10.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`).
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.11.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`).
 
 Önálló Indavideo.hu és YouTube/VideoCentrum teljes film indexelés futtatása:
 ```bash

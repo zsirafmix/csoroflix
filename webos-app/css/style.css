@@ -860,6 +860,8 @@ body.energy-save .poster-card img {
 
 .player-hud.hud-hidden {
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none !important;
 }
 
 .player-hud-top,
@@ -868,8 +870,34 @@ body.energy-save .poster-card img {
 }
 
 .player-hud.hud-hidden .player-hud-top,
-.player-hud.hud-hidden .player-hud-bottom {
-  pointer-events: none;
+.player-hud.hud-hidden .player-hud-bottom,
+.player-hud.hud-hidden .player-top-quick-actions,
+.player-hud.hud-hidden * {
+  pointer-events: none !important;
+}
+
+.player-hud-wake-tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 16px;
+  z-index: 12;
+  border: 0;
+  border-radius: 0 0 10px 10px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.player-hud-wake-tab::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin: 6px auto 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.75);
 }
 
 .player-hud-top {

@@ -30,6 +30,7 @@
   var btnTopBrowser = document.getElementById("btnPlyTopBrowser");
   var btnTopStop = document.getElementById("btnPlyTopStop");
   var topQuickActions = document.getElementById("playerTopQuickActions");
+  var btnWakeHud = document.getElementById("playerHudWakeBtn");
   var btnNextSource = document.getElementById("btnPlyNextSource");
   var btnOpenBrowser = document.getElementById("btnPlyOpenBrowser");
   var btnForceEmbed = document.getElementById("btnPlyForceEmbed");
@@ -132,15 +133,16 @@
 
   function showHud() {
     hudEl.classList.remove("hud-hidden");
+    if (btnWakeHud) btnWakeHud.classList.add("hidden");
     if (hudTimer) clearTimeout(hudTimer);
-    if (overlay.classList.contains("iframe-mode")) {
-      // Keep top-right close/browser strip accessible without ever blocking iframe center/bottom clicks
-      return;
-    }
-    var hideDelay = (global.CsoroflixAndroid && !apiReady) ? 2600 : 5000;
+    var isIframe = overlay.classList.contains("iframe-mode");
+    var hideDelay = isIframe ? 3500 : ((global.CsoroflixAndroid && !apiReady) ? 2600 : 5000);
     hudTimer = setTimeout(function () {
       if (errBox.classList.contains("hidden")) {
         hudEl.classList.add("hud-hidden");
+        if (isIframe && btnWakeHud) {
+          btnWakeHud.classList.remove("hidden");
+        }
       }
     }, hideDelay);
   }
@@ -218,12 +220,21 @@
     var src = sources[sourceIdx];
     activeResumeSeconds = resumeSec || 0;
 
-    titleEl.textContent = currentMovie.hungarian_title || currentMovie.title || "Ismeretlen film";
-    metaEl.textContent = "Forrás " + (sourceIdx + 1) + "/" + sources.length + " • " + (src.label || "Videa") +
+    var rawLabel = String(src.label || "Videa")
+      .replace(/\s*\(\s*ismeretlen\s*(?:,\s*ismeretlen\s*)?\)/ig, "")
+      .replace(/\(\s*,\s*/g, "(")
+      .replace(/\s+$/g, "");
+    titleEl.textContent = currentMovie.hungarian_title || currentMovie.title || "Film";
+    metaEl.textContent = "Forrás " + (sourceIdx + 1) + "/" + sources.length + " • " + (rawLabel || "Videa") +
       (currentMovie.demo ? " • MINTAADATBÁZIS (teszt beágyazás)" : "");
-    badgesEl.innerHTML =
-      '<span class="pill">' + (src.quality || "ismeretlen") + '</span>' +
-      '<span class="pill">' + (src.language || "ismeretlen") + '</span>';
+    var badgeHtml = "";
+    if (src.quality && String(src.quality).toLowerCase() !== "ismeretlen") {
+      badgeHtml += '<span class="pill">' + src.quality + '</span>';
+    }
+    if (src.language && String(src.language).toLowerCase() !== "ismeretlen") {
+      badgeHtml += '<span class="pill">' + src.language + '</span>';
+    }
+    badgesEl.innerHTML = badgeHtml;
 
     if (sources.length > 1) btnSource.classList.remove("hidden");
     else btnSource.classList.add("hidden");
@@ -479,6 +490,8 @@
     apiReady = false;
     errBox.classList.add("hidden");
     overlay.classList.add("hidden");
+    overlay.classList.remove("iframe-mode");
+    if (btnWakeHud) btnWakeHud.classList.add("hidden");
     global.CsoroflixCatalog.resumeBackgroundTasks();
     global.CsoroflixNav.setScope(null);
     if (!global.CsoroflixNav.popFocus()) {
@@ -600,6 +613,7 @@
   };
 
   btnStop.onclick = close;
+  if (btnWakeHud) btnWakeHud.onclick = showHud;
   if (btnTopStop) btnTopStop.onclick = close;
   if (btnTopSource) {
     btnTopSource.onclick = function () {

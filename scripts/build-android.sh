@@ -36,7 +36,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFilename": "CSOROFLIX-android-v${APP_VER}.apk",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Változó/forgó kiemelt Hero ajánló, legális kliensoldali WebView AdBlock és felugró-ablak blokkoló, YouTube (@TE_MOZID) & VideoCentrum támogatás."
+  "changelog": "Lejátszó felső gombok automatikus eltüntetése indítás után, Samsung One UI OTA + Google Drive vírusfigyelmeztetés-kezelés (PackageInstaller + letöltési folyamatjelző)."
 }
 EOF
 
