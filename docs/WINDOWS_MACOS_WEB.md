@@ -11,7 +11,7 @@ Nincs szükség semmilyen telepítésre; nyissa meg bármely modern böngészőb
 - **Főalkalmazás**: `https://zsirafmix.github.io/csoroflix/webos-app/index.html`
 - **Adminisztrációs irányítópult**: `https://zsirafmix.github.io/csoroflix/admin/index.html`
 
-A webes felületen a billentyűzet nyilaival + `Enter` / `Esc` billentyűkkel ugyanúgy vezérelhető, mint egy TV távirányítójával, de egérrel/touchpaddal is teljes értékűen használható.
+A webes felületen a billentyűzet nyilaival + `Enter` / `Esc` billentyűkkel ugyanúgy vezérelhető, mint egy TV távirányítójával, de egérrel/touchpaddal is teljes értékűen használható. A bal oldali menüben közvetlenül elérhető az **Elalvásidőzítő** (`15–120 perc`) és a **PIN-záras Gyerek mód**, a beágyazott videóknál a nem blokkoló `iframe-mode` felső sávval akadálymentesen jóváhagyható a GDPR ablak, a teljes katalógus és `localStorage` pedig **`AES-256-CTR + HMAC-SHA256`** titkosítást használ.
 
 ### Helyi futtatás teszteléshez (Windows PowerShell / macOS Terminal)
 ```bash
@@ -52,5 +52,5 @@ Előfeltételek: **JDK 17** és **Android Studio / Android SDK**.
 - **LocalSend alkalmazással**: Telepítse Windowsra vagy macOS-re a LocalSend desktop klienst ([localsend.org](https://localsend.org)), válassza ki az APK fájlt, és küldje át a telefonra vagy Android TV-re.
 - **ADB-vel**:
   ```bash
-  adb install -r dist/CSOROFLIX-android-v1.0.7.apk
+  adb install -r dist/CSOROFLIX-android-v1.0.8.apk
   ```

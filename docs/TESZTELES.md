@@ -7,13 +7,21 @@ cd CSOROFLIX
 ./scripts/build.sh
 ```
 
-A szkript automatikusan ellenőrzi:
+A szkript automatikusan ellenőrzi (`20` Python teszt + JS szintaxis-vizsgálat):
 - Minden `webos-app/js/*.js` és `admin/*.js` fájl ES5/JS szintaxisát (`node --check`).
 - A Videa URL/vcode kinyerést, cím-tisztítást, előzetes/klip szűrést (`indexer/videa.py`).
+- Az **Indavideo.hu** nyilvános címke-/kategória-szűrését (`magyar_hang` / `magyar_felirat`), `≥ 50` perces hossz-ellenőrzést és halott beágyazó-felismerést (`indexer/indavideo.py`, `validator.py`).
+- Az **`AES-256-CTR + HMAC-SHA256`** titkosítási és manipuláció-észlelési teszteket, valamint hogy a `database/movies/*.json` és a `demo-bundle.js` nem tartalmaz titkosítatlan videólinkeket (`TestCryptoVault`, `test_movie_payloads_and_bundle_are_encrypted`).
 - A műfaj- és speciális gyűjtemény-besorolást (`indexer/classifier.py`).
 - A duplikáció-összevonást és több videóváltozat kezelését (`indexer/deduplicator.py`).
-- Az ékezetfüggetlen keresési indexet (`halál` ↔ `halal`) és lapozott JSON-határokat (<= 30 elem/oldal).
+- Az ékezetfüggetlen keresési indexet (`halál` ↔ `halal`) és lapozott JSON-határokat (≤ 30 elem/oldal).
 - A biztonsági szabályt: nincs API-kulcs vagy GitHub token a nyilvános fájlokban.
+
+Android oldali egységtesztek és APK fordítás:
+```bash
+./scripts/build-android.sh
+```
+Ellenőrzi a `PlayerUtilsTest` és a `SecurityAndUpdateTest` (Drive mappa `CSRX1` dekódolás, szemantikus verzió-összehasonlítás, valós `embeddedfolderview` HTML-feldolgozás) teszteket, és legyártja a `dist/CSOROFLIX-android-v1.0.8.apk` + `dist/csoroflix-update.json` csomagot.
 
 ## 2. Első fejlesztési lépés: Videa-lejátszási kompatibilitási teszt a TV-n
 
@@ -42,4 +50,7 @@ A szkript automatikusan ellenőrzi:
 | **Régebbi webOS-kompatibilitás** | Nincs ES6+ szintaxishiba régebbi WebKit/Chromium motoron | [ ] |
 | **Full HD és 4K megjelenítés** | 5%-os biztonsági margó, éles plakátok, megfelelő arányok | [ ] |
 | **Nagy / Extra nagy betűméret** | 3–5 méter távolságból a kanapéról is kényelmesen olvasható minden szöveg | [ ] |
-| **Alvásidőzítő & OLED mód** | Időzítő leállítja a lejátszást; OLED és képernyő-elsötétítés működik | [ ] |
+| **Alvásidőzítő & OLED mód** | Időzítő a bal oldali menüből és lejátszóból is kapcsolható, lejáratkor leállítja a filmet és elsötétít | [ ] |
+| **Gyerek mód (PIN)** | Bal oldali menüből kapcsolható; felnőtt műfajok rejtve maradnak; kikapcsolása PIN-t kér (`0000`) | [ ] |
+| **GDPR & teljes képernyő** | Mobilon tekerés után felugró GDPR gombjai (`Elfogadom`) érinthetők; `Böngészőben` és `✕ Bezárás` gomb működik | [ ] |
+| **Drive OTA frissítő** | Induláskor és Névjegy nézetből ellenőrzi a Drive mappát; új verziónál letöltés és telepítő indul | [ ] |

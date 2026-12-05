@@ -29,8 +29,15 @@ A rendszer szétválasztott JSON-sémája miatt az alábbi bővítések az alapa
 - **Új videóforrások (Indavideo.hu, Internet Archive, saját NAS, Jellyfin)**:
   - Az `indexer/` mappába illesztett `indavideo.py` (magyar szinkronos és magyar feliratos teljes filmek `robots.txt` / `Crawl-Delay: 10` betartásával) és `archive.py` adapterek ugyanazt a `sources[]` objektumsémát (`embed_url`, `stream_type`, `quality`, `language`, `subtitles`, `status`) állítják elő.
   - A `webos-app/js/player.js` a `sources[i].stream_type` és `provider` alapján eldönti, hogy Videa PlayerAPI-t, szabványos `iframe`-et (`https://embed.indavideo.hu/player/video/...`) vagy natív HTML5 `<video>` elemet indít.
-- **Android TV / Android projektor / Asztali böngészőverzió**:
-  - A `webos-app/` HTML5/CSS3/ES5 kódja már most szabványos billentyűzet- és egéreseményeket is kezel, így Android WebView / Capacitor vagy PWA csomagolással könnyen hordozható.
+- **Android TV / Android Mobil / Asztali böngészőverzió**:
+  - Az `android-app/` natív Kotlin burkolata (`MainActivity.kt`, `NativeVideoActivity.kt`) teljes képernyős immersive módot, TV Leanback felismerést és `CookieManager` harmadik feles sütikezelést biztosít (a beágyazott GDPR-ablakok zavartalan kattinthatóságához az `iframe-mode` nem blokkoló felső gyorsmenüvel).
+- **Titkosítási réteg (`CSRX1` & `AndroidKeyStore`)**:
+  - `indexer/crypto_vault.py`, `webos-app/js/crypto.js` (tiszta ES5) és `android-app/.../CryptoVault.kt` közös **AES-256-CTR + HMAC-SHA256** csomagformátummal (`CSRX1:<iv>:<hmac>:<ct>`) védi a `database/movies/*.json` forrásokat (`enc_payload`), a kártyalinkeket (`enc_links`), a `demo-bundle.js`-t és a `localStorage` felhasználói adatait.
+  - Az Android kliens natív tárolását hardver/kulcstár-alapú `AndroidKeyStore` **AES-256-GCM** egészíti ki.
+- **Google Drive OTA automatikus frissítő (`UpdateManager.kt`)**:
+  - Az Android alkalmazás induláskor és a *Névjegy* képernyőről is lekérdezi a titkosított Drive mappa (`1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA`) publikus `embeddedfolderview` listáját és a `csoroflix-update.json` leírót, ellenőrzi a verziószámot és a letöltött APK ZIP/`PK` fejlécét, majd `FileProvider` segítségével elindítja a frissítés telepítését.
+- **Bal oldali menüs kényelmi és szülői vezérlők**:
+  - Az **Elalvásidőzítő** globálisan is elérhető a főmenüből (lejáratkor bezárja a lejátszót és elsötétíti a képernyőt), a **Gyerek mód** pedig `≤ 12` korhatárra és gyerekbarát műfajokra szűr, kikapcsolása 4 jegyű PIN-kódhoz kötött.
 - **Mobiltelefonos távvezérlés és QR-kódos párosítás**:
   - Opcionális WebSocket / Peer-to-Peer jelzőcsatornával bővíthető, amely a `CsoroflixNav` billentyű-eseményeit továbbítja anélkül, hogy az alapalkalmazás működéséhez külső szervert tenne kötelezővé.
 - **Opcionális Supabase-szinkronizálás több TV között**:

@@ -13,9 +13,17 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
 - **Két platformra optimalizált Android app (`hu.csoroflix.android`)**:
   - **Mobil & Tablet**: Rejthető bal oldali fiókmenü (drawer), kompakt tipográfia, natív érintőbillentyűzetes kereső, filmindításkor automatikus fekvő teljes képernyő.
   - **Android TV / Google TV / Projektor**: Leanback banner, állandó bal oldali menü kapszulás aktív kijelöléssel, teljes **D-pad / távirányító** támogatás, Hero-carousel több kiemelt filmmel és egyszerre több sorban megjelenő poszterkártyák.
-- **Teljes képernyős lejátszás**:
-  - Az Android alkalmazás kizárólag a **Videa.hu** forrásokra (és opcionális saját hozzáadott MP4/HLS linkekre) támaszkodik — **az Internet Archive forrás ki lett véve az Android appból**.
-  - Indításkor automatikus teljes képernyő (`enterPlayerFullscreen()`, fekvő tájolás és elrejtett rendszersávok) Videa beágyazásnál és natív **Media3 ExoPlayer** esetén is.
+- **Bal oldali menüből elérhető kényelmi és szülői funkciók**:
+  - **Elalvásidőzítő (`15–120 perc`)**: globális időzítő a menüsávból, lejáratkor automatikusan leállítja a filmet és elsötétíti a kijelzőt.
+  - **Gyerek mód (PIN-záras)**: egy gombnyomásra csak a gyerekbarát műfajokat és `≤ 12` korhatárú filmeket engedi látszani; a kikapcsoláshoz 4 számjegyű PIN-kód szükséges (alapértelmezett: `0000`).
+- **Teljes képernyős lejátszás és GDPR-javítás**:
+  - A rendszer a **Videa.hu** és az **Indavideo.hu** (magyar szinkronos és magyar feliratos teljes mozifilmek) nyilvános beágyazható forrásait, valamint opcionális közvetlen `.mp4`/`.m3u8` streameket támogatja (**az Internet Archive forrás az Android verzióból ki lett véve**).
+  - Beépített harmadik feles sütikezelés (`CookieManager`) és nem blokkoló `iframe-mode` felső gyorsmenü (külső böngészőben nyitás + azonnali bezárás), így telefonon is kattinthatóak a videószolgáltatók GDPR-beleegyező ablakai.
+  - Indításkor automatikus teljes képernyő (`enterPlayerFullscreen()`, fekvő tájolás és elrejtett rendszersávok) beágyazott lejátszásnál és natív **Media3 ExoPlayer** esetén is.
+- **Teljes link- és adattitkosítás (`AES-256-CTR + HMAC-SHA256` & `AndroidKeyStore`)**:
+  - Minden filmforrás (`watch_url`, `embed_url`, `vcode`, borítólinkek) a `database/` és `demo-bundle.js` állományokban, a helyi `localStorage` adatok, valamint az Android natív beállítások/frissítési adatok is titkosítva tárolódnak (`CSRX1` és `AndroidKeyStore` `AES-256-GCM`).
+- **Automatikus Android frissítés Google Drive-ról**:
+  - Induláskor (és a *Névjegy* képernyőről kézzel is) ellenőrzi a kijelölt Google Drive frissítési mappát (`csoroflix-update.json` / `.apk`), letölti az újabb kiadást, és `FileProvider` segítségével elindítja a telepítést.
 - **Nulla forintos felhős háttérrendszer**: GitHub Actions (`daily-update.yml`) + GitHub Pages (`database/`) + TMDB gazdagítás.
 
 ---
@@ -39,10 +47,11 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
 
 ## Könyvtárstruktúra
 
-- `android-app/` – Natív **Android & Android TV** alkalmazás (`Kotlin`, `WebViewAssetLoader`, `Media3 ExoPlayer`, adaptív/monokróm ikonok, `tv_banner`)
-- `webos-app/` – Megosztott felületi réteg (`HTML5`, `CSS3`, ES5 `JavaScript`, SVG logó és demó csomag)
-- `indexer/` – Moduláris Python filmindexelő, TMDB-gazdagító, duplikációszűrő és keresőindex-generáló
-- `database/` – Lapozott JSON-adatbázis (`catalog.json`, `status.json`, `genres/`, `movies/`, `search/`)
+- `android-app/` – Natív **Android & Android TV** alkalmazás (`Kotlin`, `WebViewAssetLoader`, `Media3 ExoPlayer`, `CryptoVault`, `UpdateManager`, `FileProvider`, `tv_banner`)
+- `webos-app/` – Megosztott felületi réteg (`HTML5`, `CSS3`, ES5 `JavaScript` + `crypto.js`, SVG logó és titkosított demó csomag)
+- `indexer/` – Moduláris Python filmindexelő (`videa.py`, `indavideo.py`, `crypto_vault.py`), TMDB-gazdagító, duplikációszűrő és keresőindex-generáló
+- `database/` – Titkosított, lapozott JSON-adatbázis (`catalog.json`, `status.json`, `genres/`, `movies/`, `search/`)
+- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.8.apk`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
 - `admin/` – Böngészős adminisztrációs áttekintő felület
 - `.github/workflows/` – Napi automatikus frissítés (`daily-update.yml`), GitHub Pages publikálás (`deploy-pages.yml`)
 - `scripts/` – Linux build és csomagoló szkriptek (`build.sh`, `build-android.sh`, `package.sh`, `install.sh`)
@@ -60,11 +69,16 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.7.apk`.
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.8.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`).
 
 Önálló Indavideo.hu (magyar hangos és magyar feliratos teljes filmek) indexelés futtatása:
 ```bash
 python3 indexer/indavideo.py --limit 10 --min-minutes 50
+```
+
+Meglévő katalógus + demó csomag újratitkosítása (`AES-256-CTR + HMAC-SHA256`):
+```bash
+python3 indexer/main.py --reseal-only
 ```
 
 Asztali grafikus indexelő-figyelő indítása Linuxon (`PySide6`):
@@ -77,4 +91,4 @@ Asztali grafikus indexelő-figyelő indítása Linuxon (`PySide6`):
 ## Jogi és forrásmegjelölési nyilatkozat
 
 - *Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem tanúsítja.*
-- *A videók közvetlenül a Videa.hu hivatalos, beágyazható lejátszóján keresztül jelennek meg; a rendszer nem tárol videófájlokat és nem kerül meg semmilyen műszaki védelmet.*
+- *A videók közvetlenül a Videa.hu és az Indavideo.hu nyilvános, beágyazható lejátszóin keresztül jelennek meg; a rendszer nem tárol videófájlokat és nem kerül meg semmilyen műszaki védelmet.*

@@ -35,7 +35,7 @@ Ez végrehajtja:
 A szkript lépései:
 1. Szinkronizálja a `webos-app/` tartalmát az `android-app/app/src/main/assets/www/` mappába.
 2. Lefuttatja a Gradle egységteszteket és debug APK fordítást (`./gradlew testDebugUnitTest assembleDebug`).
-3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.7.apk`.
+3. Kimásolja a kész csomagot ide: `dist/CSOROFLIX-android-v1.0.8.apk`, és legenerálja mellé a Google Drive OTA frissítési leírót (`dist/csoroflix-update.json` SHA-256 ellenőrzőösszeggel).
 
 ---
 
@@ -45,9 +45,11 @@ A szkript lépései:
 cd indexer
 pip install -r requirements.txt
 export TMDB_API_KEY="sajat_tmdb_kulcs"
-python3 main.py --mode incremental
+python3 main.py --incremental
+# Csak a meglévő adatbázis + demo-bundle.js újratitkosítása (AES-256-CTR + HMAC-SHA256):
+python3 main.py --reseal-only
 ```
-*Fontos:* API-kulcsokat kizárólag környezeti változóból vagy GitHub Secrets-ből olvassunk be, soha ne tegyük bele a forráskódba vagy a `database/` fájlokba!
+*Fontos:* API-kulcsokat kizárólag környezeti változóból vagy GitHub Secrets-ből olvassunk be, soha ne tegyük bele a forráskódba vagy a `database/` fájlokba! A `database/` filmadatai és linkjei (`CSRX1`) a `crypto_vault.py` segítségével titkosítva kerülnek kiírásra.
 
 ---
 
@@ -57,13 +59,19 @@ python3 main.py --mode incremental
 ```bash
 ANDROID_HOME=~/Android/Sdk ~/Android/Sdk/emulator/emulator -avd Pixel_8_Pro -no-snapshot -no-window -no-audio -gpu swiftshader_indirect &
 ~/Android/Sdk/platform-tools/adb wait-for-device
-~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.7.apk
+~/Android/Sdk/platform-tools/adb install -r dist/CSOROFLIX-android-v1.0.8.apk
 ~/Android/Sdk/platform-tools/adb shell am start -n hu.csoroflix.android/.MainActivity
 ~/Android/Sdk/platform-tools/adb exec-out screencap -p > screenshot.png
 ```
 
 ### Átküldés LocalSend CLI / HTTP v2 segítségével
-Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap tanúsítványával közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.7.apk` proxy megkerülésével.
+Ha ugyanazon a Wi-Fi/LAN hálózaton van a telefon vagy Android TV (pl. `192.168.0.220:53317`), a helyi LocalSend Snap kliens tanúsítványával (`~/snap/localsend/43/.local/share/org.localsend.localsend_app/shared_preferences.json` `ls_security_context`) közvetlenül feltölthető a `dist/CSOROFLIX-android-v1.0.8.apk` proxy megkerülésével (`trust_env=False`).
+
+### Google Drive OTA mappa frissítése (`gdrive` CLI)
+```bash
+gdrive mutate upload dist/CSOROFLIX-android-v1.0.8.apk --parent 1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA
+gdrive mutate update <UPDATE_JSON_FILE_ID> dist/csoroflix-update.json
+```
 
 ---
 

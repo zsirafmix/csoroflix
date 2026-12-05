@@ -1,9 +1,9 @@
 {
-  "versionCode": 8,
-  "versionName": "1.0.7",
-  "apkFilename": "CSOROFLIX-android-v1.0.7.apk",
-  "sha256": "099b92f97142f23d1b261a25c02b9e1b69636b05ebbdfea4525fb4406db8fe66",
+  "versionCode": 9,
+  "versionName": "1.0.8",
+  "apkFilename": "CSOROFLIX-android-v1.0.8.apk",
+  "sha256": "380af94a34983abf21d27368952879842092f0c8541b83f76f94ecb38f0a213e",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
   "changelog": "GDPR érintési/süti javítás, AES-256 link- és adattitkosítás, bal menüs Elalvásidőzítő és Gyerek mód, Google Drive automatikus frissítés.",
-  "apkFileId": "1eP12lFHwrw1UtIUtQMOahPDri9Cpnval"
+  "apkFileId": "1EOHt3vNhV_SSENegWuia8EPA90TTbsPq"
 }
