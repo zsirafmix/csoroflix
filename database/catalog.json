@@ -1,11 +1,11 @@
 {
   "name": "CSOROFLIX Online Katalógus",
-  "version": "2026.12.05.0642",
-  "updated_at": "2026-12-05T06:42:19Z",
+  "version": "2026.12.05.1024",
+  "updated_at": "2026-12-05T10:24:53Z",
   "demo_mode": false,
   "page_size": 24,
-  "total_movies": 1408,
-  "available_sources": 1583,
+  "total_movies": 1461,
+  "available_sources": 1637,
   "endpoints": {
     "status": "status.json",
     "featured": "featured.json",

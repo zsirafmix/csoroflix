@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T06:42:19Z",
-  "catalog_version": "2026.12.05.0642",
+  "generated_at": "2026-12-05T10:24:53Z",
+  "catalog_version": "2026.12.05.1024",
   "demo_mode": false,
-  "total_movies": 1408,
-  "available_sources": 1583,
+  "total_movies": 1461,
+  "available_sources": 1637,
   "broken_sources_count": 0,
   "genre_stats": [
     {
@@ -14,27 +14,27 @@
     {
       "slug": "horror",
       "name": "Horror",
-      "count": 712
+      "count": 714
     },
     {
       "slug": "scifi",
       "name": "Sci-fi",
-      "count": 506
+      "count": 507
     },
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 345
+      "count": 347
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 397
+      "count": 398
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 163
+      "count": 171
     },
     {
       "slug": "fantasy",
@@ -49,7 +49,7 @@
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 321
+      "count": 358
     },
     {
       "slug": "bunugyi",
@@ -74,7 +74,7 @@
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 27
+      "count": 30
     },
     {
       "slug": "dokumentumfilm",
@@ -84,27 +84,27 @@
     {
       "slug": "animacio",
       "name": "Animáció",
-      "count": 29
+      "count": 30
     },
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 25
+      "count": 26
     },
     {
       "slug": "magyar-filmek",
       "name": "Magyar filmek",
-      "count": 16
+      "count": 17
     },
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 283
+      "count": 289
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 76
+      "count": 79
     },
     {
       "slug": "katasztrofafilmek",
@@ -114,7 +114,7 @@
     {
       "slug": "zombifilmek",
       "name": "Zombifilmek",
-      "count": 51
+      "count": 52
     },
     {
       "slug": "posztapokaliptikus",
@@ -122,7 +122,332 @@
       "count": 130
     }
   ],
-  "newly_added": [],
+  "newly_added": [
+    {
+      "id": "tmdb-1616675",
+      "title": "Titkok",
+      "year": 2026,
+      "added_at": "2026-12-03T16:03:17Z"
+    },
+    {
+      "id": "tmdb-22434",
+      "title": "Spionfióka",
+      "year": 1991,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-9603",
+      "title": "Spinédzserek",
+      "year": 1995,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-8338",
+      "title": "Vakság",
+      "year": 2008,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-death-train-turkce-dublaj-1993",
+      "title": "Death Train Türkçe Dublaj",
+      "year": 1993,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-g-g-2-26-72-hxskxz",
+      "title": "@ğỿ@ğƥøƒ@ 2Ø26 72Ø",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-a-szabadsag-hangja-forced-felirat-2023",
+      "title": "A szabadság hangja Forced felirat)",
+      "year": 2023,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-death-ring-turkce-dublaj-1992",
+      "title": "Death Ring Türkçe Dublaj",
+      "year": 1992,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-18-8nl31d",
+      "title": "Ο κίτρινος φάκελος επ 18",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-billy-bathgate-kanal-6-dublaj-1991",
+      "title": "Billy Bathgate Kanal 6 Dublajı",
+      "year": 1991,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-tovarich-turkce-dublaj-1937",
+      "title": "Tovarich Türkçe Dublaj",
+      "year": 1937,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-28704",
+      "title": "Csökkent képesség",
+      "year": 2008,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-day-zero-hindi-dubbed-amzn-2022",
+      "title": "Day Zero Hindi Dubbed AMZN",
+      "year": 2022,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-agyagpofa-nem-s-2026",
+      "title": "Agyagpofa -Nem s",
+      "year": 2026,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-showgirls-unrated-dual-audio-hindi-bluray-1995",
+      "title": "Showgirls UNRATED Dual Audio Hindi BluRay",
+      "year": 1995,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-area-51-hindi-english-esubs-2015",
+      "title": "Area 51 Hindi English ESubs",
+      "year": 2015,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-unknown-hindi-dual-audio-2011",
+      "title": "Unknown Hindi Dual Audio",
+      "year": 2011,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-the-saint-the-fiction-makers-hindi-org-dual-audi-1968",
+      "title": "The Saint The Fiction-Makers Hindi ORG Dual Audio Movie Rip ESubs",
+      "year": 1968,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-the-glass-coffin-amzn-hindi-ddp2-0-spanish-ddp2--2018",
+      "title": "The Glass Coffin AMZN Hindi DDP2 0-Spanish DDP2 0 H 265",
+      "year": 2018,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-the-invisible-boy-second-generation-amzn-hindi-y-2018",
+      "title": "The Invisible Boy Second Generation AMZN Hindi YT DDP2 0 English DDP5 1 H 265",
+      "year": 2018,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-anonymous-hindi-dual-audio-2011",
+      "title": "Anonymous Hindi Dual-Audio",
+      "year": 2011,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-christmas-in-love-nf-hindi-aac5-1-english-aac5-1-2018",
+      "title": "Christmas in Love NF Hindi AAC5 1-English AAC5 1 AV1",
+      "year": 2018,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-the-corruptor-hindi-dual-audio-bluray-1999",
+      "title": "The Corruptor Hindi Dual Audio BluRay",
+      "year": 1999,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-survival-island-hindi-dubbed-2005",
+      "title": "Survival Island Hindi Dubbed",
+      "year": 2005,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-13171",
+      "title": "Csapd le Chipet!",
+      "year": 2006,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-the-umbrella-academy-hindi-season-4-netflix-2024",
+      "title": "The Umbrella Academy Hindi Season 4 Netflix",
+      "year": 2024,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-hanna-hindi-dubbed-2011",
+      "title": "Hanna Hindi Dubbed",
+      "year": 2011,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-outlawed-hindi-english-esubs-2018",
+      "title": "Outlawed Hindi English ESubs",
+      "year": 2018,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-9718",
+      "title": "Taplógáz - Ricky Bobby legendája",
+      "year": 2006,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-the-jane-austen-book-club-nf-hindi-aac5-1-englis-2007",
+      "title": "The Jane Austen Book Club NF Hindi AAC5 1-English AAC5 1 AV1",
+      "year": 2007,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-the-monkey-king-hindi-chinese-2014",
+      "title": "The Monkey King Hindi Chinese",
+      "year": 2014,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-before-i-go-to-sleep-hindi-dubbed-lionsgateplay-2014",
+      "title": "Before I Go to Sleep Hindi Dubbed LionsgatePlay",
+      "year": 2014,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-bigyo-felugyelo-2-ultra-vigjatek-2003",
+      "title": "Bigyó felügyelő 2 ULTRA (Vígjáték",
+      "year": 2003,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-bigyo-felugyxelo-ultra-vigjatek-csaladi-1999",
+      "title": "Bigyó felügyxelő ULTRA (Vígjáték-családi",
+      "year": 1999,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-1379537",
+      "title": "A galériatulajdonos",
+      "year": 2026,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-tu-n-rugn-2-25-1-8-ff0sdq",
+      "title": "Ɦ@ ţůđñ€ƙ, ɓ€ł€đ ṙůğñ€ƙ 2Ø25 1Ø8Ø",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-nc-z-rt-z-2-17-eabfza",
+      "title": "Ƥ@ñç€łɓ@ ź@ṙţ $ź€łł€ɱ 2Ø17",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-richie-rich-s-christmas-wish-turkce-dublaj-vhs-1998",
+      "title": "Richie Rich's Christmas Wish Türkçe Dublaj (VHS)",
+      "year": 1998,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-soy-ty-f-flfinl",
+      "title": "Soy Ty F",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-teenage-space-vampires-turkce-dublaj-1999",
+      "title": "Teenage Space Vampires Türkçe Dublaj",
+      "year": 1999,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-1483849",
+      "title": "Thiruttu VCD",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-hideg-tarolo-2026",
+      "title": "Hideg Tároló",
+      "year": 2026,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-herkul-ve-sharlok-filmi-tr-dublaj-vhs-akuybb",
+      "title": "Herkül ve Sharlok Filmi TR Dublaj (VHS)",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-bg-audio-frozen-ii-bluray-dual-audio-war-2019",
+      "title": "[BG Audio] Frozen Ii Bluray Dual Audio-War",
+      "year": 2019,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-pier-paolo-pasolini-teorema-1968",
+      "title": "Pier Paolo Pasolini: Teoréma",
+      "year": 1968,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-12-5cspqv",
+      "title": "Ο κίτρινος φάκελος επ 12",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-11-hfqpe3",
+      "title": "Ο κίτρινος φάκελος επ 11",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-1588099",
+      "title": "Jeffrey Dollmer",
+      "year": 2026,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-1532997",
+      "title": "Dead Howling",
+      "year": 2026,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "videa-07-lgmzcx",
+      "title": "Ο κίτρινος φάκελος επ 07",
+      "year": null,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "indavideo-zenedoboz-december-4-2026",
+      "title": "Zenedoboz . December. 4",
+      "year": 2026,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-33719",
+      "title": "Rudolf, a rénszarvas",
+      "year": 1998,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-11453",
+      "title": "Tök alsó 2. - Európai turné",
+      "year": 2005,
+      "added_at": "2026-12-05T10:16:56Z"
+    },
+    {
+      "id": "tmdb-61979",
+      "title": "A felhők fölött 3 méterrel",
+      "year": 2010,
+      "added_at": "2026-12-05T10:16:56Z"
+    }
+  ],
   "broken_sources": [],
   "duplicates": [
     {
@@ -441,6 +766,13 @@
       "similarity": 0.929
     },
     {
+      "movie_a_id": "videa-death-train-turkce-dublaj-1993",
+      "movie_a_title": "Death Train Türkçe Dublaj",
+      "movie_b_id": "videa-death-ring-turkce-dublaj-1992",
+      "movie_b_title": "Death Ring Türkçe Dublaj",
+      "similarity": 0.939
+    },
+    {
       "movie_a_id": "videa-egy-szempillantas-alatt-sub-2026",
       "movie_a_title": "Egy szempillantás alatt .Sub",
       "movie_b_id": "tmdb-1032892",
@@ -686,6 +1018,13 @@
       "similarity": 0.968
     },
     {
+      "movie_a_id": "indavideo-zenedoboz-december-2-2026",
+      "movie_a_title": "Zenedoboz . December. 2",
+      "movie_b_id": "indavideo-zenedoboz-december-4-2026",
+      "movie_b_title": "Zenedoboz . December. 4",
+      "similarity": 0.95
+    },
+    {
       "movie_a_id": "videa-54-55-kwzmua",
       "movie_a_title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 54 & 55",
       "movie_b_id": "videa-43-44-45-5vhv2z",
@@ -754,6 +1093,48 @@
       "movie_b_id": "videa-11-12-1c9qjg",
       "movie_b_title": "Ο ιός του πατέρα Επεισόδιο 11 και 12",
       "similarity": 0.971
+    },
+    {
+      "movie_a_id": "videa-18-8nl31d",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 18",
+      "movie_b_id": "videa-12-5cspqv",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 12",
+      "similarity": 0.958
+    },
+    {
+      "movie_a_id": "videa-18-8nl31d",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 18",
+      "movie_b_id": "videa-11-hfqpe3",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 11",
+      "similarity": 0.958
+    },
+    {
+      "movie_a_id": "videa-18-8nl31d",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 18",
+      "movie_b_id": "videa-07-lgmzcx",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 07",
+      "similarity": 0.917
+    },
+    {
+      "movie_a_id": "videa-12-5cspqv",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 12",
+      "movie_b_id": "videa-11-hfqpe3",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 11",
+      "similarity": 0.958
+    },
+    {
+      "movie_a_id": "videa-12-5cspqv",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 12",
+      "movie_b_id": "videa-07-lgmzcx",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 07",
+      "similarity": 0.917
+    },
+    {
+      "movie_a_id": "videa-11-hfqpe3",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 11",
+      "movie_b_id": "videa-07-lgmzcx",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 07",
+      "similarity": 0.917
     },
     {
       "movie_a_id": "videa-www-darknetmovies-onion-cult-telugu-hq-rip-dd5-1-2026",
@@ -3696,8 +4077,302 @@
       "year": null,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-death-train-turkce-dublaj-1993",
+      "title": "Death Train Türkçe Dublaj",
+      "year": 1993,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-g-g-2-26-72-hxskxz",
+      "title": "@ğỿ@ğƥøƒ@ 2Ø26 72Ø",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-szabadsag-hangja-forced-felirat-2023",
+      "title": "A szabadság hangja Forced felirat)",
+      "year": 2023,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-death-ring-turkce-dublaj-1992",
+      "title": "Death Ring Türkçe Dublaj",
+      "year": 1992,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-18-8nl31d",
+      "title": "Ο κίτρινος φάκελος επ 18",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-billy-bathgate-kanal-6-dublaj-1991",
+      "title": "Billy Bathgate Kanal 6 Dublajı",
+      "year": 1991,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-tovarich-turkce-dublaj-1937",
+      "title": "Tovarich Türkçe Dublaj",
+      "year": 1937,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-day-zero-hindi-dubbed-amzn-2022",
+      "title": "Day Zero Hindi Dubbed AMZN",
+      "year": 2022,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-agyagpofa-nem-s-2026",
+      "title": "Agyagpofa -Nem s",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-showgirls-unrated-dual-audio-hindi-bluray-1995",
+      "title": "Showgirls UNRATED Dual Audio Hindi BluRay",
+      "year": 1995,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-area-51-hindi-english-esubs-2015",
+      "title": "Area 51 Hindi English ESubs",
+      "year": 2015,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-unknown-hindi-dual-audio-2011",
+      "title": "Unknown Hindi Dual Audio",
+      "year": 2011,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-saint-the-fiction-makers-hindi-org-dual-audi-1968",
+      "title": "The Saint The Fiction-Makers Hindi ORG Dual Audio Movie Rip ESubs",
+      "year": 1968,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-glass-coffin-amzn-hindi-ddp2-0-spanish-ddp2--2018",
+      "title": "The Glass Coffin AMZN Hindi DDP2 0-Spanish DDP2 0 H 265",
+      "year": 2018,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-invisible-boy-second-generation-amzn-hindi-y-2018",
+      "title": "The Invisible Boy Second Generation AMZN Hindi YT DDP2 0 English DDP5 1 H 265",
+      "year": 2018,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-anonymous-hindi-dual-audio-2011",
+      "title": "Anonymous Hindi Dual-Audio",
+      "year": 2011,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-christmas-in-love-nf-hindi-aac5-1-english-aac5-1-2018",
+      "title": "Christmas in Love NF Hindi AAC5 1-English AAC5 1 AV1",
+      "year": 2018,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-corruptor-hindi-dual-audio-bluray-1999",
+      "title": "The Corruptor Hindi Dual Audio BluRay",
+      "year": 1999,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-survival-island-hindi-dubbed-2005",
+      "title": "Survival Island Hindi Dubbed",
+      "year": 2005,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-umbrella-academy-hindi-season-4-netflix-2024",
+      "title": "The Umbrella Academy Hindi Season 4 Netflix",
+      "year": 2024,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-hanna-hindi-dubbed-2011",
+      "title": "Hanna Hindi Dubbed",
+      "year": 2011,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-outlawed-hindi-english-esubs-2018",
+      "title": "Outlawed Hindi English ESubs",
+      "year": 2018,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-jane-austen-book-club-nf-hindi-aac5-1-englis-2007",
+      "title": "The Jane Austen Book Club NF Hindi AAC5 1-English AAC5 1 AV1",
+      "year": 2007,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-monkey-king-hindi-chinese-2014",
+      "title": "The Monkey King Hindi Chinese",
+      "year": 2014,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-before-i-go-to-sleep-hindi-dubbed-lionsgateplay-2014",
+      "title": "Before I Go to Sleep Hindi Dubbed LionsgatePlay",
+      "year": 2014,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-bigyo-felugyelo-2-ultra-vigjatek-2003",
+      "title": "Bigyó felügyelő 2 ULTRA (Vígjáték",
+      "year": 2003,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-bigyo-felugyxelo-ultra-vigjatek-csaladi-1999",
+      "title": "Bigyó felügyxelő ULTRA (Vígjáték-családi",
+      "year": 1999,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-tu-n-rugn-2-25-1-8-ff0sdq",
+      "title": "Ɦ@ ţůđñ€ƙ, ɓ€ł€đ ṙůğñ€ƙ 2Ø25 1Ø8Ø",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-nc-z-rt-z-2-17-eabfza",
+      "title": "Ƥ@ñç€łɓ@ ź@ṙţ $ź€łł€ɱ 2Ø17",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-richie-rich-s-christmas-wish-turkce-dublaj-vhs-1998",
+      "title": "Richie Rich's Christmas Wish Türkçe Dublaj (VHS)",
+      "year": 1998,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-soy-ty-f-flfinl",
+      "title": "Soy Ty F",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-teenage-space-vampires-turkce-dublaj-1999",
+      "title": "Teenage Space Vampires Türkçe Dublaj",
+      "year": 1999,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-1483849",
+      "title": "Thiruttu VCD",
+      "year": null,
+      "confidence": 0.46,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.46); Hiányzó plakátkép"
+    },
+    {
+      "id": "videa-hideg-tarolo-2026",
+      "title": "Hideg Tároló",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-herkul-ve-sharlok-filmi-tr-dublaj-vhs-akuybb",
+      "title": "Herkül ve Sharlok Filmi TR Dublaj (VHS)",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-bg-audio-frozen-ii-bluray-dual-audio-war-2019",
+      "title": "[BG Audio] Frozen Ii Bluray Dual Audio-War",
+      "year": 2019,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pier-paolo-pasolini-teorema-1968",
+      "title": "Pier Paolo Pasolini: Teoréma",
+      "year": 1968,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-12-5cspqv",
+      "title": "Ο κίτρινος φάκελος επ 12",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-11-hfqpe3",
+      "title": "Ο κίτρινος φάκελος επ 11",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-07-lgmzcx",
+      "title": "Ο κίτρινος φάκελος επ 07",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-zenedoboz-december-4-2026",
+      "title": "Zenedoboz . December. 4",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
-  "excluded_ids": [],
-  "database_size_bytes": 18249102
+  "excluded_ids": [
+    "videa-diary-of-a-nudist-1961",
+    "videa-nazi-concentration-camps-1945",
+    "videa-reefer-madness-1938",
+    "videa-sex-madness-1938",
+    "videa-the-child-molester-1964-child",
+    "videa-the-naked-witch-thenak"
+  ],
+  "database_size_bytes": 18855764
 }
