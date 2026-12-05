@@ -101,6 +101,14 @@
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
           <span class="nav-txt">Film hozzáadása</span>
         </button>
+        <button id="navSleepBtn" class="nav-item focusable" data-nav="sleep" data-focus-id="nav-sleep">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span id="navSleepLabel" class="nav-txt">Elalvásidőzítő</span>
+        </button>
+        <button id="navKidsBtn" class="nav-item focusable" data-nav="kids" data-focus-id="nav-kids">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+          <span id="navKidsLabel" class="nav-txt">Gyerek mód: KI</span>
+        </button>
         <button class="nav-item focusable" data-nav="settings" data-focus-id="nav-settings">
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <span class="nav-txt">Beállítások</span>
@@ -157,11 +165,18 @@
 
     <div id="playerHud" class="player-hud">
       <div class="player-hud-top">
-        <div>
+        <div class="player-hud-meta-wrap">
           <h2 id="playerTitle" class="player-title">Film címe</h2>
           <p id="playerSubtitleMeta" class="player-meta"></p>
         </div>
-        <div id="playerBadges" class="player-badges"></div>
+        <div class="player-hud-top-right">
+          <div id="playerBadges" class="player-badges"></div>
+          <div id="playerTopQuickActions" class="player-top-quick-actions hidden">
+            <button id="btnPlyTopSource" class="tv-btn focusable" data-focus-id="ply-top-source">Forrás</button>
+            <button id="btnPlyTopBrowser" class="tv-btn focusable" data-focus-id="ply-top-browser">Böngészőben</button>
+            <button id="btnPlyTopStop" class="tv-btn tv-btn-danger focusable" data-focus-id="ply-top-stop">&#10005; Bezárás</button>
+          </div>
+        </div>
       </div>
 
       <div class="player-hud-bottom">
@@ -215,6 +230,7 @@
     <div class="dimmer-msg">Képernyővédő aktív – nyomjon meg bármelyik távirányító gombot</div>
   </div>
 
+  <script src="js/crypto.js"></script>
   <script src="js/demo-bundle.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/navigation.js"></script>

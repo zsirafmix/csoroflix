@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.join(ROOT_DIR, "indexer"))
 from archive import extract_archive_identifier, height_to_quality, pick_best_mp4_file
 from catalog_generator import generate_catalog
 from classifier import classify_movie
+from crypto_vault import decrypt_json, decrypt_text, encrypt_json, encrypt_text, seal_movie_card, seal_movie_detail
 from deduplicator import deduplicate_movies, make_movie_id
 from indavideo import (
     IndavideoClient,
@@ -298,6 +299,44 @@ class TestIndavideoIndexer(unittest.TestCase):
         ok_live, reason_live = val.check_source({"provider": "indavideo", "embed_url": "https://embed.indavideo.hu/player/video/b3e728771e"})
         self.assertTrue(ok_live)
         self.assertEqual(reason_live, "ok")
+
+
+class TestCryptoVault(unittest.TestCase):
+    def test_encrypt_decrypt_and_tamper_detection(self):
+        payload = {"watch_url": "https://videa.hu/player?v=o64aW2jFDuIpyjeh", "title": "Árvíztűrő tükörfúrógép"}
+        token = encrypt_json(payload)
+        self.assertTrue(token.startswith("CSRX1:"))
+        self.assertNotIn("videa.hu", token)
+        self.assertEqual(decrypt_json(token), payload)
+
+        # Tampering ciphertext/HMAC must fail verification
+        parts = token.split(":")
+        tampered = ":".join([parts[0], parts[1], parts[2], "AAAA" + parts[3][4:]])
+        with self.assertRaises(ValueError):
+            decrypt_text(tampered)
+
+    def test_movie_sealing_removes_plaintext_links(self):
+        movie = {
+            "id": "demo-1",
+            "hungarian_title": "Teszt",
+            "poster_url": "https://image.tmdb.org/t/p/w342/abc.jpg",
+            "backdrop_url": "https://image.tmdb.org/t/p/w780/xyz.jpg",
+            "sources": [{"embed_url": "https://videa.hu/player?v=1234567890abcdef", "watch_url": "https://videa.hu/player?v=1234567890abcdef"}],
+            "overview": "Leírás",
+            "director": "Rendező",
+            "cast": ["Színész"],
+            "similar_movies": [{"id": "s1", "title": "Hasonló", "poster_url": "https://image.tmdb.org/t/p/w342/sim.jpg"}],
+        }
+        sealed_detail = seal_movie_detail(movie)
+        self.assertNotIn("sources", sealed_detail)
+        self.assertNotIn("poster_url", sealed_detail)
+        self.assertIn("enc_payload", sealed_detail)
+        decrypted = decrypt_json(sealed_detail["enc_payload"])
+        self.assertEqual(decrypted["sources"][0]["embed_url"], "https://videa.hu/player?v=1234567890abcdef")
+
+        sealed_card = seal_movie_card({"id": "c1", "title": "Kártya", "poster_url": "https://example.com/p.jpg"})
+        self.assertNotIn("poster_url", sealed_card)
+        self.assertIn("enc_links", sealed_card)
 
 
 if __name__ == "__main__":

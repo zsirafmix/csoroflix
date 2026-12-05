@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from classifier import CATEGORY_DEFINITIONS
+from crypto_vault import seal_movie_card, seal_movie_detail
 
 
 def _write_json(path: str, data: Any) -> None:
@@ -140,20 +141,22 @@ def generate_catalog(
 
     featured_pool = [m for m in sorted_by_rating if m.get("backdrop_url")] or sorted_by_rating
     featured_cards = [compact_movie_card(m) for m in featured_pool[:10]]
-    # Include short overview snippet only for featured hero cards
+    # Include short overview snippet only for featured hero cards, then seal URLs
     featured_by_id = {m["id"]: m for m in featured_pool[:10]}
+    sealed_featured = []
     for card in featured_cards:
         ov = featured_by_id[card["id"]].get("overview", "")
         card["overview"] = (ov[:240] + "...") if len(ov) > 240 else ov
+        sealed_featured.append(seal_movie_card(card))
 
-    _write_json(os.path.join(staging, "featured.json"), {"version": catalog_version, "items": featured_cards})
+    _write_json(os.path.join(staging, "featured.json"), {"version": catalog_version, "items": sealed_featured})
     _write_json(
         os.path.join(staging, "latest.json"),
-        {"version": catalog_version, "items": [compact_movie_card(m) for m in sorted_by_latest[:page_size]]},
+        {"version": catalog_version, "items": [seal_movie_card(compact_movie_card(m)) for m in sorted_by_latest[:page_size]]},
     )
     _write_json(
         os.path.join(staging, "popular.json"),
-        {"version": catalog_version, "items": [compact_movie_card(m) for m in sorted_by_popular[:page_size]]},
+        {"version": catalog_version, "items": [seal_movie_card(compact_movie_card(m)) for m in sorted_by_popular[:page_size]]},
     )
 
     # 2. Paginated genres + "all"
@@ -173,7 +176,7 @@ def generate_catalog(
                 "page_size": page_size,
                 "total_items": total,
                 "total_pages": total_pages,
-                "items": [compact_movie_card(m) for m in chunk],
+                "items": [seal_movie_card(compact_movie_card(m)) for m in chunk],
             }
             _write_json(os.path.join(slug_dir, f"page-{p + 1:03d}.json"), page_payload)
         return {
@@ -210,7 +213,7 @@ def generate_catalog(
                 pool_map[cand["id"]] = cand
         cand_pool = list(pool_map.values()) if pool_map else active_movies[:80]
         detail["similar_movies"] = compute_similar_movies(movie, cand_pool, limit=10)
-        _write_json(os.path.join(staging, "movies", f"{movie['id']}.json"), detail)
+        _write_json(os.path.join(staging, "movies", f"{movie['id']}.json"), seal_movie_detail(detail))
 
     # 4. Compute broken sources and uncertain matches for admin_report.json
     available_sources = 0

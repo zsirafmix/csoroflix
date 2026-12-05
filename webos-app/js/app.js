@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.5";
+  var APP_VERSION = "1.0.6";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
     { slug: "folytasd", name: "Folytasd a filmnézést", special: true },
@@ -1153,8 +1153,8 @@
         sources: [{
           vcode: vcode,
           label: "Saját Videa-forrás",
-          watch_url: "https://videa.hu/player?v=" + vcode,
-          embed_url: "https://videa.hu/player?v=" + vcode,
+          watch_url: (global.CsoroflixCrypto ? global.CsoroflixCrypto.decryptText("CSRX1:N7YuLw1NsnXUkrEbp5P9rw==:7cXLGa0LhbvYc/HcoAfFCMBQ/85lAhOUPOuRAUQtuus=:Hi2as520hRjAw061crBnsnxVvsqO1i1RZfo=") : "") + vcode,
+          embed_url: (global.CsoroflixCrypto ? global.CsoroflixCrypto.decryptText("CSRX1:N7YuLw1NsnXUkrEbp5P9rw==:7cXLGa0LhbvYc/HcoAfFCMBQ/85lAhOUPOuRAUQtuus=:Hi2as520hRjAw061crBnsnxVvsqO1i1RZfo=") : "") + vcode,
           language: "ismeretlen",
           subtitles: "ismeretlen",
           quality: "ismeretlen",
@@ -1209,9 +1209,21 @@
         '<p class="detail-overview"><strong>CSOROFLIX</strong> – Magyar nyelvű, alacsony erőforrásigényű ' + platformDesc + ' filmkatalógus és videólejátszó.</p>' +
         '<p class="info-text" style="margin-bottom:14px;">Alkalmazás verzió: <strong>' + APP_VERSION + '</strong></p>' +
         '<p class="info-text" style="margin-bottom:14px;"><strong>TMDB-forrásmegjelölés:</strong> Ez a termék a TMDB API-t használja a filmadatokhoz és plakátokhoz, de a TMDB nem támogatja és nem tanúsítja.</p>' +
-        '<p class="info-text" style="margin-bottom:14px;"><strong>Videóforrás:</strong> A filmek közvetlenül a Videa.hu hivatalos, beágyazható lejátszóján keresztül jelennek meg; az alkalmazás nem tárol videófájlokat és nem kerül meg semmilyen technikai védelmet.</p>' +
-        '<p class="info-text"><strong>Helyi adatvédelem:</strong> A kedvencek, előzmények, profilok és beállítások kizárólag az eszközön helyben tárolódnak.</p>' +
+        '<p class="info-text" style="margin-bottom:14px;"><strong>Videóforrás:</strong> A filmek titkosított adatcsomagból, a támogatott beágyazható lejátszókon keresztül jelennek meg; az alkalmazás nem tárol videófájlokat.</p>' +
+        '<p class="info-text"><strong>Adatvédelem és titkosítás:</strong> Minden hivatkozás, lejátszási előzmény, profil és helyi beállítás AES-256-CTR + HMAC-SHA256 / Android KeyStore titkosítással kerül tárolásra.</p>' +
+        (global.CsoroflixCatalog.isAndroidApp()
+          ? '<div style="margin-top:20px;"><button id="btnCheckAppUpdate" class="tv-btn tv-btn-primary focusable" data-focus-id="about-update">Frissítés ellenőrzése (Google Drive)</button></div>'
+          : '') +
       '</div>';
+    var updBtn = document.getElementById("btnCheckAppUpdate");
+    if (updBtn) {
+      updBtn.onclick = function () {
+        if (global.CsoroflixAndroid && global.CsoroflixAndroid.checkForUpdatesNow) {
+          global.CsoroflixAndroid.checkForUpdatesNow();
+        }
+      };
+      global.CsoroflixNav.focusById("about-update");
+    }
   }
 
   function reloadCatalog() {
@@ -1263,6 +1275,81 @@
     if (bd) bd.classList.add("hidden");
   }
 
+  function openSleepTimerModal() {
+    var cur = global.CsoroflixStorage.getSettings().sleepTimerMinutes || 0;
+    var options = [
+      { m: 0, label: "Kikapcsolva" },
+      { m: 15, label: "15 perc" },
+      { m: 30, label: "30 perc" },
+      { m: 45, label: "45 perc" },
+      { m: 60, label: "60 perc" },
+      { m: 90, label: "90 perc" },
+      { m: 120, label: "120 perc" }
+    ];
+    var btns = [];
+    for (var i = 0; i < options.length; i++) {
+      (function (opt) {
+        btns.push({
+          label: opt.label + (cur === opt.m ? " ✓" : ""),
+          primary: cur === opt.m || (cur === 0 && opt.m === 30),
+          onClick: function () {
+            global.CsoroflixStorage.updateSettings({ sleepTimerMinutes: opt.m });
+            global.CsoroflixPlayer.setSleepTimer(opt.m);
+            global.CsoroflixSettings.applyVisualSettings();
+            closeModal();
+          }
+        });
+      })(options[i]);
+    }
+    showModal(
+      "Elalvásidőzítő",
+      "<p>Válassza ki, hány perc múlva álljon le automatikusan a lejátszás és sötétedjen el a képernyő (jelenlegi: <strong>" + (cur > 0 ? cur + " perc" : "Kikapcsolva") + "</strong>).</p>",
+      btns
+    );
+  }
+
+  function toggleKidsModeFromSidebar() {
+    var prof = global.CsoroflixStorage.getActiveProfile();
+    if (!prof.isChild) {
+      global.CsoroflixStorage.switchProfile("kids");
+      unlockedCategoriesSession = {};
+      global.CsoroflixSettings.applyVisualSettings();
+      reloadCatalog();
+      showModal(
+        "Gyerek mód bekapcsolva",
+        "<p>A katalógus mostantól csak a gyerekbarát (korhatár- és műfajszűrt) tartalmakat jeleníti meg. A kikapcsoláshoz PIN-kód szükséges.</p>",
+        [{ label: "RENDBEN", primary: true, onClick: closeModal }]
+      );
+      return;
+    }
+
+    showModal(
+      "Gyerek mód kikapcsolása",
+      '<p>Adja meg a 4 számjegyű PIN-kódot a felnőtt profilhoz való visszatéréshez (alapértelmezett: 0000):</p>' +
+      '<input id="kidsPinInput" type="password" maxlength="4" class="tv-input focusable" data-focus-id="modal-kids-pin" placeholder="PIN-kód">',
+      [
+        {
+          label: "FELOLDÁS",
+          primary: true,
+          onClick: function () {
+            var val = document.getElementById("kidsPinInput").value;
+            if (global.CsoroflixStorage.verifyPin(val)) {
+              global.CsoroflixStorage.switchProfile("main");
+              global.CsoroflixSettings.applyVisualSettings();
+              closeModal();
+              reloadCatalog();
+            } else {
+              closeModal();
+              showModal("Hibás PIN-kód", "<p>A gyerek mód kikapcsolásához érvényes PIN-kód szükséges.</p>");
+            }
+          }
+        },
+        { label: "MÉGSE", onClick: closeModal }
+      ]
+    );
+    global.CsoroflixNav.focusById("modal-kids-pin");
+  }
+
   function initSidebar() {
     var navItems = document.querySelectorAll("#sidebarNav .nav-item");
     for (var i = 0; i < navItems.length; i++) {
@@ -1271,6 +1358,8 @@
           closeMobileDrawer();
           var target = btn.getAttribute("data-nav");
           if (target === "exit") confirmExit();
+          else if (target === "sleep") openSleepTimerModal();
+          else if (target === "kids") toggleKidsModeFromSidebar();
           else navigate(target, {});
         };
       })(navItems[i]);

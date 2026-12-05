@@ -8,12 +8,14 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -83,8 +85,9 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+        webView.loadUrl(CryptoVault.decryptCsrx1(CryptoVault.SEALED_APP_URL))
         webView.requestFocus()
+        UpdateManager(this).checkForUpdatesAsync(interactive = false)
     }
 
     private fun detectIsTvDevice(): Boolean {
@@ -130,8 +133,16 @@ class MainActivity : AppCompatActivity() {
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = true
         settings.javaScriptCanOpenWindowsAutomatically = true
+        settings.setSupportMultipleWindows(false)
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
 
+        // Accept third-party CMP / GDPR consent cookies inside Videa & Indavideo iframes
+        val cm = CookieManager.getInstance()
+        cm.setAcceptCookie(true)
+        cm.setAcceptThirdPartyCookies(webView, true)
+
+        webView.isFocusable = true
+        webView.isFocusableInTouchMode = true
         webView.setBackgroundColor(Color.parseColor("#0A0B0E"))
         webView.addJavascriptInterface(AndroidBridge(), "CsoroflixAndroid")
 
@@ -206,7 +217,13 @@ class MainActivity : AppCompatActivity() {
         return super.dispatchKeyEvent(event)
     }
 
+    override fun onPause() {
+        CookieManager.getInstance().flush()
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        CookieManager.getInstance().flush()
         webView.destroy()
         super.onDestroy()
     }
@@ -258,6 +275,22 @@ class MainActivity : AppCompatActivity() {
                 put("manufacturer", Build.MANUFACTURER ?: "")
                 put("sdkInt", Build.VERSION.SDK_INT)
             }.toString()
+        }
+
+        @JavascriptInterface
+        fun openExternalUrl(url: String) {
+            runOnUiThread {
+                try {
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                    startActivity(intent)
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun checkForUpdatesNow() {
+            UpdateManager(this@MainActivity).checkForUpdatesAsync(interactive = true)
         }
 
         @JavascriptInterface

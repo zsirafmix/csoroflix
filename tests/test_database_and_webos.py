@@ -54,6 +54,25 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
                     for pat in secret_patterns:
                         self.assertIsNone(pat.search(content), f"Gyanús titok/kulcs a nyilvános fájlban: {fname}")
 
+    def test_movie_payloads_and_bundle_are_encrypted(self):
+        movies_dir = os.path.join(DB_DIR, "movies")
+        checked = 0
+        for fname in sorted(os.listdir(movies_dir))[:30]:
+            if not fname.endswith(".json"):
+                continue
+            with open(os.path.join(movies_dir, fname), "r", encoding="utf-8") as fh:
+                doc = json.load(fh)
+            self.assertIn("enc_payload", doc, f"Titkosítatlan filmadatlap: {fname}")
+            self.assertNotIn("sources", doc)
+            checked += 1
+        self.assertGreater(checked, 0)
+
+        bundle_path = os.path.join(WEBOS_DIR, "js", "demo-bundle.js")
+        with open(bundle_path, "r", encoding="utf-8") as fh:
+            b_txt = fh.read()
+        self.assertNotIn("videa.hu/player", b_txt)
+        self.assertIn("enc_payload", b_txt)
+
     def test_webos_appinfo_and_es5_js_syntax(self):
         for app_dir in (WEBOS_DIR, os.path.join(ROOT_DIR, "player-compat-test")):
             appinfo = os.path.join(app_dir, "appinfo.json")

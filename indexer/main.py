@@ -700,10 +700,101 @@ def cmd_import_json(json_path: str) -> int:
     return added
 
 
+def rebuild_encrypted_demo_bundle() -> None:
+    """Regenerate webos-app/js/demo-bundle.js with encrypted links and sealed movie payloads."""
+    import tempfile
+
+    tmp_posters = os.path.join(INDEXER_DIR, "state", "demo-posters")
+    webos_posters = os.path.join(BASE_DIR, "webos-app", "assets", "demo-posters")
+    demo_movies = build_demo_movies([tmp_posters, webos_posters])
+    deduped, near_dups = deduplicate_movies(demo_movies)
+    with tempfile.TemporaryDirectory() as tmp_db:
+        res = generate_catalog(
+            movies=deduped,
+            output_dir=tmp_db,
+            near_duplicates=near_dups,
+            new_movie_ids=[m["id"] for m in deduped[:4]],
+            excluded_ids=[],
+            validation_stats={"checked": len(deduped), "ok": len(deduped), "degraded": 0, "unavailable": 0, "skipped_fresh": 0},
+            page_size=24,
+            demo_mode=True,
+        )
+        manifest = generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=25)
+        st = res["staging_dir"]
+
+        def rjson(rel: str) -> Any:
+            with open(os.path.join(st, rel), "r", encoding="utf-8") as fh:
+                return json.load(fh)
+
+        bundle: Dict[str, Any] = {
+            "catalog": rjson("catalog.json"),
+            "status": rjson("status.json"),
+            "featured": rjson("featured.json"),
+            "latest": rjson("latest.json"),
+            "popular": rjson("popular.json"),
+            "genres": rjson("genres.json"),
+            "genre_pages": {},
+            "movies": {},
+            "search_index": manifest,
+            "search_chunks": {},
+        }
+        genres_dir = os.path.join(st, "genres")
+        for slug in os.listdir(genres_dir):
+            sdir = os.path.join(genres_dir, slug)
+            if os.path.isdir(sdir):
+                for fname in sorted(os.listdir(sdir)):
+                    if fname.endswith(".json"):
+                        bundle["genre_pages"][f"genres/{slug}/{fname}"] = rjson(os.path.join("genres", slug, fname))
+        movies_dir = os.path.join(st, "movies")
+        for fname in sorted(os.listdir(movies_dir)):
+            if fname.endswith(".json"):
+                mid = fname[:-5]
+                bundle["movies"][mid] = rjson(os.path.join("movies", fname))
+        chunks_dir = os.path.join(st, "search", "chunks")
+        if os.path.isdir(chunks_dir):
+            for fname in sorted(os.listdir(chunks_dir)):
+                if fname.endswith(".json"):
+                    bundle["search_chunks"][f"search/chunks/{fname}"] = rjson(os.path.join("search", "chunks", fname))
+
+    out_path = os.path.join(BASE_DIR, "webos-app", "js", "demo-bundle.js")
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write("/* CSOROFLIX - Encrypted Demo Catalog Bundle (ES5) */\n")
+        fh.write("window.CSOROFLIX_DEMO_BUNDLE = ")
+        json.dump(bundle, fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write(";\n")
+    LOGGER.info("Rebuilt encrypted demo-bundle.js (%s movies)", len(bundle["movies"]))
+
+
+def reseal_live_catalog(db_dir: str) -> None:
+    """Re-emit encrypted database JSON files directly from saved movies_state.json."""
+    loaded_state = load_json_file(DEFAULT_STATE_FILE, {"movies": []})
+    movies = [m for m in loaded_state.get("movies", []) if not m.get("demo")]
+    if not movies:
+        LOGGER.warning("No live movies in movies_state.json; skipping live reseal.")
+        return
+    deduped, near_dups = deduplicate_movies(movies)
+    latest_run = load_json_file(os.path.join(db_dir, "logs", "latest_run.json"), {})
+    val_stats = latest_run.get("validation") or {"checked": 0, "ok": 0, "degraded": 0, "unavailable": 0, "skipped_fresh": len(deduped)}
+    res = generate_catalog(
+        movies=deduped,
+        output_dir=db_dir,
+        near_duplicates=near_dups,
+        new_movie_ids=[],
+        excluded_ids=[],
+        validation_stats=val_stats,
+        page_size=24,
+        demo_mode=False,
+    )
+    generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=50)
+    atomic_swap_database(res["staging_dir"], db_dir)
+    LOGGER.info("Resealed live encrypted catalog (%s active movies)", len(res["active_movies"]))
+
+
 def parse_args(argv: List[str]) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="CSOROFLIX Filmindexelő")
     p.add_argument("--db-dir", default=DEFAULT_DB_DIR, help="Kimeneti adatbázis könyvtár")
     p.add_argument("--demo", action="store_true", help="Mintaadatbázis generálása")
+    p.add_argument("--reseal-only", action="store_true", help="Meglévő adatbázis és demo csomag újratitkosítása")
     p.add_argument("--full", action="store_true", help="Teljes újraindexelés és ellenőrzés")
     p.add_argument("--incremental", action="store_true", help="Inkrementális frissítés (alapértelmezett)")
     p.add_argument("--max-discover", type=int, default=30, help="Újonnan felderített videók max száma")
@@ -739,6 +830,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     if args.demo:
         run_demo_pipeline(args.db_dir)
+        return 0
+    if args.reseal_only:
+        reseal_live_catalog(args.db_dir)
+        rebuild_encrypted_demo_bundle()
         return 0
     run_indexer_pipeline(
         db_dir=args.db_dir,

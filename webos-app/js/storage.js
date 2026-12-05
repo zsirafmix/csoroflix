@@ -47,8 +47,16 @@
     };
   }
 
+  function getDefaultCatalogUrl() {
+    var sealed = "CSRX1:+zmD8Eu5MoREPRHFkwl0eg==:VcN1RMjMwF6nhLlIVDRbQ4K3Ltli9l/2LxWgitztEfo=:XyIYHydtzE33crNMr5io01Q5py48fLZVxojfORlR2oYKTZE8Fs/cP5UbuddxhdU=";
+    if (global.CsoroflixCrypto) {
+      try { return global.CsoroflixCrypto.decryptText(sealed); } catch (e) {}
+    }
+    return "";
+  }
+
   function defaultState() {
-    var hostUrl = "https://zsirafmix.github.io/csoroflix/database/";
+    var hostUrl = getDefaultCatalogUrl();
     try {
       if (global.location && (global.location.protocol === "http:" || global.location.protocol === "https:")) {
         var p = global.location.pathname || "/";
@@ -91,7 +99,13 @@
       return fresh;
     }
     try {
-      var parsed = JSON.parse(raw);
+      var decoded = raw;
+      var wasPlain = true;
+      if (global.CsoroflixCrypto && global.CsoroflixCrypto.isToken(raw)) {
+        decoded = global.CsoroflixCrypto.decryptText(raw);
+        wasPlain = false;
+      }
+      var parsed = JSON.parse(decoded);
       var def = defaultState();
       if (!parsed.profiles || !parsed.profiles.main) {
         parsed.profiles = def.profiles;
@@ -109,6 +123,7 @@
         }
       }
       if (!parsed.pinCode) parsed.pinCode = "0000";
+      if (wasPlain) saveState(parsed);
       return parsed;
     } catch (e) {
       return defaultState();
@@ -116,6 +131,12 @@
   }
 
   function saveState(st) {
+    if (global.CsoroflixCrypto) {
+      try {
+        safeSetRaw(STORE_KEY, global.CsoroflixCrypto.encryptJson(st));
+        return;
+      } catch (e) {}
+    }
     safeSetRaw(STORE_KEY, JSON.stringify(st));
   }
 
@@ -357,7 +378,11 @@
 
   function cacheSet(key, data) {
     try {
-      safeSetRaw(CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), data: data }));
+      var envelope = { ts: Date.now(), data: data };
+      var raw = (global.CsoroflixCrypto)
+        ? global.CsoroflixCrypto.encryptJson(envelope)
+        : JSON.stringify(envelope);
+      safeSetRaw(CACHE_PREFIX + key, raw);
     } catch (e) {}
   }
 
@@ -365,7 +390,10 @@
     var raw = safeGetRaw(CACHE_PREFIX + key);
     if (!raw) return null;
     try {
-      return JSON.parse(raw).data;
+      var parsed = (global.CsoroflixCrypto && global.CsoroflixCrypto.isToken(raw))
+        ? global.CsoroflixCrypto.decryptJson(raw)
+        : JSON.parse(raw);
+      return parsed.data;
     } catch (e) {
       return null;
     }
@@ -383,6 +411,7 @@
   }
 
   function passesProfileFilter(movie) {
+    if (!movie) return false;
     var prof = getActiveProfile();
     if (state.settings.hideWatched && isWatched(movie.id)) {
       return false;
@@ -390,6 +419,18 @@
     var maxAge = prof.isChild ? Math.min(12, prof.maxAgeRating || 12) : (prof.maxAgeRating || 18);
     if (parseCertAge(movie.certification) > maxAge) {
       return false;
+    }
+    if (prof.isChild) {
+      var cats = movie.categories || movie.g || [];
+      var hasKidFriendly = false;
+      var hasAdultGenre = false;
+      var adultSlugs = ["horror", "thriller", "bunugyi", "haborus", "zombifilmek", "posztapokaliptikus"];
+      for (var i = 0; i < cats.length; i++) {
+        var slug = String(cats[i] || "").toLowerCase();
+        if (slug === "animacio" || slug === "csaladi") hasKidFriendly = true;
+        if (adultSlugs.indexOf(slug) !== -1) hasAdultGenre = true;
+      }
+      if (hasAdultGenre && !hasKidFriendly) return false;
     }
     return true;
   }

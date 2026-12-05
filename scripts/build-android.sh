@@ -21,9 +21,24 @@ cd "$AND_DIR"
 ./gradlew testDebugUnitTest assembleDebug
 
 APP_VER="$(grep -m1 'versionName' "$AND_DIR/app/build.gradle.kts" | sed -E 's/.*"([^"]+)".*/\1/')"
-APP_VER="${APP_VER:-1.0.1}"
+APP_CODE="$(grep -m1 'versionCode' "$AND_DIR/app/build.gradle.kts" | sed -E 's/[^0-9]*([0-9]+).*/\1/')"
+APP_VER="${APP_VER:-1.0.6}"
+APP_CODE="${APP_CODE:-7}"
 mkdir -p "$DIST_DIR"
-cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
+APK_PATH="$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
+cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$APK_PATH"
 
-echo "=== 3. Elkészült Android APK (v${APP_VER}) ==="
-ls -lh "$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
+APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
+cat > "$DIST_DIR/csoroflix-update.json" << EOF
+{
+  "versionCode": ${APP_CODE},
+  "versionName": "${APP_VER}",
+  "apkFilename": "CSOROFLIX-android-v${APP_VER}.apk",
+  "sha256": "${APK_SHA256}",
+  "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
+  "changelog": "GDPR érintési/süti javítás, AES-256 link- és adattitkosítás, bal menüs Elalvásidőzítő és Gyerek mód, Google Drive automatikus frissítés."
+}
+EOF
+
+echo "=== 3. Elkészült Android APK (v${APP_VER}) és Drive frissítési leíró ==="
+ls -lh "$APK_PATH" "$DIST_DIR/csoroflix-update.json"

@@ -185,9 +185,27 @@
     return out;
   }
 
+  function unsealPayload(relPath, data) {
+    if (!data || !global.CsoroflixCrypto) return data;
+    var crypto = global.CsoroflixCrypto;
+    if (relPath.indexOf("movies/") === 0) {
+      return crypto.unsealMovieDetail(cloneShallow(data));
+    }
+    if (Array.isArray(data.items)) {
+      var out = cloneShallow(data);
+      out.items = data.items.map(function (item) {
+        return crypto.unsealMovieCard(cloneShallow(item));
+      });
+      return out;
+    }
+    return data;
+  }
+
   function sanitizeForPlatform(relPath, data) {
-    if (!data || !isAndroidApp()) return data;
-    var copy = cloneShallow(data);
+    if (!data) return data;
+    var copy = unsealPayload(relPath, data);
+    if (!isAndroidApp()) return copy;
+    copy = cloneShallow(copy);
 
     // Movie detail JSON
     if (relPath.indexOf("movies/") === 0 && copy.sources) {

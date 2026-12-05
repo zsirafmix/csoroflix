@@ -26,6 +26,25 @@
     if (badge) {
       badge.textContent = "Profil: " + prof.name + (prof.isChild ? " (Gyerek szűrő)" : "");
     }
+    var navKidsLbl = document.getElementById("navKidsLabel");
+    var navKidsBtn = document.getElementById("navKidsBtn");
+    if (navKidsLbl) {
+      navKidsLbl.textContent = prof.isChild ? "Gyerek mód: BE" : "Gyerek mód: KI";
+    }
+    if (navKidsBtn) {
+      if (prof.isChild) navKidsBtn.classList.add("nav-kids-on");
+      else navKidsBtn.classList.remove("nav-kids-on");
+    }
+    var sleepMin = s.sleepTimerMinutes || 0;
+    var navSleepLbl = document.getElementById("navSleepLabel");
+    var navSleepBtn = document.getElementById("navSleepBtn");
+    if (navSleepLbl) {
+      navSleepLbl.textContent = sleepMin > 0 ? ("Alvás: " + sleepMin + " perc") : "Elalvásidőzítő";
+    }
+    if (navSleepBtn) {
+      if (sleepMin > 0) navSleepBtn.classList.add("nav-sleep-on");
+      else navSleepBtn.classList.remove("nav-sleep-on");
+    }
   }
 
   function renderSettingsView(container, helpers) {
