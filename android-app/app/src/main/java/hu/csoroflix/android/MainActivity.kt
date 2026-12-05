@@ -67,6 +67,7 @@ class MainActivity : AppCompatActivity() {
         fullscreenContainer = findViewById(R.id.fullscreenVideoContainer)
 
         enableImmersiveMode()
+        AdBlocker.init(this)
         configureWebView()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -132,8 +133,9 @@ class MainActivity : AppCompatActivity() {
         settings.allowFileAccess = false
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = true
-        settings.javaScriptCanOpenWindowsAutomatically = true
-        settings.setSupportMultipleWindows(false)
+        val adBlockEnabled = AdBlocker.isEnabled(this)
+        settings.javaScriptCanOpenWindowsAutomatically = !adBlockEnabled
+        settings.setSupportMultipleWindows(true)
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
 
         // Accept third-party CMP / GDPR consent cookies inside Videa & Indavideo iframes
@@ -151,19 +153,48 @@ class MainActivity : AppCompatActivity() {
                 view: WebView,
                 request: WebResourceRequest
             ): WebResourceResponse? {
-                return assetLoader.shouldInterceptRequest(request.url)
+                val localAsset = assetLoader.shouldInterceptRequest(request.url)
+                if (localAsset != null) return localAsset
+                if (AdBlocker.isEnabled() && AdBlocker.shouldBlockSubresourceHostPath(request.url.host, request.url.path)) {
+                    AdBlocker.recordBlocked()
+                    return AdBlocker.createEmptyBlockedResponse()
+                }
+                return null
             }
 
             override fun shouldOverrideUrlLoading(
                 view: WebView,
                 request: WebResourceRequest
             ): Boolean {
-                // Keep all app, Videa and GitHub Pages navigations inside WebView
+                val uri = request.url
+                if (AdBlocker.isEnabled()) {
+                    if (request.isForMainFrame && AdBlocker.shouldBlockMainFrameNavigation(uri.host, uri.scheme)) {
+                        AdBlocker.recordBlocked()
+                        return true
+                    }
+                    if (AdBlocker.isAdOrTrackerHost(uri.host)) {
+                        AdBlocker.recordBlocked()
+                        return true
+                    }
+                }
                 return false
             }
         }
 
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onCreateWindow(
+                view: WebView?,
+                isDialog: Boolean,
+                isUserGesture: Boolean,
+                resultMsg: android.os.Message?
+            ): Boolean {
+                if (AdBlocker.isEnabled()) {
+                    AdBlocker.recordBlocked()
+                    return false
+                }
+                return super.onCreateWindow(view, isDialog, isUserGesture, resultMsg)
+            }
+
             override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
                 if (view == null) return
                 if (customView != null) {
@@ -286,6 +317,24 @@ class MainActivity : AppCompatActivity() {
                 } catch (_: Exception) {
                 }
             }
+        }
+
+        @JavascriptInterface
+        fun isAdBlockEnabled(): Boolean {
+            return AdBlocker.isEnabled(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun setAdBlockEnabled(enabled: Boolean) {
+            AdBlocker.setEnabled(this@MainActivity, enabled)
+            runOnUiThread {
+                webView.settings.javaScriptCanOpenWindowsAutomatically = !enabled
+            }
+        }
+
+        @JavascriptInterface
+        fun getAdBlockBlockedCount(): Int {
+            return AdBlocker.getBlockedCount()
         }
 
         @JavascriptInterface

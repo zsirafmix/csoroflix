@@ -69,6 +69,7 @@
     return {
       activeProfileId: "main",
       pinCode: "0000",
+      lastHeroId: "",
       profiles: {
         main: defaultProfile("main", "Fő profil", false),
         kids: defaultProfile("kids", "Gyerek profil", true)
@@ -86,7 +87,8 @@
         disableAnimations: false,
         autoDimMinutes: 10,
         sleepTimerMinutes: 0,
-        autoOfferNextSource: true
+        autoOfferNextSource: true,
+        adBlockEnabled: true
       }
     };
   }
@@ -464,6 +466,8 @@
     cacheSet: cacheSet,
     cacheGet: cacheGet,
     parseCertAge: parseCertAge,
-    passesProfileFilter: passesProfileFilter
+    passesProfileFilter: passesProfileFilter,
+    getLastHeroId: function () { return String(state.lastHeroId || ""); },
+    setLastHeroId: function (id) { state.lastHeroId = String(id || ""); saveState(state); }
   };
 })(window);

@@ -51,4 +51,26 @@ class SecurityAndUpdateTest {
         assertEquals("1EEYHNYrS3swNMPZJWsOgtsRdK3GPPGHn", parsed[1].first)
         assertEquals("csoroflix-update.json", parsed[1].second)
     }
+
+    @Test
+    fun adBlockerFiltersTrackersAndPopupsWhilePreservingVideoHosts() {
+        assertTrue(AdBlocker.isAdOrTrackerHost("googleads.g.doubleclick.net"))
+        assertTrue(AdBlocker.isAdOrTrackerHost("pagead2.googlesyndication.com"))
+        assertTrue(AdBlocker.isAdOrTrackerHost("hu.hit.gemius.pl"))
+        assertTrue(AdBlocker.isAdOrTrackerHost("adocean.pl"))
+        assertTrue(AdBlocker.isAdOrTrackerHost("ad.adverticum.net"))
+        assertTrue(AdBlocker.isAdOrTrackerHost("cdn.popads.net"))
+
+        assertTrue(!AdBlocker.isAdOrTrackerHost("www.youtube.com"))
+        assertTrue(!AdBlocker.isAdOrTrackerHost("www.youtube-nocookie.com"))
+        assertTrue(!AdBlocker.isAdOrTrackerHost("rr3---sn-4g5e6nsz.googlevideo.com"))
+        assertTrue(!AdBlocker.isAdOrTrackerHost("videa.hu"))
+        assertTrue(!AdBlocker.isAdOrTrackerHost("embed.indavideo.hu"))
+        assertTrue(!AdBlocker.isAdOrTrackerHost("appassets.androidplatform.net"))
+        assertTrue(!AdBlocker.isAdOrTrackerHost("quantcast.mgr.consensu.org"))
+
+        assertTrue(AdBlocker.shouldBlockMainFrameNavigation("spam-casino.example", "https"))
+        assertTrue(!AdBlocker.shouldBlockMainFrameNavigation("appassets.androidplatform.net", "https"))
+        assertTrue(!AdBlocker.shouldBlockMainFrameNavigation("", "about"))
+    }
 }

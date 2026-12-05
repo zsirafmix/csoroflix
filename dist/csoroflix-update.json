@@ -1,9 +1,9 @@
 {
-  "versionCode": 10,
-  "versionName": "1.0.9",
-  "apkFilename": "CSOROFLIX-android-v1.0.9.apk",
-  "apkFileId": "1NUkzNuBl503Q9KBChWHpfSXGv-c5OA7p",
-  "sha256": "0ba99b1c0b08bf5a9262263a2a5ac87147bf9e8d7adf8ded3bcbe7cb98e55fbd",
+  "versionCode": 11,
+  "versionName": "1.0.10",
+  "apkFilename": "CSOROFLIX-android-v1.0.10.apk",
+  "apkFileId": "1TWHmLTSKcxknejtZGmRnlatVDu3rh8mH",
+  "sha256": "8be9b6bbc4128c63c93110cc6daa0524f07e31fe47fcfae591ddb23955142f0b",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "YouTube (@TE_MOZID) & VideoCentrum teljes mozifilm források (Data API v3 + oEmbed), GDPR érintési/süti javítás, AES-256 titkosítás, Elalvásidőzítő és Gyerek mód."
+  "changelog": "Változó/forgó kiemelt Hero ajánló, legális kliensoldali WebView AdBlock és felugró-ablak blokkoló, YouTube (@TE_MOZID) & VideoCentrum támogatás."
 }

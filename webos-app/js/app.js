@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.9";
+  var APP_VERSION = "1.0.10";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
     { slug: "folytasd", name: "Folytasd a filmnézést", special: true },
@@ -332,8 +332,44 @@
   }
 
   var activeHeroIdx = 0;
+  var heroRotateTimer = null;
+
+  function clearHeroRotateTimer() {
+    if (heroRotateTimer) {
+      clearInterval(heroRotateTimer);
+      heroRotateTimer = null;
+    }
+  }
+
+  function pickVariedHeroSlides(featuredItems, latestItems, popItems) {
+    var combined = featuredItems.concat(popItems).concat(latestItems);
+    var seen = {};
+    var pool = [];
+    for (var i = 0; i < combined.length; i++) {
+      var item = combined[i];
+      if (!item || !item.id || seen[item.id]) continue;
+      seen[item.id] = true;
+      pool.push(item);
+    }
+    var candidates = pool.slice(0, 40);
+    for (var j = candidates.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = candidates[j];
+      candidates[j] = candidates[k];
+      candidates[k] = tmp;
+    }
+    var slides = candidates.slice(0, 5);
+    var lastId = global.CsoroflixStorage.getLastHeroId ? global.CsoroflixStorage.getLastHeroId() : "";
+    if (lastId && slides.length > 1 && slides[0].id === lastId) {
+      var swap = slides[0];
+      slides[0] = slides[1];
+      slides[1] = swap;
+    }
+    return slides;
+  }
 
   function renderHome(restoreFocusId) {
+    global.CsoroflixSettings.applyVisualSettings();
     viewContainer.innerHTML = '<h1 class="page-title">Kezdőlap</h1><p class="info-text">Katalógus betöltése...</p>';
 
     global.CsoroflixCatalog.fetchEndpoint("featured.json", { allowDemoFallback: true }, function (fErr, featData, fMeta) {
@@ -371,13 +407,13 @@
               }
             }
 
+            clearHeroRotateTimer();
             viewContainer.innerHTML = "";
 
-            // Hero Banner + Multi-Featured Carousel
-            var heroSlides = featuredItems.slice(0, 5);
-            if (!heroSlides.length) heroSlides = latestItems.slice(0, 5);
+            // Hero Banner + Multi-Featured Carousel (always varied on each launch / visit)
+            var heroSlides = pickVariedHeroSlides(featuredItems, latestItems, popItems);
             if (heroSlides.length > 0) {
-              if (activeHeroIdx >= heroSlides.length) activeHeroIdx = 0;
+              activeHeroIdx = 0;
               var heroHost = document.createElement("div");
               heroHost.id = "heroHost";
               viewContainer.appendChild(heroHost);
@@ -385,6 +421,9 @@
               var paintHero = function (idx) {
                 activeHeroIdx = idx;
                 var hero = heroSlides[idx] || heroSlides[0];
+                if (hero && hero.id && global.CsoroflixStorage.setLastHeroId) {
+                  global.CsoroflixStorage.setLastHeroId(hero.id);
+                }
                 var metaText = escapeHtml((hero.genres || []).slice(0, 2).join(", ") || "Film") +
                   " • " + escapeHtml(hero.year || "-") +
                   " • ★ " + escapeHtml(hero.rating || "-") +
@@ -423,13 +462,34 @@
                   dotBtns[db].onclick = (function (targetIdx) {
                     return function () {
                       paintHero(targetIdx);
+                      startHeroRotate();
                       global.CsoroflixNav.focusById("hero-dot-" + targetIdx);
                     };
                   })(parseInt(dotBtns[db].getAttribute("data-hero-dot"), 10));
                 }
               };
 
-              paintHero(activeHeroIdx);
+              var startHeroRotate = function () {
+                clearHeroRotateTimer();
+                if (heroSlides.length <= 1) return;
+                heroRotateTimer = setInterval(function () {
+                  if (currentRoute.name !== "home") {
+                    clearHeroRotateTimer();
+                    return;
+                  }
+                  if (global.CsoroflixPlayer && global.CsoroflixPlayer.isOpen()) return;
+                  if (modalOverlay && !modalOverlay.classList.contains("hidden")) return;
+                  var curFocus = global.CsoroflixNav.getCurrentFocus ? global.CsoroflixNav.getCurrentFocus() : null;
+                  var fid = curFocus ? curFocus.getAttribute("data-focus-id") : "";
+                  if (fid === "hero-play" || fid === "hero-detail" || (fid && fid.indexOf("hero-dot-") === 0)) {
+                    return;
+                  }
+                  paintHero((activeHeroIdx + 1) % heroSlides.length);
+                }, 10000);
+              };
+
+              paintHero(0);
+              startHeroRotate();
             }
 
             // Custom added local links row if user added any
@@ -1289,6 +1349,7 @@
   }
 
   function renderCurrentRoute(restoreFocusId) {
+    clearHeroRotateTimer();
     var r = currentRoute;
     var helpers = {
       createMovieCard: createMovieCard,

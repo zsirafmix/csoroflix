@@ -12,7 +12,9 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
   - Dedikált **Indítóképernyő (Splash Screen)** az alkalmazás betöltése alatt.
 - **Két platformra optimalizált Android app (`hu.csoroflix.android`)**:
   - **Mobil & Tablet**: Rejthető bal oldali fiókmenü (drawer), kompakt tipográfia, natív érintőbillentyűzetes kereső, filmindításkor automatikus fekvő teljes képernyő.
-  - **Android TV / Google TV / Projektor**: Leanback banner, állandó bal oldali menü kapszulás aktív kijelöléssel, teljes **D-pad / távirányító** támogatás, Hero-carousel több kiemelt filmmel és egyszerre több sorban megjelenő poszterkártyák.
+  - **Android TV / Google TV / Projektor**: Leanback banner, állandó bal oldali menü kapszulás aktív kijelöléssel, teljes **D-pad / távirányító** támogatás, indulásonként/automatikusan változó Hero-ajánló és egyszerre több sorban megjelenő poszterkártyák.
+- **Legális WebView reklám- és felugró ablak blokkoló (`AdBlocker.kt`)**:
+  - Kliensoldali (böngészőpajzs jellegű) szűrő az Android alkalmazásban: szűri az ismert harmadik feles reklám-/követődomaineket (`doubleclick.net`, `googlesyndication.com`, `adocean.pl`, `gemius.pl`, `adverticum.net`, `popads.net` stb.), letiltja az automatikus reklám felugró ablakokat (`onCreateWindow`) és főkeret-átirányításokat, miközben a lejátszókat és GDPR ablakokat működőképesen tartja (a *Beállítások* menüből bármikor kapcsolható).
 - **Bal oldali menüből elérhető kényelmi és szülői funkciók**:
   - **Elalvásidőzítő (`15–120 perc`)**: globális időzítő a menüsávból, lejáratkor automatikusan leállítja a filmet és elsötétíti a kijelzőt.
   - **Gyerek mód (PIN-záras)**: egy gombnyomásra csak a gyerekbarát műfajokat és `≤ 12` korhatárú filmeket engedi látszani; a kikapcsoláshoz 4 számjegyű PIN-kód szükséges (alapértelmezett: `0000`).
@@ -51,7 +53,7 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
 - `webos-app/` – Megosztott felületi réteg (`HTML5`, `CSS3`, ES5 `JavaScript` + `crypto.js`, SVG logó és titkosított demó csomag)
 - `indexer/` – Moduláris Python filmindexelő (`videa.py`, `indavideo.py`, `youtube_source.py`, `crypto_vault.py`), TMDB-gazdagító, duplikációszűrő és keresőindex-generáló
 - `database/` – Titkosított, lapozott JSON-adatbázis (`catalog.json`, `status.json`, `genres/`, `movies/`, `search/`)
-- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.9.apk`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
+- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.10.apk`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
 - `admin/` – Böngészős adminisztrációs áttekintő felület
 - `.github/workflows/` – Napi automatikus frissítés (`daily-update.yml`), GitHub Pages publikálás (`deploy-pages.yml`)
 - `scripts/` – Linux build és csomagoló szkriptek (`build.sh`, `build-android.sh`, `package.sh`, `install.sh`)
@@ -69,7 +71,7 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.9.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`).
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.10.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`).
 
 Önálló Indavideo.hu és YouTube/VideoCentrum teljes film indexelés futtatása:
 ```bash

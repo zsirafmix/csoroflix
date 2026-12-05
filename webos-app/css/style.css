@@ -320,6 +320,12 @@ body.energy-save .poster-card img {
   color: #fed7aa;
 }
 
+.pill-adblock {
+  background: #064e3b;
+  border-color: #34d399;
+  color: #d1fae5;
+}
+
 .clock-text {
   font-size: calc(28px * var(--ui-scale));
   font-weight: 700;

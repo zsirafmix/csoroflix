@@ -36,7 +36,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFilename": "CSOROFLIX-android-v${APP_VER}.apk",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "GDPR érintési/süti javítás, AES-256 link- és adattitkosítás, bal menüs Elalvásidőzítő és Gyerek mód, Google Drive automatikus frissítés."
+  "changelog": "Változó/forgó kiemelt Hero ajánló, legális kliensoldali WebView AdBlock és felugró-ablak blokkoló, YouTube (@TE_MOZID) & VideoCentrum támogatás."
 }
 EOF
 

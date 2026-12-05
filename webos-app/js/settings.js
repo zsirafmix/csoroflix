@@ -45,6 +45,30 @@
       if (sleepMin > 0) navSleepBtn.classList.add("nav-sleep-on");
       else navSleepBtn.classList.remove("nav-sleep-on");
     }
+    var adBadge = document.getElementById("adBlockBadge");
+    var isAndroid = !!(global.CsoroflixAndroid && global.CsoroflixAndroid.isAdBlockEnabled);
+    var adOn = s.adBlockEnabled !== false;
+    if (isAndroid && typeof s.adBlockEnabled === "boolean") {
+      try {
+        if (global.CsoroflixAndroid.isAdBlockEnabled() !== adOn && global.CsoroflixAndroid.setAdBlockEnabled) {
+          global.CsoroflixAndroid.setAdBlockEnabled(adOn);
+        }
+      } catch (e) {}
+    }
+    if (adBadge) {
+      if (isAndroid && adOn) {
+        var blockedCnt = 0;
+        try {
+          if (global.CsoroflixAndroid.getAdBlockBlockedCount) {
+            blockedCnt = global.CsoroflixAndroid.getAdBlockBlockedCount() || 0;
+          }
+        } catch (e2) {}
+        adBadge.textContent = blockedCnt > 0 ? ("AdBlock: BE (" + blockedCnt + ")") : "AdBlock: BE";
+        adBadge.classList.remove("hidden");
+      } else {
+        adBadge.classList.add("hidden");
+      }
+    }
   }
 
   function renderSettingsView(container, helpers) {
@@ -109,6 +133,12 @@
         '<div class="settings-row"><span class="info-text">Animációk kikapcsolása</span><button id="btnNoAnim" class="tv-btn focusable" data-focus-id="set-anim">' + (s.disableAnimations ? "Bekapcsolva" : "Kikapcsolva") + '</button></div>' +
         '<div class="settings-row"><span class="info-text">Automatikus képernyő-elsötétítés</span><button id="btnAutoDim" class="tv-btn focusable" data-focus-id="set-dim">' + (s.autoDimMinutes ? s.autoDimMinutes + " perc" : "Kikapcsolva") + '</button></div>' +
         '<div class="settings-row"><span class="info-text">Alvásidőzítő</span><button id="btnSetSleep" class="tv-btn focusable" data-focus-id="set-sleep">' + (s.sleepTimerMinutes ? s.sleepTimerMinutes + " perc" : "Kikapcsolva") + '</button></div>' +
+        '<div class="settings-row"><span class="info-text">Reklám- és előugró ablak blokkoló (AdBlock)</span><button id="btnAdBlock" class="tv-btn focusable" data-focus-id="set-adblock">' +
+          ((s.adBlockEnabled !== false) ? "Bekapcsolva" : "Kikapcsolva") +
+          (global.CsoroflixAndroid && global.CsoroflixAndroid.getAdBlockBlockedCount
+            ? (" (" + (global.CsoroflixAndroid.getAdBlockBlockedCount() || 0) + " blokkolva)")
+            : "") +
+        '</button></div>' +
         '<div class="settings-row"><span class="info-text">Magyar filmek előnyben részesítése</span><button id="btnPreferHu" class="tv-btn focusable" data-focus-id="set-hu">' + (s.preferHungarianMovies ? "Igen" : "Nem") + '</button></div>' +
         '<div class="settings-row"><span class="info-text">Már megtekintett filmek elrejtése</span><button id="btnHideWatched" class="tv-btn focusable" data-focus-id="set-hw">' + (s.hideWatched ? "Igen" : "Nem") + '</button></div>' +
         '<div class="settings-row"><span class="info-text">Korhatárszűrés (aktuális profil)</span><button id="btnMaxAge" class="tv-btn focusable" data-focus-id="set-age">' + (prof.maxAgeRating || 18) + '+ év</button></div>' +
@@ -201,6 +231,14 @@
       global.CsoroflixStorage.updateSettings({ sleepTimerMinutes: next });
       global.CsoroflixPlayer.setSleepTimer(next);
       rerenderAndFocus("set-sleep");
+    };
+    document.getElementById("btnAdBlock").onclick = function () {
+      var nextVal = (s.adBlockEnabled === false);
+      global.CsoroflixStorage.updateSettings({ adBlockEnabled: nextVal });
+      if (global.CsoroflixAndroid && global.CsoroflixAndroid.setAdBlockEnabled) {
+        try { global.CsoroflixAndroid.setAdBlockEnabled(nextVal); } catch (e) {}
+      }
+      rerenderAndFocus("set-adblock");
     };
     document.getElementById("btnPreferHu").onclick = function () {
       global.CsoroflixStorage.updateSettings({ preferHungarianMovies: !s.preferHungarianMovies });
