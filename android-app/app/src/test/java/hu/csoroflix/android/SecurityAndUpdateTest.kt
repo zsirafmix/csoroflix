@@ -22,4 +22,33 @@ class SecurityAndUpdateTest {
         val appUrl = CryptoVault.decryptCsrx1(CryptoVault.SEALED_APP_URL)
         assertTrue(appUrl.startsWith("https://"))
     }
+
+    @Test
+    fun parsesDriveEmbeddedFolderViewEntries() {
+        val sampleHtml = """
+            <div class="flip-entries">
+              <div class="flip-entry" id="entry-1RQW_lMyUyPLgc1CUOdLP5eO0O46ZQXlU" tabindex="0">
+                <div class="flip-entry-info">
+                  <a href="https://drive.google.com/file/d/1RQW_lMyUyPLgc1CUOdLP5eO0O46ZQXlU/view?usp=drive_web">
+                    <div class="flip-entry-visual"><img src="https://example.com/icon.png"/></div>
+                    <div class="flip-entry-title">CSOROFLIX-android-v1.0.7.apk</div>
+                  </a>
+                </div>
+              </div>
+              <div class="flip-entry" id="entry-1EEYHNYrS3swNMPZJWsOgtsRdK3GPPGHn" tabindex="0">
+                <div class="flip-entry-info">
+                  <a href="https://drive.google.com/file/d/1EEYHNYrS3swNMPZJWsOgtsRdK3GPPGHn/view?usp=drive_web">
+                    <div class="flip-entry-title">csoroflix-update.json</div>
+                  </a>
+                </div>
+              </div>
+            </div>
+        """.trimIndent()
+        val parsed = UpdateManager.parseDriveFolderEntries(sampleHtml)
+        assertEquals(2, parsed.size)
+        assertEquals("1RQW_lMyUyPLgc1CUOdLP5eO0O46ZQXlU", parsed[0].first)
+        assertEquals("CSOROFLIX-android-v1.0.7.apk", parsed[0].second)
+        assertEquals("1EEYHNYrS3swNMPZJWsOgtsRdK3GPPGHn", parsed[1].first)
+        assertEquals("csoroflix-update.json", parsed[1].second)
+    }
 }

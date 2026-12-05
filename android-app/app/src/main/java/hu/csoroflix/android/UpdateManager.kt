@@ -143,28 +143,6 @@ class UpdateManager(private val activity: Activity) {
         return apkCandidates.maxWithOrNull { a, b -> compareSemVer(a.versionName, b.versionName) }
     }
 
-    private fun parseDriveFolderEntries(html: String): List<Pair<String, String>> {
-        val out = LinkedHashMap<String, String>()
-        // Embedded folder view: <a href="https://drive.google.com/file/d/<ID>/view..." ...>FILENAME</a>
-        val embedRegex = Regex(
-            """href=["']https://drive\.google\.com/file/d/([A-Za-z0-9_-]{15,})[^"']*["'][^>]*>([^<]+)<""",
-            RegexOption.IGNORE_CASE
-        )
-        for (m in embedRegex.findAll(html)) {
-            val id = m.groupValues[1].trim()
-            val name = m.groupValues[2].trim()
-            if (name.isNotBlank()) out[id] = name
-        }
-        // Fallback Drive data payload pattern
-        val dataRegex = Regex("""\["([A-Za-z0-9_-]{20,})",\["[^"]*"\],"([^"]+\.(?:apk|json))"[^]]*]""", RegexOption.IGNORE_CASE)
-        for (m in dataRegex.findAll(html)) {
-            val id = m.groupValues[1].trim()
-            val name = m.groupValues[2].trim()
-            if (!out.containsKey(id)) out[id] = name
-        }
-        return out.entries.map { it.key to it.value }
-    }
-
     private fun promptAndInstall(release: ReleaseInfo, currentName: String) {
         val details = buildString {
             append("Új CSOROFLIX verzió érhető el a Google Drive frissítési mappában!\n\n")
@@ -301,6 +279,38 @@ class UpdateManager(private val activity: Activity) {
     }
 
     companion object {
+        fun parseDriveFolderEntries(html: String): List<Pair<String, String>> {
+            val out = LinkedHashMap<String, String>()
+            // Primary Drive embeddedfolderview structure: id="entry-<ID>" ... <div class="flip-entry-title">NAME</div>
+            val flipEntryRegex = Regex(
+                """id=["']entry-([A-Za-z0-9_-]{15,})["'][\s\S]{0,1200}?<div\s+class=["']flip-entry-title["'][^>]*>([^<]+)<""",
+                RegexOption.IGNORE_CASE
+            )
+            for (m in flipEntryRegex.findAll(html)) {
+                val id = m.groupValues[1].trim()
+                val name = m.groupValues[2].trim()
+                if (name.isNotBlank()) out[id] = name
+            }
+            // Fallback direct <a href="/file/d/<ID>/...">...TITLE...</a>
+            val linkRegex = Regex(
+                """href=["']https://drive\.google\.com/file/d/([A-Za-z0-9_-]{15,})[^"']*["'][^>]*>(?:[\s\S]{0,600}?<div[^>]*flip-entry-title[^>]*>)?([^<]+)<""",
+                RegexOption.IGNORE_CASE
+            )
+            for (m in linkRegex.findAll(html)) {
+                val id = m.groupValues[1].trim()
+                val name = m.groupValues[2].trim()
+                if (name.isNotBlank() && !out.containsKey(id)) out[id] = name
+            }
+            // Fallback Drive data payload pattern
+            val dataRegex = Regex("""\["([A-Za-z0-9_-]{20,})",\["[^"]*"\],"([^"]+\.(?:apk|json))"[^]]*]""", RegexOption.IGNORE_CASE)
+            for (m in dataRegex.findAll(html)) {
+                val id = m.groupValues[1].trim()
+                val name = m.groupValues[2].trim()
+                if (!out.containsKey(id)) out[id] = name
+            }
+            return out.entries.map { it.key to it.value }
+        }
+
         fun compareSemVer(a: String, b: String): Int {
             val pa = a.trim().removePrefix("v").split(".").map { it.toIntOrNull() ?: 0 }
             val pb = b.trim().removePrefix("v").split(".").map { it.toIntOrNull() ?: 0 }
