@@ -5,6 +5,54 @@
   var discoveredTvs = [];
   var pairedTv = null;
   var remoteStatusMsg = "";
+  var webRelayHost = { room: "", secret: "", timerId: null };
+
+  function getRelayEndpoint() {
+    if (global.CsoroflixStorage && global.CsoroflixStorage.getSettings) {
+      var u = global.CsoroflixStorage.getSettings().remoteRelayUrl;
+      if (u) return u;
+    }
+    return "./api/remote-relay.php";
+  }
+
+  function startWebRelayReceiver(container, helpers) {
+    if (webRelayHost.timerId) {
+      clearInterval(webRelayHost.timerId);
+      webRelayHost.timerId = null;
+    }
+    var relayBase = getRelayEndpoint();
+    fetch(relayBase + "?action=create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tvName: "CSOROFLIX Web / Smart TV" })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || !d.room || !d.secret) return;
+      webRelayHost.room = d.room;
+      webRelayHost.secret = d.secret;
+      webRelayHost.timerId = setInterval(function () {
+        var st = {
+          isPlayerOpen: !!(global.CsoroflixPlayer && global.CsoroflixPlayer.isPlayerOpen && global.CsoroflixPlayer.isPlayerOpen()),
+          title: (global.CsoroflixPlayer && global.CsoroflixPlayer.getCurrentMovieTitle) ? global.CsoroflixPlayer.getCurrentMovieTitle() : "",
+          route: "web"
+        };
+        fetch(relayBase + "?action=poll&room=" + encodeURIComponent(webRelayHost.room), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ secret: webRelayHost.secret, state: st })
+        }).then(function (pr) { return pr.json(); }).then(function (pd) {
+          if (pd && Array.isArray(pd.commands)) {
+            for (var i = 0; i < pd.commands.length; i++) {
+              if (global.CsoroflixOnRemoteCommand) global.CsoroflixOnRemoteCommand(pd.commands[i]);
+            }
+          }
+        }).catch(function () {});
+      }, 1300);
+      if (container && helpers) renderRemoteView(container, helpers);
+    }).catch(function () {
+      remoteStatusMsg = "Web Relay végpont nem érhető el ezen a statikus szerveren (" + relayBase + ").";
+      if (container && helpers) renderRemoteView(container, helpers);
+    });
+  }
 
   function escapeHtml(str) {
     return String(str || "")
@@ -233,6 +281,9 @@
         var raw = global.CsoroflixAndroid.getSavedRemoteTvJson();
         if (raw) pairedTv = JSON.parse(raw);
       } catch (e) {}
+    } else if (global.CsoroflixStorage && global.CsoroflixStorage.cacheGet) {
+      var webSaved = global.CsoroflixStorage.cacheGet("web_remote_paired_tv", 86400000);
+      if (webSaved) pairedTv = webSaved;
     }
     return pairedTv;
   }
@@ -243,17 +294,43 @@
       try {
         global.CsoroflixAndroid.saveRemoteTvJson(tvObj ? JSON.stringify(tvObj) : "");
       } catch (e) {}
+    } else if (global.CsoroflixStorage && global.CsoroflixStorage.cacheSet) {
+      global.CsoroflixStorage.cacheSet("web_remote_paired_tv", tvObj || null);
     }
   }
 
   function sendCommandToTv(cmdObj) {
     var tv = loadSavedPairedTv();
-    if (!tv || !tv.host || !tv.port || !tv.token) {
+    if (!tv) {
+      remoteStatusMsg = "Nincs párosított TV.";
+      return;
+    }
+    if (tv.mode === "relay" && tv.room) {
+      var relayBase = getRelayEndpoint();
+      fetch(relayBase + "?action=send&room=" + encodeURIComponent(tv.room), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ command: cmdObj })
+      }).then(function (r) { return r.text(); }).then(function (txt) {
+        if (global.CsoroflixOnRemoteAck) global.CsoroflixOnRemoteAck(txt);
+      }).catch(function (e) {
+        var st = document.getElementById("remControlStatus");
+        if (st) st.textContent = "Relay hiba: " + e.message;
+      });
+      return;
+    }
+    if (!tv.host || !tv.port || !tv.token) {
       remoteStatusMsg = "Nincs párosított TV.";
       return;
     }
     if (global.CsoroflixAndroid && global.CsoroflixAndroid.sendRemoteCommand) {
       global.CsoroflixAndroid.sendRemoteCommand(tv.host, Number(tv.port), tv.token, JSON.stringify(cmdObj));
+    } else if (typeof fetch === "function") {
+      fetch("http://" + tv.host + ":" + tv.port + "/api/command", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tv.token },
+        body: JSON.stringify(cmdObj)
+      }).then(function (r) { return r.text(); }).then(global.CsoroflixOnRemoteAck).catch(function () {});
     }
   }
 
@@ -308,6 +385,39 @@
       return;
     }
 
+    if (isTv && !isAndroid) {
+      var pageBase = (global.location && global.location.origin && global.location.pathname) ? (global.location.origin + global.location.pathname) : "";
+      var relayUri = webRelayHost.room ? (pageBase + "?remote_room=" + webRelayHost.room) : "";
+      var relayQrSvg = relayUri ? renderQrSvg(relayUri, 230) : "";
+      container.innerHTML =
+        '<h1 class="page-title">CSOROFLIX Web Remote – Böngésző / Smart TV vevő</h1>' +
+        '<div class="panel-box remote-tv-panel">' +
+          '<div class="remote-tv-grid">' +
+            '<div>' +
+              '<p class="info-text" style="margin-bottom:14px;">Használd a telefonod böngészőjét (iPhone Safari, Chrome, Firefox) távirányítóként ezen a honlapon keresztül — akár HTTPS-en is!</p>' +
+              '<div class="settings-row"><span class="info-text">Web Relay állapot</span><strong class="info-text" style="color:' + (webRelayHost.room ? '#34D399' : '#FFB800') + ';">' + (webRelayHost.room ? 'Aktív szoba (HTTPS)' : 'Várakozás indításra') + '</strong></div>' +
+              (remoteStatusMsg ? '<p class="info-text" style="color:#F87171;">' + escapeHtml(remoteStatusMsg) + '</p>' : '') +
+              '<div class="remote-otp-box">' +
+                '<span class="info-text">Webes szobakód telefonhoz:</span>' +
+                '<div class="remote-otp-digits">' + escapeHtml(webRelayHost.room || "------") + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;">' +
+                '<button id="btnWebRelayStart" class="tv-btn tv-btn-primary focusable" data-focus-id="rem-web-start">' + (webRelayHost.room ? 'Új szobakód' : 'Webes vevő indítása') + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="remote-qr-col">' +
+              (relayQrSvg ? ('<div class="remote-qr-wrap">' + relayQrSvg + '</div><p class="info-text" style="text-align:center;font-size:18px;margin-top:8px;">QR-kód telefonos böngészőhöz</p>') : '<p class="info-text">Indítsd el a webes vevőt a QR-kódhoz.</p>') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.getElementById("btnWebRelayStart").onclick = function () {
+        remoteStatusMsg = "";
+        startWebRelayReceiver(container, helpers);
+      };
+      global.CsoroflixNav.focusById("rem-web-start");
+      return;
+    }
+
     // 2. Phone Controller View
     loadSavedPairedTv();
 
@@ -359,11 +469,11 @@
 
     var tv = pairedTv;
     var pairedHtml = "";
-    if (tv && tv.token) {
+    if (tv && (tv.token || tv.room)) {
       pairedHtml =
         '<div class="panel-box">' +
           '<div class="settings-row">' +
-            '<span class="info-text">Csatlakozva: <strong style="color:#34D399;">' + escapeHtml(tv.tvName || "TV") + ' (' + escapeHtml(tv.host) + ':' + escapeHtml(tv.port) + ')</strong></span>' +
+            '<span class="info-text">Csatlakozva: <strong style="color:#34D399;">' + escapeHtml(tv.tvName || "TV") + ' (' + (tv.mode === "relay" ? ('Web Szoba: ' + escapeHtml(tv.room)) : (escapeHtml(tv.host) + ':' + escapeHtml(tv.port))) + ')</strong></span>' +
             '<button id="btnRemUnpair" class="tv-btn tv-btn-danger focusable">Leválasztás</button>' +
           '</div>' +
           '<p id="remControlStatus" class="info-text" style="margin-bottom:12px;">' + escapeHtml(remoteStatusMsg || "Vezérlésre kész.") + '</p>' +
@@ -397,7 +507,16 @@
       '<h1 class="page-title">CSOROFLIX Remote – Telefonos távirányító</h1>' +
       pairedHtml +
       '<div class="panel-box">' +
-        '<h2 class="category-title">TV keresése azonos Wi-Fi-n & Párosítás</h2>' +
+        '<h2 class="category-title">Webes Szobakódos Csatlakozás (HTTPS / iPhone / Böngésző)</h2>' +
+        '<p class="info-text" style="margin-bottom:10px;">Ha a lejátszó eszköz is honlapon nyitotta meg a CSOROFLIX-et, add meg az ott kapott 6 jegyű szobakódot:</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+          '<input id="remRelayRoomInp" type="password" inputmode="numeric" maxlength="6" class="tv-input" style="flex:1;min-width:140px;margin:0;" value="' + escapeHtml(prefill.room || "") + '" placeholder="6 jegyű webes szobakód">' +
+          '<button id="btnRemRelayPair" class="tv-btn tv-btn-primary">CSATLAKOZÁS WEB SZOBA</button>' +
+        '</div>' +
+        '<p id="remRelayStatus" class="info-text" style="margin-top:8px;"></p>' +
+      '</div>' +
+      '<div class="panel-box">' +
+        '<h2 class="category-title">TV keresése azonos Wi-Fi-n &amp; Párosítás (Android TV)</h2>' +
         (isAndroid ? '<p class="info-text" style="margin-bottom:10px;">Automatikusan felismert TV-k (mDNS / Zeroconf):</p>' : '<p class="info-text" style="margin-bottom:10px;">Az automatikus Wi-Fi mDNS TV-keresés a telefonos Android appban érhető el. Add meg kézzel a TV képernyőjén látható IP-címet és kódot:</p>') +
         '<div id="remDiscoveredBox" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
@@ -471,7 +590,33 @@
       };
     }
 
-    if (tv && tv.token) {
+    var relayPairBtn = document.getElementById("btnRemRelayPair");
+    if (relayPairBtn) {
+      relayPairBtn.onclick = function () {
+        var room = (document.getElementById("remRelayRoomInp").value || "").replace(/^\s+|\s+$/g, "");
+        var rSt = document.getElementById("remRelayStatus");
+        if (!/^\d{6}$/.test(room)) {
+          if (rSt) rSt.textContent = "Add meg a 6 számjegyű webes szobakódot!";
+          return;
+        }
+        if (rSt) rSt.textContent = "Csatlakozás Web Relay szobához...";
+        fetch(getRelayEndpoint() + "?action=pair&room=" + encodeURIComponent(room))
+          .then(function (r) { return r.json(); })
+          .then(function (resp) {
+            if (resp && resp.ok) {
+              savePairedTv({ mode: "relay", room: room, tvName: resp.tvName || "CSOROFLIX Web TV" });
+              remoteStatusMsg = "Csatlakozva webes szobához (" + room + ")";
+              renderRemoteView(container, helpers);
+            } else if (rSt) {
+              rSt.textContent = "Hiba: " + ((resp && resp.error) ? resp.error : "Szoba nem található");
+            }
+          }).catch(function (e) {
+            if (rSt) rSt.textContent = "Web Relay hiba: " + e.message;
+          });
+      };
+    }
+
+    if (tv && (tv.token || tv.room)) {
       document.getElementById("btnRemUnpair").onclick = function () {
         savePairedTv(null);
         remoteStatusMsg = "";
@@ -559,7 +704,11 @@
       };
     }
 
-    if (prefill.host && prefill.port && /^\d{6}$/.test(prefill.code || "")) {
+    if (prefill.room && /^\d{6}$/.test(prefill.room || "")) {
+      global.CSOROFLIX_PENDING_REMOTE_PAIR = null;
+      var rb = document.getElementById("btnRemRelayPair");
+      if (rb) rb.click();
+    } else if (prefill.host && prefill.port && /^\d{6}$/.test(prefill.code || "")) {
       global.CSOROFLIX_PENDING_REMOTE_PAIR = null;
       document.getElementById("btnRemPair").click();
     }

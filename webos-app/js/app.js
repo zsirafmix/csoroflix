@@ -1738,7 +1738,11 @@
     var qRemH = getQueryParam("remote_h");
     var qRemP = getQueryParam("remote_p");
     var qRemC = getQueryParam("remote_c");
-    if (qRemH && qRemC) {
+    var qRemRoom = getQueryParam("remote_room");
+    if (qRemRoom) {
+      global.CSOROFLIX_PENDING_REMOTE_PAIR = { room: qRemRoom };
+      navigate("remote", {}, false);
+    } else if (qRemH && qRemC) {
       global.CSOROFLIX_PENDING_REMOTE_PAIR = { host: qRemH, port: parseInt(qRemP, 10) || 18457, code: qRemC };
       navigate("remote", {}, false);
     } else if (qMovie) {

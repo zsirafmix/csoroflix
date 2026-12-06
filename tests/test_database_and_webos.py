@@ -110,6 +110,19 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
                         res = subprocess.run(["node", "--check", os.path.join(js_dir, fname)], capture_output=True, text=True)
                         self.assertEqual(res.returncode, 0, f"JS szintaxishiba ({fname}): {res.stderr}")
 
+            # Verify PWA manifest, service worker, and Web Relay PHP
+            pwa_manifest_path = os.path.join(WEBOS_DIR, "manifest.webmanifest")
+            self.assertTrue(os.path.exists(pwa_manifest_path))
+            with open(pwa_manifest_path, "r", encoding="utf-8") as fh:
+                pwa = json.load(fh)
+            self.assertEqual(pwa.get("display"), "standalone")
+            for icon in pwa.get("icons", []):
+                self.assertTrue(os.path.exists(os.path.join(WEBOS_DIR, icon["src"])))
+            sw_res = subprocess.run(["node", "--check", os.path.join(WEBOS_DIR, "sw.js")], capture_output=True, text=True)
+            self.assertEqual(sw_res.returncode, 0, sw_res.stderr)
+            relay_php = os.path.join(WEBOS_DIR, "api", "remote-relay.php")
+            self.assertTrue(os.path.exists(relay_php))
+
 
 if __name__ == "__main__":
     unittest.main()

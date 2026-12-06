@@ -146,15 +146,28 @@
       '</div>' +
 
       '<div class="panel-box">' +
-        '<h2 class="category-title">Online katalógus és PIN-kód</h2>' +
-        '<p class="info-text">GitHub Pages katalógus URL (üresen hagyva a beépített MINTAADATBÁZIS fut):</p>' +
-        '<input id="inpCatalogUrl" type="text" class="tv-input focusable" value="' + escapeHtml(s.catalogBaseUrl || "") + '" placeholder="https://felhasznalo.github.io/CSOROFLIX/database/" data-focus-id="set-cat-url">' +
+        '<h2 class="category-title">Online katalógus, Web Relay és PIN-kód</h2>' +
+        '<p class="info-text">Katalógus alap URL (egyéni domainen vagy GitHub Pages-en automatikusan beáll):</p>' +
+        '<input id="inpCatalogUrl" type="text" class="tv-input focusable" value="' + escapeHtml(s.catalogBaseUrl || "") + '" placeholder="https://domain.hu/database/" data-focus-id="set-cat-url">' +
+        '<p class="info-text">Webes Távirányító Relé URL (PHP tárhelyen alapértelmezett: ./api/remote-relay.php):</p>' +
+        '<input id="inpRelayUrl" type="text" class="tv-input focusable" value="' + escapeHtml(s.remoteRelayUrl || "./api/remote-relay.php") + '" placeholder="./api/remote-relay.php" data-focus-id="set-relay-url">' +
         '<p class="info-text">Opcionális Videa PlayerAPI kulcs (csak engedélyezett webes domain esetén):</p>' +
         '<input id="inpPlayerApiKey" type="text" class="tv-input focusable" value="' + escapeHtml(s.playerApiKey || "") + '" placeholder="PlayerAPI kulcs (opcionális)" data-focus-id="set-api-key">' +
         '<p class="info-text">Gyerekzár és kategóriazárolási PIN-kód (4 számjegy, jelenlegi módosítása):</p>' +
         '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">' +
           '<input id="inpPinCode" type="password" inputmode="numeric" class="tv-input focusable" style="max-width:240px;margin:0;" maxlength="4" placeholder="Új 4 jegyű PIN" data-focus-id="set-pin">' +
           '<button id="btnSaveConn" class="tv-btn tv-btn-primary focusable" data-focus-id="set-save-conn">Mentés és adatbázis újratöltése</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="panel-box">' +
+        '<h2 class="category-title">Web / PWA telepítés, Szinkronkód és Könyvjelző-eszköz</h2>' +
+        '<p class="info-text" style="margin-bottom:14px;">Használd önálló alkalmazásként telefonon/gépen, vidd át a kedvenceidet egy szinkronkóddal, vagy küldj be bármely böngészőből videót kiegészítő nélkül.</p>' +
+        '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">' +
+          '<button id="btnInstallPwa" class="tv-btn tv-btn-primary focusable" data-focus-id="set-pwa-install">Alkalmazás telepítése (PWA)</button>' +
+          '<button id="btnExportSync" class="tv-btn focusable" data-focus-id="set-export-sync">Profil-szinkronkód exportálása</button>' +
+          '<button id="btnImportSync" class="tv-btn focusable" data-focus-id="set-import-sync">Szinkronkód betöltése</button>' +
+          '<button id="btnShowBookmarklet" class="tv-btn focusable" data-focus-id="set-bookmarklet">Böngészős Beküldő (Bookmarklet)</button>' +
         '</div>' +
       '</div>' +
 
@@ -296,6 +309,7 @@
 
     document.getElementById("btnSaveConn").onclick = function () {
       var url = document.getElementById("inpCatalogUrl").value;
+      var relayUrl = document.getElementById("inpRelayUrl") ? document.getElementById("inpRelayUrl").value : "./api/remote-relay.php";
       var apiKey = document.getElementById("inpPlayerApiKey").value;
       var pin = document.getElementById("inpPinCode").value;
       if (pin && !/^\d{4}$/.test(pin)) {
@@ -303,7 +317,7 @@
         return;
       }
       var commitSave = function () {
-        global.CsoroflixStorage.updateSettings({ catalogBaseUrl: url, playerApiKey: apiKey });
+        global.CsoroflixStorage.updateSettings({ catalogBaseUrl: url, remoteRelayUrl: relayUrl, playerApiKey: apiKey });
         if (pin) global.CsoroflixStorage.setPinCode(pin);
         global.CsoroflixCatalog.clearMemoryCache();
         global.CsoroflixSearch.clearCache();
@@ -318,6 +332,92 @@
         commitSave();
       }
     };
+
+    var pwaBtn = document.getElementById("btnInstallPwa");
+    if (pwaBtn) {
+      pwaBtn.onclick = function () {
+        if (global.CsoroflixPwaInstallPrompt) {
+          global.CsoroflixPwaInstallPrompt.prompt();
+          global.CsoroflixPwaInstallPrompt = null;
+        } else {
+          helpers.showModal(
+            "Telepítés alkalmazásként (PWA)",
+            "<p>A böngészőből közvetlenül is telepítheti a főképernyőre / asztalra:</p>" +
+            "<p>• <strong>Chrome / Edge (PC és Android):</strong> Kattintson a címsor jobb szélén lévő <em>Telepítés</em> ikonra vagy a menü <em>Alkalmazás telepítése</em> pontjára.</p>" +
+            "<p>• <strong>iPhone / iPad Safari:</strong> Kattintson a <em>Megosztás</em> gombra → <em>Főképernyőhöz adás</em>.</p>",
+            [{ label: "ÉRTETTEM", primary: true, onClick: helpers.closeModal }]
+          );
+        }
+      };
+    }
+
+    var expBtn = document.getElementById("btnExportSync");
+    if (expBtn) {
+      expBtn.onclick = function () {
+        var code = global.CsoroflixStorage.exportSyncCode ? global.CsoroflixStorage.exportSyncCode() : "";
+        helpers.showModal(
+          "Profil-szinkronkód exportálása",
+          "<p>Másolja ki ezt a titkosított kódot, majd egy másik eszközön a <strong>Szinkronkód betöltése</strong> gombbal állítsa vissza a kedvenceit, előzményeit és profiljait:</p>" +
+          '<textarea id="syncExportBox" class="tv-input" rows="4" readonly style="font-size:16px;">' + escapeHtml(code) + "</textarea>",
+          [
+            {
+              label: "MÁSOLÁS VÁGÓLAPRA",
+              primary: true,
+              onClick: function () {
+                var el = document.getElementById("syncExportBox");
+                if (el) { el.select(); try { document.execCommand("copy"); } catch (e) {} }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(code).catch(function () {});
+                }
+                helpers.closeModal();
+              }
+            },
+            { label: "BEZÁRÁS", onClick: helpers.closeModal }
+          ]
+        );
+      };
+    }
+
+    var impBtn = document.getElementById("btnImportSync");
+    if (impBtn) {
+      impBtn.onclick = function () {
+        helpers.showModal(
+          "Profil-szinkronkód betöltése",
+          "<p>Illessze be a másik eszközről kimásolt szinkronkódot:</p>" +
+          '<textarea id="syncImportBox" class="tv-input" rows="4" placeholder="CSRX1:..."></textarea>',
+          [
+            {
+              label: "BETÖLTÉS",
+              primary: true,
+              onClick: function () {
+                var val = (document.getElementById("syncImportBox") || {}).value || "";
+                if (global.CsoroflixStorage.importSyncCode && global.CsoroflixStorage.importSyncCode(val)) {
+                  helpers.closeModal();
+                  helpers.reloadCatalog();
+                } else {
+                  helpers.showModal("Hibás szinkronkód", "<p>A megadott kód sérült vagy érvénytelen.</p>");
+                }
+              }
+            },
+            { label: "MÉGSE", onClick: helpers.closeModal }
+          ]
+        );
+      };
+    }
+
+    var bmBtn = document.getElementById("btnShowBookmarklet");
+    if (bmBtn) {
+      bmBtn.onclick = function () {
+        var base = (window.location.origin || "") + (window.location.pathname || "/index.html");
+        var code = "javascript:(function(){window.open('" + base + "?addurl='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title),'_blank');})();";
+        helpers.showModal(
+          "Böngészős Videó-beküldő (Bookmarklet)",
+          "<p>Húzza az alábbi gombot a Firefox / Chrome / Safari könyvjelzősávjára! Ha bármely videómegosztón rákkattint, bővítmény nélkül azonnal megnyitja a videót ezen a honlapon:</p>" +
+          '<p style="margin:14px 0;"><a href="' + escapeHtml(code) + '" class="tv-btn tv-btn-primary" style="display:inline-block;text-decoration:none;">&#9654; + CSOROFLIX Beküldés</a></p>',
+          [{ label: "BEZÁRÁS", primary: true, onClick: helpers.closeModal }]
+        );
+      };
+    }
 
     // Category customization handlers
     var allSlugs = allCats.map(function (c) { return c.slug; });

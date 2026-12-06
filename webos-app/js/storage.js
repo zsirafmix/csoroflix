@@ -58,10 +58,14 @@
   function defaultState() {
     var hostUrl = getDefaultCatalogUrl();
     try {
-      if (global.location && (global.location.protocol === "http:" || global.location.protocol === "https:")) {
+      if (global.location && (global.location.protocol === "http:" || global.location.protocol === "https:") &&
+          global.location.hostname !== "appassets.androidplatform.net") {
         var p = global.location.pathname || "/";
         if (p.indexOf("/webos-app/") !== -1) {
           hostUrl = global.location.origin + p.split("/webos-app/")[0] + "/database/";
+        } else {
+          var dir = p.replace(/[^/]*$/, "");
+          hostUrl = global.location.origin + dir + "database/";
         }
       }
     } catch (e) {}
@@ -76,6 +80,7 @@
       },
       settings: {
         catalogBaseUrl: hostUrl,
+        remoteRelayUrl: "./api/remote-relay.php",
         playerApiKey: "",
         uiSize: "large",
         preferredLanguage: "magyar",
@@ -437,6 +442,44 @@
     return true;
   }
 
+  function exportSyncCode() {
+    var payload = {
+      v: 1,
+      activeProfileId: state.activeProfileId,
+      pinCode: state.pinCode,
+      profiles: state.profiles
+    };
+    if (global.CsoroflixCrypto && global.CsoroflixCrypto.encryptJson) {
+      return global.CsoroflixCrypto.encryptJson(payload);
+    }
+    return JSON.stringify(payload);
+  }
+
+  function importSyncCode(rawToken) {
+    try {
+      var trimmed = String(rawToken || "").replace(/^\s+|\s+$/g, "");
+      if (!trimmed) return false;
+      var parsed = null;
+      if (global.CsoroflixCrypto && global.CsoroflixCrypto.isToken(trimmed)) {
+        parsed = global.CsoroflixCrypto.decryptJson(trimmed);
+      } else {
+        parsed = JSON.parse(trimmed);
+      }
+      if (!parsed || !parsed.profiles || !parsed.profiles.main) return false;
+      state.profiles = parsed.profiles;
+      if (parsed.activeProfileId && state.profiles[parsed.activeProfileId]) {
+        state.activeProfileId = parsed.activeProfileId;
+      }
+      if (/^\d{4}$/.test(String(parsed.pinCode || ""))) {
+        state.pinCode = String(parsed.pinCode);
+      }
+      saveState(state);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   global.CsoroflixStorage = {
     getState: function () { return state; },
     save: function () { saveState(state); },
@@ -468,6 +511,8 @@
     cacheGet: cacheGet,
     parseCertAge: parseCertAge,
     passesProfileFilter: passesProfileFilter,
+    exportSyncCode: exportSyncCode,
+    importSyncCode: importSyncCode,
     getLastHeroId: function () { return String(state.lastHeroId || ""); },
     setLastHeroId: function (id) { state.lastHeroId = String(id || ""); saveState(state); }
   };
