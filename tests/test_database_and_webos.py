@@ -86,17 +86,25 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
 
         # Verify JS syntax via node --check if available
         if subprocess.run(["which", "node"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-            edge_dir = os.path.join(ROOT_DIR, "edge-extension")
-            manifest_path = os.path.join(edge_dir, "manifest.json")
-            self.assertTrue(os.path.exists(manifest_path))
-            with open(manifest_path, "r", encoding="utf-8") as fh:
-                edge_manifest = json.load(fh)
-            self.assertEqual(edge_manifest.get("manifest_version"), 3)
-            with open(os.path.join(edge_dir, "rules.json"), "r", encoding="utf-8") as fh:
-                edge_rules = json.load(fh)
-            self.assertTrue(isinstance(edge_rules, list) and len(edge_rules) > 0)
+            for ext_name in ("edge-extension", "chrome-extension"):
+                ext_dir = os.path.join(ROOT_DIR, ext_name)
+                manifest_path = os.path.join(ext_dir, "manifest.json")
+                self.assertTrue(os.path.exists(manifest_path))
+                with open(manifest_path, "r", encoding="utf-8") as fh:
+                    ext_manifest = json.load(fh)
+                self.assertEqual(ext_manifest.get("manifest_version"), 3)
+                self.assertLessEqual(len(ext_manifest.get("name", "")), 75)
+                self.assertLessEqual(len(ext_manifest.get("description", "")), 132)
+                with open(os.path.join(ext_dir, "rules.json"), "r", encoding="utf-8") as fh:
+                    ext_rules = json.load(fh)
+                self.assertTrue(isinstance(ext_rules, list) and len(ext_rules) > 0)
 
-            for js_dir in (os.path.join(WEBOS_DIR, "js"), os.path.join(ROOT_DIR, "admin"), edge_dir):
+            for js_dir in (
+                os.path.join(WEBOS_DIR, "js"),
+                os.path.join(ROOT_DIR, "admin"),
+                os.path.join(ROOT_DIR, "edge-extension"),
+                os.path.join(ROOT_DIR, "chrome-extension"),
+            ):
                 for fname in os.listdir(js_dir):
                     if fname.endswith(".js"):
                         res = subprocess.run(["node", "--check", os.path.join(js_dir, fname)], capture_output=True, text=True)

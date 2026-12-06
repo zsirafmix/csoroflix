@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSOROFLIX – Magyar Filmek, Élő TV és Távirányító</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-brand">
+      <img src="icons/icon48.png" alt="CSOROFLIX" class="hdr-logo">
+      <div>
+        <div class="hdr-title">CSOROFLIX <span id="kidsBadge" class="badge-kids hidden">GYEREKZÁR</span></div>
+        <div class="hdr-sub">Magyar Filmek • Élő TV • Távirányító</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button id="btnOpenSidePanel" class="btn btn-ghost btn-sm" title="Megnyitás oldalsávban">▣</button>
+      <button id="btnOpenFullTab" class="btn btn-ghost btn-sm" title="Teljes képernyős kiegészítő lap">⤢</button>
+      <button id="btnOpenWebApp" class="btn btn-gold btn-sm" title="CSOROFLIX webalkalmazás">WebApp</button>
+    </div>
+  </header>
+
+  <nav class="tab-nav" id="mainTabs">
+    <button class="tab-btn active" data-tab="catalog">🎬 Filmek</button>
+    <button class="tab-btn" data-tab="live">📺 Élő TV</button>
+    <button class="tab-btn" data-tab="remote">📱 Remote</button>
+    <button class="tab-btn" data-tab="doctor">🩺 Doctor</button>
+  </nav>
+
+  <section id="detectedCard" class="detected-box hidden">
+    <div class="detected-label">▶ Videó észlelve ezen az oldalon</div>
+    <div id="detectedUrl" class="detected-url"></div>
+    <div class="detected-actions">
+      <button id="btnOpenDetected" class="btn btn-gold btn-sm">Megnyitás &amp; Mentés CSOROFLIX-be</button>
+    </div>
+  </section>
+
+  <!-- TAB 1: KATALÓGUS -->
+  <main id="viewCatalog" class="view-pane">
+    <section class="search-bar">
+      <input id="searchInput" type="search" placeholder="Film, színész, rendező vagy évszám..." autocomplete="off">
+      <button id="btnSearchClear" class="btn btn-ghost btn-sm hidden" title="Törlés">✕</button>
+      <button id="btnAddCustom" class="btn btn-ghost btn-sm" title="Saját videólink hozzáadása">+ Link</button>
+    </section>
+
+    <div class="filter-strip" id="catalogSubNav">
+      <button class="chip-btn active" data-mode="featured">Kiemelt</button>
+      <button class="chip-btn" data-mode="latest">Új</button>
+      <button class="chip-btn" data-mode="popular">Népszerű</button>
+      <button class="chip-btn" data-mode="genres">Műfajok</button>
+      <button class="chip-btn" data-mode="favorites">Kedvencek</button>
+      <button class="chip-btn" data-mode="watchlater">Megnézendő</button>
+      <button class="chip-btn" data-mode="history">Előzmények</button>
+    </div>
+
+    <div id="genreSelectorBar" class="genre-bar hidden"></div>
+
+    <div class="toolbar-row">
+      <span id="statusLabel" class="status-text">Katalógus betöltése...</span>
+      <button id="btnRandomMovie" class="btn btn-ghost btn-sm">🎲 Véletlen</button>
+    </div>
+
+    <div id="resultsList" class="results-list"></div>
+  </main>
+
+  <!-- TAB 2: ÉLŐ TV (10 VIRTUÁLIS CSATORNA) -->
+  <main id="viewLive" class="view-pane hidden">
+    <div class="toolbar-row">
+      <span id="liveStatusLabel" class="status-text">Élő műsorrend betöltése...</span>
+      <button id="btnRefreshLive" class="btn btn-ghost btn-sm">↻ Frissítés</button>
+    </div>
+    <div id="liveList" class="results-list"></div>
+  </main>
+
+  <!-- TAB 3: TÁVIRÁNYÍTÓ (WIFI TV PAIRING & VEZÉRLÉS) -->
+  <main id="viewRemote" class="view-pane hidden">
+    <div id="remoteContainer" class="results-list"></div>
+  </main>
+
+  <!-- TAB 4: DOCTOR, GYEREKZÁR & BEÁLLÍTÁSOK -->
+  <main id="viewDoctor" class="view-pane hidden">
+    <div id="doctorContainer" class="results-list"></div>
+  </main>
+
+  <!-- DETAIL OVERLAY -->
+  <section id="detailOverlay" class="detail-overlay hidden"></section>
+
+  <!-- MODAL OVERLAY -->
+  <div id="extModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <footer class="ftr">
+    <label class="toggle-chip" title="Beépített harmadik feles reklámszűrő">
+      <input id="chkAdBlock" type="checkbox" checked>
+      <span>AdBlock</span>
+    </label>
+    <button id="btnFooterKids" class="btn btn-ghost btn-sm">🔒 Gyerekzár</button>
+    <span id="footerVer" class="status-text">v1.0.14</span>
+  </footer>
+
+  <script src="crypto.js"></script>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
