@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-06T08:34:01Z",
-  "catalog_version": "2026.12.06.0834",
+  "generated_at": "2026-12-06T10:05:17Z",
+  "catalog_version": "2026.12.06.1005",
   "demo_mode": false,
-  "total_movies": 1509,
-  "available_sources": 1689,
+  "total_movies": 1555,
+  "available_sources": 1739,
   "broken_sources_count": 0,
   "genre_stats": [
     {
@@ -24,37 +24,37 @@
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 350
+      "count": 356
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 401
+      "count": 405
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 176
+      "count": 179
     },
     {
       "slug": "fantasy",
       "name": "Fantasy",
-      "count": 88
+      "count": 90
     },
     {
       "slug": "kaland",
       "name": "Kaland",
-      "count": 175
+      "count": 177
     },
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 390
+      "count": 411
     },
     {
       "slug": "bunugyi",
       "name": "Bűnügyi",
-      "count": 70
+      "count": 71
     },
     {
       "slug": "misztikus",
@@ -74,22 +74,22 @@
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 35
+      "count": 38
     },
     {
       "slug": "dokumentumfilm",
       "name": "Dokumentumfilm",
-      "count": 7
+      "count": 8
     },
     {
       "slug": "animacio",
       "name": "Animáció",
-      "count": 30
+      "count": 31
     },
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 26
+      "count": 27
     },
     {
       "slug": "magyar-filmek",
@@ -99,12 +99,12 @@
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 295
+      "count": 307
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 81
+      "count": 89
     },
     {
       "slug": "katasztrofafilmek",
@@ -124,22 +124,22 @@
   ],
   "newly_added": [
     {
-      "id": "tmdb-9360",
+      "id": "tmdb-1234731",
       "title": "Anakonda",
-      "year": 1997,
+      "year": 2025,
       "added_at": "2026-12-02T15:42:19Z"
     },
     {
-      "id": "tmdb-1400837",
-      "title": "A másik mami",
-      "year": 2026,
+      "id": "tmdb-436969",
+      "title": "The Suicide Squad – Az öngyilkos osztag",
+      "year": 2021,
       "added_at": "2026-12-02T15:42:19Z"
     },
     {
-      "id": "videa-balna-llas-2026",
-      "title": "Bálna llás",
-      "year": 2026,
-      "added_at": "2026-12-03T16:26:33Z"
+      "id": "tmdb-513310",
+      "title": "Boss Level - Játszd újra",
+      "year": 2021,
+      "added_at": "2026-12-02T15:42:19Z"
     },
     {
       "id": "tmdb-1137888",
@@ -148,292 +148,280 @@
       "added_at": "2026-12-04T01:39:02Z"
     },
     {
-      "id": "videa-kafa-derisi-scalps-turkce-dublaj-1987",
-      "title": "'Kafa Derisi – Scalps Türkçe Dublaj",
-      "year": 1987,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "videa-last-of-the-comanches-turkce-dublaj-1953",
+      "title": "Last of the Comanches Türkçe Dublaj",
+      "year": 1953,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "tmdb-1058424",
-      "title": "Hope - Remény",
-      "year": 2026,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "tmdb-75304",
+      "title": "Lancelot: Guardian of Time",
+      "year": 1997,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-francois-ozon-8-no-2002",
-      "title": "François Ozon: 8 nő",
-      "year": 2002,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-1268609",
-      "title": "Pavane",
-      "year": 2026,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-1788455",
-      "title": "Rád akarok hasonlítani",
-      "year": 2026,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-mobland-s02-complete-series-hindi-english-esubs--lq1fhw",
-      "title": "MobLand S02 Complete Series Hindi English Esubs Downloadlink👇🏻",
+      "id": "videa-telapu-1-2-3-ejfkwv",
+      "title": "Télapu 1 -2 -3",
       "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-the-crown-s06-complete-series-hin-eng-esub-3n14mh",
-      "title": "The Crown S06 Complete Series HIN-ENG ESub",
+      "id": "videa-un-r-2-24-1-8-jhs0iv",
+      "title": "Ɓůñø$ ɦ@ṙɱ@$ 2Ø24 1Ø8Ø",
       "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-force-10-from-navarone-extended-cut-bluray-hin-e-1978",
-      "title": "Force 10 From Navarone Extended Cut BluRay HIN-ENG ESub",
-      "year": 1978,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "videa-34-ooivix",
+      "title": "Ο κίτρινος φάκελος επ 34",
+      "year": null,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-nina-hin-spa-esub-2024",
-      "title": "Nina HIN-SPA ESub",
-      "year": 2024,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-the-fisher-king-bluray-hin-eng-aac-5-1-esub-1991",
-      "title": "The Fisher King BluRay HIN-ENG AAC 5 1 ESub",
+      "id": "tmdb-3784",
+      "title": "Krumplirózsa",
       "year": 1991,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-volt-egyszer-egy-szerelem-romantikus-ts-2015",
-      "title": "Volt egyszer egy szerelem (Romantikus ts",
+      "id": "videa-bijuteria-scara-01-cjci8x",
+      "title": "bijuteria scara 01",
+      "year": null,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "tmdb-1598950",
+      "title": "B",
+      "year": 2026,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-h-rdavat-1990",
+      "title": "Hırdavat",
+      "year": 1990,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-hell-house-llc-1-directors-cut-2015",
+      "title": "Hell House LLC 1 directors cut",
       "year": 2015,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-gimiboszi-vigjatek-1999",
-      "title": "Gimiboszi (Vígjáték",
-      "year": 1999,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-450087",
-      "title": "Midnight Kiss",
-      "year": 1993,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-zi-z-u-2-25-1-8-odns93",
-      "title": "$źīѵ$ź€ɱů 2Ø25 1Ø8Ø",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-ng-g-r-2-24-1-8-va9xpt",
-      "title": "Łøñğł€ğ$-@ ṙ€ɱ 2Ø24 1Ø8Ø",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-z-2-24-1-8-nq1c1u",
-      "title": "Ƒ€łøłđøź@$ 2Ø24 1Ø8Ø",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-1217602",
-      "title": "London Calling",
+      "id": "tmdb-1119534",
+      "title": "La Mer au loin",
       "year": 2025,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-z-r-t-2-24-1-8-npnosd",
-      "title": "Ѵ€$źɉ@ṙ@ţ 2Ø24 1Ø8Ø",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "tmdb-1035783",
+      "title": "A karácsonyi kihívás",
+      "year": 2022,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "tmdb-1510517",
-      "title": "Atlas King",
-      "year": 2026,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "videa-heidi-turkce-dublaj-1937",
+      "title": "Heidi Türkçe Dublaj",
+      "year": 1937,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-v-gz-t-in-r-ci-2-23-1-8-nqvhik",
-      "title": "V€ğź€ţ€$ īñƒøṙɱ@çīøƙ 2Ø23 1Ø8Ø",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "videa-hard-bounty-odul-avc-s-turkce-dublaj-1995",
+      "title": "Hard Bounty (Ödül Avcısı) Türkçe Dublaj",
+      "year": 1995,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-horse-feathers-turkce-marx-brothers-film-1932",
-      "title": "Horse Feathers Türkce Marx Brothers Film",
-      "year": 1932,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "tmdb-49013",
+      "title": "Verdák 2.",
+      "year": 2011,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-n-r-2-26-1-8-mbbatp",
-      "title": "Ʊñ@ɓøɱɓ€ṙ 2Ø26 1Ø8Ø",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-exorcism-chronicles-the-beginning-animacios-film-2024",
-      "title": "Exorcism Chronicles:The Beginning .,animációs film,Dél-Korea",
-      "year": 2024,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-nn-t-2-25-72-d1l3j9",
-      "title": "Ʊññ€ƥ€łţ 2Ø25 72Ø",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-532024",
-      "title": "Casteel 1 - Apa és lánya",
+      "id": "tmdb-509967",
+      "title": "Six Underground - Hatan az alvilágból",
       "year": 2019,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "tmdb-20065",
-      "title": "Bíbor violák",
-      "year": 2007,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-42266",
-      "title": "Egy romantikus angol nő",
-      "year": 1975,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-gz-t-at-2-24-72-dwk7x3",
-      "title": "Ѵ€ğź€ţ€$ áţƙ€ł€$ 2Ø24 72Ø",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-hiz-siniri-tivi-6-cekim-30-11-2025",
-      "title": "Hiz Siniri(TIVI 6 CEKIM 30 11",
-      "year": 2025,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-15571",
-      "title": "A fagy fogságában",
-      "year": 2009,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-ejszakai-jatek-2018-dtef7x",
-      "title": "Éjszakai játék 2018",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-az-utolso-titkos-ugynok-2021-23mwln",
-      "title": "Az utolsó titkos ügynök 2021",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-962367",
-      "title": "A Karácsony bölcsője",
-      "year": 2022,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "videa-the-racional-life-1-4-t7e8hs",
-      "title": "The Racional Life 1 4",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-925488",
-      "title": "Átjáróház",
-      "year": 2022,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-1472298",
-      "title": "Plan C",
+      "id": "tmdb-1380291",
+      "title": "Tom Clancy: Jack Ryan Szellemháború",
       "year": 2026,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-the-racional-life-1-3-qvg0kr",
-      "title": "The Racional life 1 3",
+      "id": "videa-half-a-loaf-of-kung-fu-turkce-dublaj-1978",
+      "title": "Half a Loaf of Kung Fu Türkçe Dublaj",
+      "year": 1978,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-gunpoint-turkce-dublaj-1966",
+      "title": "Gunpoint Türkçe Dublaj",
+      "year": 1966,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-352025-1023-0uf1gk",
+      "title": "352025 1023",
       "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "tmdb-97158",
-      "title": "Friss levegö",
+      "id": "videa-graveyard-shift-turkce-dublaj-1990",
+      "title": "Graveyard Shift Türkçe Dublaj",
+      "year": 1990,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-geronimo-turkce-dublaj-1962",
+      "title": "Geronimo Türkçe Dublaj",
+      "year": 1962,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-contamination-7-1990",
+      "title": "Contamination. 7",
+      "year": 1990,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-a-te-erdekedben-2020",
+      "title": "A te érdekedben",
+      "year": 2020,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-gecenin-sonuna-kadar-1995",
+      "title": "Gecenin Sonuna Kadar",
+      "year": 1995,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-what-a-boss-wants-1-7-jbtl98",
+      "title": "What a Boss Wants 1 7",
+      "year": null,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-fury-at-showdown-turkce-dublaj-1957",
+      "title": "Fury at Showdown Türkçe Dublaj",
+      "year": 1957,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-351025-1023-lxjipc",
+      "title": "351025 1023",
+      "year": null,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-szuperhos-akademia-2006",
+      "title": "Szuperhős akadémia",
       "year": 2006,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-kicsuszott-az-iranyitasom-alol-avagy-papa-en-no--1989",
-      "title": "Kicsúszott az irányításom alól avagy Papa, én nő vagyok!",
+      "id": "videa-folks-turkce-dublaj-1992",
+      "title": "Folks! Türkçe Dublaj",
+      "year": 1992,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-farewell-my-lovely-turkce-dublaj-1975",
+      "title": "Farewell, My Lovely Türkçe Dublaj",
+      "year": 1975,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-fantastic-four-vcd-dublaj-2005",
+      "title": "Fantastic Four VCD Dublajı",
+      "year": 2005,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "tmdb-799882",
+      "title": "A szikla",
+      "year": 2026,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-evolver-turkce-dublaj-1995",
+      "title": "Evolver Türkçe Dublaj",
+      "year": 1995,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-sweet-home-suito-homu-1989",
+      "title": "Sweet Home (Sûîto hômu)",
       "year": 1989,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-a-vegzetes-atkeles-2024",
-      "title": "A végzetes átkeles",
-      "year": 2024,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "videa-otthagyottak-kevin-sorbo-2023",
+      "title": "Otthagyottak (Kevin Sorbo)",
+      "year": 2023,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "tmdb-1590991",
-      "title": "Hope",
+      "id": "tmdb-1153576",
+      "title": "Street Fighter",
       "year": 2026,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-agyagpofa-web-2026",
-      "title": "AGYAGPOFA web",
-      "year": 2026,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "videa-dragonfly-turkce-dublaj-1976",
+      "title": "Dragonfly Türkçe Dublaj",
+      "year": 1976,
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-39-h6jgqx",
-      "title": "Ο κίτρινος φάκελος επ 39 τελευταίο",
+      "id": "tmdb-12577",
+      "title": "Sporttolvajok",
+      "year": 2002,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-a-halhatatlan-garda-2-1080-2025",
+      "title": "A halhatatlan gárda 2 1080",
+      "year": 2025,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-asla-pesini-b-rakma-1960",
+      "title": "Asla Peşini Bırakma",
+      "year": 1960,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-a-halhatatlan-garda-1-1080-2020",
+      "title": "A halhatatlan gárda 1 1080",
+      "year": 2020,
+      "added_at": "2026-12-06T09:57:12Z"
+    },
+    {
+      "id": "videa-mientras-d0-m-gyphpi",
+      "title": "Mientras D0πM!@$",
       "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-the-enchanting-phantom-ch9z0z",
-      "title": "The enchanting phantom",
+      "id": "videa-el-regalo-p-0m-d0-ilma9p",
+      "title": "El Regalo Pπ0m€¶|d0",
       "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-38-r38pro",
-      "title": "Ο κίτρινος φάκελος επ 38",
+      "id": "videa-que-duro-es-el-m0-ku661m",
+      "title": "Que Duro Es El @m0π",
       "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "tmdb-1353821",
-      "title": "人妻文集052621",
-      "year": 2021,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "indavideo-angele-et-pomme-au-chateau-2dec2026-6af37e",
-      "title": "ANGELE ET POMME AU CHATEAU 2DEC2026",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "indavideo-soprano-au-chateau-3dec2026-5cbd2d",
-      "title": "soprano au chateau 3dec2026",
-      "year": null,
-      "added_at": "2026-12-06T08:25:09Z"
+      "id": "videa-frozen-dvbrip-bgaudio-5rff-2013",
+      "title": "Frozen. .DVBRip.BGAUDIO.5rFF",
+      "year": 2013,
+      "added_at": "2026-12-06T09:57:12Z"
     }
   ],
   "broken_sources": [],
@@ -486,6 +474,13 @@
       "movie_b_id": "indavideo-a-zsakos-ember-905bc4",
       "movie_b_title": "A - zsákos - ember",
       "similarity": 1.0
+    },
+    {
+      "movie_a_id": "videa-a-halhatatlan-garda-2-1080-2025",
+      "movie_a_title": "A halhatatlan gárda 2 1080",
+      "movie_b_id": "videa-a-halhatatlan-garda-1-1080-2020",
+      "movie_b_title": "A halhatatlan gárda 1 1080",
+      "similarity": 0.962
     },
     {
       "movie_a_id": "tmdb-1035048",
@@ -810,6 +805,13 @@
       "similarity": 0.973
     },
     {
+      "movie_a_id": "videa-street-fighter-2026",
+      "movie_a_title": "Street Fighter",
+      "movie_b_id": "tmdb-1153576",
+      "movie_b_title": "Street Fighter",
+      "similarity": 1.0
+    },
+    {
       "movie_a_id": "videa-it-welcome-to-derry-2-resz-4ezxby",
       "movie_a_title": "IT Welcome to Derry 2.rész",
       "movie_b_id": "videa-it-welcome-to-derry-4-resz-elfouf",
@@ -1027,6 +1029,27 @@
       "similarity": 0.95
     },
     {
+      "movie_a_id": "videa-350025-1023-lv3jfg",
+      "movie_a_title": "350025 1023",
+      "movie_b_id": "videa-352025-1023-0uf1gk",
+      "movie_b_title": "352025 1023",
+      "similarity": 0.909
+    },
+    {
+      "movie_a_id": "videa-350025-1023-lv3jfg",
+      "movie_a_title": "350025 1023",
+      "movie_b_id": "videa-351025-1023-lxjipc",
+      "movie_b_title": "351025 1023",
+      "similarity": 0.909
+    },
+    {
+      "movie_a_id": "videa-352025-1023-0uf1gk",
+      "movie_a_title": "352025 1023",
+      "movie_b_id": "videa-351025-1023-lxjipc",
+      "movie_b_title": "351025 1023",
+      "similarity": 0.909
+    },
+    {
       "movie_a_id": "videa-54-55-kwzmua",
       "movie_a_title": "Ο ΙΟΣ ΤΟΥ ΠΑΤΕΡΑ ΕΠΕΙΣΟΔΙΟ 54 & 55",
       "movie_b_id": "videa-43-44-45-5vhv2z",
@@ -1125,6 +1148,13 @@
       "similarity": 0.958
     },
     {
+      "movie_a_id": "videa-18-8nl31d",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 18",
+      "movie_b_id": "videa-34-ooivix",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 34",
+      "similarity": 0.917
+    },
+    {
       "movie_a_id": "videa-12-5cspqv",
       "movie_a_title": "Ο κίτρινος φάκελος επ 12",
       "movie_b_id": "videa-11-hfqpe3",
@@ -1146,6 +1176,13 @@
       "similarity": 0.917
     },
     {
+      "movie_a_id": "videa-12-5cspqv",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 12",
+      "movie_b_id": "videa-34-ooivix",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 34",
+      "similarity": 0.917
+    },
+    {
       "movie_a_id": "videa-11-hfqpe3",
       "movie_a_title": "Ο κίτρινος φάκελος επ 11",
       "movie_b_id": "videa-07-lgmzcx",
@@ -1160,11 +1197,32 @@
       "similarity": 0.917
     },
     {
+      "movie_a_id": "videa-11-hfqpe3",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 11",
+      "movie_b_id": "videa-34-ooivix",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 34",
+      "similarity": 0.917
+    },
+    {
       "movie_a_id": "videa-07-lgmzcx",
       "movie_a_title": "Ο κίτρινος φάκελος επ 07",
       "movie_b_id": "videa-38-r38pro",
       "movie_b_title": "Ο κίτρινος φάκελος επ 38",
       "similarity": 0.917
+    },
+    {
+      "movie_a_id": "videa-07-lgmzcx",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 07",
+      "movie_b_id": "videa-34-ooivix",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 34",
+      "similarity": 0.917
+    },
+    {
+      "movie_a_id": "videa-38-r38pro",
+      "movie_a_title": "Ο κίτρινος φάκελος επ 38",
+      "movie_b_id": "videa-34-ooivix",
+      "movie_b_title": "Ο κίτρινος φάκελος επ 34",
+      "similarity": 0.958
     },
     {
       "movie_a_id": "videa-www-darknetmovies-onion-cult-telugu-hq-rip-dd5-1-2026",
@@ -4632,6 +4690,258 @@
       "year": null,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-last-of-the-comanches-turkce-dublaj-1953",
+      "title": "Last of the Comanches Türkçe Dublaj",
+      "year": 1953,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-75304",
+      "title": "Lancelot: Guardian of Time",
+      "year": 1997,
+      "confidence": 0.71,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.71)"
+    },
+    {
+      "id": "videa-telapu-1-2-3-ejfkwv",
+      "title": "Télapu 1 -2 -3",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-un-r-2-24-1-8-jhs0iv",
+      "title": "Ɓůñø$ ɦ@ṙɱ@$ 2Ø24 1Ø8Ø",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-34-ooivix",
+      "title": "Ο κίτρινος φάκελος επ 34",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-bijuteria-scara-01-cjci8x",
+      "title": "bijuteria scara 01",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-h-rdavat-1990",
+      "title": "Hırdavat",
+      "year": 1990,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-hell-house-llc-1-directors-cut-2015",
+      "title": "Hell House LLC 1 directors cut",
+      "year": 2015,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-heidi-turkce-dublaj-1937",
+      "title": "Heidi Türkçe Dublaj",
+      "year": 1937,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-hard-bounty-odul-avc-s-turkce-dublaj-1995",
+      "title": "Hard Bounty (Ödül Avcısı) Türkçe Dublaj",
+      "year": 1995,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-half-a-loaf-of-kung-fu-turkce-dublaj-1978",
+      "title": "Half a Loaf of Kung Fu Türkçe Dublaj",
+      "year": 1978,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-gunpoint-turkce-dublaj-1966",
+      "title": "Gunpoint Türkçe Dublaj",
+      "year": 1966,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-352025-1023-0uf1gk",
+      "title": "352025 1023",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-graveyard-shift-turkce-dublaj-1990",
+      "title": "Graveyard Shift Türkçe Dublaj",
+      "year": 1990,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-geronimo-turkce-dublaj-1962",
+      "title": "Geronimo Türkçe Dublaj",
+      "year": 1962,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-contamination-7-1990",
+      "title": "Contamination. 7",
+      "year": 1990,
+      "confidence": 0.29314814814814816,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-te-erdekedben-2020",
+      "title": "A te érdekedben",
+      "year": 2020,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-gecenin-sonuna-kadar-1995",
+      "title": "Gecenin Sonuna Kadar",
+      "year": 1995,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-what-a-boss-wants-1-7-jbtl98",
+      "title": "What a Boss Wants 1 7",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-fury-at-showdown-turkce-dublaj-1957",
+      "title": "Fury at Showdown Türkçe Dublaj",
+      "year": 1957,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-351025-1023-lxjipc",
+      "title": "351025 1023",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-szuperhos-akademia-2006",
+      "title": "Szuperhős akadémia",
+      "year": 2006,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-folks-turkce-dublaj-1992",
+      "title": "Folks! Türkçe Dublaj",
+      "year": 1992,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-farewell-my-lovely-turkce-dublaj-1975",
+      "title": "Farewell, My Lovely Türkçe Dublaj",
+      "year": 1975,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-fantastic-four-vcd-dublaj-2005",
+      "title": "Fantastic Four VCD Dublajı",
+      "year": 2005,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-evolver-turkce-dublaj-1995",
+      "title": "Evolver Türkçe Dublaj",
+      "year": 1995,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-sweet-home-suito-homu-1989",
+      "title": "Sweet Home (Sûîto hômu)",
+      "year": 1989,
+      "confidence": 0.22499999999999998,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-otthagyottak-kevin-sorbo-2023",
+      "title": "Otthagyottak (Kevin Sorbo)",
+      "year": 2023,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-dragonfly-turkce-dublaj-1976",
+      "title": "Dragonfly Türkçe Dublaj",
+      "year": 1976,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-halhatatlan-garda-2-1080-2025",
+      "title": "A halhatatlan gárda 2 1080",
+      "year": 2025,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-asla-pesini-b-rakma-1960",
+      "title": "Asla Peşini Bırakma",
+      "year": 1960,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-halhatatlan-garda-1-1080-2020",
+      "title": "A halhatatlan gárda 1 1080",
+      "year": 2020,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-mientras-d0-m-gyphpi",
+      "title": "Mientras D0πM!@$",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-el-regalo-p-0m-d0-ilma9p",
+      "title": "El Regalo Pπ0m€¶|d0",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-que-duro-es-el-m0-ku661m",
+      "title": "Que Duro Es El @m0π",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-frozen-dvbrip-bgaudio-5rff-2013",
+      "title": "Frozen. .DVBRip.BGAUDIO.5rFF",
+      "year": 2013,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
   "excluded_ids": [
@@ -4642,5 +4952,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 20283092
+  "database_size_bytes": 20840699
 }
