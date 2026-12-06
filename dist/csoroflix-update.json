@@ -1,9 +1,9 @@
 {
-  "versionCode": 13,
-  "versionName": "1.0.12",
-  "apkFilename": "CSOROFLIX-android-v1.0.12.apk",
-  "apkFileId": "1Myrkr3Q9DD6fm14WjE4-24Re8MF1QXxh",
-  "sha256": "d0600ea8da02dcd15fce59ad2a14ceace875c90a003e3707c808840e62000359",
+  "versionCode": 14,
+  "versionName": "1.0.13",
+  "apkFilename": "CSOROFLIX-android-v1.0.13.apk",
+  "apkFileId": "1sDrSia5svT1d2SqnYaxGxKcYmo7Jm_DE",
+  "sha256": "1d7e49bd05e55b2e0fd54faf881d0120ac338b1690a60d19e4db5a22eeebb05a",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Új ünnepi CSOROFLIX alkalmazás- és TV-ikon, Android TV távirányító Vissza-gomb javítás filmből való visszatéréshez, Microsoft Edge (MV3) kiegészítő és mélylink-támogatás."
+  "changelog": "Gyerekzár javítása (PIN-kód bekérése és beállítási lehetőség lezáráskor is, Beállítások gyerekzár-védelme felnőtt profilváltás és korhatár ellen)."
 }

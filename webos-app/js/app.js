@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.12";
+  var APP_VERSION = "1.0.13";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
     { slug: "folytasd", name: "Folytasd a filmnézést", special: true },
@@ -300,35 +300,75 @@
     global.CsoroflixNav.focusById("err-retry");
   }
 
-  function checkPinBeforeCategory(slug, onAllowed) {
-    var prof = global.CsoroflixStorage.getActiveProfile();
-    if (!prof.lockedCategories[slug] || unlockedCategoriesSession[slug]) {
-      onAllowed();
-      return;
-    }
+  function promptPinAction(title, description, confirmLabel, allowSetIfDefault, onVerified) {
     showModal(
-      "PIN-kóddal zárolt kategória",
-      '<p>Adja meg a 4 számjegyű PIN-kódot a kategória feloldásához (alapértelmezett: 0000):</p>' +
-      '<input id="pinUnlockInput" type="password" maxlength="4" class="tv-input focusable" data-focus-id="modal-pin-inp" placeholder="PIN-kód">',
+      title,
+      '<p>' + escapeHtml(description) + '</p>' +
+      '<input id="pinPromptInput" type="password" inputmode="numeric" maxlength="4" class="tv-input focusable" data-focus-id="modal-pin-inp" placeholder="4 jegyű PIN-kód">' +
+      '<p id="pinPromptError" style="color:#fca5a5;margin-top:8px;display:none;"></p>',
       [
         {
-          label: "FELOLDÁS",
+          label: confirmLabel || "RENDBEN",
           primary: true,
           onClick: function () {
-            var val = document.getElementById("pinUnlockInput").value;
-            if (global.CsoroflixStorage.verifyPin(val)) {
-              unlockedCategoriesSession[slug] = true;
+            var inp = document.getElementById("pinPromptInput");
+            var errEl = document.getElementById("pinPromptError");
+            var val = inp ? String(inp.value || "").replace(/^\s+|\s+$/g, "") : "";
+            if (!/^\d{4}$/.test(val)) {
+              if (errEl) {
+                errEl.textContent = "Adjon meg pontosan 4 számjegyet!";
+                errEl.style.display = "block";
+              }
+              return;
+            }
+            if (allowSetIfDefault && global.CsoroflixStorage.isDefaultPin && global.CsoroflixStorage.isDefaultPin()) {
+              global.CsoroflixStorage.setPinCode(val);
               closeModal();
-              onAllowed();
-            } else {
-              modalBodyEl.innerHTML += '<p style="color:#fca5a5;margin-top:10px;">Hibás PIN-kód!</p>';
+              onVerified(val);
+              return;
+            }
+            if (global.CsoroflixStorage.verifyPin(val)) {
+              closeModal();
+              onVerified(val);
+            } else if (errEl) {
+              errEl.textContent = "Hibás PIN-kód!";
+              errEl.style.display = "block";
+              if (inp) inp.value = "";
             }
           }
         },
         { label: "MÉGSE", onClick: closeModal }
       ]
     );
+    var pInp = document.getElementById("pinPromptInput");
+    if (pInp) {
+      pInp.onkeydown = function (ev) {
+        if ((ev.keyCode || ev.which) === 13) {
+          ev.preventDefault();
+          var primaryBtn = modalOverlay.querySelector(".tv-btn-primary");
+          if (primaryBtn) primaryBtn.click();
+        }
+      };
+    }
     global.CsoroflixNav.focusById("modal-pin-inp");
+  }
+
+  function checkPinBeforeCategory(slug, onAllowed) {
+    var prof = global.CsoroflixStorage.getActiveProfile();
+    if (!prof.lockedCategories[slug] || unlockedCategoriesSession[slug]) {
+      onAllowed();
+      return;
+    }
+    promptPinAction(
+      "PIN-kóddal zárolt kategória",
+      "Adja meg a 4 számjegyű PIN-kódot a kategória feloldásához:",
+      "FELOLDÁS",
+      false,
+      function () {
+        unlockedCategoriesSession[slug] = true;
+        onAllowed();
+      }
+    );
   }
 
   var activeHeroIdx = 0;
@@ -1365,6 +1405,9 @@
       createMovieCard: createMovieCard,
       showModal: showModal,
       closeModal: closeModal,
+      requestPin: function (title, desc, cb) {
+        promptPinAction(title || "PIN-kód szükséges", desc || "Adja meg a 4 számjegyű PIN-kódot:", "MEGERŐSÍTÉS", false, cb);
+      },
       reloadCatalog: reloadCatalog,
       getAllCategoryDefs: function () { return ALL_CATEGORY_DEFS; },
       getOrderedCategoryDefs: getOrderedCategoryDefs
@@ -1438,43 +1481,35 @@
   function toggleKidsModeFromSidebar() {
     var prof = global.CsoroflixStorage.getActiveProfile();
     if (!prof.isChild) {
-      global.CsoroflixStorage.switchProfile("kids");
-      unlockedCategoriesSession = {};
-      global.CsoroflixSettings.applyVisualSettings();
-      reloadCatalog();
-      showModal(
-        "Gyerek mód bekapcsolva",
-        "<p>A katalógus mostantól csak a gyerekbarát (korhatár- és műfajszűrt) tartalmakat jeleníti meg. A kikapcsoláshoz PIN-kód szükséges.</p>",
-        [{ label: "RENDBEN", primary: true, onClick: closeModal }]
-      );
+      var isDef = global.CsoroflixStorage.isDefaultPin && global.CsoroflixStorage.isDefaultPin();
+      var lockDesc = isDef
+        ? "Adja meg a 4 számjegyű PIN-kódot a gyerekzár lezárásához (beállít új kódot, vagy használja az alapértelmezett 0000-t):"
+        : "Adja meg a beállított 4 számjegyű PIN-kódot a gyerekzár lezárásához:";
+      promptPinAction("Gyerekzár lezárása", lockDesc, "LEZÁRÁS", true, function () {
+        global.CsoroflixStorage.switchProfile("kids");
+        unlockedCategoriesSession = {};
+        global.CsoroflixSettings.applyVisualSettings();
+        reloadCatalog();
+        showModal(
+          "Gyerekzár bekapcsolva",
+          "<p>A katalógus mostantól csak a gyerekbarát (korhatár- és műfajszűrt) tartalmakat jeleníti meg. A feloldáshoz az imént megadott PIN-kód szükséges.</p>",
+          [{ label: "RENDBEN", primary: true, onClick: closeModal }]
+        );
+      });
       return;
     }
 
-    showModal(
-      "Gyerek mód kikapcsolása",
-      '<p>Adja meg a 4 számjegyű PIN-kódot a felnőtt profilhoz való visszatéréshez (alapértelmezett: 0000):</p>' +
-      '<input id="kidsPinInput" type="password" maxlength="4" class="tv-input focusable" data-focus-id="modal-kids-pin" placeholder="PIN-kód">',
-      [
-        {
-          label: "FELOLDÁS",
-          primary: true,
-          onClick: function () {
-            var val = document.getElementById("kidsPinInput").value;
-            if (global.CsoroflixStorage.verifyPin(val)) {
-              global.CsoroflixStorage.switchProfile("main");
-              global.CsoroflixSettings.applyVisualSettings();
-              closeModal();
-              reloadCatalog();
-            } else {
-              closeModal();
-              showModal("Hibás PIN-kód", "<p>A gyerek mód kikapcsolásához érvényes PIN-kód szükséges.</p>");
-            }
-          }
-        },
-        { label: "MÉGSE", onClick: closeModal }
-      ]
+    promptPinAction(
+      "Gyerekzár feloldása",
+      "Adja meg a 4 számjegyű PIN-kódot a gyerekzár kikapcsolásához és a felnőtt profilhoz való visszatéréshez:",
+      "FELOLDÁS",
+      false,
+      function () {
+        global.CsoroflixStorage.switchProfile("main");
+        global.CsoroflixSettings.applyVisualSettings();
+        reloadCatalog();
+      }
     );
-    global.CsoroflixNav.focusById("modal-kids-pin");
   }
 
   function initSidebar() {

@@ -459,6 +459,7 @@
     reportBrokenSource: reportBrokenSource,
     setPinCode: setPinCode,
     verifyPin: verifyPin,
+    isDefaultPin: function () { return String(state.pinCode || "0000") === "0000"; },
     toggleCategoryHidden: toggleCategoryHidden,
     moveCategoryOrder: moveCategoryOrder,
     toggleCategoryLock: toggleCategoryLock,

@@ -151,9 +151,9 @@
         '<input id="inpCatalogUrl" type="text" class="tv-input focusable" value="' + escapeHtml(s.catalogBaseUrl || "") + '" placeholder="https://felhasznalo.github.io/CSOROFLIX/database/" data-focus-id="set-cat-url">' +
         '<p class="info-text">Opcionális Videa PlayerAPI kulcs (csak engedélyezett webes domain esetén):</p>' +
         '<input id="inpPlayerApiKey" type="text" class="tv-input focusable" value="' + escapeHtml(s.playerApiKey || "") + '" placeholder="PlayerAPI kulcs (opcionális)" data-focus-id="set-api-key">' +
-        '<p class="info-text">Kategóriazárolási PIN-kód (4 számjegy, alapértelmezett: 0000):</p>' +
+        '<p class="info-text">Gyerekzár és kategóriazárolási PIN-kód (4 számjegy, jelenlegi módosítása):</p>' +
         '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">' +
-          '<input id="inpPinCode" type="text" class="tv-input focusable" style="max-width:240px;margin:0;" maxlength="4" placeholder="Új 4 jegyű PIN" data-focus-id="set-pin">' +
+          '<input id="inpPinCode" type="password" inputmode="numeric" class="tv-input focusable" style="max-width:240px;margin:0;" maxlength="4" placeholder="Új 4 jegyű PIN" data-focus-id="set-pin">' +
           '<button id="btnSaveConn" class="tv-btn tv-btn-primary focusable" data-focus-id="set-save-conn">Mentés és adatbázis újratöltése</button>' +
         '</div>' +
       '</div>' +
@@ -163,24 +163,51 @@
         catRowsHtml +
       '</div>';
 
-    // Bind profile switching
+    function guardProtectedAction(title, desc, fn) {
+      if (helpers.requestPin) {
+        helpers.requestPin(title, desc, fn);
+      } else {
+        fn();
+      }
+    }
+
+    // Bind profile switching (leaving child mode requires PIN)
     var pBtns = container.querySelectorAll("[data-prof-id]");
     for (var pb = 0; pb < pBtns.length; pb++) {
       pBtns[pb].onclick = (function (btn) {
         return function () {
-          global.CsoroflixStorage.switchProfile(btn.getAttribute("data-prof-id"));
-          applyVisualSettings();
-          renderSettingsView(container, helpers);
-          global.CsoroflixNav.focusById(btn.getAttribute("data-focus-id"));
+          var targetId = btn.getAttribute("data-prof-id");
+          var targetProf = null;
+          for (var j = 0; j < profiles.length; j++) {
+            if (profiles[j].id === targetId) { targetProf = profiles[j]; break; }
+          }
+          var doSwitch = function () {
+            global.CsoroflixStorage.switchProfile(targetId);
+            applyVisualSettings();
+            renderSettingsView(container, helpers);
+            global.CsoroflixNav.focusById(btn.getAttribute("data-focus-id"));
+          };
+          if (prof.isChild && (!targetProf || !targetProf.isChild)) {
+            guardProtectedAction("Gyerekzár feloldása", "Felnőtt profilra váltáshoz adja meg a 4 jegyű PIN-kódot:", doSwitch);
+          } else {
+            doSwitch();
+          }
         };
       })(pBtns[pb]);
     }
 
     document.getElementById("btnAddAdultProf").onclick = function () {
       var name = document.getElementById("newProfileName").value;
-      if (global.CsoroflixStorage.createProfile(name, false)) {
-        applyVisualSettings();
-        renderSettingsView(container, helpers);
+      var doCreate = function () {
+        if (global.CsoroflixStorage.createProfile(name, false)) {
+          applyVisualSettings();
+          renderSettingsView(container, helpers);
+        }
+      };
+      if (prof.isChild) {
+        guardProtectedAction("Gyerekzár aktív", "Normál profil létrehozásához adja meg a 4 jegyű PIN-kódot:", doCreate);
+      } else {
+        doCreate();
       }
     };
     document.getElementById("btnAddChildProf").onclick = function () {
@@ -251,9 +278,16 @@
     document.getElementById("btnMaxAge").onclick = function () {
       var ages = [6, 12, 16, 18];
       var next = ages[(ages.indexOf(prof.maxAgeRating || 18) + 1) % ages.length];
-      prof.maxAgeRating = next;
-      global.CsoroflixStorage.save();
-      rerenderAndFocus("set-age");
+      var applyAge = function () {
+        prof.maxAgeRating = next;
+        global.CsoroflixStorage.save();
+        rerenderAndFocus("set-age");
+      };
+      if (prof.isChild && next > 12) {
+        guardProtectedAction("Korhatár módosítása", "A gyerekprofil korhatárának emeléséhez adja meg a PIN-kódot:", applyAge);
+      } else {
+        applyAge();
+      }
     };
     document.getElementById("btnAutoNextSrc").onclick = function () {
       global.CsoroflixStorage.updateSettings({ autoOfferNextSource: !s.autoOfferNextSource });
@@ -264,32 +298,56 @@
       var url = document.getElementById("inpCatalogUrl").value;
       var apiKey = document.getElementById("inpPlayerApiKey").value;
       var pin = document.getElementById("inpPinCode").value;
-      global.CsoroflixStorage.updateSettings({ catalogBaseUrl: url, playerApiKey: apiKey });
-      if (pin) global.CsoroflixStorage.setPinCode(pin);
-      global.CsoroflixCatalog.clearMemoryCache();
-      global.CsoroflixSearch.clearCache();
-      helpers.showModal("Beállítások elmentve", "A katalógus és megjelenítési beállítások frissültek.", [
-        { label: "RENDBEN", primary: true, onClick: function () { helpers.closeModal(); helpers.reloadCatalog(); } }
-      ]);
+      if (pin && !/^\d{4}$/.test(pin)) {
+        helpers.showModal("Érvénytelen PIN-kód", "<p>Az új PIN-kódnak pontosan 4 számjegyből kell állnia.</p>");
+        return;
+      }
+      var commitSave = function () {
+        global.CsoroflixStorage.updateSettings({ catalogBaseUrl: url, playerApiKey: apiKey });
+        if (pin) global.CsoroflixStorage.setPinCode(pin);
+        global.CsoroflixCatalog.clearMemoryCache();
+        global.CsoroflixSearch.clearCache();
+        helpers.showModal("Beállítások elmentve", "A katalógus és megjelenítési beállítások frissültek.", [
+          { label: "RENDBEN", primary: true, onClick: function () { helpers.closeModal(); helpers.reloadCatalog(); } }
+        ]);
+      };
+      var needPinCheck = !!pin && (prof.isChild || !(global.CsoroflixStorage.isDefaultPin && global.CsoroflixStorage.isDefaultPin()));
+      if (needPinCheck) {
+        guardProtectedAction("PIN-kód módosítása", "A PIN-kód megváltoztatásához adja meg a jelenlegi 4 jegyű PIN-kódot:", commitSave);
+      } else {
+        commitSave();
+      }
     };
 
     // Category customization handlers
     var allSlugs = allCats.map(function (c) { return c.slug; });
-    function bindCatBtns(attr, fn) {
+    function bindCatBtns(attr, fn, requirePinCheck) {
       var list = container.querySelectorAll("[" + attr + "]");
       for (var i = 0; i < list.length; i++) {
         list[i].onclick = (function (btn) {
           return function () {
-            fn(btn.getAttribute(attr));
-            rerenderAndFocus(btn.getAttribute("data-focus-id"));
+            var slug = btn.getAttribute(attr);
+            var run = function () {
+              fn(slug);
+              rerenderAndFocus(btn.getAttribute("data-focus-id"));
+            };
+            if (requirePinCheck && requirePinCheck(slug)) {
+              guardProtectedAction("PIN-kód szükséges", "A zárolás vagy láthatóság módosításához adja meg a 4 jegyű PIN-kódot:", run);
+            } else {
+              run();
+            }
           };
         })(list[i]);
       }
     }
     bindCatBtns("data-cat-up", function (slug) { global.CsoroflixStorage.moveCategoryOrder(slug, -1, allSlugs); });
     bindCatBtns("data-cat-down", function (slug) { global.CsoroflixStorage.moveCategoryOrder(slug, 1, allSlugs); });
-    bindCatBtns("data-cat-hide", function (slug) { global.CsoroflixStorage.toggleCategoryHidden(slug); });
-    bindCatBtns("data-cat-lock", function (slug) { global.CsoroflixStorage.toggleCategoryLock(slug); });
+    bindCatBtns("data-cat-hide", function (slug) { global.CsoroflixStorage.toggleCategoryHidden(slug); }, function (slug) {
+      return prof.isChild && (prof.hiddenCategories.indexOf(slug) !== -1 || !!prof.lockedCategories[slug]);
+    });
+    bindCatBtns("data-cat-lock", function (slug) { global.CsoroflixStorage.toggleCategoryLock(slug); }, function (slug) {
+      return !!prof.lockedCategories[slug] || prof.isChild;
+    });
     bindCatBtns("data-cat-fav", function (slug) { global.CsoroflixStorage.toggleFavoriteGenre(slug); });
   }
 
