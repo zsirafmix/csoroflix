@@ -46,6 +46,7 @@ html, body {
 .splash-logo {
   width: 128px;
   height: 128px;
+  border-radius: 26px;
   filter: drop-shadow(0 12px 28px rgba(255, 184, 0, 0.28));
 }
 
@@ -168,6 +169,7 @@ body.energy-save .poster-card img {
 .brand-icon {
   width: 52px;
   height: 52px;
+  border-radius: 12px;
   flex-shrink: 0;
 }
 

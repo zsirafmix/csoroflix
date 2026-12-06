@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.11";
+  var APP_VERSION = "1.0.12";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
     { slug: "folytasd", name: "Folytasd a filmnézést", special: true },
@@ -1096,7 +1096,8 @@
     xhr.send(null);
   }
 
-  function renderAddMovieView() {
+  function renderAddMovieView(params) {
+    params = params || {};
     var isAndroid = global.CsoroflixCatalog.isAndroidApp();
     var titleText = isAndroid
       ? "Film hozzáadása (Videa / Indavideo / YouTube / MP4)"
@@ -1120,6 +1121,15 @@
           (isAndroid ? '' : '<button id="btnFillArchiveDemo" class="tv-btn focusable" data-focus-id="add-arc-demo">Minta Internet Archive MP4 betöltése</button>') +
         '</div>' +
       '</div>';
+
+    if (params.prefillUrl) {
+      var uInp = document.getElementById("addVideaUrl");
+      if (uInp) uInp.value = params.prefillUrl;
+    }
+    if (params.prefillTitle) {
+      var tInp = document.getElementById("addMovieTitle");
+      if (tInp) tInp.value = params.prefillTitle;
+    }
 
     var arcDemoBtn = document.getElementById("btnFillArchiveDemo");
     if (arcDemoBtn) {
@@ -1371,7 +1381,7 @@
     else if (r.name === "history") renderLocalCollection("Filmnézési előzmények", [], true);
     else if (r.name === "search") global.CsoroflixSearch.renderSearchView(viewContainer, helpers);
     else if (r.name === "random") renderRandomView();
-    else if (r.name === "addmovie") renderAddMovieView();
+    else if (r.name === "addmovie") renderAddMovieView(r.params);
     else if (r.name === "settings") global.CsoroflixSettings.renderSettingsView(viewContainer, helpers);
     else if (r.name === "status") renderServerStatusView();
     else if (r.name === "about") renderAboutView();
@@ -1514,6 +1524,21 @@
     }
   }
 
+  function getQueryParam(name) {
+    try {
+      var qs = (window.location && window.location.search) ? window.location.search.substring(1) : "";
+      if (!qs) return "";
+      var pairs = qs.split("&");
+      for (var i = 0; i < pairs.length; i++) {
+        var kv = pairs[i].split("=");
+        if (decodeURIComponent(kv[0] || "") === name) {
+          return decodeURIComponent(String(kv[1] || "").replace(/\+/g, " "));
+        }
+      }
+    } catch (e) {}
+    return "";
+  }
+
   function boot() {
     global.CsoroflixSettings.applyVisualSettings();
     initSidebar();
@@ -1540,8 +1565,22 @@
 
     resetDimTimer();
     setTimeout(hideSplashScreen, 2500);
-    navigate("home", {}, false);
-    setTimeout(checkResumePrompt, 350);
+    var qMovie = getQueryParam("movie");
+    var qAddUrl = getQueryParam("addurl");
+    var qTitle = getQueryParam("title");
+    var qSearch = getQueryParam("search");
+    if (qMovie) {
+      navigate("home", {}, false);
+      setTimeout(function () { openMovieDetail(qMovie); }, 150);
+    } else if (qAddUrl) {
+      navigate("addmovie", { prefillUrl: qAddUrl, prefillTitle: qTitle }, false);
+    } else if (qSearch && global.CsoroflixSearch && global.CsoroflixSearch.setQuery) {
+      global.CsoroflixSearch.setQuery(qSearch);
+      navigate("search", {}, false);
+    } else {
+      navigate("home", {}, false);
+      setTimeout(checkResumePrompt, 350);
+    }
   }
 
   if (document.readyState === "loading") {

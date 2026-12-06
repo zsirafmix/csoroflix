@@ -84,7 +84,17 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
 
         # Verify JS syntax via node --check if available
         if subprocess.run(["which", "node"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-            for js_dir in (os.path.join(WEBOS_DIR, "js"), os.path.join(ROOT_DIR, "admin")):
+            edge_dir = os.path.join(ROOT_DIR, "edge-extension")
+            manifest_path = os.path.join(edge_dir, "manifest.json")
+            self.assertTrue(os.path.exists(manifest_path))
+            with open(manifest_path, "r", encoding="utf-8") as fh:
+                edge_manifest = json.load(fh)
+            self.assertEqual(edge_manifest.get("manifest_version"), 3)
+            with open(os.path.join(edge_dir, "rules.json"), "r", encoding="utf-8") as fh:
+                edge_rules = json.load(fh)
+            self.assertTrue(isinstance(edge_rules, list) and len(edge_rules) > 0)
+
+            for js_dir in (os.path.join(WEBOS_DIR, "js"), os.path.join(ROOT_DIR, "admin"), edge_dir):
                 for fname in os.listdir(js_dir):
                     if fname.endswith(".js"):
                         res = subprocess.run(["node", "--check", os.path.join(js_dir, fname)], capture_output=True, text=True)

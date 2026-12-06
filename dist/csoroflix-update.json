@@ -1,9 +1,9 @@
 {
-  "versionCode": 12,
-  "versionName": "1.0.11",
-  "apkFilename": "CSOROFLIX-android-v1.0.11.apk",
-  "apkFileId": "1ZuHhm0h_BhczUsXjmTaYEKXslFbc0VDG",
-  "sha256": "ce86c8ee9c476d181908ec1064371847be1952d0ea18f6cc33eec5237a2e9e13",
+  "versionCode": 13,
+  "versionName": "1.0.12",
+  "apkFilename": "CSOROFLIX-android-v1.0.12.apk",
+  "apkFileId": "1Myrkr3Q9DD6fm14WjE4-24Re8MF1QXxh",
+  "sha256": "d0600ea8da02dcd15fce59ad2a14ceace875c90a003e3707c808840e62000359",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Lejátszó felső gombok automatikus eltüntetése indítás után, Samsung One UI OTA + Google Drive vírusfigyelmeztetés-kezelés (PackageInstaller + letöltési folyamatjelző)."
+  "changelog": "Új ünnepi CSOROFLIX alkalmazás- és TV-ikon, Android TV távirányító Vissza-gomb javítás filmből való visszatéréshez, Microsoft Edge (MV3) kiegészítő és mélylink-támogatás."
 }

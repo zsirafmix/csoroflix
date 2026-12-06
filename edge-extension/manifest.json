@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "CSOROFLIX – Magyar Filmek & Okos Kiegészítő",
+  "short_name": "CSOROFLIX",
+  "version": "1.0.12",
+  "description": "Azonnali magyar filmkereső, napi kiemelt ajánló, videólink-felismerés (YouTube, Videa, Indavideo) és kliensoldali reklámszűrő Microsoft Edge-hez.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CSOROFLIX – Magyar Filmek",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "csoroflix_adblock",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "declarativeNetRequest",
+    "contextMenus",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://zsirafmix.github.io/*"
+  ]
+}

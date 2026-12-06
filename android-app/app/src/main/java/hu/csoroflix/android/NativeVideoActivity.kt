@@ -142,6 +142,15 @@ class NativeVideoActivity : AppCompatActivity() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK ||
+            event.keyCode == KeyEvent.KEYCODE_ESCAPE ||
+            event.keyCode == KeyEvent.KEYCODE_BUTTON_B
+        ) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                finishWithResult()
+            }
+            return true
+        }
         if (event.action == KeyEvent.ACTION_DOWN) {
             val exo = player
             when (event.keyCode) {

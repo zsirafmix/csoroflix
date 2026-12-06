@@ -312,6 +312,9 @@
 
   global.CsoroflixSearch = {
     foldAccents: foldAccents,
+    setQuery: function (q) {
+      state.query = String(q || "");
+    },
     renderSearchView: renderSearchView,
     clearCache: function () {
       cachedManifest = null;

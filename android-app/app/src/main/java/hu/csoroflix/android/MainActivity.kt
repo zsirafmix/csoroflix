@@ -72,17 +72,7 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (customView != null) {
-                    customViewCallback?.onCustomViewHidden()
-                    return
-                }
-                webView.evaluateJavascript(
-                    "(function(){ if (window.CsoroflixAndroidBack) { window.CsoroflixAndroidBack(); return 'ok'; } return 'none'; })()"
-                ) { res ->
-                    if (res == "\"none\"" || res == "null") {
-                        finish()
-                    }
-                }
+                handleBackNavigation()
             }
         })
 
@@ -231,7 +221,42 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun isRemoteBackKey(keyCode: Int): Boolean {
+        return keyCode == KeyEvent.KEYCODE_BACK ||
+            keyCode == KeyEvent.KEYCODE_ESCAPE ||
+            keyCode == KeyEvent.KEYCODE_BUTTON_B
+    }
+
+    private fun handleBackNavigation() {
+        val hadCustomView = customView != null
+        if (hadCustomView) {
+            try {
+                customViewCallback?.onCustomViewHidden()
+            } catch (_: Exception) {
+            }
+        }
+        val js = if (hadCustomView) {
+            "(function(){ if (window.CsoroflixPlayer && window.CsoroflixPlayer.isOpen && window.CsoroflixPlayer.isOpen()) { window.CsoroflixPlayer.close(); return 'closed_player'; } if (window.CsoroflixAndroidBack) { window.CsoroflixAndroidBack(); return 'ok'; } return 'none'; })()"
+        } else {
+            "(function(){ if (window.CsoroflixAndroidBack) { window.CsoroflixAndroidBack(); return 'ok'; } return 'none'; })()"
+        }
+        webView.evaluateJavascript(js) { res ->
+            if (res == "\"none\"" || res == "null") {
+                finish()
+            } else {
+                webView.requestFocus()
+            }
+        }
+    }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // Intercept Android TV / Bluetooth remote Back keys BEFORE focused WebView iframes can swallow them
+        if (isRemoteBackKey(event.keyCode)) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                handleBackNavigation()
+            }
+            return true
+        }
         if (event.action == KeyEvent.ACTION_DOWN) {
             val mappedWebOsKey = when (event.keyCode) {
                 KeyEvent.KEYCODE_MEDIA_PLAY -> 415

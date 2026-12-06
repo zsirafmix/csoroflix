@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSOROFLIX – Edge Kiegészítő</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-brand">
+      <img src="icons/icon48.png" alt="CSOROFLIX" class="hdr-logo">
+      <div>
+        <div class="hdr-title">CSOROFLIX</div>
+        <div class="hdr-sub">Magyar Filmek • Edge Add-on</div>
+      </div>
+    </div>
+    <button id="btnOpenWebApp" class="btn btn-gold btn-sm" title="Teljes CSOROFLIX webalkalmazás megnyitása">Teljes App</button>
+  </header>
+
+  <section id="detectedCard" class="detected-box hidden">
+    <div class="detected-label">▶ Videó észlelve ezen az oldalon</div>
+    <div id="detectedUrl" class="detected-url"></div>
+    <div class="detected-actions">
+      <button id="btnOpenDetected" class="btn btn-gold btn-sm">Megnyitás CSOROFLIX-ben</button>
+    </div>
+  </section>
+
+  <section class="search-bar">
+    <input id="searchInput" type="search" placeholder="Film, színész, rendező vagy évszám..." autocomplete="off">
+    <button id="btnSearchClear" class="btn btn-ghost btn-sm hidden" title="Keresés törlése">✕</button>
+  </section>
+
+  <div class="toolbar-row">
+    <span id="statusLabel" class="status-text">Katalógus betöltése...</span>
+    <label class="toggle-chip" title="Kliensoldali harmadik feles reklám-/követőszűrő bekapcsolása">
+      <input id="chkAdBlock" type="checkbox" checked>
+      <span>AdBlock</span>
+    </label>
+  </div>
+
+  <main id="resultsList" class="results-list"></main>
+
+  <footer class="ftr">
+    <button id="btnRandomMovie" class="btn btn-ghost btn-sm">🎲 Véletlen film</button>
+    <button id="btnOpenSidePanel" class="btn btn-ghost btn-sm">▣ Oldalsáv</button>
+  </footer>
+
+  <script src="crypto.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -36,7 +36,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFilename": "CSOROFLIX-android-v${APP_VER}.apk",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Lejátszó felső gombok automatikus eltüntetése indítás után, Samsung One UI OTA + Google Drive vírusfigyelmeztetés-kezelés (PackageInstaller + letöltési folyamatjelző)."
+  "changelog": "Új ünnepi CSOROFLIX alkalmazás- és TV-ikon, Android TV távirányító Vissza-gomb javítás filmből való visszatéréshez, Microsoft Edge (MV3) kiegészítő és mélylink-támogatás."
 }
 EOF
 

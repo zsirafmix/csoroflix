@@ -492,6 +492,9 @@
     overlay.classList.add("hidden");
     overlay.classList.remove("iframe-mode");
     if (btnWakeHud) btnWakeHud.classList.add("hidden");
+    try {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    } catch (e) {}
     global.CsoroflixCatalog.resumeBackgroundTasks();
     global.CsoroflixNav.setScope(null);
     if (!global.CsoroflixNav.popFocus()) {
