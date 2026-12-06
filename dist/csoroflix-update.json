@@ -1,9 +1,9 @@
 {
-  "versionCode": 14,
-  "versionName": "1.0.13",
-  "apkFilename": "CSOROFLIX-android-v1.0.13.apk",
-  "apkFileId": "1sDrSia5svT1d2SqnYaxGxKcYmo7Jm_DE",
-  "sha256": "1d7e49bd05e55b2e0fd54faf881d0120ac338b1690a60d19e4db5a22eeebb05a",
+  "versionCode": 15,
+  "versionName": "1.0.14",
+  "apkFilename": "CSOROFLIX-android-v1.0.14.apk",
+  "apkFileId": "1j6HHAiz5Naka3rcAIwnTNSClQRpGFUb-",
+  "sha256": "6293caf71e2cab0da815a352a963dba01b50831a15f86cdd8e7514b2fb39a91e",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Gyerekzár javítása (PIN-kód bekérése és beállítási lehetőség lezáráskor is, Beállítások gyerekzár-védelme felnőtt profilváltás és korhatár ellen)."
+  "changelog": "CSOROFLIX LIVE (10 virtuális TV-csatorna és szinkronizált műsorújság), CSOROFLIX Remote (Wi-Fi telefonos távirányító QR/egyszeri kódos párosítással) és CSOROFLIX Doctor (10-pontos automata katalógus-ellenőrzés, 5 állapotjelző, visszaállási védelem)."
 }

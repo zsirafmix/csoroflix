@@ -16,14 +16,14 @@ Ez a dokumentáció a **CSOROFLIX** alkalmazás Android okostelefonokra és tabl
 
 ### A) LocalSend segítségével (vezeték nélkül, helyi hálózaton)
 1. Telepítse a **LocalSend** alkalmazást a telefonra/tabletre (Google Play / F-Droid).
-2. Küldje át a `dist/CSOROFLIX-android-v1.0.13.apk` fájlt a számítógépről a telefon IP-címére.
+2. Küldje át a `dist/CSOROFLIX-android-v1.0.14.apk` fájlt a számítógépről a telefon IP-címére.
 3. Nyissa meg a beérkezett APK fájlt, és szükség esetén engedélyezze az *Ismeretlen forrásból származó alkalmazások telepítését* a LocalSend számára.
 
 ### B) ADB segítségével (USB kábellel)
 1. Engedélyezze a telefonon a *Fejlesztői beállítások → USB hibakeresés* opciót.
 2. Csatlakoztassa a készüléket a géphez, majd futtassa:
    ```bash
-   adb install -r dist/CSOROFLIX-android-v1.0.13.apk
+   adb install -r dist/CSOROFLIX-android-v1.0.14.apk
    ```
 
 ### C) Automatikus frissítés Google Drive-ról (`UpdateManager.kt`)

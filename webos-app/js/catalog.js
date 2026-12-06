@@ -29,6 +29,8 @@
     if (relPath === "latest.json") return b.latest;
     if (relPath === "popular.json") return b.popular;
     if (relPath === "genres.json") return b.genres;
+    if (relPath === "live_tv.json") return b.live_tv;
+    if (relPath === "doctor_report.json") return b.doctor_report;
     if (relPath === "search/index.json") return b.search_index;
     if (b.genre_pages && b.genre_pages[relPath]) return b.genre_pages[relPath];
     if (b.search_chunks && b.search_chunks[relPath]) return b.search_chunks[relPath];
@@ -197,6 +199,19 @@
         return crypto.unsealMovieCard(cloneShallow(item));
       });
       return out;
+    }
+    if (relPath === "live_tv.json" && Array.isArray(data.channels)) {
+      var liveOut = cloneShallow(data);
+      liveOut.channels = data.channels.map(function (ch) {
+        var chCopy = cloneShallow(ch);
+        if (Array.isArray(ch.programs)) {
+          chCopy.programs = ch.programs.map(function (p) {
+            return crypto.unsealMovieCard(cloneShallow(p));
+          });
+        }
+        return chCopy;
+      });
+      return liveOut;
     }
     return data;
   }

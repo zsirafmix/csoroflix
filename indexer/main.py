@@ -17,7 +17,9 @@ from catalog_generator import generate_catalog
 from classifier import classify_movie
 from deduplicator import deduplicate_movies, make_movie_id
 from demo_data import build_demo_movies
+from doctor import CatalogDoctor, verify_staging_database
 from indavideo import IndavideoClient, extract_indavideo_id, is_indavideo_url
+from live_channels import write_live_tv_file
 from search_generator import generate_search_index
 from tmdb import TMDBClient
 from validator import SourceValidator, utc_now_iso
@@ -93,30 +95,78 @@ def write_run_log(db_dir: str, summary: Dict[str, Any]) -> str:
     return log_path
 
 
+def _emit_catalog_bundle(
+    movies: List[Dict[str, Any]],
+    db_dir: str,
+    near_dups: List[Dict[str, Any]],
+    new_movie_ids: List[str],
+    excluded_ids: List[str],
+    val_stats: Dict[str, Any],
+    page_size: int = 24,
+    demo_mode: bool = False,
+    demo_posters_src: Optional[str] = None,
+    tmdb_client: Any = None,
+) -> Dict[str, Any]:
+    """Run CSOROFLIX Doctor, generate paginated JSON + LIVE EPG, verify integrity, and swap atomically."""
+    prev_total = 0
+    if not demo_mode and os.path.exists(os.path.join(db_dir, "status.json")):
+        prev_status = load_json_file(os.path.join(db_dir, "status.json"), {})
+        prev_total = int(prev_status.get("total_movies", 0))
+
+    doctor = CatalogDoctor(tmdb_client=tmdb_client)
+    healed_movies, doc_stats = doctor.diagnose_and_heal(movies)
+
+    res = generate_catalog(
+        movies=healed_movies,
+        output_dir=db_dir,
+        near_duplicates=near_dups,
+        new_movie_ids=new_movie_ids,
+        excluded_ids=excluded_ids,
+        validation_stats=val_stats,
+        page_size=page_size,
+        demo_mode=demo_mode,
+    )
+    chunk_sz = 25 if demo_mode else 50
+    generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=chunk_sz)
+    write_live_tv_file(res["staging_dir"], res["active_movies"], res["catalog_version"])
+    save_json_file(os.path.join(res["staging_dir"], "doctor_report.json"), doc_stats)
+
+    ok_stage, stage_reason = verify_staging_database(res["staging_dir"], prev_total_movies=0 if demo_mode else prev_total)
+    if not ok_stage:
+        if os.path.exists(res["staging_dir"]):
+            shutil.rmtree(res["staging_dir"])
+        raise RuntimeError(f"Hibás adatbázis-frissítés észlelve, visszaállva az előző működő verzióra: {stage_reason}")
+
+    atomic_swap_database(res["staging_dir"], db_dir, demo_posters_src=demo_posters_src)
+    res["doctor_report"] = doc_stats
+    res["healed_movies"] = healed_movies
+    return res
+
+
 def run_demo_pipeline(db_dir: str) -> Dict[str, Any]:
     LOGGER.info("Building clearly marked [MINTA] demo catalog...")
     tmp_posters = os.path.join(INDEXER_DIR, "state", "demo-posters")
     webos_posters = os.path.join(BASE_DIR, "webos-app", "assets", "demo-posters")
     demo_movies = build_demo_movies([tmp_posters, webos_posters])
     deduped, near_dups = deduplicate_movies(demo_movies)
-    res = generate_catalog(
+    res = _emit_catalog_bundle(
         movies=deduped,
-        output_dir=db_dir,
-        near_duplicates=near_dups,
+        db_dir=db_dir,
+        near_dups=near_dups,
         new_movie_ids=[m["id"] for m in deduped[:4]],
         excluded_ids=[],
-        validation_stats={"checked": len(deduped), "ok": len(deduped), "degraded": 0, "unavailable": 0, "skipped_fresh": 0},
+        val_stats={"checked": len(deduped), "ok": len(deduped), "degraded": 0, "unavailable": 0, "skipped_fresh": 0},
         page_size=24,
         demo_mode=True,
+        demo_posters_src=tmp_posters,
     )
-    generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=25)
-    atomic_swap_database(res["staging_dir"], db_dir, demo_posters_src=tmp_posters)
     summary = {
         "mode": "demo",
         "timestamp": utc_now_iso(),
         "catalog_version": res["catalog_version"],
         "total_movies": len(res["active_movies"]),
         "demo_mode": True,
+        "doctor": res["doctor_report"],
     }
     write_run_log(db_dir, summary)
     LOGGER.info("Demo catalog built: %s movies -> %s", len(res["active_movies"]), db_dir)
@@ -709,20 +759,19 @@ def run_indexer_pipeline(
     validator = SourceValidator()
     val_stats = validator.validate_incremental(deduped, max_checks=max_validate, force_all=not incremental)
 
-    save_json_file(DEFAULT_STATE_FILE, {"updated_at": now_iso, "movies": deduped})
-
-    res = generate_catalog(
+    res = _emit_catalog_bundle(
         movies=deduped,
-        output_dir=db_dir,
-        near_duplicates=near_dups,
+        db_dir=db_dir,
+        near_dups=near_dups,
         new_movie_ids=new_movie_ids,
         excluded_ids=sorted(excluded_vcodes | excluded_movie_ids),
-        validation_stats=val_stats,
+        val_stats=val_stats,
         page_size=24,
         demo_mode=False,
+        tmdb_client=tmdb,
     )
-    generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=50)
-    atomic_swap_database(res["staging_dir"], db_dir)
+    tmdb.save_cache()
+    save_json_file(DEFAULT_STATE_FILE, {"updated_at": now_iso, "movies": res["healed_movies"]})
 
     summary = {
         "mode": "incremental" if incremental else "full",
@@ -733,6 +782,7 @@ def run_indexer_pipeline(
         "filtered_out_count": len(filtered_out),
         "discovery": discovery_stats,
         "validation": val_stats,
+        "doctor": res["doctor_report"],
         "demo_mode": False,
     }
     write_run_log(db_dir, summary)
@@ -845,6 +895,9 @@ def rebuild_encrypted_demo_bundle() -> None:
             demo_mode=True,
         )
         manifest = generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=25)
+        live_path = write_live_tv_file(res["staging_dir"], res["active_movies"], res["catalog_version"])
+        _, doc_stats = CatalogDoctor().diagnose_and_heal(deduped)
+        save_json_file(os.path.join(res["staging_dir"], "doctor_report.json"), doc_stats)
         st = res["staging_dir"]
 
         def rjson(rel: str) -> Any:
@@ -858,6 +911,8 @@ def rebuild_encrypted_demo_bundle() -> None:
             "latest": rjson("latest.json"),
             "popular": rjson("popular.json"),
             "genres": rjson("genres.json"),
+            "live_tv": rjson("live_tv.json"),
+            "doctor_report": rjson("doctor_report.json"),
             "genre_pages": {},
             "movies": {},
             "search_index": manifest,
@@ -900,18 +955,17 @@ def reseal_live_catalog(db_dir: str) -> None:
     deduped, near_dups = deduplicate_movies(movies)
     latest_run = load_json_file(os.path.join(db_dir, "logs", "latest_run.json"), {})
     val_stats = latest_run.get("validation") or {"checked": 0, "ok": 0, "degraded": 0, "unavailable": 0, "skipped_fresh": len(deduped)}
-    res = generate_catalog(
+    res = _emit_catalog_bundle(
         movies=deduped,
-        output_dir=db_dir,
-        near_duplicates=near_dups,
+        db_dir=db_dir,
+        near_dups=near_dups,
         new_movie_ids=[],
         excluded_ids=[],
-        validation_stats=val_stats,
+        val_stats=val_stats,
         page_size=24,
         demo_mode=False,
     )
-    generate_search_index(res["active_movies"], res["staging_dir"], res["catalog_version"], chunk_size=50)
-    atomic_swap_database(res["staging_dir"], db_dir)
+    save_json_file(DEFAULT_STATE_FILE, {"updated_at": utc_now_iso(), "movies": res["healed_movies"]})
     LOGGER.info("Resealed live encrypted catalog (%s active movies)", len(res["active_movies"]))
 
 

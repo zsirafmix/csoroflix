@@ -1443,3 +1443,220 @@ body.mobile-mode .focusable.is-focused {
   border-width: 2px !important;
   box-shadow: 0 0 0 2px rgba(245, 184, 46, 0.35);
 }
+
+/* ---- CSOROFLIX LIVE & REMOTE & DOCTOR ---- */
+.live-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 18px;
+}
+
+.live-channel-card {
+  display: flex;
+  gap: 16px;
+  background: #141D2E;
+  border: 2px solid #26354E;
+  border-radius: 12px;
+  padding: 16px;
+  align-items: stretch;
+}
+
+.live-ch-poster-wrap {
+  position: relative;
+  width: 132px;
+  min-width: 132px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0D131F;
+}
+
+.live-ch-poster {
+  width: 100%;
+  height: 196px;
+  object-fit: cover;
+  display: block;
+}
+
+.live-ch-poster-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #FFB800;
+  font-size: 24px;
+}
+
+.live-onair-pill {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  text-align: center;
+  background: rgba(185, 28, 28, 0.92);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.live-ch-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.live-ch-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.live-ch-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FFB800;
+}
+
+.live-ch-desc {
+  font-size: 15px;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+
+.live-doc-pill {
+  font-size: 14px;
+  padding: 4px 10px;
+}
+
+.live-now-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 10px 0 4px 0;
+}
+
+.live-epg-meta,
+.live-next-line {
+  font-size: 16px;
+  color: #CBD5E1;
+}
+
+.live-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #0B111C;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.live-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #F59E0B, #FBBF24);
+  transition: width 0.5s linear;
+}
+
+.live-ch-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.remote-tv-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.remote-otp-box {
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: #0F1725;
+  border: 2px solid #FFB800;
+  border-radius: 10px;
+}
+
+.remote-otp-digits {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #FFB800;
+  margin-top: 4px;
+}
+
+.remote-qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.remote-qr-wrap {
+  background: #FFFFFF;
+  padding: 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.rem-btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rem-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(84px, 120px));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.rem-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.doctor-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 12px 0 18px 0;
+}
+
+.doctor-stat-pill {
+  background: #0F1725;
+  border: 1px solid #2C3A52;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+}
+
+@media (max-width: 820px) {
+  .live-channels-grid {
+    grid-template-columns: 1fr;
+  }
+  .live-channel-card {
+    flex-direction: column;
+  }
+  .live-ch-poster-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+  .live-ch-poster {
+    height: 190px;
+  }
+  .remote-tv-grid {
+    grid-template-columns: 1fr;
+  }
+}

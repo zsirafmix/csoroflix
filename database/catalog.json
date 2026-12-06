@@ -1,7 +1,7 @@
 {
   "name": "CSOROFLIX Online Katalógus",
-  "version": "2026.12.05.1024",
-  "updated_at": "2026-12-05T10:24:53Z",
+  "version": "2026.12.06.0726",
+  "updated_at": "2026-12-06T07:26:52Z",
   "demo_mode": false,
   "page_size": 24,
   "total_movies": 1461,
@@ -15,6 +15,8 @@
     "all_movies_page": "genres/all/page-001.json",
     "movie_detail_template": "movies/{id}.json",
     "search_index": "search/index.json",
+    "live_tv": "live_tv.json",
+    "doctor_report": "doctor_report.json",
     "admin_report": "admin_report.json"
   },
   "attribution": {

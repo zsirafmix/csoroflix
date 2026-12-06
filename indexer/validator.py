@@ -61,11 +61,24 @@ class SourceValidator:
                 resp = self.session.get(oe_url, timeout=self.timeout)
                 if resp.status_code == 200:
                     return True, "ok"
+                if resp.status_code in (401, 403):
+                    return False, "private_video"
                 return False, f"youtube_oembed_{resp.status_code}"
 
             resp = self.session.get(embed_url, timeout=self.timeout, allow_redirects=True)
             if resp.status_code == 200:
+                hdrs = getattr(resp, "headers", None) or {}
+                xfo = (hdrs.get("X-Frame-Options") or hdrs.get("x-frame-options") or "").strip().lower()
+                if xfo == "deny":
+                    return False, "embed_blocked"
                 body_lower = resp.text[:4000].lower()
+                if (
+                    "a videó privát" in body_lower
+                    or "privát videó" in body_lower
+                    or "bejelentkezés szükséges" in body_lower
+                    or "private video" in body_lower
+                ):
+                    return False, "private_video"
                 if (
                     "a videó nem található" in body_lower
                     or "törölve lett" in body_lower
@@ -74,6 +87,8 @@ class SourceValidator:
                 ):
                     return False, "video_deleted_page"
                 return True, "ok"
+            if resp.status_code in (401, 403):
+                return False, "private_video"
             if resp.status_code in (404, 410):
                 return False, f"http_{resp.status_code}"
             return False, f"http_{resp.status_code}"

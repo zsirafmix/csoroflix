@@ -164,6 +164,9 @@
       if (url.indexOf("autoplay=") === -1) {
         url += (url.indexOf("?") !== -1 ? "&" : "?") + "autoplay=1&rel=0&playsinline=1";
       }
+      if (activeResumeSeconds > 10 && url.indexOf("start=") === -1) {
+        url += "&start=" + Math.floor(activeResumeSeconds);
+      }
     }
     return url;
   }
@@ -661,8 +664,17 @@
     open: open,
     close: close,
     isOpen: function () { return !overlay.classList.contains("hidden"); },
+    getCurrentMovieTitle: function () { return currentMovie ? (currentMovie.hungarian_title || currentMovie.title || "") : ""; },
     showHud: showHud,
     setSleepTimer: setSleepTimer,
+    seekRelative: seekDelta,
+    nextSource: function () {
+      showHud();
+      if (!currentMovie || !currentMovie.sources || currentMovie.sources.length <= 1) return false;
+      sourceIdx = (sourceIdx + 1) % currentMovie.sources.length;
+      startSource(0);
+      return true;
+    },
     handleNavKey: function (kc) {
       if (overlay.classList.contains("hidden") || !errBox.classList.contains("hidden")) return false;
       if (hudEl.classList.contains("hud-hidden")) {

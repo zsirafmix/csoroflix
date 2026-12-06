@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.13";
+  var APP_VERSION = "1.0.14";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
     { slug: "folytasd", name: "Folytasd a filmnézést", special: true },
@@ -832,7 +832,22 @@
 
   function openMovieDetail(movieId, opts) {
     opts = opts || {};
-    navigate("detail", { movieId: movieId, autoPlay: !!opts.autoPlay, randomMode: opts.randomMode || null, movieFallback: opts.movieFallback || null });
+    navigate("detail", {
+      movieId: movieId,
+      autoPlay: !!opts.autoPlay,
+      randomMode: opts.randomMode || null,
+      movieFallback: opts.movieFallback || null,
+      liveStartSec: opts.liveStartSec || 0,
+      liveChannel: opts.liveChannel || ""
+    });
+  }
+
+  function formatDoctorBadge(docStatus) {
+    if (docStatus === "tv_compatible") return "🔵 TV-kompatibilis";
+    if (docStatus === "verified") return "🟢 Ellenőrzött, működő";
+    if (docStatus === "uncertain") return "🟡 Bizonytalan";
+    if (docStatus === "unavailable") return "🔴 Nem elérhető";
+    return "⚪ Ellenőrzés alatt";
   }
 
   function renderMovieDetail(params) {
@@ -852,9 +867,18 @@
       var isWl = global.CsoroflixStorage.isWatchLater(movie.id);
 
       var sourcePills = "";
+      var profReps = (global.CsoroflixStorage.getActiveProfile().reportedErrors || []);
       for (var i = 0; i < sources.length; i++) {
+        var docStat = sources[i].doctor_status || (sources[i].tv_compatible ? "tv_compatible" : (sources[i].status === "unavailable" ? "unavailable" : "verified"));
+        for (var reIdx = 0; reIdx < profReps.length; reIdx++) {
+          if (profReps[reIdx].movieId === movie.id && (!sources[i].vcode || profReps[reIdx].vcode === sources[i].vcode)) {
+            docStat = "uncertain";
+            break;
+          }
+        }
         sourcePills += '<span class="pill">' + (i + 1) + '. ' + escapeHtml(sources[i].quality || "ismeretlen") + ' • ' + escapeHtml(sources[i].language || "ismeretlen") +
-          (sources[i].subtitles && sources[i].subtitles !== "nincs" ? " • Felirat: " + escapeHtml(sources[i].subtitles) : "") + '</span>';
+          (sources[i].subtitles && sources[i].subtitles !== "nincs" ? " • Felirat: " + escapeHtml(sources[i].subtitles) : "") +
+          ' • ' + formatDoctorBadge(docStat) + '</span>';
       }
 
       var buttonsHtml = "";
@@ -954,9 +978,31 @@
         global.CsoroflixNav.focusById("pick-src-0");
       };
       document.getElementById("btnDetReport").onclick = function () {
-        var vc = sources[selectedSourceIdx] ? sources[selectedSourceIdx].vcode : "";
-        global.CsoroflixStorage.reportBrokenSource(movie.id, vc, "Felhasználói hibajelentés TV-ről");
-        showModal("Hiba rögzítve", "<p>A hibajelentés helyben rögzítésre került. A központi adatbázist az automatikus napi ellenőrző is frissíti.</p>");
+        var curSrc = sources[selectedSourceIdx] || {};
+        var vc = curSrc.vcode || curSrc.provider_id || "";
+        global.CsoroflixStorage.reportBrokenSource(movie.id, vc, "Felhasználói hibajelentés");
+        var repBtns = [];
+        if (sources.length > 1) {
+          repBtns.push({
+            label: "MÁS FORRÁS INDÍTÁSA",
+            primary: true,
+            onClick: function () {
+              closeModal();
+              selectedSourceIdx = (selectedSourceIdx + 1) % sources.length;
+              startPlayback(0);
+            }
+          });
+        }
+        repBtns.push({
+          label: "RENDBEN",
+          primary: sources.length <= 1,
+          onClick: function () { closeModal(); renderMovieDetail(params); }
+        });
+        showModal(
+          "Hibajelentés rögzítve (CSOROFLIX Doctor)",
+          "<p>A forrás helyben <strong>🟡 Bizonytalan</strong> jelölést kapott, és bekerült a javítási sorba.</p>",
+          repBtns
+        );
       };
       if (document.getElementById("btnDetAnother")) {
         document.getElementById("btnDetAnother").onclick = function () {
@@ -976,7 +1022,7 @@
       }
 
       if (params.autoPlay) {
-        startPlayback(resumeSec > 10 ? resumeSec : 0);
+        startPlayback(params.liveStartSec > 10 ? params.liveStartSec : (resumeSec > 10 ? resumeSec : 0));
       } else {
         global.CsoroflixNav.focusById(resumeSec > 10 ? "det-resume" : "det-play");
       }
@@ -1341,27 +1387,48 @@
   }
 
   function renderServerStatusView() {
-    viewContainer.innerHTML = '<h1 class="page-title">Szerverállapot</h1><p class="info-text">Állapot lekérdezése...</p>';
+    viewContainer.innerHTML = '<h1 class="page-title">Szerverállapot és Doctor</h1><p class="info-text">Állapot lekérdezése...</p>';
     global.CsoroflixCatalog.fetchEndpoint("status.json", { forceRefresh: true, allowDemoFallback: true }, function (err, st, meta) {
-      updateBadges(meta);
-      var baseUrl = global.CsoroflixCatalog.getBaseUrl();
-      var onlineNet = (typeof navigator === "undefined" || navigator.onLine !== false);
-      var pagesReachable = !!(meta && meta.source === "online");
-      viewContainer.innerHTML =
-        '<h1 class="page-title">Szerverállapot</h1>' +
-        '<div class="panel-box">' +
-          '<div class="settings-row"><span class="info-text">Állapot</span><strong class="info-text" style="color:#FFB800;">' + (pagesReachable ? "Online (GitHub Pages)" : (meta && meta.demo ? "Demonstrációs (MINTAADATBÁZIS)" : "Offline / Gyorsítótár")) + '</strong></div>' +
-          '<div class="settings-row"><span class="info-text">Internetkapcsolat</span><strong class="info-text">' + (onlineNet ? "Aktív" : "Nincs internetkapcsolat") + '</strong></div>' +
-          '<div class="settings-row"><span class="info-text">GitHub Pages elérhetősége</span><strong class="info-text">' + (baseUrl ? (pagesReachable ? "Elérhető" : "Nem elérhető") : "Nincs beállítva (Demó mód)") + '</strong></div>' +
-          '<div class="settings-row"><span class="info-text">Utolsó sikeres frissítés</span><strong class="info-text">' + escapeHtml(st ? st.last_successful_update : "-") + '</strong></div>' +
-          '<div class="settings-row"><span class="info-text">Elérhető filmek száma</span><strong class="info-text">' + (st ? st.total_movies : 0) + '</strong></div>' +
-          '<div class="settings-row"><span class="info-text">Új filmek száma</span><strong class="info-text">' + (st ? st.new_movies_count : 0) + '</strong></div>' +
-          '<div class="settings-row"><span class="info-text">Katalógus verziója</span><strong class="info-text">' + escapeHtml(st ? st.catalog_version : "-") + '</strong></div>' +
-          '<div class="settings-row"><span class="info-text">Alkalmazás verziója</span><strong class="info-text">' + APP_VERSION + '</strong></div>' +
-          '<div style="margin-top:24px;"><button id="btnReloadDb" class="tv-btn tv-btn-primary focusable" data-focus-id="st-reload">ADATBÁZIS ÚJRATÖLTÉSE</button></div>' +
-        '</div>';
-      document.getElementById("btnReloadDb").onclick = reloadCatalog;
-      global.CsoroflixNav.focusById("st-reload");
+      global.CsoroflixCatalog.fetchEndpoint("doctor_report.json", { forceRefresh: true, allowDemoFallback: true }, function (_dErr, doc) {
+        updateBadges(meta);
+        var baseUrl = global.CsoroflixCatalog.getBaseUrl();
+        var onlineNet = (typeof navigator === "undefined" || navigator.onLine !== false);
+        var pagesReachable = !!(meta && meta.source === "online");
+        var sc = (doc && doc.status_counts) ? doc.status_counts : {};
+        var dc = (doc && doc.checks) ? doc.checks : {};
+        viewContainer.innerHTML =
+          '<h1 class="page-title">Szerverállapot és CSOROFLIX Doctor</h1>' +
+          '<div class="panel-box">' +
+            '<div class="settings-row"><span class="info-text">Állapot</span><strong class="info-text" style="color:#FFB800;">' + (pagesReachable ? "Online (GitHub Pages)" : (meta && meta.demo ? "Demonstrációs (MINTAADATBÁZIS)" : "Offline / Gyorsítótár")) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Internetkapcsolat</span><strong class="info-text">' + (onlineNet ? "Aktív" : "Nincs internetkapcsolat") + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">GitHub Pages elérhetősége</span><strong class="info-text">' + (baseUrl ? (pagesReachable ? "Elérhető" : "Nem elérhető") : "Nincs beállítva (Demó mód)") + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Utolsó sikeres frissítés</span><strong class="info-text">' + escapeHtml(st ? st.last_successful_update : "-") + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Elérhető filmek száma</span><strong class="info-text">' + (st ? st.total_movies : 0) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Új filmek száma</span><strong class="info-text">' + (st ? st.new_movies_count : 0) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Katalógus verziója</span><strong class="info-text">' + escapeHtml(st ? st.catalog_version : "-") + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Alkalmazás verziója</span><strong class="info-text">' + APP_VERSION + '</strong></div>' +
+            '<h2 class="category-title" style="margin-top:20px;">CSOROFLIX Doctor – Forrásminőségi állapotjelzők</h2>' +
+            '<div class="doctor-stats-grid">' +
+              '<div class="doctor-stat-pill"><span>🟢 Ellenőrzött</span><strong>' + (sc.verified || 0) + '</strong></div>' +
+              '<div class="doctor-stat-pill"><span>🔵 TV-kompatibilis</span><strong>' + (sc.tv_compatible || 0) + '</strong></div>' +
+              '<div class="doctor-stat-pill"><span>🟡 Bizonytalan</span><strong>' + (sc.uncertain || 0) + '</strong></div>' +
+              '<div class="doctor-stat-pill"><span>🔴 Nem elérhető</span><strong>' + (sc.unavailable || 0) + '</strong></div>' +
+              '<div class="doctor-stat-pill"><span>⚪ Ellenőrzés alatt</span><strong>' + (sc.pending || 0) + '</strong></div>' +
+            '</div>' +
+            '<h2 class="category-title">Automatikus karbantartási napló (Doctor)</h2>' +
+            '<div class="settings-row"><span class="info-text">Törölt videó → forrás inaktiválása</span><strong class="info-text">' + (dc.deleted_deactivated || 0) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Privát videó → elrejtve</span><strong class="info-text">' + (dc.private_hidden || 0) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Hibás filmcím → metaadat tisztítás</span><strong class="info-text">' + (dc.bad_title_repaired || 0) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Duplikált film → források összevonása</span><strong class="info-text">' + (dc.duplicates_merged || 0) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Hiányzó poszter / magyar leírás pótlása</span><strong class="info-text">' + ((dc.missing_poster_repaired || 0) + " / " + (dc.missing_hu_overview_repaired || 0)) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Hibás játékidő (gyanúsként jelölve)</span><strong class="info-text">' + (dc.bad_runtime_flagged || 0) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">Nem működő beágyazás (prioritás/csere)</span><strong class="info-text">' + (dc.broken_embed_alternatives || 0) + '</strong></div>' +
+            '<div class="settings-row"><span class="info-text">TV-kompatibilitás ellenőrzés + visszaállási védelem</span><strong class="info-text">' + (dc.tv_compatibility_tagged || 0) + ' jelölve / Védelem aktív</strong></div>' +
+            '<div style="margin-top:24px;"><button id="btnReloadDb" class="tv-btn tv-btn-primary focusable" data-focus-id="st-reload">ADATBÁZIS ÚJRATÖLTÉSE</button></div>' +
+          '</div>';
+        document.getElementById("btnReloadDb").onclick = reloadCatalog;
+        global.CsoroflixNav.focusById("st-reload");
+      });
     });
   }
 
@@ -1398,11 +1465,24 @@
     navigate("home", {}, false);
   }
 
+  function pushTvRemoteState() {
+    if (global.CsoroflixAndroid && global.CsoroflixAndroid.updateRemotePlayerState) {
+      var isPlOpen = global.CsoroflixPlayer && global.CsoroflixPlayer.isPlayerOpen && global.CsoroflixPlayer.isPlayerOpen();
+      var title = (global.CsoroflixPlayer && global.CsoroflixPlayer.getCurrentMovieTitle) ? global.CsoroflixPlayer.getCurrentMovieTitle() : "";
+      try {
+        global.CsoroflixAndroid.updateRemotePlayerState(!!isPlOpen, title || "", (currentRoute && currentRoute.name) ? currentRoute.name : "home");
+      } catch (e) {}
+    }
+  }
+
   function renderCurrentRoute(restoreFocusId) {
     clearHeroRotateTimer();
+    if (global.CsoroflixLive && global.CsoroflixLive.stopTicker) global.CsoroflixLive.stopTicker();
     var r = currentRoute;
+    pushTvRemoteState();
     var helpers = {
       createMovieCard: createMovieCard,
+      openMovieDetail: openMovieDetail,
       showModal: showModal,
       closeModal: closeModal,
       requestPin: function (title, desc, cb) {
@@ -1414,6 +1494,8 @@
     };
 
     if (r.name === "home") renderHome(restoreFocusId);
+    else if (r.name === "live" && global.CsoroflixLive) global.CsoroflixLive.renderLiveView(viewContainer, helpers);
+    else if (r.name === "remote" && global.CsoroflixRemote) global.CsoroflixRemote.renderRemoteView(viewContainer, helpers);
     else if (r.name === "all") renderPaginatedGrid("Összes film", "genres/all/page-" + ("00" + (r.params.page || 1)).slice(-3) + ".json", r.params.page || 1, "all", r.params);
     else if (r.name === "genre") renderPaginatedGrid(r.params.name || r.params.slug, "genres/" + r.params.slug + "/page-" + ("00" + (r.params.page || 1)).slice(-3) + ".json", r.params.page || 1, "genre", r.params);
     else if (r.name === "genres") renderGenresHub();
@@ -1585,6 +1667,54 @@
     global.CsoroflixAndroidMediaKey = function (kc) {
       global.CsoroflixPlayer.handleMediaKey(kc);
     };
+    global.CsoroflixOnRemoteCommand = function (cmdJson) {
+      try {
+        var cmd = typeof cmdJson === "string" ? JSON.parse(cmdJson) : cmdJson;
+        if (!cmd || !cmd.type) return;
+        if (cmd.type === "play_movie" && cmd.movieId) {
+          global.CsoroflixPlayer.closePlayer();
+          openMovieDetail(cmd.movieId, { autoPlay: true });
+        } else if (cmd.type === "search") {
+          global.CsoroflixPlayer.closePlayer();
+          if (global.CsoroflixSearch && global.CsoroflixSearch.setQuery) {
+            global.CsoroflixSearch.setQuery(cmd.query || "");
+          }
+          navigate("search", {});
+        } else if (cmd.type === "media") {
+          var act = cmd.action;
+          if (act === "play_pause") global.CsoroflixPlayer.handleMediaKey(415);
+          else if (act === "rw30" && global.CsoroflixPlayer.seekRelative) global.CsoroflixPlayer.seekRelative(-30);
+          else if (act === "rw10" && global.CsoroflixPlayer.seekRelative) global.CsoroflixPlayer.seekRelative(-10);
+          else if (act === "ff10" && global.CsoroflixPlayer.seekRelative) global.CsoroflixPlayer.seekRelative(10);
+          else if (act === "ff30" && global.CsoroflixPlayer.seekRelative) global.CsoroflixPlayer.seekRelative(30);
+          else if (act === "next_source" && global.CsoroflixPlayer.nextSource) global.CsoroflixPlayer.nextSource();
+          else if (act === "stop") global.CsoroflixPlayer.closePlayer();
+        } else if (cmd.type === "nav") {
+          var navAct = cmd.action;
+          if (navAct === "up" || navAct === "down" || navAct === "left" || navAct === "right") {
+            global.CsoroflixNav.move(navAct);
+          } else if (navAct === "ok" && global.CsoroflixNav.activateFocused) {
+            global.CsoroflixNav.activateFocused();
+          } else if (navAct === "back") {
+            goBack();
+          } else if (navAct === "home") {
+            global.CsoroflixPlayer.closePlayer();
+            navigate("home", {});
+          }
+        }
+        setTimeout(pushTvRemoteState, 80);
+      } catch (e) {}
+    };
+    global.CsoroflixOnDeepRemotePair = function (pairJson) {
+      try {
+        var pair = typeof pairJson === "string" ? JSON.parse(pairJson) : pairJson;
+        if (pair && pair.host && pair.code) {
+          global.CSOROFLIX_PENDING_REMOTE_PAIR = pair;
+          global.CsoroflixPlayer.closePlayer();
+          navigate("remote", {});
+        }
+      } catch (e) {}
+    };
     global.CsoroflixNav.setActivityHandler(resetDimTimer);
     global.CsoroflixNav.setPlayerKeyInterceptor(global.CsoroflixPlayer.handleNavKey);
     global.CsoroflixNav.setMediaKeyHandler(function (kc) {
@@ -1599,12 +1729,19 @@
     if (sleepMins > 0) global.CsoroflixPlayer.setSleepTimer(sleepMins);
 
     resetDimTimer();
+    setInterval(pushTvRemoteState, 2000);
     setTimeout(hideSplashScreen, 2500);
     var qMovie = getQueryParam("movie");
     var qAddUrl = getQueryParam("addurl");
     var qTitle = getQueryParam("title");
     var qSearch = getQueryParam("search");
-    if (qMovie) {
+    var qRemH = getQueryParam("remote_h");
+    var qRemP = getQueryParam("remote_p");
+    var qRemC = getQueryParam("remote_c");
+    if (qRemH && qRemC) {
+      global.CSOROFLIX_PENDING_REMOTE_PAIR = { host: qRemH, port: parseInt(qRemP, 10) || 18457, code: qRemC };
+      navigate("remote", {}, false);
+    } else if (qMovie) {
       navigate("home", {}, false);
       setTimeout(function () { openMovieDetail(qMovie); }, 150);
     } else if (qAddUrl) {

@@ -277,10 +277,37 @@
   document.addEventListener("keydown", handleKeyDown);
   bindMagicRemoteSync();
 
+  function move(dir) {
+    var target = findNextSpatial(dir);
+    if (target) {
+      setFocus(target);
+      return true;
+    }
+    if (dir === "left" && !activeScopeSelector) {
+      var activeNav = document.querySelector("#sidebar .nav-item.active") || document.querySelector("#sidebar .nav-item");
+      if (activeNav) {
+        setFocus(activeNav);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function activateFocused() {
+    var focused = ensureFocus();
+    if (focused && typeof focused.click === "function") {
+      focused.click();
+      return true;
+    }
+    return false;
+  }
+
   global.CsoroflixNav = {
     setFocus: setFocus,
     focusById: focusById,
     ensureFocus: ensureFocus,
+    move: move,
+    activateFocused: activateFocused,
     pushFocus: pushFocus,
     popFocus: popFocus,
     setScope: function (selector) { activeScopeSelector = selector || null; },

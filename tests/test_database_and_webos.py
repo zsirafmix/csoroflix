@@ -18,6 +18,8 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
             "latest.json",
             "popular.json",
             "genres.json",
+            "live_tv.json",
+            "doctor_report.json",
             "admin_report.json",
             os.path.join("search", "index.json"),
             os.path.join("genres", "all", "page-001.json"),

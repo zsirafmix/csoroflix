@@ -48,6 +48,7 @@ def compact_movie_card(movie: Dict[str, Any]) -> Dict[str, Any]:
         "direct_playable": direct_playable,
         "added_at": movie.get("added_at", ""),
         "availability": movie.get("availability_status", "available"),
+        "doctor_status": movie.get("doctor_status", "verified" if active_sources else "unavailable"),
         "demo": bool(movie.get("demo", False)),
     }
 
@@ -290,6 +291,8 @@ def generate_catalog(
             "all_movies_page": "genres/all/page-001.json",
             "movie_detail_template": "movies/{id}.json",
             "search_index": "search/index.json",
+            "live_tv": "live_tv.json",
+            "doctor_report": "doctor_report.json",
             "admin_report": "admin_report.json",
         },
         "attribution": {

@@ -93,4 +93,23 @@ class SecurityAndUpdateTest {
         assertTrue(parsedUrl.contains("uuid=c611d242-5be0-431d-be0c-a9cd328359cf"))
         assertTrue(parsedUrl.contains("id=1TWHmLTSKcxknejtZGmRnlatVDu3rh8mH"))
     }
+
+    @Test
+    fun remoteControlOtpAndPairingUriParseCorrectly() {
+        repeat(20) {
+            val otp = RemoteControlServer.generateOneTimeCode()
+            assertEquals(6, otp.length)
+            assertTrue(otp.all { it.isDigit() })
+            val num = otp.toInt()
+            assertTrue(num in 100000..999999)
+        }
+        val parsed = RemoteControlServer.parsePairingUri("csoroflix://remote?h=192.168.1.45&p=18457&c=482910")
+        assertTrue(parsed != null)
+        assertEquals("192.168.1.45", parsed!!.first)
+        assertEquals(18457, parsed.second)
+        assertEquals("482910", parsed.third)
+
+        assertTrue(RemoteControlServer.parsePairingUri("invalid-uri") == null)
+        assertTrue(RemoteControlServer.parsePairingUri("csoroflix://remote?h=192.168.1.45&p=99999") == null)
+    }
 }

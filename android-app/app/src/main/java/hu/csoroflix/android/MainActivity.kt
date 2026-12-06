@@ -39,6 +39,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var fullscreenContainer: FrameLayout
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
+    private lateinit var remoteServer: RemoteControlServer
+    @Volatile
+    private var cachedTvStateJson: String = """{"route":"home","isPlayerOpen":false,"title":""}"""
 
     private val nativePlayerLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -68,6 +71,14 @@ class MainActivity : AppCompatActivity() {
 
         enableImmersiveMode()
         AdBlocker.init(this)
+        remoteServer = RemoteControlServer(
+            context = this,
+            onCommand = { cmd -> handleIncomingRemoteCommand(cmd) },
+            getTvStateJson = { cachedTvStateJson }
+        )
+        if (detectIsTvDevice()) {
+            remoteServer.startHost()
+        }
         configureWebView()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -76,7 +87,7 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        webView.loadUrl(CryptoVault.decryptCsrx1(CryptoVault.SEALED_APP_URL))
+        webView.loadUrl(buildInitialLoadUrl(intent))
         webView.requestFocus()
         UpdateManager(this).checkForUpdatesAsync(interactive = false)
     }
@@ -86,6 +97,45 @@ class MainActivity : AppCompatActivity() {
         val isTvMode = uiMode == Configuration.UI_MODE_TYPE_TELEVISION
         val hasTouch = packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
         return isTvMode || !hasTouch
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val parsed = RemoteControlServer.parsePairingUri(intent.dataString)
+        if (parsed != null) {
+            val payload = JSONObject().apply {
+                put("host", parsed.first)
+                put("port", parsed.second)
+                put("code", parsed.third)
+            }.toString()
+            webView.evaluateJavascript(
+                "if (window.CsoroflixOnDeepRemotePair) { window.CsoroflixOnDeepRemotePair($payload); }",
+                null
+            )
+        }
+    }
+
+    private fun buildInitialLoadUrl(launchIntent: Intent?): String {
+        val baseUrl = CryptoVault.decryptCsrx1(CryptoVault.SEALED_APP_URL)
+        val parsed = RemoteControlServer.parsePairingUri(launchIntent?.dataString) ?: return baseUrl
+        val sep = if (baseUrl.contains("?")) "&" else "?"
+        return "$baseUrl${sep}remote_h=${Uri.encode(parsed.first)}&remote_p=${parsed.second}&remote_c=${Uri.encode(parsed.third)}"
+    }
+
+    private fun handleIncomingRemoteCommand(cmd: JSONObject) {
+        runOnUiThread {
+            if (isFinishing || isDestroyed) return@runOnUiThread
+            if (cmd.optString("type") == "nav" && cmd.optString("action") == "back") {
+                handleBackNavigation()
+                return@runOnUiThread
+            }
+            val quoted = JSONObject.quote(cmd.toString())
+            webView.evaluateJavascript(
+                "if (window.CsoroflixOnRemoteCommand) { window.CsoroflixOnRemoteCommand($quoted); }",
+                null
+            )
+        }
     }
 
     override fun onResume() {
@@ -285,6 +335,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         CookieManager.getInstance().flush()
+        remoteServer.shutdown()
         webView.destroy()
         super.onDestroy()
     }
@@ -365,6 +416,83 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun getAdBlockBlockedCount(): Int {
             return AdBlocker.getBlockedCount()
+        }
+
+        @JavascriptInterface
+        fun getRemoteHostInfoJson(): String {
+            return remoteServer.getHostInfoJson()
+        }
+
+        @JavascriptInterface
+        fun setRemoteHostEnabled(enabled: Boolean): String {
+            if (enabled) remoteServer.startHost() else remoteServer.stopHost()
+            return remoteServer.getHostInfoJson()
+        }
+
+        @JavascriptInterface
+        fun regenerateRemoteOtp(): String {
+            remoteServer.regenerateOtp()
+            return remoteServer.getHostInfoJson()
+        }
+
+        @JavascriptInterface
+        fun startRemoteDiscovery(): String {
+            remoteServer.startDiscovery { listJson ->
+                val quoted = JSONObject.quote(listJson)
+                runOnUiThread {
+                    webView.evaluateJavascript(
+                        "if (window.CsoroflixOnRemoteTvList) { window.CsoroflixOnRemoteTvList($quoted); }",
+                        null
+                    )
+                }
+            }
+            return remoteServer.getDiscoveredTvsJson()
+        }
+
+        @JavascriptInterface
+        fun stopRemoteDiscovery() {
+            remoteServer.stopDiscovery()
+        }
+
+        @JavascriptInterface
+        fun pairWithRemoteTv(host: String, port: Int, code: String) {
+            remoteServer.pairWithRemoteTvAsync(host, port, code) { respJson ->
+                val quoted = JSONObject.quote(respJson)
+                runOnUiThread {
+                    webView.evaluateJavascript(
+                        "if (window.CsoroflixOnRemotePaired) { window.CsoroflixOnRemotePaired($quoted); }",
+                        null
+                    )
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun sendRemoteCommand(host: String, port: Int, token: String, cmdJson: String) {
+            remoteServer.sendRemoteCommandAsync(host, port, token, cmdJson) { ackJson ->
+                val quoted = JSONObject.quote(ackJson)
+                runOnUiThread {
+                    webView.evaluateJavascript(
+                        "if (window.CsoroflixOnRemoteAck) { window.CsoroflixOnRemoteAck($quoted); }",
+                        null
+                    )
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun getSavedRemoteTvJson(): String {
+            return CryptoVault.loadEncryptedPref(this@MainActivity, "remote_paired_tv") ?: ""
+        }
+
+        @JavascriptInterface
+        fun saveRemoteTvJson(jsonStr: String) {
+            CryptoVault.saveEncryptedPref(this@MainActivity, "remote_paired_tv", jsonStr)
+        }
+
+        @JavascriptInterface
+        fun updateRemoteTvState(stateJson: String) {
+            if (stateJson.isNotBlank()) cachedTvStateJson = stateJson
         }
 
         @JavascriptInterface

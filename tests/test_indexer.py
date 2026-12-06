@@ -11,6 +11,8 @@ from catalog_generator import generate_catalog
 from classifier import classify_movie
 from crypto_vault import decrypt_json, decrypt_text, encrypt_json, encrypt_text, seal_movie_card, seal_movie_detail
 from deduplicator import deduplicate_movies, make_movie_id
+from doctor import CatalogDoctor, compute_source_doctor_status, is_tv_compatible_source, verify_staging_database
+from live_channels import CHANNEL_DEFINITIONS, generate_live_tv_schedule, write_live_tv_file
 from youtube_source import (
     YouTubeDiscoveryClient,
     clean_youtube_title,
@@ -453,6 +455,141 @@ class TestYouTubeAndVideoCentrum(unittest.TestCase):
         )
         self.assertFalse(bad_ok)
         self.assertEqual(bad_reason, "youtube_oembed_404")
+
+
+class TestDoctorAndLiveChannels(unittest.TestCase):
+    def test_validator_flags_embed_denied_and_private_video(self):
+        class FakeHeaders(dict):
+            def get(self, key, default=None):
+                for k, v in self.items():
+                    if k.lower() == key.lower():
+                        return v
+                return default
+
+        class FakeResp:
+            def __init__(self, code, text="", headers=None):
+                self.status_code = code
+                self.text = text
+                self.headers = FakeHeaders(headers or {})
+
+        val = SourceValidator(timeout=5)
+        val.session.get = lambda *a, **kw: FakeResp(403, "Ez egy privát videó")
+        ok_priv, r_priv = val.check_source({"provider": "videa", "embed_url": "https://videa.hu/player?v=abc12345"})
+        self.assertFalse(ok_priv)
+        self.assertEqual(r_priv, "private_video")
+
+        val.session.get = lambda *a, **kw: FakeResp(200, "<html></html>", headers={"X-Frame-Options": "DENY"})
+        ok_deny, r_deny = val.check_source({"provider": "videa", "embed_url": "https://videa.hu/player?v=abc12345"})
+        self.assertFalse(ok_deny)
+        self.assertEqual(r_deny, "embed_blocked")
+
+    def test_doctor_10_checks_and_5_statuses(self):
+        class FakeTmdb:
+            def match_candidate(self, hu_title, orig_title, year, override_tmdb_id=None):
+                return {
+                    "hungarian_title": "Csillagok között",
+                    "poster_url": "https://image.tmdb.org/t/p/w342/sample.jpg",
+                    "poster_large_url": "https://image.tmdb.org/t/p/w500/sample.jpg",
+                    "backdrop_url": "https://image.tmdb.org/t/p/w780/bg.jpg",
+                    "overview": "Magyar nyelvű sci-fi leírás.",
+                }, 0.9
+
+        movies = [
+            {
+                "id": "mov-bad-title",
+                "hungarian_title": "Csillagok.kozott.2014.1080p.WEBRip.mp4",
+                "title": "Csillagok.kozott.2014.1080p.WEBRip.mp4",
+                "original_title": "Interstellar",
+                "year": 2014,
+                "duration_seconds": 120,  # gyanús rövid játékidő
+                "poster_url": "",
+                "overview": "(Angol nyelvű TMDB adatlap) ...",
+                "categories": ["scifi"],
+                "sources": [
+                    {
+                        "vcode": "dead1",
+                        "provider": "videa",
+                        "embed_url": "https://videa.hu/player?v=dead1",
+                        "status": "available",
+                        "last_error": "http_404",
+                        "last_checked": "2026-12-05T10:00:00Z",
+                    },
+                    {
+                        "vcode": "priv1",
+                        "provider": "videa",
+                        "embed_url": "https://videa.hu/player?v=priv1",
+                        "status": "available",
+                        "last_error": "private_video",
+                        "last_checked": "2026-12-05T10:00:00Z",
+                    },
+                    {
+                        "vcode": "ok1",
+                        "provider": "youtube",
+                        "embed_url": "https://www.youtube.com/embed/ValidMovie1",
+                        "stream_type": "iframe",
+                        "status": "available",
+                        "last_checked": "2026-12-05T10:00:00Z",
+                    },
+                ],
+            }
+        ]
+        doc = CatalogDoctor(tmdb_client=FakeTmdb())
+        healed, report = doc.diagnose_and_heal(movies)
+        m = healed[0]
+        self.assertGreaterEqual(report["checks"]["deleted_deactivated"], 1)
+        self.assertGreaterEqual(report["checks"]["private_hidden"], 1)
+        self.assertGreaterEqual(report["checks"]["bad_title_repaired"], 1)
+        self.assertGreaterEqual(report["checks"]["missing_poster_repaired"], 1)
+        self.assertGreaterEqual(report["checks"]["missing_hu_overview_repaired"], 1)
+        self.assertGreaterEqual(report["checks"]["bad_runtime_flagged"], 1)
+        self.assertIn("suspect_runtime", m.get("doctor_flags", []))
+        self.assertEqual(m.get("doctor_status"), "tv_compatible")
+
+        self.assertEqual(compute_source_doctor_status({"status": "unavailable"}), "unavailable")
+        self.assertEqual(compute_source_doctor_status({"status": "degraded"}), "uncertain")
+        self.assertEqual(compute_source_doctor_status({"status": "available"}), "pending")
+        self.assertEqual(
+            compute_source_doctor_status({"status": "available", "last_checked": "2026-12-05", "provider": "other", "embed_url": "https://example.com/e"}),
+            "verified",
+        )
+        self.assertTrue(is_tv_compatible_source({"status": "available", "stream_type": "video", "embed_url": "https://archive.org/a.mp4"}))
+
+    def test_verify_staging_database_rollback_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ok, reason = verify_staging_database(tmp, prev_total_movies=500)
+            self.assertFalse(ok)
+            self.assertIn("missing_required_file", reason)
+
+    def test_live_channels_10_channels_and_deterministic_epg(self):
+        self.assertEqual(len(CHANNEL_DEFINITIONS), 10)
+        expected_ids = {"action", "horror", "scifi", "retro", "magyar", "comedy", "kids", "night", "christmas", "random"}
+        self.assertEqual({c["id"] for c in CHANNEL_DEFINITIONS}, expected_ids)
+
+        sample_movies = []
+        for idx, slug in enumerate(["akcio", "horror", "scifi", "retro-mozi", "magyar-filmek", "vigjatek", "csaladi", "thriller"]):
+            sample_movies.append(
+                {
+                    "id": f"m-{idx}",
+                    "hungarian_title": f"Karácsonyi Teszt Film {idx}" if idx == 6 else f"Teszt Film {idx}",
+                    "year": 1975 if slug == "retro-mozi" else 2020,
+                    "duration_seconds": 5400,
+                    "categories": [slug],
+                    "poster_url": "https://image.tmdb.org/t/p/w342/p.jpg",
+                    "backdrop_url": "",
+                    "doctor_status": "tv_compatible",
+                    "sources": [{"vcode": f"v{idx}", "provider": "youtube", "stream_type": "iframe", "status": "available"}],
+                }
+            )
+        sched1 = generate_live_tv_schedule(sample_movies, catalog_version="v-test")
+        sched2 = generate_live_tv_schedule(sample_movies, catalog_version="v-test")
+        self.assertEqual(len(sched1["channels"]), 10)
+        self.assertEqual(
+            [(p["movie_id"], p["offset_start"], p["offset_end"]) for p in sched1["channels"][0]["programs"]],
+            [(p["movie_id"], p["offset_start"], p["offset_end"]) for p in sched2["channels"][0]["programs"]],
+        )
+        first_prog = sched1["channels"][0]["programs"][0]
+        self.assertIn("enc_links", first_prog)
+        self.assertNotIn("poster_url", first_prog)
 
 
 if __name__ == "__main__":

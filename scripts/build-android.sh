@@ -36,7 +36,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFilename": "CSOROFLIX-android-v${APP_VER}.apk",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Gyerekzár javítása (PIN-kód bekérése és beállítási lehetőség lezáráskor is, Beállítások gyerekzár-védelme felnőtt profilváltás és korhatár ellen)."
+  "changelog": "CSOROFLIX LIVE (10 virtuális TV-csatorna és szinkronizált műsorújság), CSOROFLIX Remote (Wi-Fi telefonos távirányító QR/egyszeri kódos párosítással) és CSOROFLIX Doctor (10-pontos automata katalógus-ellenőrzés, 5 állapotjelző, visszaállási védelem)."
 }
 EOF
 
