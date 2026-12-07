@@ -1,22 +1,22 @@
 /* CSOROFLIX PWA Service Worker - Network-First App Shell & Live Catalog */
-const CACHE_NAME = "csoroflix-pwa-v1.0.15";
+const CACHE_NAME = "csoroflix-pwa-v1.0.15b";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/style.css",
-  "./js/crypto.js",
-  "./js/demo-bundle.js",
-  "./js/storage.js",
-  "./js/navigation.js",
-  "./js/catalog.js",
-  "./js/recommendations.js",
-  "./js/search.js",
-  "./js/live.js",
-  "./js/remote.js",
-  "./js/player.js",
-  "./js/settings.js",
-  "./js/app.js",
+  "./css/style.css?v=1.0.15",
+  "./js/crypto.js?v=1.0.15",
+  "./js/demo-bundle.js?v=1.0.15",
+  "./js/storage.js?v=1.0.15",
+  "./js/navigation.js?v=1.0.15",
+  "./js/catalog.js?v=1.0.15",
+  "./js/recommendations.js?v=1.0.15",
+  "./js/search.js?v=1.0.15",
+  "./js/live.js?v=1.0.15",
+  "./js/remote.js?v=1.0.15",
+  "./js/player.js?v=1.0.15",
+  "./js/settings.js?v=1.0.15",
+  "./js/app.js?v=1.0.15",
   "./assets/logo-256.png",
   "./assets/donate-qr.png",
   "./assets/icon-192.png",
@@ -25,7 +25,9 @@ const SHELL_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS).catch(() => {}))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(SHELL_ASSETS.map((url) => new Request(url, { cache: "no-cache" }))).catch(() => {})
+    )
   );
   self.skipWaiting();
 });
@@ -54,7 +56,7 @@ self.addEventListener("fetch", (event) => {
   const isAssetImg = /\.(png|jpg|jpeg|webp|svg|ico)(\?|$)/i.test(url);
   if (!isAssetImg) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((resp) => {
           if (resp && resp.ok) {
             const clone = resp.clone();

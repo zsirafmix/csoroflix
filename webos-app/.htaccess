@@ -5,7 +5,7 @@
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(json|webmanifest)$">
+  <FilesMatch "\.(html|js|css|json|webmanifest)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
