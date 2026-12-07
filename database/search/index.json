@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.07.1111",
-  "total_items": 1650,
+  "version": "2026.12.07.1549",
+  "total_items": 1675,
   "chunk_size": 50,
   "chunks": [
     {
@@ -167,6 +167,11 @@
       "path": "search/chunks/chunk-033.json",
       "count": 50,
       "bytes": 27264
+    },
+    {
+      "path": "search/chunks/chunk-034.json",
+      "count": 25,
+      "bytes": 12612
     }
   ],
   "facets": {
@@ -320,6 +325,7 @@
       "Adventure",
       "Akció",
       "Alan Arkin",
+      "Animáció",
       "Animációs",
       "Bűnügyi",
       "Comedy",

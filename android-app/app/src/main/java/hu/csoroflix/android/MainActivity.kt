@@ -212,6 +212,13 @@ class MainActivity : AppCompatActivity() {
                 request: WebResourceRequest
             ): Boolean {
                 val uri = request.url
+                if (request.isForMainFrame && uri.host?.lowercase()?.contains("paypal.com") == true) {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    } catch (_: Exception) {
+                    }
+                    return true
+                }
                 if (AdBlocker.isEnabled()) {
                     if (request.isForMainFrame && AdBlocker.shouldBlockMainFrameNavigation(uri.host, uri.scheme)) {
                         AdBlocker.recordBlocked()

@@ -242,3 +242,40 @@ body {
   color: #94A3B8;
   padding: 28px 14px;
 }
+
+.donate-panel {
+  margin: 0 12px 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #141D2E;
+  border: 1px solid #FFB800;
+}
+
+.donate-msg {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFB800;
+  margin-bottom: 8px;
+}
+
+.donate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.donate-beer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.donate-qr-sm {
+  width: 78px;
+  height: 78px;
+  background: #FFFFFF;
+  padding: 4px;
+  border-radius: 6px;
+}

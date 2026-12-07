@@ -31,6 +31,7 @@ from indavideo import (
 from search_generator import fold_accents, generate_search_index
 from validator import SourceValidator
 from videa import (
+    VIDEAKID_BASE,
     VideaClient,
     clean_upload_title,
     detect_language_and_subtitles,
@@ -38,6 +39,7 @@ from videa import (
     extract_vcode,
     is_full_movie_candidate,
     is_likely_series_episode,
+    is_videakid_url,
 )
 
 
@@ -590,6 +592,38 @@ class TestDoctorAndLiveChannels(unittest.TestCase):
         first_prog = sched1["channels"][0]["programs"][0]
         self.assertIn("enc_links", first_prog)
         self.assertNotIn("poster_url", first_prog)
+
+    def test_videakid_parsing_embed_and_tv_compatibility(self):
+        url = "https://videakid.hu/videok/atlantisz-az-elveszett-birodalom-2001-gm97F4oXmGL87lgr"
+        self.assertTrue(is_videakid_url(url))
+        self.assertFalse(is_videakid_url("https://videa.hu/videok/valami-o64aW2jFDuIpyjeh"))
+        self.assertEqual(extract_vcode(url), "gm97F4oXmGL87lgr")
+
+        html = """
+        <div class="videa-video-list-item" data-item-id="gm97F4oXmGL87lgr">
+          <div class="image-container" data-image="//img.videa.hu/s/gm97F4oXmGL87lgr.jpg"></div>
+          <span class="length">1:35:00</span>
+          <h2 class="title"><a href="/videok/atlantisz-az-elveszett-birodalom-2001-gm97F4oXmGL87lgr">Atlantisz Az elveszett birodalom 2001</a></h2>
+        </div>
+        """
+        cards = VideaClient.parse_category_cards(html, base_url=VIDEAKID_BASE)
+        self.assertEqual(len(cards), 1)
+        self.assertTrue(cards[0]["url"].startswith("https://videakid.hu/videok/"))
+        self.assertEqual(cards[0]["vcode"], "gm97F4oXmGL87lgr")
+
+        vk = VideaClient(base_url=VIDEAKID_BASE)
+        cand = vk.build_candidate(
+            cards[0]["url"],
+            source_origin="videakid_category",
+            overrides={"title": cards[0]["title"], "duration": cards[0]["duration"], "min_duration_seconds": 2700},
+        )
+        self.assertIsNotNone(cand)
+        self.assertEqual(cand.provider, "videakid")
+        self.assertEqual(cand.embed_url, "https://videakid.hu/player?v=gm97F4oXmGL87lgr")
+        self.assertTrue(cand.is_full_movie)
+        self.assertTrue(
+            is_tv_compatible_source({"status": "available", "provider": "videakid", "embed_url": cand.embed_url})
+        )
 
 
 if __name__ == "__main__":

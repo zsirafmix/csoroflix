@@ -175,6 +175,8 @@ function isSupportedVideoTabUrl(url) {
     u.indexOf("youtu.be/") !== -1 ||
     u.indexOf("videa.hu/videok") !== -1 ||
     u.indexOf("videa.hu/player") !== -1 ||
+    u.indexOf("videakid.hu/videok") !== -1 ||
+    u.indexOf("videakid.hu/player") !== -1 ||
     u.indexOf("indavideo.hu/video") !== -1 ||
     u.indexOf(".mp4") !== -1 ||
     u.indexOf(".m3u8") !== -1
@@ -190,7 +192,7 @@ function inspectActiveTab() {
     detectedCard.classList.remove("hidden");
     btnOpenDetected.onclick = function () {
       var cleanTitle = String(tab.title || "")
-        .replace(/\s*[-|]\s*(YouTube|Videa|Indavideo).*$/i, "")
+        .replace(/\s*[-|]\s*(YouTube|VideaKid|Videa|Indavideo).*$/i, "")
         .trim();
       openCsoroflixTab(
         "?addurl=" + encodeURIComponent(tab.url) +
@@ -223,6 +225,14 @@ document.getElementById("btnOpenSidePanel").onclick = function () {
     }
   });
 };
+
+var btnDonateToggle = document.getElementById("btnDonateToggle");
+var donateBox = document.getElementById("donateBox");
+if (btnDonateToggle && donateBox) {
+  btnDonateToggle.onclick = function () {
+    donateBox.classList.toggle("hidden");
+  };
+}
 
 var searchDebounce = null;
 searchInput.addEventListener("input", function () {

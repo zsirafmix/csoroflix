@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T11:11:02Z",
-  "catalog_version": "2026.12.07.1111",
+  "generated_at": "2026-12-07T15:49:05Z",
+  "catalog_version": "2026.12.07.1549",
   "demo_mode": false,
-  "total_movies": 1650,
-  "available_sources": 1841,
+  "total_movies": 1675,
+  "available_sources": 1866,
   "broken_sources_count": 0,
   "genre_stats": [
     {
@@ -84,12 +84,12 @@
     {
       "slug": "animacio",
       "name": "Animáció",
-      "count": 33
+      "count": 58
     },
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 29
+      "count": 54
     },
     {
       "slug": "magyar-filmek",
@@ -122,302 +122,7 @@
       "count": 131
     }
   ],
-  "newly_added": [
-    {
-      "id": "tmdb-19995",
-      "title": "Avatar",
-      "year": 2009,
-      "added_at": "2026-12-02T15:42:19Z"
-    },
-    {
-      "id": "tmdb-725188",
-      "title": "Fekete rózsa",
-      "year": 1980,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1070969",
-      "title": "Eszter",
-      "year": 2017,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1046699",
-      "title": "A pálmafák mögött",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1591961",
-      "title": "Az őrült feminista csajom",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-87101",
-      "title": "Terminátor: Genisys",
-      "year": 2015,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1275779",
-      "title": "A leleplezés napja",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-mr-klein-tv-tr-dublaj-nfsg-1976",
-      "title": "Mr Klein TV TR Dublaj NFSG",
-      "year": 1976,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-9312",
-      "title": "Mortal Kombat",
-      "year": 1995,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-clayface-hindi-dubbed-amzn-downloadlink-2026",
-      "title": "Clayface Hindi Dubbed AMZN Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-614722",
-      "title": "Hell House LLC III: Lake of Fire",
-      "year": 2019,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1785311",
-      "title": "RISE 153",
-      "year": 2021,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-kv4ntumf3l5o53g-4sois7",
-      "title": "KV4NTUMF3L5Ő53G",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-a-mikulas-zaradek-3-2006",
-      "title": "A Mikulás Záradék 3",
-      "year": 2006,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-532973",
-      "title": "Hell House LLC II: The Abaddon Hotel",
-      "year": 2018,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-gyilkos-a-multbol-amzn-sub-lajos32-2023",
-      "title": "Gyilkos a múltból. .AMZN. . . Sub-Lajos32",
-      "year": 2023,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-narancslekvar-2024",
-      "title": "Narancslekvár",
-      "year": 2024,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-0m3g4-squ4id",
-      "title": "0m3g4",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1234821",
-      "title": "Jurassic World: Újjászületés",
-      "year": 2025,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1742637",
-      "title": "NS",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-n-z-n-2-2-nvc2od",
-      "title": "Ƒøñøƙ@$$źøñỿ 2Ø2Ø",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-a-mikulas-zaradek-2-2002",
-      "title": "A Mikulás Záradék 2",
-      "year": 2002,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-22455",
-      "title": "Body Melt",
-      "year": 1994,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-mobydick-turkce-dublaj-moby-dick-1977",
-      "title": "Mobydick Türkçe Dublaj Moby-Dick",
-      "year": 1977,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-u-z-i-z9fk6m",
-      "title": "Øđů$ź€ī@",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-liebestraum-turkce-dublaj-1991",
-      "title": "Liebestraum Türkçe Dublaj",
-      "year": 1991,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-42001",
-      "title": "A hercegnő és a kobold",
-      "year": 1991,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1454193",
-      "title": "Sherry",
-      "year": 2019,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-296099",
-      "title": "Vakáció",
-      "year": 2015,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-francois-ozon-peter-von-kant-2022",
-      "title": "François Ozon: Peter von Kant",
-      "year": 2022,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-tor-15-bz6syj",
-      "title": "Tor 15",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-manos-sucias-en-la-ciudad-z2zzg2",
-      "title": "Manos sucias en la ciudad",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-83533",
-      "title": "Avatar: Tűz és hamu",
-      "year": 2025,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-a-mikulas-zaradek-1-1994",
-      "title": "A Mikulás Záradék 1",
-      "year": 1994,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-353025-1023-vc8geh",
-      "title": "353025 1023",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-76600",
-      "title": "Avatar: A Víz útja",
-      "year": 2022,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-1563538",
-      "title": "Magyar menyegző",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-www-darknetmovies-onion-operation-kabul-2026",
-      "title": "www Darknetmovies onion--Operation-Kabul-",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-hofeherke-es-a-het-torpe-eredeti-szinkron-1937",
-      "title": "Hófehérke és a hét törpe (Eredeti Szinkron)",
-      "year": 1937,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-rainer-werner-fassbinder-satanfajzat-1976",
-      "title": "Rainer Werner Fassbinder: Sátánfajzat",
-      "year": 1976,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-a-ferfi-a-zsakkal-2026",
-      "title": "A férfi a zsákkal",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-what-a-boss-wants-1-8-jxpncj",
-      "title": "What a Boss Wants 1 8",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-run-and-kill-wu-syu-1993",
-      "title": "Run And Kill (Wu syu)",
-      "year": 1993,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-www-darknetmovies-onion-srimathi-telugu-hq-rip-h-2026",
-      "title": "www Darknetmovies onion--Srimathi- -Telugu-HQ- Rip- -HEVC- -DD5 1-192Kbps-AAC-2 0-1 4GB-E",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-a-fejtetore-allt-vilag-2012",
-      "title": "A fejtetőre állt világ",
-      "year": 2012,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-agyagpofa-dc-2026",
-      "title": "Agyagpofa DC",
-      "year": 2026,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-bob-rafelson-a-postas-mindig-ketszer-csenget-1981",
-      "title": "Bob Rafelson: A postás mindig kétszer csenget",
-      "year": 1981,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "videa-son-como-ninos-2-luis-mark-dzsilq",
-      "title": "Son como niños 2 --- Luis Mark",
-      "year": null,
-      "added_at": "2026-12-07T11:02:40Z"
-    },
-    {
-      "id": "tmdb-771",
-      "title": "Reszkessetek, betörők!",
-      "year": 1990,
-      "added_at": "2026-12-07T11:02:40Z"
-    }
-  ],
+  "newly_added": [],
   "broken_sources": [],
   "duplicates": [
     {
@@ -1077,6 +782,13 @@
       "movie_b_id": "videa-tor-tura-01-vigjatek-csaladi-2005",
       "movie_b_title": "Tor-tura 01 (Vígjáték-családi",
       "similarity": 0.964
+    },
+    {
+      "movie_a_id": "videa-trollok-2023",
+      "movie_a_title": "Trollok",
+      "movie_b_id": "videa-trollok-2020",
+      "movie_b_title": "Trollok",
+      "similarity": 1.0
     },
     {
       "movie_a_id": "videa-what-a-boss-wants-1-7-jbtl98",
@@ -5510,15 +5222,183 @@
       "year": null,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-kis-kedvencek-titkos-elete-6-2016",
+      "title": "A kis kedvencek titkos élete 6+",
+      "year": 2016,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pipiana-hopsz-es-a-mormota-titka-1wonay",
+      "title": "Pipiana hopsz és a mormota titka",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-mostohatestverek-2026",
+      "title": "Mostohatestvérek",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-hoppi-mesek-oqfcrt",
+      "title": "Hoppi mesék",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-az-oroszlankiraly-2-1998",
+      "title": "AZ OROSZLÁNKIRÁLY 2",
+      "year": 1998,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pulykal-nd-2013",
+      "title": "Pulykal@nd",
+      "year": 2013,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-az-t-k-nyve-2014",
+      "title": "Az €ł€t kønyve",
+      "year": 2014,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-remr-m-2006",
+      "title": "Rêmrøm",
+      "year": 2006,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pom-pom-mesei-jquitr",
+      "title": "Pom-Pom mesei",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-kayara-ts-2025",
+      "title": "Καγιάρα- Ηρωίδα των Ίνκας Kayara ts",
+      "year": 2025,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-1-minions-ts-2026",
+      "title": "1 Minions & Τέρατα ts",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-bad-guys-2022",
+      "title": "Τα Κακά Παιδιά The Bad Guys (Μεταγλ )",
+      "year": 2022,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-garfield-2004",
+      "title": "Γκάρφιλντ Η Ταινία Garfield",
+      "year": 2004,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-halloween-island-2018",
+      "title": "Halloween Island (Μεταγλ )",
+      "year": 2018,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-barbie-a-sziget-hercegnoje-eizesa",
+      "title": "Barbie, a Sziget Hercegnője",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-golyak-2016",
+      "title": "Gólyák",
+      "year": 2016,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-horton-2008",
+      "title": "Horton",
+      "year": 2008,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-dino-kaland-2012",
+      "title": "Dínó kaland",
+      "year": 2012,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-trollok-2023",
+      "title": "Trollok",
+      "year": 2023,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ricsi-a-golya-2017",
+      "title": "Ricsi, a gólya",
+      "year": 2017,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-lilo-es-stitch-v2-2002",
+      "title": "Lilo és Stitch v2",
+      "year": 2002,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-trollok-2020",
+      "title": "Trollok",
+      "year": 2020,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-patatanya-2006",
+      "title": "Patatanya",
+      "year": 2006,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-buvos-korhinta-2005",
+      "title": "A bűvös körhinta",
+      "year": 2005,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-2026-2026",
+      "title": "2026",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
-  "excluded_ids": [
-    "videa-diary-of-a-nudist-1961",
-    "videa-nazi-concentration-camps-1945",
-    "videa-reefer-madness-1938",
-    "videa-sex-madness-1938",
-    "videa-the-child-molester-1964-child",
-    "videa-the-naked-witch-thenak"
-  ],
-  "database_size_bytes": 22032091
+  "excluded_ids": [],
+  "database_size_bytes": 22342483
 }

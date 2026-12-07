@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T11:02:40Z",
+  "updated_at": "2026-12-07T15:52:25Z",
   "movies": [
     {
       "id": "videa-nvaz-0-2007",
@@ -489,7 +489,9 @@
       "match_confidence": 1.0,
       "demo": false,
       "doctor_status": "tv_compatible",
-      "doctor_flags": [],
+      "doctor_flags": [
+        "suspect_title"
+      ],
       "title": "1984"
     },
     {
@@ -550,7 +552,7 @@
           "last_checked": "2026-12-02T15:42:19Z",
           "last_error": "",
           "tv_compatible": true,
-          "doctor_note": "suspect_runtime",
+          "doctor_note": "suspect_title,suspect_runtime",
           "doctor_status": "tv_compatible"
         }
       ],
@@ -573,6 +575,7 @@
       "demo": false,
       "doctor_status": "tv_compatible",
       "doctor_flags": [
+        "suspect_title",
         "suspect_runtime"
       ],
       "title": "1999"
@@ -1780,7 +1783,9 @@
       "match_confidence": 1.0,
       "demo": false,
       "doctor_status": "tv_compatible",
-      "doctor_flags": [],
+      "doctor_flags": [
+        "suspect_title"
+      ],
       "title": "418"
     },
     {
@@ -2012,7 +2017,9 @@
       "match_confidence": 1.0,
       "demo": false,
       "doctor_status": "tv_compatible",
-      "doctor_flags": [],
+      "doctor_flags": [
+        "suspect_title"
+      ],
       "title": "65"
     },
     {
@@ -139887,7 +139894,7 @@
           "last_checked": "2026-12-06T09:57:12Z",
           "last_error": "",
           "tv_compatible": true,
-          "doctor_note": "suspect_runtime",
+          "doctor_note": "suspect_title,suspect_runtime",
           "doctor_status": "tv_compatible"
         }
       ],
@@ -139911,6 +139918,7 @@
       "title": "B",
       "doctor_status": "tv_compatible",
       "doctor_flags": [
+        "suspect_title",
         "suspect_runtime"
       ]
     },
@@ -149784,6 +149792,1684 @@
       "demo": false,
       "doctor_status": "tv_compatible",
       "doctor_flags": []
+    },
+    {
+      "id": "videa-a-kis-kedvencek-titkos-elete-6-2016",
+      "tmdb_id": null,
+      "hungarian_title": "A kis kedvencek titkos élete 6+",
+      "original_title": "A kis kedvencek titkos élete 6+",
+      "year": 2016,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 86,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3895321.2200800.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3895321.2200800.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3895321.2200800.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "DzRbDFdctq6Zrsdo",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/a-kis-kedvencek-titkos-elete-DzRbDFdctq6Zrsdo",
+          "embed_url": "https://videakid.hu/player?v=DzRbDFdctq6Zrsdo",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-pipiana-hopsz-es-a-mormota-titka-1wonay",
+      "tmdb_id": null,
+      "hungarian_title": "Pipiana hopsz és a mormota titka",
+      "original_title": "Pipiana hopsz és a mormota titka",
+      "year": null,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 88,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3871484.2244982.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3871484.2244982.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3871484.2244982.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "1wonaYvuGAAYtrY8",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/pipiana-hopsz-es-a-mormota-1wonaYvuGAAYtrY8",
+          "embed_url": "https://videakid.hu/player?v=1wonaYvuGAAYtrY8",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-mostohatestverek-2026",
+      "tmdb_id": null,
+      "hungarian_title": "Mostohatestvérek",
+      "original_title": "Steps",
+      "year": 2026,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 106,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3870349.2648940.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3870349.2648940.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3870349.2648940.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "n9dClvW1zZOyWf5G",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/mostohatestverek-steps-2026-n9dClvW1zZOyWf5G",
+          "embed_url": "https://videakid.hu/player?v=n9dClvW1zZOyWf5G",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-hoppi-mesek-oqfcrt",
+      "tmdb_id": null,
+      "hungarian_title": "Hoppi mesék",
+      "original_title": "Hoppi mesék",
+      "year": null,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 92,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3852357.2067001.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3852357.2067001.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3852357.2067001.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "OQfCRtTQK4MOwzjJ",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/hoppi-mesek-OQfCRtTQK4MOwzjJ",
+          "embed_url": "https://videakid.hu/player?v=OQfCRtTQK4MOwzjJ",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-az-oroszlankiraly-2-1998",
+      "tmdb_id": null,
+      "hungarian_title": "AZ OROSZLÁNKIRÁLY 2",
+      "original_title": "AZ OROSZLÁNKIRÁLY 2",
+      "year": 1998,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 80,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3848951.2186717.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3848951.2186717.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3848951.2186717.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "8YdSnSQawKN6IH2N",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/az-oroszlankiraly-2-1998-8YdSnSQawKN6IH2N",
+          "embed_url": "https://videakid.hu/player?v=8YdSnSQawKN6IH2N",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-pulykal-nd-2013",
+      "tmdb_id": null,
+      "hungarian_title": "Pulykal@nd",
+      "original_title": "Pulykal@nd",
+      "year": 2013,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 91,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845565.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845565.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845565.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "81kxbzp3zrBshMEc",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/pulykalnd-2013-amerikai-animacio-ausztral-81kxbzp3zrBshMEc",
+          "embed_url": "https://videakid.hu/player?v=81kxbzp3zrBshMEc",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-az-t-k-nyve-2014",
+      "tmdb_id": null,
+      "hungarian_title": "Az €ł€t kønyve",
+      "original_title": "Az €ł€t kønyve",
+      "year": 2014,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 95,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845558.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845558.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845558.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "zd3uYVFQLsSuMQUz",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/az-t-knyve-2014-amerikai-animacio-brit-zd3uYVFQLsSuMQUz",
+          "embed_url": "https://videakid.hu/player?v=zd3uYVFQLsSuMQUz",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-remr-m-2006",
+      "tmdb_id": null,
+      "hungarian_title": "Rêmrøm",
+      "original_title": "Rêmrøm",
+      "year": 2006,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 90,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845426.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845426.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3845426.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "otGy3YGJmjUzMxrg",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/rmrm-2006-amerikai-animacio-catherine-ohara-otGy3YGJmjUzMxrg",
+          "embed_url": "https://videakid.hu/player?v=otGy3YGJmjUzMxrg",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-pom-pom-mesei-jquitr",
+      "tmdb_id": null,
+      "hungarian_title": "Pom-Pom mesei",
+      "original_title": "Pom-Pom mesei",
+      "year": null,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 96,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3823271.2706105.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3823271.2706105.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3823271.2706105.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "JquitRdPbQJ984Fv",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/pom-mesei-animacio-JquitRdPbQJ984Fv",
+          "embed_url": "https://videakid.hu/player?v=JquitRdPbQJ984Fv",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-kayara-ts-2025",
+      "tmdb_id": null,
+      "hungarian_title": "Καγιάρα- Ηρωίδα των Ίνκας Kayara ts",
+      "original_title": "Καγιάρα- Ηρωίδα των Ίνκας Kayara ts",
+      "year": 2025,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 80,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3817103.2720690.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3817103.2720690.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3817103.2720690.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "InkAyDYauHi2Pust",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (SD, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/2025-kayara-ts-cartoons-InkAyDYauHi2Pust",
+          "embed_url": "https://videakid.hu/player?v=InkAyDYauHi2Pust",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "SD",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "SD"
+      ],
+      "best_quality": "SD",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-1-minions-ts-2026",
+      "tmdb_id": null,
+      "hungarian_title": "1 Minions & Τέρατα ts",
+      "original_title": "1 Minions & Τέρατα ts",
+      "year": 2026,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 92,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3809800.2720690.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3809800.2720690.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3809800.2720690.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "wMIwo6ZxHJHZwanX",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (SD, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/1-minions-2026-ts-cartoons-wMIwo6ZxHJHZwanX",
+          "embed_url": "https://videakid.hu/player?v=wMIwo6ZxHJHZwanX",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "SD",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "SD"
+      ],
+      "best_quality": "SD",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-the-bad-guys-2022",
+      "tmdb_id": null,
+      "hungarian_title": "Τα Κακά Παιδιά The Bad Guys (Μεταγλ )",
+      "original_title": "Τα Κακά Παιδιά The Bad Guys (Μεταγλ )",
+      "year": 2022,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 96,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3808022.2720690.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3808022.2720690.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3808022.2720690.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "BWw7wYAdYXMLKBt9",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/the-bad-guys-2022-cartoons-BWw7wYAdYXMLKBt9",
+          "embed_url": "https://videakid.hu/player?v=BWw7wYAdYXMLKBt9",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-garfield-2004",
+      "tmdb_id": null,
+      "hungarian_title": "Γκάρφιλντ Η Ταινία Garfield",
+      "original_title": "Γκάρφιλντ Η Ταινία Garfield",
+      "year": 2004,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 80,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3805192.2720690.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3805192.2720690.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3805192.2720690.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "KPxeipGDsCuDnIgE",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/garfield-2004-cartoons-KPxeipGDsCuDnIgE",
+          "embed_url": "https://videakid.hu/player?v=KPxeipGDsCuDnIgE",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-halloween-island-2018",
+      "tmdb_id": null,
+      "hungarian_title": "Halloween Island (Μεταγλ )",
+      "original_title": "Halloween Island (Μεταγλ )",
+      "year": 2018,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 75,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3805041.2720690.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3805041.2720690.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3805041.2720690.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "0gvYDilIVxeKtt7g",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/halloween-island-2018-cartoons-0gvYDilIVxeKtt7g",
+          "embed_url": "https://videakid.hu/player?v=0gvYDilIVxeKtt7g",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-barbie-a-sziget-hercegnoje-eizesa",
+      "tmdb_id": null,
+      "hungarian_title": "Barbie, a Sziget Hercegnője",
+      "original_title": "Barbie, a Sziget Hercegnője",
+      "year": null,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 84,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3803564.2720110.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3803564.2720110.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3803564.2720110.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "eIzeSaa8W2upDEMH",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (1080p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/barbie-a-sziget-hercegnoje-full-eIzeSaa8W2upDEMH",
+          "embed_url": "https://videakid.hu/player?v=eIzeSaa8W2upDEMH",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-golyak-2016",
+      "tmdb_id": null,
+      "hungarian_title": "Gólyák",
+      "original_title": "Gólyák",
+      "year": 2016,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 86,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797604.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797604.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797604.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "iR5j2e43J0AHQNFB",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/golyak-2016-amerikai-animacio-awkwafina-iR5j2e43J0AHQNFB",
+          "embed_url": "https://videakid.hu/player?v=iR5j2e43J0AHQNFB",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-horton-2008",
+      "tmdb_id": null,
+      "hungarian_title": "Horton",
+      "original_title": "Horton",
+      "year": 2008,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 86,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797594.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797594.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797594.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "daz2lRM7uB6pHZor",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/horton-2008-amerikai-animacio-brit-daz2lRM7uB6pHZor",
+          "embed_url": "https://videakid.hu/player?v=daz2lRM7uB6pHZor",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-dino-kaland-2012",
+      "tmdb_id": null,
+      "hungarian_title": "Dínó kaland",
+      "original_title": "Dínó kaland",
+      "year": 2012,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 85,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797588.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797588.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3797588.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "c2EWW6DkfLogxO51",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/dino-kaland-2012-amerikai-animacio-del-koreai-c2EWW6DkfLogxO51",
+          "embed_url": "https://videakid.hu/player?v=c2EWW6DkfLogxO51",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-trollok-2023",
+      "tmdb_id": null,
+      "hungarian_title": "Trollok",
+      "original_title": "Együtt a banda",
+      "year": 2023,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 91,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3796288.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3796288.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3796288.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "LzziyNXe3XbITZWK",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/trollok-egyutt-a-banda-2023-amerikai-animacio-brit-LzziyNXe3XbITZWK",
+          "embed_url": "https://videakid.hu/player?v=LzziyNXe3XbITZWK",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-ricsi-a-golya-2017",
+      "tmdb_id": null,
+      "hungarian_title": "Ricsi, a gólya",
+      "original_title": "Ricsi, a gólya",
+      "year": 2017,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 81,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3796285.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3796285.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3796285.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "IVVrG12jZI57FkKh",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/ricsi-a-golya-2017-amerikai-animacio-belga-IVVrG12jZI57FkKh",
+          "embed_url": "https://videakid.hu/player?v=IVVrG12jZI57FkKh",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-lilo-es-stitch-v2-2002",
+      "tmdb_id": null,
+      "hungarian_title": "Lilo és Stitch v2",
+      "original_title": "Lilo és Stitch v2",
+      "year": 2002,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 85,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3791607.2456464.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3791607.2456464.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3791607.2456464.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "qaZibp8O5Y6iY2JM",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/lilo-es-stitch-2002-v2-animacio-qaZibp8O5Y6iY2JM",
+          "embed_url": "https://videakid.hu/player?v=qaZibp8O5Y6iY2JM",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-trollok-2020",
+      "tmdb_id": null,
+      "hungarian_title": "Trollok",
+      "original_title": "A világ körül",
+      "year": 2020,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 90,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3780289.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3780289.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl_tmp/1.0.8.3780289.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "3014jDOJC5HiC7lm",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/trollok-a-vilag-korul-2020-amerikai-animacio-fantasy-3014jDOJC5HiC7lm",
+          "embed_url": "https://videakid.hu/player?v=3014jDOJC5HiC7lm",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-patatanya-2006",
+      "tmdb_id": null,
+      "hungarian_title": "Patatanya",
+      "original_title": "Baromi buli",
+      "year": 2006,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 85,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3780287.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3780287.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3780287.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "K7ansPKK3VyjZDo1",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/patatanya-baromi-buli-2006-amerikai-animacio-courteney-cox-K7ansPKK3VyjZDo1",
+          "embed_url": "https://videakid.hu/player?v=K7ansPKK3VyjZDo1",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-a-buvos-korhinta-2005",
+      "tmdb_id": null,
+      "hungarian_title": "A bűvös körhinta",
+      "original_title": "A bűvös körhinta",
+      "year": 2005,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 78,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3780274.2205379.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3780274.2205379.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3780274.2205379.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "vRO39P4AkwgpnS7e",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (ismeretlen, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/a-buvos-korhinta-2005-amerikai-animacio-bill-nighy-vRO39P4AkwgpnS7e",
+          "embed_url": "https://videakid.hu/player?v=vRO39P4AkwgpnS7e",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-2026-2026",
+      "tmdb_id": null,
+      "hungarian_title": "2026",
+      "original_title": "2026",
+      "year": 2026,
+      "genres": [
+        "Animáció",
+        "Családi"
+      ],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 101,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "6",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3768862.2524469.3",
+      "poster_large_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3768862.2524469.3",
+      "backdrop_url": "https://videakid.hu/static/thumbnail_xl/1.0.8.3768862.2524469.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "animacio",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "Txj0M9i2ikfpEwWe",
+          "provider": "videakid",
+          "stream_type": "iframe",
+          "label": "VideaKid (720p, ismeretlen)",
+          "watch_url": "https://videakid.hu/videok/animacio/2026-animacio-Txj0M9i2ikfpEwWe",
+          "embed_url": "https://videakid.hu/player?v=Txj0M9i2ikfpEwWe",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-07T15:45:06Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_note": "suspect_title",
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-07T15:45:06Z",
+      "last_checked": "2026-12-07T15:45:06Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": [
+        "suspect_title"
+      ]
     }
   ]
 }

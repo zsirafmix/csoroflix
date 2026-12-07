@@ -36,8 +36,8 @@ def is_tv_compatible_source(source: Dict[str, Any]) -> bool:
         return True
     embed = (source.get("embed_url") or "").lower()
     provider = (source.get("provider") or "").lower()
-    if provider in ("youtube", "indavideo", "videa") or any(
-        h in embed for h in ("youtube.com/embed", "embed.indavideo.hu", "videa.hu/player")
+    if provider in ("youtube", "indavideo", "videa", "videakid") or any(
+        h in embed for h in ("youtube.com/embed", "embed.indavideo.hu", "videa.hu/player", "videakid.hu/player")
     ):
         return True
     return False
