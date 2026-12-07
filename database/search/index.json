@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.07.0924",
-  "total_items": 1602,
+  "version": "2026.12.07.1111",
+  "total_items": 1650,
   "chunk_size": 50,
   "chunks": [
     {
@@ -165,8 +165,8 @@
     },
     {
       "path": "search/chunks/chunk-033.json",
-      "count": 2,
-      "bytes": 1031
+      "count": 50,
+      "bytes": 27264
     }
   ],
   "facets": {
@@ -298,6 +298,7 @@
       "PG13",
       "R",
       "R-13",
+      "TP",
       "U",
       "U/A 13+",
       "UA",
