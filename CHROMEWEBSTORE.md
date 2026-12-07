@@ -96,10 +96,11 @@ https://zsirafmix.github.io/csoroflix/webos-app/privacy.html
 - **Regions**: All regions
 - **Homepage URL**: https://zsirafmix.github.io/csoroflix/
 - **Support URL**: https://github.com/zsirafmix/csoroflix/issues
-- **Package ZIP**: `dist/CSOROFLIX-chrome-extension-v1.0.14.zip`
+- **Package ZIP**: `dist/CSOROFLIX-chrome-extension-v1.0.15.zip`
 
 ## Version History
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 1.0.14 | 2026-12-06 | Initial Chrome Web Store release with full CSOROFLIX catalog, LIVE 10 channels, Wi-Fi Remote, Doctor status, Kids Lock, Side Panel, and AdBlock. | Ready |
+| 1.0.15 | 2026-12-07 | Added VideaKid.hu kids & family film support and optional PayPal support QR/link modal. | Ready |
+| 1.0.14 | 2026-12-06 | Initial Chrome Web Store release with full CSOROFLIX catalog, LIVE 10 channels, Wi-Fi Remote, Doctor status, Kids Lock, Side Panel, and AdBlock. | Submitted |

@@ -2,7 +2,8 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.14";
+  var APP_VERSION = "1.0.15";
+  var DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
     { slug: "folytasd", name: "Folytasd a filmnézést", special: true },
@@ -1344,19 +1345,23 @@
         showModal("Érvénytelen hivatkozás", errHtml);
         return;
       }
-      var finalTitle = title || ("Videa film (" + vcode + ")");
+      var finalTitle = title || ((rawUrl.toLowerCase().indexOf("videakid.hu") !== -1 ? "VideaKid film (" : "Videa film (") + vcode + ")");
+      var isVideaKid = rawUrl.toLowerCase().indexOf("videakid.hu") !== -1;
+      var embedBase = isVideaKid
+        ? "https://videakid.hu/player?v="
+        : (global.CsoroflixCrypto ? global.CsoroflixCrypto.decryptText("CSRX1:N7YuLw1NsnXUkrEbp5P9rw==:7cXLGa0LhbvYc/HcoAfFCMBQ/85lAhOUPOuRAUQtuus=:Hi2as520hRjAw061crBnsnxVvsqO1i1RZfo=") : "");
       var movieObj = {
         id: "local-" + vcode,
         tmdb_id: null,
         hungarian_title: finalTitle,
         original_title: finalTitle,
         year: isNaN(yearRaw) ? null : yearRaw,
-        genres: ["Saját lista"],
-        categories: ["egyeb"],
-        overview: "A felhasználó által helyben hozzáadott Videa-hivatkozás.",
+        genres: isVideaKid ? ["Animáció", "Családi"] : ["Saját lista"],
+        categories: isVideaKid ? ["animacio", "csaladi"] : ["egyeb"],
+        overview: isVideaKid ? "A felhasználó által helyben hozzáadott VideaKid gyermek- és mesefilm." : "A felhasználó által helyben hozzáadott Videa-hivatkozás.",
         runtime: 0,
         rating: 0,
-        certification: "KN",
+        certification: isVideaKid ? "6" : "KN",
         director: "Helyi hivatkozás",
         cast: [],
         poster_url: "",
@@ -1364,9 +1369,10 @@
         backdrop_url: "",
         sources: [{
           vcode: vcode,
-          label: "Saját Videa-forrás",
-          watch_url: (global.CsoroflixCrypto ? global.CsoroflixCrypto.decryptText("CSRX1:N7YuLw1NsnXUkrEbp5P9rw==:7cXLGa0LhbvYc/HcoAfFCMBQ/85lAhOUPOuRAUQtuus=:Hi2as520hRjAw061crBnsnxVvsqO1i1RZfo=") : "") + vcode,
-          embed_url: (global.CsoroflixCrypto ? global.CsoroflixCrypto.decryptText("CSRX1:N7YuLw1NsnXUkrEbp5P9rw==:7cXLGa0LhbvYc/HcoAfFCMBQ/85lAhOUPOuRAUQtuus=:Hi2as520hRjAw061crBnsnxVvsqO1i1RZfo=") : "") + vcode,
+          provider: isVideaKid ? "videakid" : "videa",
+          label: isVideaKid ? "Saját VideaKid-forrás" : "Saját Videa-forrás",
+          watch_url: embedBase + vcode,
+          embed_url: embedBase + vcode,
           language: "ismeretlen",
           subtitles: "ismeretlen",
           quality: "ismeretlen",
@@ -1432,6 +1438,64 @@
     });
   }
 
+  function openDonateExternally() {
+    if (global.CsoroflixAndroid && global.CsoroflixAndroid.openExternalUrl) {
+      try {
+        global.CsoroflixAndroid.openExternalUrl(DONATE_URL);
+        return;
+      } catch (e) {}
+    }
+    try {
+      global.open(DONATE_URL, "_blank", "noopener,noreferrer");
+    } catch (e2) {}
+  }
+
+  function buildDonatePanelHtml(focusPrefix) {
+    var beerSvg =
+      '<svg class="donate-beer-svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">' +
+        '<path d="M18 18h24a4 4 0 0 1 4 4v26a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V22a4 4 0 0 1 2-4z" fill="#FFB800" stroke="#F8FAFC" stroke-width="2.5"/>' +
+        '<path d="M46 24h5a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-5" fill="none" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M16 19c-2-5 2-9 7-8 2-4 9-5 13-1 4-2 10 0 10 5 3 1 3 5 0 6H16z" fill="#FFFFFF"/>' +
+        '<line x1="25" y1="27" x2="25" y2="46" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<line x1="32" y1="27" x2="32" y2="46" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<line x1="39" y1="27" x2="39" y2="46" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>' +
+      '</svg>';
+    return (
+      '<div class="panel-box donate-panel">' +
+        '<div class="donate-grid">' +
+          '<div class="donate-copy-col">' +
+            '<h2 class="category-title" style="color:#FFB800;">Ha tetszik, amit látsz, hívj meg egy sörre! Köszi!</h2>' +
+            '<p class="info-text" style="margin-bottom:14px;">Kattints a söröskorsóra a PayPal támogatási oldal megnyitásához, vagy olvasd be telefonoddal a QR-kódot:</p>' +
+            '<a id="' + focusPrefix + '-beer-link" href="' + DONATE_URL + '" target="_blank" rel="noopener noreferrer" class="donate-beer-btn focusable" data-focus-id="' + focusPrefix + '-beer">' +
+              beerSvg +
+              '<span class="donate-beer-txt">Hívj meg egy sörre! (PayPal)</span>' +
+            '</a>' +
+          '</div>' +
+          '<div class="donate-qr-col">' +
+            '<div class="donate-qr-wrap"><img src="assets/donate-qr.png" alt="PayPal támogatás QR-kód" class="donate-qr-img"></div>' +
+            '<span class="info-text" style="font-size:15px;margin-top:6px;">Telefonos QR-kód PayPal-hoz</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderDonateView() {
+    viewContainer.innerHTML =
+      '<h1 class="page-title">Támogatás</h1>' +
+      buildDonatePanelHtml("don");
+    var a = document.getElementById("don-beer-link");
+    if (a) {
+      a.onclick = function (ev) {
+        if (global.CsoroflixAndroid && global.CsoroflixAndroid.openExternalUrl) {
+          ev.preventDefault();
+          openDonateExternally();
+        }
+      };
+      global.CsoroflixNav.focusById("don-beer");
+    }
+  }
+
   function renderAboutView() {
     var platformDesc = global.CsoroflixCatalog.isAndroidApp()
       ? (global.CSOROFLIX_IS_TV ? "Android TV / Google TV" : "Android")
@@ -1447,7 +1511,17 @@
         (global.CsoroflixCatalog.isAndroidApp()
           ? '<div style="margin-top:20px;"><button id="btnCheckAppUpdate" class="tv-btn tv-btn-primary focusable" data-focus-id="about-update">Frissítés ellenőrzése (Google Drive)</button></div>'
           : '') +
-      '</div>';
+      '</div>' +
+      buildDonatePanelHtml("abt");
+    var abtBeer = document.getElementById("abt-beer-link");
+    if (abtBeer) {
+      abtBeer.onclick = function (ev) {
+        if (global.CsoroflixAndroid && global.CsoroflixAndroid.openExternalUrl) {
+          ev.preventDefault();
+          openDonateExternally();
+        }
+      };
+    }
     var updBtn = document.getElementById("btnCheckAppUpdate");
     if (updBtn) {
       updBtn.onclick = function () {
@@ -1456,6 +1530,8 @@
         }
       };
       global.CsoroflixNav.focusById("about-update");
+    } else if (abtBeer) {
+      global.CsoroflixNav.focusById("abt-beer");
     }
   }
 
@@ -1509,6 +1585,7 @@
     else if (r.name === "addmovie") renderAddMovieView(r.params);
     else if (r.name === "settings") global.CsoroflixSettings.renderSettingsView(viewContainer, helpers);
     else if (r.name === "status") renderServerStatusView();
+    else if (r.name === "donate") renderDonateView();
     else if (r.name === "about") renderAboutView();
     else if (r.name === "detail") renderMovieDetail(r.params);
   }

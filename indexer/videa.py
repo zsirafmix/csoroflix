@@ -24,6 +24,19 @@ VIDEA_OEMBED_URL = "https://videa.hu/oembed/"
 VIDEA_OAPI_BASE = "https://videa.hu/oapi/json/"
 VIDEA_SITEMAP_INDEX = "https://videa.hu/sitemap/sitemap.xml"
 
+VIDEAKID_BASE = "https://videakid.hu"
+VIDEAKID_CATEGORY_URLS = (
+    f"{VIDEAKID_BASE}/kategoriak/animacio",
+    f"{VIDEAKID_BASE}/kategoriak/mese",
+    f"{VIDEAKID_BASE}/kategoriak/termeszet",
+    f"{VIDEAKID_BASE}/kategoriak/bab",
+)
+
+
+def is_videakid_url(url: str) -> bool:
+    u = (url or "").strip().lower()
+    return "videakid.hu" in u
+
 TRAILER_KEYWORDS = (
     "elozetes",
     "előzetes",
@@ -117,10 +130,13 @@ class VideaCandidate:
     is_full_movie: bool = True
     filter_reason: str = ""
     source_origin: str = "curated"
+    provider: str = "videa"
 
     def to_dict(self) -> Dict[str, Any]:
+        embed_base = VIDEAKID_BASE if self.provider == "videakid" else VIDEA_BASE
         return {
             "vcode": self.vcode,
+            "provider": self.provider,
             "watch_url": self.watch_url,
             "raw_title": self.raw_title,
             "cleaned_title": self.cleaned_title,
@@ -132,7 +148,7 @@ class VideaCandidate:
             "subtitles": self.subtitles,
             "quality": self.quality,
             "thumbnail_url": self.thumbnail_url,
-            "embed_url": self.embed_url or f"https://videa.hu/player?v={self.vcode}",
+            "embed_url": self.embed_url or f"{embed_base}/player?v={self.vcode}",
             "channel_name": self.channel_name,
             "tags": self.tags,
             "is_full_movie": self.is_full_movie,
@@ -305,7 +321,10 @@ class VideaClient:
         request_delay: float = 1.2,
         timeout: int = 15,
         user_agent: str = "CsoroflixIndexer/1.0 (+https://github.com)",
+        base_url: str = VIDEA_BASE,
     ) -> None:
+        self.base_url = (base_url or VIDEA_BASE).rstrip("/")
+        self.provider_name = "videakid" if is_videakid_url(self.base_url) else "videa"
         self.openapi_key = (openapi_key or "").strip()
         self.allowed_origin = (allowed_origin or "").strip()
         self._openapi_broken = False
@@ -326,14 +345,14 @@ class VideaClient:
         if self._robot_parser is not None:
             return self._robot_parser
         rp = urllib.robotparser.RobotFileParser()
-        rp.set_url(f"{VIDEA_BASE}/robots.txt")
+        rp.set_url(f"{self.base_url}/robots.txt")
         try:
             self._throttle()
-            resp = self.session.get(f"{VIDEA_BASE}/robots.txt", timeout=self.timeout)
+            resp = self.session.get(f"{self.base_url}/robots.txt", timeout=self.timeout)
             if resp.status_code == 200:
                 rp.parse(resp.text.splitlines())
         except Exception as exc:
-            LOGGER.warning("Could not fetch Videa robots.txt (%s); using conservative defaults.", exc)
+            LOGGER.warning("Could not fetch %s robots.txt (%s); using conservative defaults.", self.base_url, exc)
             rp.parse(["User-agent: *", "Disallow: /profil", "Disallow: /videoim", "Disallow: /kereses/", "Disallow: /video_kereses/"])
         self._robot_parser = rp
         return rp
@@ -344,7 +363,7 @@ class VideaClient:
 
     def _get(self, url: str, headers: Optional[Dict[str, str]] = None, retries: int = 3) -> requests.Response:
         if not self.can_fetch(url):
-            raise PermissionError(f"Blocked by Videa robots.txt: {url}")
+            raise PermissionError(f"Blocked by robots.txt: {url}")
         backoff = 1.5
         last_exc: Optional[Exception] = None
         for attempt in range(retries):
@@ -352,22 +371,22 @@ class VideaClient:
             try:
                 resp = self.session.get(url, headers=headers, timeout=self.timeout)
                 if resp.status_code in (429, 500, 502, 503, 504):
-                    LOGGER.warning("Videa HTTP %s on %s (attempt %s)", resp.status_code, url, attempt + 1)
+                    LOGGER.warning("%s HTTP %s on %s (attempt %s)", self.provider_name, resp.status_code, url, attempt + 1)
                     time.sleep(backoff)
                     backoff *= 2
                     continue
                 return resp
             except requests.RequestException as exc:
                 last_exc = exc
-                LOGGER.warning("Videa request error on %s: %s", url, exc)
+                LOGGER.warning("%s request error on %s: %s", self.provider_name, url, exc)
                 time.sleep(backoff)
                 backoff *= 2
-        raise RuntimeError(f"Videa request failed after {retries} retries: {url} ({last_exc})")
+        raise RuntimeError(f"{self.provider_name} request failed after {retries} retries: {url} ({last_exc})")
 
     def fetch_oembed(self, watch_url: str) -> Optional[Dict[str, Any]]:
-        """Query Videa's official public oEmbed endpoint."""
+        """Query official public oEmbed endpoint."""
         qs = urllib.parse.urlencode({"url": watch_url, "format": "json"})
-        resp = self._get(f"{VIDEA_OEMBED_URL}?{qs}")
+        resp = self._get(f"{self.base_url}/oembed/?{qs}")
         if resp.status_code != 200:
             return None
         try:
@@ -469,8 +488,8 @@ class VideaClient:
         }
 
     @staticmethod
-    def parse_category_cards(html_text: str) -> List[Dict[str, Any]]:
-        """Parse video cards from a Videa category HTML page."""
+    def parse_category_cards(html_text: str, base_url: str = VIDEA_BASE) -> List[Dict[str, Any]]:
+        """Parse video cards from a Videa / VideaKid category HTML page."""
         soup = BeautifulSoup(html_text, "lxml")
         cards: List[Dict[str, Any]] = []
         seen = set()
@@ -479,7 +498,7 @@ class VideaClient:
             link = item.select_one("h2.title a[href]") or item.select_one("a[href*='/videok/']")
             if not link:
                 continue
-            href = urllib.parse.urljoin(VIDEA_BASE, link["href"])
+            href = urllib.parse.urljoin(base_url, link["href"])
             vcode = item.get("data-item-id") or extract_vcode(href)
             if not vcode or vcode in seen:
                 continue
@@ -511,7 +530,7 @@ class VideaClient:
         # Fallback link scan if markup lacks .videa-video-list-item wrappers
         if not cards:
             for a in soup.find_all("a", href=True):
-                href = urllib.parse.urljoin(VIDEA_BASE, a["href"])
+                href = urllib.parse.urljoin(base_url, a["href"])
                 vc = extract_vcode(href)
                 if "/videok/" in href and vc and vc not in seen:
                     seen.add(vc)
@@ -550,7 +569,7 @@ class VideaClient:
                 if resp.status_code != 200:
                     LOGGER.warning("Category page %s returned HTTP %s", page_url, resp.status_code)
                     break
-                cards = self.parse_category_cards(resp.text)
+                cards = self.parse_category_cards(resp.text, base_url=self.base_url)
                 if not cards:
                     break
                 for card in cards:
@@ -616,12 +635,15 @@ class VideaClient:
         return found
 
     def build_candidate(self, watch_url: str, source_origin: str = "curated", overrides: Optional[Dict[str, Any]] = None) -> Optional[VideaCandidate]:
-        """Fetch lawful metadata for a Videa URL and normalize into a VideaCandidate."""
+        """Fetch lawful metadata for a Videa / VideaKid URL and normalize into a VideaCandidate."""
         vcode = extract_vcode(watch_url)
         if not vcode:
             return None
         overrides = overrides or {}
-        canonical_watch = watch_url if watch_url.startswith("http") else f"{VIDEA_BASE}/player?v={vcode}"
+        is_kid = is_videakid_url(watch_url) or is_videakid_url(self.base_url)
+        embed_base = VIDEAKID_BASE if is_kid else VIDEA_BASE
+        provider_name = "videakid" if is_kid else "videa"
+        canonical_watch = watch_url if watch_url.startswith("http") else f"{embed_base}/player?v={vcode}"
 
         raw_title = overrides.get("title", "")
         duration_seconds = parse_duration_to_seconds(overrides.get("duration"))
@@ -673,7 +695,8 @@ class VideaClient:
             sub = overrides["subtitles"]
 
         quality = overrides.get("quality") or detect_quality(raw_title, width, height)
-        is_movie, reason = is_full_movie_candidate(raw_title, duration_seconds)
+        min_dur = int(overrides.get("min_duration_seconds") or 3300)
+        is_movie, reason = is_full_movie_candidate(raw_title, duration_seconds, min_duration_seconds=min_dur)
         if overrides.get("force_full_movie"):
             is_movie, reason = True, ""
 
@@ -690,10 +713,11 @@ class VideaClient:
             subtitles=sub,
             quality=quality,
             thumbnail_url=thumbnail_url,
-            embed_url=f"https://videa.hu/player?v={vcode}",
+            embed_url=f"{embed_base}/player?v={vcode}",
             channel_name=channel_name,
             tags=tags,
             is_full_movie=is_movie,
             filter_reason=reason,
             source_origin=source_origin,
+            provider=provider_name,
         )

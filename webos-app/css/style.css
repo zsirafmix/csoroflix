@@ -1660,3 +1660,55 @@ body.mobile-mode .focusable.is-focused {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- DONATION / SUPPORT CARD ---- */
+.donate-panel {
+  margin-top: 18px;
+  border-color: rgba(255, 184, 0, 0.45);
+}
+
+.donate-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.donate-copy-col {
+  flex: 1 1 340px;
+}
+
+.donate-beer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #F59E0B 0%, #FFB800 100%);
+  color: #0B111C;
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+  border: 2px solid #FDE68A;
+  cursor: pointer;
+}
+
+.donate-qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.donate-qr-wrap {
+  background: #FFFFFF;
+  padding: 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.donate-qr-img {
+  width: 164px;
+  height: 164px;
+  display: block;
+}

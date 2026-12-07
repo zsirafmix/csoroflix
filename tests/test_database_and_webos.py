@@ -99,6 +99,13 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
                     ext_rules = json.load(fh)
                 self.assertTrue(isinstance(ext_rules, list) and len(ext_rules) > 0)
 
+            for img_path in (
+                os.path.join(WEBOS_DIR, "assets", "donate-qr.png"),
+                os.path.join(ROOT_DIR, "chrome-extension", "assets", "donate-qr.png"),
+                os.path.join(ROOT_DIR, "edge-extension", "assets", "donate-qr.png"),
+            ):
+                self.assertTrue(os.path.exists(img_path), f"Hiányzó támogatási QR kód: {img_path}")
+
             for js_dir in (
                 os.path.join(WEBOS_DIR, "js"),
                 os.path.join(ROOT_DIR, "admin"),

@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.06.0726",
-  "total_items": 1461,
+  "version": "2026.12.07.1549",
+  "total_items": 1675,
   "chunk_size": 50,
   "chunks": [
     {
@@ -26,12 +26,12 @@
     {
       "path": "search/chunks/chunk-005.json",
       "count": 50,
-      "bytes": 31058
+      "bytes": 31052
     },
     {
       "path": "search/chunks/chunk-006.json",
       "count": 50,
-      "bytes": 31087
+      "bytes": 31139
     },
     {
       "path": "search/chunks/chunk-007.json",
@@ -136,7 +136,7 @@
     {
       "path": "search/chunks/chunk-027.json",
       "count": 50,
-      "bytes": 23090
+      "bytes": 23132
     },
     {
       "path": "search/chunks/chunk-028.json",
@@ -150,8 +150,28 @@
     },
     {
       "path": "search/chunks/chunk-030.json",
-      "count": 11,
-      "bytes": 6553
+      "count": 50,
+      "bytes": 28995
+    },
+    {
+      "path": "search/chunks/chunk-031.json",
+      "count": 50,
+      "bytes": 26048
+    },
+    {
+      "path": "search/chunks/chunk-032.json",
+      "count": 50,
+      "bytes": 30095
+    },
+    {
+      "path": "search/chunks/chunk-033.json",
+      "count": 50,
+      "bytes": 27264
+    },
+    {
+      "path": "search/chunks/chunk-034.json",
+      "count": 25,
+      "bytes": 12612
     }
   ],
   "facets": {
@@ -220,12 +240,15 @@
       1965,
       1964,
       1963,
+      1962,
       1960,
       1959,
+      1958,
       1957,
       1956,
       1955,
       1954,
+      1953,
       1951,
       1947,
       1946,
@@ -236,6 +259,7 @@
       1938,
       1937,
       1936,
+      1932,
       1930
     ],
     "decades": [
@@ -254,6 +278,7 @@
       "12",
       "12+",
       "12A",
+      "14",
       "14+",
       "14A",
       "15",
@@ -278,8 +303,10 @@
       "PG13",
       "R",
       "R-13",
+      "TP",
       "U",
       "U/A 13+",
+      "UA",
       "VM14",
       "X"
     ],
@@ -298,6 +325,7 @@
       "Adventure",
       "Akció",
       "Alan Arkin",
+      "Animáció",
       "Animációs",
       "Bűnügyi",
       "Comedy",

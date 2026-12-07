@@ -23,7 +23,7 @@ from live_channels import write_live_tv_file
 from search_generator import generate_search_index
 from tmdb import TMDBClient
 from validator import SourceValidator, utc_now_iso
-from videa import VideaClient, extract_vcode
+from videa import VIDEAKID_BASE, VIDEAKID_CATEGORY_URLS, VideaClient, extract_vcode, is_videakid_url
 from youtube_source import YouTubeDiscoveryClient, extract_youtube_id, is_youtube_url
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -185,6 +185,7 @@ def run_indexer_pipeline(
     archive_limit: int = 20,
     indavideo_limit: int = 10,
     youtube_limit: int = 10,
+    videakid_limit: int = 15,
     fallback_demo_if_empty: bool = False,
 ) -> Dict[str, Any]:
     tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
@@ -233,6 +234,7 @@ def run_indexer_pipeline(
     }
 
     videa = VideaClient(openapi_key=videa_oapi_key, allowed_origin=videa_origin)
+    videakid = VideaClient(base_url=VIDEAKID_BASE)
     indavideo = IndavideoClient()
     youtube = YouTubeDiscoveryClient(api_key=youtube_key)
     tmdb = TMDBClient(api_key=tmdb_key, cache_path=os.path.join(INDEXER_DIR, "cache", "tmdb_cache.json"))
@@ -266,6 +268,7 @@ def run_indexer_pipeline(
     discovery_stats: Dict[str, Any] = {
         "openapi_candidates": 0,
         "category_candidates": 0,
+        "videakid_candidates": 0,
         "indavideo_candidates": 0,
         "youtube_candidates": 0,
         "openapi_disabled": False,
@@ -319,13 +322,50 @@ def run_indexer_pipeline(
                     )
                     discovery_stats["category_candidates"] += 1
 
+    if videakid_limit > 0:
+        skip_kid = excluded_vcodes | known_vcodes | {extract_vcode(e["url"]) for e in discovered_entries if extract_vcode(e["url"])}
+        kid_collected = 0
+        for kid_cat_url in VIDEAKID_CATEGORY_URLS:
+            if kid_collected >= videakid_limit:
+                break
+            kid_cards = videakid.discover_category_candidates(
+                category_url=kid_cat_url,
+                limit=max(1, videakid_limit - kid_collected),
+                max_pages=4,
+                skip_vcodes=skip_kid,
+                min_duration_seconds=2700,
+            )
+            for card in kid_cards:
+                vc = card.get("vcode")
+                if not vc or vc in skip_kid:
+                    continue
+                skip_kid.add(vc)
+                discovered_entries.append(
+                    {
+                        "url": card["url"],
+                        "origin": "videakid_category",
+                        "overrides": {
+                            "title": card.get("title", ""),
+                            "duration": card.get("duration"),
+                            "thumbnail_url": card.get("thumbnail_url", ""),
+                            "channel_name": card.get("channel_name", ""),
+                            "quality": card.get("quality"),
+                            "genres": ["Animáció", "Családi"],
+                            "certification": "6",
+                            "min_duration_seconds": 2700,
+                        },
+                    }
+                )
+                discovery_stats["videakid_candidates"] += 1
+                kid_collected += 1
+
     # Deduplicate pending discoveries by vcode
     pending_by_vcode: Dict[str, Dict[str, Any]] = {}
     for entry in discovered_entries:
         vc = extract_vcode(entry["url"])
         if vc and vc not in pending_by_vcode:
             pending_by_vcode[vc] = entry
-        if len(pending_by_vcode) >= max_discover and entry["origin"] != "curated":
+        if len(pending_by_vcode) >= (max_discover + videakid_limit) and entry["origin"] not in ("curated", "videakid_category"):
             continue
 
     new_records: List[Dict[str, Any]] = []
@@ -335,7 +375,8 @@ def run_indexer_pipeline(
 
     for vc, entry in pending_by_vcode.items():
         ov = entry.get("overrides") or {}
-        cand = videa.build_candidate(entry["url"], source_origin=entry["origin"], overrides=ov)
+        client_for_url = videakid if is_videakid_url(entry["url"]) else videa
+        cand = client_for_url.build_candidate(entry["url"], source_origin=entry["origin"], overrides=ov)
         if not cand:
             continue
         if not cand.is_full_movie:
@@ -380,6 +421,8 @@ def run_indexer_pipeline(
         if movie_id in excluded_movie_ids:
             continue
 
+        src_provider = getattr(cand, "provider", "videa") or "videa"
+        src_label_prefix = "VideaKid" if src_provider == "videakid" else "Videa"
         record = {
             "id": movie_id,
             **merged_meta,
@@ -387,7 +430,9 @@ def run_indexer_pipeline(
             "sources": [
                 {
                     "vcode": cand.vcode,
-                    "label": f"Videa ({cand.quality}, {cand.language})",
+                    "provider": src_provider,
+                    "stream_type": "iframe",
+                    "label": f"{src_label_prefix} ({cand.quality}, {cand.language})",
                     "watch_url": cand.watch_url,
                     "embed_url": cand.embed_url,
                     "language": cand.language,
@@ -981,6 +1026,7 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     p.add_argument("--archive-limit", type=int, default=20, help="Internet Archive közvetlen MP4 filmek száma")
     p.add_argument("--indavideo-limit", type=int, default=10, help="Indavideo magyar / magyar feliratos filmek száma")
     p.add_argument("--youtube-limit", type=int, default=10, help="YouTube (@TE_MOZID / API) és VideoCentrum filmek száma")
+    p.add_argument("--videakid-limit", type=int, default=15, help="VideaKid.hu mese- és családi filmek száma")
     p.add_argument("--fallback-demo", action="store_true", help="Mintaadatbázis használata, ha nincs még élő film")
     p.add_argument("--import-json", default="", help="Kurált filmek importálása JSON fájlból")
     p.add_argument("--add-url", default="", help="Engedélyezett Videa URL hozzáadása")
@@ -1023,6 +1069,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         archive_limit=args.archive_limit,
         indavideo_limit=args.indavideo_limit,
         youtube_limit=args.youtube_limit,
+        videakid_limit=args.videakid_limit,
         fallback_demo_if_empty=args.fallback_demo,
     )
     return 0

@@ -156,7 +156,7 @@
     var vcode = src.test_embed_vcode || src.vcode || "";
     var url = src.embed_url || (unsealUrl(SEALED_VIDEA_EMBED) + encodeURIComponent(vcode));
     if (url.indexOf("//") === 0) url = "https:" + url;
-    if (url.indexOf("videa.hu") !== -1 && url.indexOf("autoplay=") === -1) {
+    if ((url.indexOf("videa.hu") !== -1 || url.indexOf("videakid.hu") !== -1) && url.indexOf("autoplay=") === -1) {
       url += (url.indexOf("?") !== -1 ? "&" : "?") + "autoplay=1";
     } else if (url.indexOf("indavideo.hu") !== -1 && url.indexOf("autostart=") === -1) {
       url += (url.indexOf("?") !== -1 ? "&" : "?") + "autostart=1";

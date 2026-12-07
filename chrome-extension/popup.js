@@ -2,6 +2,9 @@
 
 const DB_BASE = "https://zsirafmix.github.io/csoroflix/database/";
 const WEBAPP_URL = "https://zsirafmix.github.io/csoroflix/webos-app/index.html";
+const DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
+const DONATE_TEXT = "Ha tetszik, amit látsz, hívj meg egy sörre! Köszi!";
+const BEER_SVG = `<svg viewBox="0 0 64 64" width="24" height="24" style="vertical-align:middle;margin-right:6px;" aria-hidden="true"><path d="M18 18h24a4 4 0 0 1 4 4v26a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V22a4 4 0 0 1 2-4z" fill="#FFB800" stroke="#0B111C" stroke-width="2.5"/><path d="M46 24h5a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-5" fill="none" stroke="#0B111C" stroke-width="3" stroke-linecap="round"/><path d="M16 19c-2-5 2-9 7-8 2-4 9-5 13-1 4-2 10 0 10 5 3 1 3 5 0 6H16z" fill="#FFFFFF"/></svg>`;
 const KIDS_BLOCKED_SLUGS = new Set(["horror", "thriller", "bunugyi", "akcio", "zombifilmek", "posztapokaliptikus", "misztikus", "háborús", "haborus"]);
 
 const appState = {
@@ -838,6 +841,16 @@ async function renderDoctorTab(force = false) {
           <button id="btnPrivacyPage" class="btn btn-ghost btn-sm">📄 Adatvédelmi tájékoztató</button>
           <button id="btnClearExtData" class="btn btn-danger btn-sm">🗑 Helyi adatok törlése</button>
         </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">${escapeHtml(DONATE_TEXT)}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <a href="${DONATE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="display:inline-flex;align-items:center;text-decoration:none;">
+            ${BEER_SVG} PayPal támogatás
+          </a>
+          <img src="assets/donate-qr.png" alt="PayPal QR" style="width:88px;height:88px;background:#fff;padding:4px;border-radius:8px;">
+        </div>
       </div>`;
 
     document.getElementById("btnDocReload")?.addEventListener("click", () => renderDoctorTab(true));
@@ -899,6 +912,8 @@ function isSupportedVideoTabUrl(url) {
     u.includes("youtu.be/") ||
     u.includes("videa.hu/videok") ||
     u.includes("videa.hu/player") ||
+    u.includes("videakid.hu/videok") ||
+    u.includes("videakid.hu/player") ||
     u.includes("indavideo.hu/video") ||
     u.includes("archive.org/details") ||
     u.includes(".mp4") ||
@@ -914,7 +929,7 @@ async function inspectActiveTab() {
     els.detectedCard.classList.remove("hidden");
     els.btnOpenDetected.addEventListener("click", async () => {
       const cleanTitle = String(tab.title || "")
-        .replace(/\s*[-|]\s*(YouTube|Videa|Indavideo|Internet Archive).*$/i, "")
+        .replace(/\s*[-|]\s*(YouTube|VideaKid|Videa|Indavideo|Internet Archive).*$/i, "")
         .trim();
       await openWebAppTab(`?addurl=${encodeURIComponent(tab.url)}${cleanTitle ? `&title=${encodeURIComponent(cleanTitle)}` : ""}`);
     });
@@ -1034,6 +1049,19 @@ async function boot() {
   });
 
   els.btnFooterKids.addEventListener("click", handleToggleKidsMode);
+  document.getElementById("btnFooterDonate")?.addEventListener("click", () => {
+    showModal(
+      "Támogatás",
+      `<p><strong>${escapeHtml(DONATE_TEXT)}</strong></p>
+       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;">
+         <a href="${DONATE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="display:inline-flex;align-items:center;text-decoration:none;">
+           ${BEER_SVG} PayPal megnyitása
+         </a>
+         <img src="assets/donate-qr.png" alt="PayPal QR" style="width:110px;height:110px;background:#fff;padding:6px;border-radius:8px;">
+       </div>`,
+      [{ label: "Bezárás", primary: true, onClick: closeModal }]
+    );
+  });
 
   await inspectActiveTab();
   await renderCurrentTab();

@@ -95,9 +95,9 @@ jobs:
           if [ "$MODE" = "demo" ]; then
             python3 indexer/main.py --demo
           elif [ "$MODE" = "full" ]; then
-            python3 indexer/main.py --full --max-discover "${{ inputs.max_discover || '50' }}" --max-validate "${{ inputs.max_validate || '100' }}" --archive-limit 25 --indavideo-limit 15 --youtube-limit 12 --fallback-demo
+            python3 indexer/main.py --full --max-discover "${{ inputs.max_discover || '50' }}" --max-validate "${{ inputs.max_validate || '100' }}" --archive-limit 25 --indavideo-limit 15 --youtube-limit 12 --videakid-limit 20 --fallback-demo
           else
-            python3 indexer/main.py --incremental --max-discover "${{ inputs.max_discover || '50' }}" --max-validate "${{ inputs.max_validate || '60' }}" --archive-limit 25 --indavideo-limit 12 --youtube-limit 10 --fallback-demo
+            python3 indexer/main.py --incremental --max-discover "${{ inputs.max_discover || '50' }}" --max-validate "${{ inputs.max_validate || '60' }}" --archive-limit 25 --indavideo-limit 12 --youtube-limit 10 --videakid-limit 15 --fallback-demo
           fi
 
       - name: Adatbázis és katalógus integritási teszt
