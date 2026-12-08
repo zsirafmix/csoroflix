@@ -185,7 +185,8 @@ def run_indexer_pipeline(
     archive_limit: int = 20,
     indavideo_limit: int = 10,
     youtube_limit: int = 10,
-    videakid_limit: int = 15,
+    videakid_limit: int = 80,
+    videakid_pages: int = 25,
     fallback_demo_if_empty: bool = False,
 ) -> Dict[str, Any]:
     tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
@@ -234,7 +235,7 @@ def run_indexer_pipeline(
     }
 
     videa = VideaClient(openapi_key=videa_oapi_key, allowed_origin=videa_origin)
-    videakid = VideaClient(base_url=VIDEAKID_BASE)
+    videakid = VideaClient(base_url=VIDEAKID_BASE, request_delay=0.55)
     indavideo = IndavideoClient()
     youtube = YouTubeDiscoveryClient(api_key=youtube_key)
     tmdb = TMDBClient(api_key=tmdb_key, cache_path=os.path.join(INDEXER_DIR, "cache", "tmdb_cache.json"))
@@ -325,15 +326,25 @@ def run_indexer_pipeline(
     if videakid_limit > 0:
         skip_kid = excluded_vcodes | known_vcodes | {extract_vcode(e["url"]) for e in discovered_entries if extract_vcode(e["url"])}
         kid_collected = 0
-        for kid_cat_url in VIDEAKID_CATEGORY_URLS:
-            if kid_collected >= videakid_limit:
+        ordered_kid_cats = sorted(
+            VIDEAKID_CATEGORY_URLS,
+            key=lambda u: 0 if ("/bab" in u or "/termeszet" in u) else (1 if "/mese" in u else 2),
+        )
+        num_kid_cats = max(1, len(ordered_kid_cats))
+        for cat_idx, kid_cat_url in enumerate(ordered_kid_cats):
+            remaining_total = max(0, videakid_limit - kid_collected)
+            if remaining_total <= 0:
                 break
+            cats_left = max(1, num_kid_cats - cat_idx)
+            # Distribute quota evenly across all VideaKid categories (animacio, mese, termeszet, bab)
+            cat_quota = max(1, (remaining_total + cats_left - 1) // cats_left)
+            cat_genres = ["Dokumentumfilm", "Családi"] if "/termeszet" in kid_cat_url else ["Animáció", "Családi"]
             kid_cards = videakid.discover_category_candidates(
                 category_url=kid_cat_url,
-                limit=max(1, videakid_limit - kid_collected),
-                max_pages=4,
+                limit=cat_quota,
+                max_pages=max(1, int(videakid_pages)),
                 skip_vcodes=skip_kid,
-                min_duration_seconds=2700,
+                min_duration_seconds=2100,
             )
             for card in kid_cards:
                 vc = card.get("vcode")
@@ -350,9 +361,9 @@ def run_indexer_pipeline(
                             "thumbnail_url": card.get("thumbnail_url", ""),
                             "channel_name": card.get("channel_name", ""),
                             "quality": card.get("quality"),
-                            "genres": ["Animáció", "Családi"],
+                            "genres": cat_genres,
                             "certification": "6",
-                            "min_duration_seconds": 2700,
+                            "min_duration_seconds": 2100,
                         },
                     }
                 )
@@ -401,7 +412,11 @@ def run_indexer_pipeline(
             "original_title": cand.original_title_guess or cand.hungarian_title_guess,
             "year": cand.year_guess,
             "genres": raw_genres,
-            "overview": ov.get("overview") or "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+            "overview": ov.get("overview") or (
+                "Teljes mese- és családi film a VideaKid kínálatából."
+                if getattr(cand, "provider", "") == "videakid"
+                else "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül."
+            ),
             "runtime": int(ov.get("runtimeMinutes") or (cand.duration_seconds // 60 if cand.duration_seconds else 0)),
             "rating": float(ov.get("rating") or 0.0),
             "popularity": float(ov.get("popularity") or 10.0),
@@ -1026,7 +1041,8 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     p.add_argument("--archive-limit", type=int, default=20, help="Internet Archive közvetlen MP4 filmek száma")
     p.add_argument("--indavideo-limit", type=int, default=10, help="Indavideo magyar / magyar feliratos filmek száma")
     p.add_argument("--youtube-limit", type=int, default=10, help="YouTube (@TE_MOZID / API) és VideoCentrum filmek száma")
-    p.add_argument("--videakid-limit", type=int, default=15, help="VideaKid.hu mese- és családi filmek száma")
+    p.add_argument("--videakid-limit", type=int, default=80, help="VideaKid.hu mese- és családi filmek száma")
+    p.add_argument("--videakid-pages", type=int, default=25, help="VideaKid.hu kategóriánkénti max oldalakszáma")
     p.add_argument("--fallback-demo", action="store_true", help="Mintaadatbázis használata, ha nincs még élő film")
     p.add_argument("--import-json", default="", help="Kurált filmek importálása JSON fájlból")
     p.add_argument("--add-url", default="", help="Engedélyezett Videa URL hozzáadása")
@@ -1070,6 +1086,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         indavideo_limit=args.indavideo_limit,
         youtube_limit=args.youtube_limit,
         videakid_limit=args.videakid_limit,
+        videakid_pages=args.videakid_pages,
         fallback_demo_if_empty=args.fallback_demo,
     )
     return 0

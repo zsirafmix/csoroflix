@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CSOROFLIX – Magyar Filmek & Okos Kiegészítő",
   "short_name": "CSOROFLIX",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "description": "Azonnali magyar filmkereső, napi ajánló, videófelismerés (YouTube, Videa, Indavideo) és reklámszűrő Microsoft Edge-hez.",
   "icons": {
     "16": "icons/icon16.png",

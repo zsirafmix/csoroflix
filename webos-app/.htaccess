@@ -1,3 +1,7 @@
+<FilesMatch "^\.csoroflix_stats">
+  Require all denied
+</FilesMatch>
+
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
   AddType application/json .json

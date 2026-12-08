@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.07.1549",
-  "total_items": 1675,
+  "version": "2026.12.08.1542",
+  "total_items": 2191,
   "chunk_size": 50,
   "chunks": [
     {
@@ -170,8 +170,58 @@
     },
     {
       "path": "search/chunks/chunk-034.json",
-      "count": 25,
-      "bytes": 12612
+      "count": 50,
+      "bytes": 25988
+    },
+    {
+      "path": "search/chunks/chunk-035.json",
+      "count": 50,
+      "bytes": 27679
+    },
+    {
+      "path": "search/chunks/chunk-036.json",
+      "count": 50,
+      "bytes": 25152
+    },
+    {
+      "path": "search/chunks/chunk-037.json",
+      "count": 50,
+      "bytes": 23846
+    },
+    {
+      "path": "search/chunks/chunk-038.json",
+      "count": 50,
+      "bytes": 25157
+    },
+    {
+      "path": "search/chunks/chunk-039.json",
+      "count": 50,
+      "bytes": 25698
+    },
+    {
+      "path": "search/chunks/chunk-040.json",
+      "count": 50,
+      "bytes": 24942
+    },
+    {
+      "path": "search/chunks/chunk-041.json",
+      "count": 50,
+      "bytes": 24635
+    },
+    {
+      "path": "search/chunks/chunk-042.json",
+      "count": 50,
+      "bytes": 24720
+    },
+    {
+      "path": "search/chunks/chunk-043.json",
+      "count": 50,
+      "bytes": 29852
+    },
+    {
+      "path": "search/chunks/chunk-044.json",
+      "count": 41,
+      "bytes": 21655
     }
   ],
   "facets": {
@@ -241,6 +291,7 @@
       1964,
       1963,
       1962,
+      1961,
       1960,
       1959,
       1958,
@@ -250,6 +301,7 @@
       1954,
       1953,
       1951,
+      1950,
       1947,
       1946,
       1945,
@@ -331,6 +383,7 @@
       "Comedy",
       "Családi",
       "Dokumentum",
+      "Dokumentumfilm",
       "Drama",
       "Dráma",
       "Fantasy",

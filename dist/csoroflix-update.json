@@ -1,9 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "1.0.15",
-  "apkFilename": "CSOROFLIX-android-v1.0.15.apk",
-  "apkFileId": "1QOgwK3RQl-Vzy7z5VhENygWx-ci_W4Nw",
-  "sha256": "505a364eaee47e732c3efe93be2c61681d924d2d3f96848222d3d4f78e41fd61",
+  "versionCode": 17,
+  "versionName": "1.0.16",
+  "apkFilename": "CSOROFLIX-android-v1.0.16.apk",
+  "sha256": "bdce5e248814dbb6c477075ff4f48dfff9a8b7578907e4d171c1f5b46355db07",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "VideaKid.hu mese- és családi filmek integrálása, valamint PayPal sörös támogatói QR-kód és hivatkozás beépítése."
+  "changelog": "Piros Támogatás és kék FB csoport gomb, menü egyszerűsítés, 190000 Admin statisztikai oldal, teljes VideaKid.hu indexelés és többképernyős reszponzív megjelenés."
 }

@@ -216,10 +216,52 @@ def generate_catalog(
         detail["similar_movies"] = compute_similar_movies(movie, cand_pool, limit=10)
         _write_json(os.path.join(staging, "movies", f"{movie['id']}.json"), seal_movie_detail(detail))
 
-    # 4. Compute broken sources and uncertain matches for admin_report.json
+    # 4. Compute broken sources, uncertain matches, and rich statistics for admin_report.json
     available_sources = 0
+    tv_compatible_sources = 0
     broken_sources = []
     uncertain_movies = []
+    provider_stats_map: Dict[str, Dict[str, int]] = {}
+    language_stats_map: Dict[str, int] = {}
+    quality_stats_map: Dict[str, int] = {}
+    decade_stats_map: Dict[str, int] = {}
+    cert_stats_map: Dict[str, int] = {}
+    tmdb_matched_count = 0
+    kids_friendly_count = 0
+    runtimes: List[int] = []
+
+    for m in active_movies:
+        if m.get("tmdb_id"):
+            tmdb_matched_count += 1
+        cert = str(m.get("certification") or "KN")
+        cert_stats_map[cert] = cert_stats_map.get(cert, 0) + 1
+        if cert in ("KN", "0", "6", "12") and not any(g in (m.get("categories") or []) for g in ("horror", "thriller")):
+            kids_friendly_count += 1
+        rt = int(m.get("runtime") or 0)
+        if rt > 0:
+            runtimes.append(rt)
+        yr = m.get("year")
+        if isinstance(yr, int) and yr > 1900:
+            dec = f"{(yr // 10) * 10}-es"
+            decade_stats_map[dec] = decade_stats_map.get(dec, 0) + 1
+        for lang in (m.get("available_languages") or ["ismeretlen"]):
+            lkey = str(lang or "ismeretlen")
+            language_stats_map[lkey] = language_stats_map.get(lkey, 0) + 1
+        qkey = str(m.get("best_quality") or "ismeretlen")
+        quality_stats_map[qkey] = quality_stats_map.get(qkey, 0) + 1
+        seen_provs = set()
+        for src in m.get("sources", []):
+            if src.get("status", "available") != "unavailable":
+                prov = str(src.get("provider") or "videa").lower()
+                st_entry = provider_stats_map.setdefault(prov, {"provider": prov, "movies": 0, "sources": 0, "tv_compatible": 0})
+                st_entry["sources"] += 1
+                if prov not in seen_provs:
+                    st_entry["movies"] += 1
+                    seen_provs.add(prov)
+                if src.get("tv_compatible") or src.get("stream_type") == "video":
+                    tv_compatible_sources += 1
+                    st_entry["tv_compatible"] += 1
+
     for m in movies:
         if m.get("uncertain"):
             uncertain_movies.append(
@@ -302,14 +344,36 @@ def generate_catalog(
     }
     _write_pretty_json(os.path.join(staging, "catalog.json"), catalog_manifest)
 
+    avg_runtime = round(sum(runtimes) / len(runtimes)) if runtimes else 0
+    top_rated = [
+        {
+            "id": m["id"],
+            "title": m.get("hungarian_title", ""),
+            "year": m.get("year"),
+            "rating": m.get("rating", 0),
+        }
+        for m in sorted(active_movies, key=lambda x: (float(x.get("rating") or 0), float(x.get("popularity") or 0)), reverse=True)[:10]
+    ]
+
     admin_report = {
         "generated_at": now_iso,
         "catalog_version": catalog_version,
         "demo_mode": demo_mode,
         "total_movies": len(active_movies),
         "available_sources": available_sources,
+        "tv_compatible_sources": tv_compatible_sources,
         "broken_sources_count": len(broken_sources),
+        "tmdb_matched_count": tmdb_matched_count,
+        "tmdb_unmatched_count": max(0, len(active_movies) - tmdb_matched_count),
+        "kids_friendly_count": kids_friendly_count,
+        "avg_runtime_minutes": avg_runtime,
+        "provider_stats": sorted(provider_stats_map.values(), key=lambda x: x["sources"], reverse=True),
         "genre_stats": [{"slug": g["slug"], "name": g["name"], "count": g["count"]} for g in genres_meta],
+        "language_stats": [{"name": k, "count": v} for k, v in sorted(language_stats_map.items(), key=lambda kv: kv[1], reverse=True)],
+        "quality_stats": [{"name": k, "count": v} for k, v in sorted(quality_stats_map.items(), key=lambda kv: kv[1], reverse=True)],
+        "decade_stats": [{"name": k, "count": v} for k, v in sorted(decade_stats_map.items(), reverse=True)],
+        "certification_stats": [{"name": k, "count": v} for k, v in sorted(cert_stats_map.items(), key=lambda kv: kv[1], reverse=True)],
+        "top_rated": top_rated,
         "newly_added": new_movies_summary,
         "broken_sources": broken_sources,
         "duplicates": near_duplicates,
