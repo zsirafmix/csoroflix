@@ -29,11 +29,13 @@ APK_PATH="$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
 cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$APK_PATH"
 
 APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
+APK_FILE_ID="1Y8B3aXwSKauNbQJYHlVa63PNj-wyPHDM"
 cat > "$DIST_DIR/csoroflix-update.json" << EOF
 {
   "versionCode": ${APP_CODE},
   "versionName": "${APP_VER}",
   "apkFilename": "CSOROFLIX-android-v${APP_VER}.apk",
+  "apkFileId": "${APK_FILE_ID}",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
   "changelog": "Piros Támogatás és kék FB csoport gomb, menü egyszerűsítés, kibővített statisztikák, teljes VideaKid.hu indexelés és többképernyős reszponzív megjelenés."
