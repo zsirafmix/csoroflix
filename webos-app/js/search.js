@@ -223,7 +223,7 @@
       '</div>';
     vk.innerHTML = html;
 
-    var ADMIN_SECRET_CODE = "190000";
+    var ADMIN_SECRET_CODE = "19019";
 
     function checkAdminTrigger() {
       var trimmed = String(state.query || "").replace(/^\s+|\s+$/g, "");
