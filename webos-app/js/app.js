@@ -1592,7 +1592,7 @@
   function renderAdminView() {
     viewContainer.innerHTML =
       '<div class="admin-head-row">' +
-        '<h1 class="page-title">Admin statisztikák (190000)</h1>' +
+        '<h1 class="page-title">Admin statisztikák</h1>' +
         '<div class="admin-head-actions">' +
           '<button id="btnAdminRefresh" class="tv-btn tv-btn-primary focusable" data-focus-id="adm-refresh">Frissítés</button>' +
           '<button id="btnAdminBack" class="tv-btn focusable" data-focus-id="adm-back">Vissza</button>' +
@@ -1681,6 +1681,27 @@
             }).join("")
           : '<p class="info-text">Még nincs rögzített keresés.</p>';
 
+        var ipA = usr.ip_analysis || {};
+        var topSubnets = (ipA.top_subnets || []).map(function (sb) {
+          return { name: sb.subnet + " (" + sb.unique_ips + " IP)", count: sb.hits || 0 };
+        });
+        var topIpsHtml = (ipA.top_ips || []).length
+          ? (ipA.top_ips || []).map(function (ipRow, idx) {
+              return '<div class="admin-list-row">' +
+                '<div><strong>' + (idx + 1) + '. ' + escapeHtml(ipRow.ip) + '</strong> <span class="admin-tag">' + escapeHtml(ipRow.platform || "-") + '</span></div>' +
+                '<div class="admin-row-meta">Eszköz: <strong>' + (ipRow.unique_devices || 1) + '</strong> • Munkamenet: <strong>' + (ipRow.sessions || 0) + '</strong> • Indítás: <strong>' + (ipRow.plays || 0) + '</strong> • Keresés: <strong>' + (ipRow.searches || 0) + '</strong></div>' +
+              '</div>';
+            }).join("")
+          : '<p class="info-text">Még nincs rögzített IP statisztika.</p>';
+        var recentIpsHtml = (ipA.recent_ips || []).length
+          ? (ipA.recent_ips || []).map(function (ipRow) {
+              return '<div class="admin-list-row">' +
+                '<div><strong>' + escapeHtml(ipRow.ip) + '</strong> <span class="admin-tag">' + escapeHtml(ipRow.ip_version || "IPv4") + ' • ' + escapeHtml(ipRow.platform || "-") + '</span></div>' +
+                '<div class="admin-row-meta">' + escapeHtml(ipRow.screen || "-") + ' • ' + escapeHtml((ipRow.last_seen_iso || "").replace("T", " ").replace("Z", " UTC")) + '</div>' +
+              '</div>';
+            }).join("")
+          : '<p class="info-text">Még nincs friss csatlakozás.</p>';
+
         userSectionHtml =
           '<div class="admin-kpi-grid">' +
             '<div class="admin-kpi-card"><span>Online most (5p)</span><strong>' + (usr.online_now || 0) + '</strong></div>' +
@@ -1700,7 +1721,20 @@
           '<div class="admin-two-col">' +
             '<div class="panel-box"><h3 class="category-title">Legnézettebb filmek (globális)</h3><div class="admin-list">' + topMovHtml + '</div></div>' +
             '<div class="panel-box"><h3 class="category-title">Népszerű keresések</h3><div class="admin-chips-wrap">' + topSrchHtml + '</div></div>' +
-          '</div>';
+          '</div>' +
+          '<h2 class="category-title">IP elemzés &amp; Hálózati statisztikák</h2>' +
+          '<div class="admin-kpi-grid">' +
+            '<div class="admin-kpi-card"><span>Összes egyedi IP</span><strong>' + (ipA.unique_ips || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Aktív IP (24 óra)</span><strong>' + (ipA.active_ips_24h || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Online IP (5 perc)</span><strong>' + (ipA.active_ips_5m || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>IPv4 / IPv6</span><strong>' + (ipA.ipv4_count || 0) + ' / ' + (ipA.ipv6_count || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Egyedi alhálózatok</span><strong>' + (ipA.unique_subnets || 0) + '</strong></div>' +
+          '</div>' +
+          '<div class="admin-two-col">' +
+            '<div class="panel-box"><h3 class="category-title">Legaktívabb IP címek</h3><div class="admin-list">' + topIpsHtml + '</div></div>' +
+            '<div class="panel-box"><h3 class="category-title">Alhálózatok (/24 / /64) megoszlása</h3>' + renderAdminBarRows(topSubnets, "name", "count", usr.total_sessions || ipA.unique_ips || 1) + '</div>' +
+          '</div>' +
+          '<div class="panel-box"><h3 class="category-title">Legutóbbi IP csatlakozások</h3><div class="admin-list">' + recentIpsHtml + '</div></div>';
       } else {
         userSectionHtml =
           '<div class="panel-box"><p class="info-text">A globális felhasználói statisztikai szerver jelenleg nem elérhető (' + escapeHtml(stateBag.usrErr ? stateBag.usrErr.message : "offline") + '). Az alábbi helyi eszközstatisztikák aktívak.</p></div>';

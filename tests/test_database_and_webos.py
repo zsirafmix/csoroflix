@@ -90,12 +90,23 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
 
         with open(os.path.join(WEBOS_DIR, "js", "search.js"), "r", encoding="utf-8") as fh:
             search_txt = fh.read()
-        self.assertIn("190000", search_txt)
+        self.assertIn("19019", search_txt)
+        self.assertNotIn("190000", search_txt)
         with open(os.path.join(WEBOS_DIR, "js", "app.js"), "r", encoding="utf-8") as fh:
             app_txt = fh.read()
         self.assertIn("https://www.facebook.com/groups/1837812180817321", app_txt)
         self.assertIn("renderAdminView", app_txt)
+        self.assertIn("ip_analysis", app_txt)
+        self.assertNotIn("190000", app_txt)
         self.assertIn("káromkodás áll", app_txt)
+        with open(os.path.join(WEBOS_DIR, "api", "stats.php"), "r", encoding="utf-8") as fh:
+            stats_txt = fh.read()
+        self.assertIn("ip_analysis", stats_txt)
+        self.assertNotIn("190000", stats_txt)
+        with open(os.path.join(ROOT_DIR, "scripts", "build-android.sh"), "r", encoding="utf-8") as fh:
+            build_and_txt = fh.read()
+        self.assertNotIn("190000", build_and_txt)
+        self.assertNotIn("19019", build_and_txt)
 
     def test_webos_appinfo_and_es5_js_syntax(self):
         for app_dir in (WEBOS_DIR, os.path.join(ROOT_DIR, "player-compat-test")):
