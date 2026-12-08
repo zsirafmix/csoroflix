@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-08T11:40:47Z",
-  "catalog_version": "2026.12.08.1140",
+  "generated_at": "2026-12-08T12:59:55Z",
+  "catalog_version": "2026.12.08.1259",
   "demo_mode": false,
-  "total_movies": 1734,
-  "available_sources": 1934,
+  "total_movies": 1796,
+  "available_sources": 1999,
   "broken_sources_count": 0,
   "genre_stats": [
     {
@@ -19,42 +19,42 @@
     {
       "slug": "scifi",
       "name": "Sci-fi",
-      "count": 522
+      "count": 523
     },
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 373
+      "count": 378
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 417
+      "count": 418
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 195
+      "count": 214
     },
     {
       "slug": "fantasy",
       "name": "Fantasy",
-      "count": 101
+      "count": 105
     },
     {
       "slug": "kaland",
       "name": "Kaland",
-      "count": 195
+      "count": 202
     },
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 497
+      "count": 532
     },
     {
       "slug": "bunugyi",
       "name": "Bűnügyi",
-      "count": 74
+      "count": 76
     },
     {
       "slug": "misztikus",
@@ -69,12 +69,12 @@
     {
       "slug": "western",
       "name": "Western",
-      "count": 9
+      "count": 10
     },
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 44
+      "count": 48
     },
     {
       "slug": "dokumentumfilm",
@@ -84,27 +84,27 @@
     {
       "slug": "animacio",
       "name": "Animáció",
-      "count": 70
+      "count": 74
     },
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 71
+      "count": 87
     },
     {
       "slug": "magyar-filmek",
       "name": "Magyar filmek",
-      "count": 30
+      "count": 31
     },
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 327
+      "count": 339
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 101
+      "count": 107
     },
     {
       "slug": "katasztrofafilmek",
@@ -124,404 +124,405 @@
   ],
   "newly_added": [
     {
-      "id": "tmdb-11811",
-      "title": "Gyilkos kobold",
-      "year": 1993,
+      "id": "tmdb-463821",
+      "title": "A végzet órája",
+      "year": 2018,
       "added_at": "2026-12-02T15:42:19Z"
     },
     {
-      "id": "tmdb-18009",
-      "title": "Gyilkos kobold 2.",
-      "year": 1994,
-      "added_at": "2026-12-02T15:42:19Z"
-    },
-    {
-      "id": "tmdb-19286",
-      "title": "Gyilkos kobold 3.",
-      "year": 1995,
-      "added_at": "2026-12-02T15:42:19Z"
-    },
-    {
-      "id": "tmdb-19287",
-      "title": "Gyilkos kobold 4.",
-      "year": 1997,
-      "added_at": "2026-12-02T15:42:19Z"
-    },
-    {
-      "id": "tmdb-18011",
-      "title": "Gyilkos kobold 5.",
-      "year": 2000,
-      "added_at": "2026-12-02T15:42:19Z"
-    },
-    {
-      "id": "tmdb-19288",
-      "title": "Gyilkos kobold 6.",
-      "year": 2003,
-      "added_at": "2026-12-02T15:42:19Z"
-    },
-    {
-      "id": "tmdb-1483849",
-      "title": "Thiruttu VCD",
-      "year": null,
+      "id": "tmdb-1379537",
+      "title": "A galériatulajdonos",
+      "year": 2026,
       "added_at": "2026-12-05T10:16:56Z"
     },
     {
-      "id": "videa-p-t-v-m5yid9",
-      "title": "P.T.V",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-9340",
-      "title": "Kincsvadászok",
-      "year": 1985,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-12718",
-      "title": "Horrortár - A jövő ősembere",
-      "year": 2002,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-wen-10794054-a-ajmwjl",
-      "title": "wen 10794054 a",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-7-27-cvswx5",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ27",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-7-25-pnchhc",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ25",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-raymond-leblanc-tintin-es-a-capak-tava-1972",
-      "title": "Raymond Leblanc: Tintin és a cápák tava",
-      "year": 1972,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-heti-hetes-2006",
-      "title": "HETI HETES",
-      "year": 2006,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-1722",
-      "title": "Corelli kapitány mandolinja",
-      "year": 2001,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-hogyan-rabolj-bankot-amzn-2026",
-      "title": "Hogyan rabolj bankot AMZN",
+      "id": "tmdb-1153576",
+      "title": "Street Fighter",
       "year": 2026,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-06T09:57:12Z"
     },
     {
-      "id": "videa-a-fejtetore-allt-vilag-2013",
-      "title": "A fejtetőre állt világ",
-      "year": 2013,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-1283816",
-      "title": "Hogyan tudnék élni nélküled?",
-      "year": 2024,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-1400940",
-      "title": "Agyagpofa",
-      "year": 2026,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-mikulas-mondd-meg-nekem-2024",
-      "title": "Mikulás, mondd meg nékem",
-      "year": 2024,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-una-navidad-de-locos-2004",
-      "title": "🎬🍿 UNA NAVIDAD DE LOCOS 🎄🎁",
-      "year": 2004,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-wen-10676048-a-ccqmt8",
-      "title": "wen 10676048 a",
+      "id": "tmdb-1054863",
+      "title": "V.A.Z.I.O .",
       "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-wen-10676048-d-khddsm",
-      "title": "wen 10676048 d",
+      "id": "videa-seminol-53-xhkqyf",
+      "title": "Seminol 53",
       "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-peen-las-pro-cjxrtb",
-      "title": "Peen las pro",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
+      "id": "videa-scipio-the-african-the-defeat-of-hannibal-dvbrip-1937",
+      "title": "Scipio the African, The Defeat of Hannibal DVBRip VHS TrDual",
+      "year": 1937,
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "tmdb-978102",
-      "title": "Karácsonyi állatmesék",
-      "year": 2024,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-jesus-luz-del-mundo-pd670g",
-      "title": "Jesús Luz del Mundo",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-expe-wanda-c-the-be-aqcavo",
-      "title": "Expe Wanda C The Be",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-1458857",
-      "title": "Esély a boldogságra",
-      "year": 2026,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-37724",
-      "title": "Skyfall",
-      "year": 2012,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-the-chosen-hindi-season-6-complete-netflix-2026",
-      "title": "The Chosen Hindi Season 6 Complete Netflix",
-      "year": 2026,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-370172",
-      "title": "Nincs idő meghalni",
-      "year": 2021,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-10764",
-      "title": "A Quantum csendje",
-      "year": 2008,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-354912",
-      "title": "Coco",
-      "year": 2017,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-casino-royal-007-bnnlu2",
-      "title": "Casino Royal 007",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-146233",
-      "title": "Fogságban",
-      "year": 2013,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-1236470",
-      "title": "Az elveszett busz",
-      "year": 2025,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-a-no-a-tizes-kabinbol-1080-2025",
-      "title": "A nő a tízes kabinból 1080",
-      "year": 2025,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-206647",
-      "title": "Spectre – A Fantom visszatér",
-      "year": 2015,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-sarhos-usta-2-1994",
-      "title": "Sarhoş usta 2",
+      "id": "tmdb-16097",
+      "title": "Micsoda buli 3.",
       "year": 1994,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-7-12-0kllmn",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ12",
+      "id": "tmdb-16096",
+      "title": "Micsoda buli 2.",
+      "year": 1991,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-16094",
+      "title": "Micsoda buli",
+      "year": 1990,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-plunder-road-turkce-dublaj-1957",
+      "title": "Plunder Road Türkçe Dublaj",
+      "year": 1957,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-7-7-bmmedu",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
       "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-vera-es-a-ferfi-latogatok-htmqr3",
-      "title": "Vera és a férfi látogatók",
+      "id": "videa-7-6-nw74ka",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
       "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-7-10-5zedss",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ10",
+      "id": "videa-7-5-327qdz",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
       "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-7-9-kbhl6c",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ9",
+      "id": "videa-7-4-rigm1n",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
       "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "tmdb-16261",
-      "title": "Bombaklón",
-      "year": 2002,
-      "added_at": "2026-12-08T11:31:59Z"
+      "id": "videa-pearl-harbor-vcd-dublaj-2001",
+      "title": "Pearl Harbor VCD Dublajı",
+      "year": 2001,
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-az-anyakonyvvezeto-nem-valik-lldqtf",
-      "title": "Az anyakönyvvezető nem válik",
+      "id": "videa-7-3-vxlgog",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
       "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-verapo-2-cam-net-mkv-2026",
-      "title": "Verapo 2 CAM Net mkv",
+      "id": "videa-7-1-yfaisr",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-27861",
+      "title": "Mimino",
+      "year": 1977,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-menyemre-tk-2026",
+      "title": "Menyemre-tk",
       "year": 2026,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "videa-prancer-turkce-dublaj-1989",
-      "title": "Prancer Türkçe Dublaj",
-      "year": 1989,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-posse-from-hell-turkce-dublaj-1961",
-      "title": "Posse from Hell Türkçe Dublaj",
-      "year": 1961,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-370567",
-      "title": "Gnómeó és Júlia 2: Sherlock Gnomes",
-      "year": 2018,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-9906",
-      "title": "Hangya boy",
-      "year": 2006,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-t-nc-l-t-lp-k-2011",
-      "title": "T&ncølø t&lp&k Ƨ",
-      "year": 2011,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-t-nc-l-t-lp-k-2006",
-      "title": "T&ncølø t&lp&k",
-      "year": 2006,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-a-pikek-torpikek-2025",
-      "title": "A pikék törpikék",
+      "id": "tmdb-1259102",
+      "title": "Örökké veled?",
       "year": 2025,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "tmdb-137116",
-      "title": "Hupikék törpikék: Az elveszett falu",
-      "year": 2017,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-73723",
-      "title": "Lorax",
-      "year": 2012,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-482321",
-      "title": "Hibás Ron",
-      "year": 2021,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "videa-spongyabob-kaloz-kaland-4iuiix",
-      "title": "spongyabob kaloz kaland",
-      "year": null,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-41064",
-      "title": "A Pál utcai fiúk",
-      "year": 1969,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-84583",
-      "title": "Lilian hercegkisasszony és a kis egyszarvú",
-      "year": 2011,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-531219",
-      "title": "Boszorkányok",
-      "year": 2020,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-726739",
-      "title": "Kutyák és macskák 3. - A mancs parancs",
-      "year": 2020,
-      "added_at": "2026-12-08T11:31:59Z"
-    },
-    {
-      "id": "tmdb-39691",
-      "title": "Kutyák és macskák - A rusnya macska bosszúja",
+      "id": "videa-kedves-mikulas-csaladi-romantikus-s-d-ts-2010",
+      "title": "Kedves Mikulás (Családi-romantikus s d ts",
       "year": 2010,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "indavideo-unlucky-bae-thailand-ep-1-sub-2026",
-      "title": "Unlucky Bae Thailand ep-1 Sub",
-      "year": 2026,
-      "added_at": "2026-12-08T11:31:59Z"
+      "id": "videa-hobbibol-szerelem-romantikus-2023",
+      "title": "Hobbiból szerelem (Romantikus)",
+      "year": 2023,
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "indavideo-zenedoboz-december-7-2026",
-      "title": "Zenedoboz . December. 7",
-      "year": 2026,
-      "added_at": "2026-12-08T11:31:59Z"
+      "id": "tmdb-83235",
+      "title": "Élt egyszer egy énekes rigó",
+      "year": 1970,
+      "added_at": "2026-12-08T12:51:56Z"
     },
     {
-      "id": "indavideo-good-boy-thailand-ep-9-sub-2026",
-      "title": "Good Boy Thailand ep-9 Sub",
+      "id": "videa-don-camillo-vigjatek-akcio-2-o-6-p-1983",
+      "title": "Don Camillo . ‧ Vígjáték Akció ‧ 2 ó 6 p",
+      "year": 1983,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-44381",
+      "title": "Napoleon - Kis kutya, nagy pácban",
+      "year": 1995,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-mf-kalandozasaim-a-mikulassal-csaladi-romantikus-2019",
+      "title": "MF Kalandozásaim a Mikulással (Családi-Romantikus",
+      "year": 2019,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-isten-malmai-2-phg7rb",
+      "title": "Isten malmai 2",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-isten-malmai-1-mgzeib",
+      "title": "Isten malmai 1",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-no-retreat-no-surrender-2-turkce-dublaj-1987",
+      "title": "No Retreat, No Surrender 2 Türkçe Dublaj",
+      "year": 1987,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-ejjeli-menedekhely-2-chnlyz",
+      "title": "Éjjeli menedékhely 2",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-ejjeli-menedekhely-1-wfiqdd",
+      "title": "Éjjeli menedékhely 1",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-newer-so-five-4vabto",
+      "title": "Newer So Five",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-575463",
+      "title": "A fűnökasszony",
+      "year": 2020,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-forro-kadas-idogep-1-2010",
+      "title": "Forró Kádas időgép 1.",
+      "year": 2010,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-veszelyes-neveles-amzn-lajos32-ha-tamogatni-szer-2025",
+      "title": "Veszélyes nevelés. .AMZN. . -Lajos32--Ha támogatni szeretnél-Kattins a film alatti linkre",
+      "year": 2025,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-772",
+      "title": "Reszkessetek, betörők! 2. – Elveszve New Yorkban",
+      "year": 1992,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-a-pasim-kutyai-expasik-kutyai-2014",
+      "title": "A pasim kutyái (Expasik kutyái",
+      "year": 2014,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-1012048",
+      "title": "Hobbiból szerelem",
+      "year": 2023,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-252165",
+      "title": "Hidden Agenda",
+      "year": 1999,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-1078446",
+      "title": "Vérapó 2.",
       "year": 2026,
-      "added_at": "2026-12-08T11:31:59Z"
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-enmienda-xiv-fvbswg",
+      "title": "Enmienda XIV",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-21135",
+      "title": "Napfogyatkozás",
+      "year": 1962,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-wen-28607951-a-dgcqrq",
+      "title": "wen 28607951 a",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-wen-28607951-d-j6tgmu",
+      "title": "wen 28607951 d",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-899112",
+      "title": "Vérapó",
+      "year": 2022,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-a-chritmas-carol-latino-2009",
+      "title": "A Chritmas Carol LATINO",
+      "year": 2009,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-354110",
+      "title": "Hatlövetű kegyelem",
+      "year": 2015,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-a-feszek-melede-zycvyn",
+      "title": "A FÉSZEK MELEDE",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-822920",
+      "title": "Lelki klinika",
+      "year": 1941,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-loj-a-vadaszra1986-rfvgbe",
+      "title": "LŐJ A VADÁSZRA1986",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-elok-1979",
+      "title": "ÉLŐK",
+      "year": 1979,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-49444",
+      "title": "Kung Fu Panda 2.",
+      "year": 2011,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-e-t-a-f-d-nk-vu-1982",
+      "title": "E.T., a føłdønk!vüł!",
+      "year": 1982,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-33217",
+      "title": "Egy ropi naplója",
+      "year": 2010,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-977337",
+      "title": "Macskaland",
+      "year": 2023,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-6283",
+      "title": "Egértanya",
+      "year": 1997,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-6439",
+      "title": "Pata-csata",
+      "year": 2005,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-9986",
+      "title": "Malac a pácban",
+      "year": 2006,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-28178",
+      "title": "Hacsi - A leghűségesebb barát",
+      "year": 2009,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-8204",
+      "title": "A Spiderwick krónikák",
+      "year": 2008,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-9354",
+      "title": "Drágám, a kölykök összementek!",
+      "year": 1989,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-41515",
+      "title": "Maci Laci",
+      "year": 2010,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-35169",
+      "title": "Drágán add a rétedet",
+      "year": 2010,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "videa-a-hattyuk-tava-mese-qpljg7",
+      "title": "A hattyúk tava mese",
+      "year": null,
+      "added_at": "2026-12-08T12:51:56Z"
+    },
+    {
+      "id": "tmdb-12155",
+      "title": "Alice Csodaországban",
+      "year": 2010,
+      "added_at": "2026-12-08T12:51:56Z"
     }
   ],
   "broken_sources": [],
   "duplicates": [
+    {
+      "movie_a_id": "tmdb-1556783",
+      "movie_a_title": "TN 2026",
+      "movie_b_id": "videa-2026-2026",
+      "movie_b_title": "TN 2026",
+      "similarity": 1.0
+    },
     {
       "movie_a_id": "videa-3-body-problem-s01e01-1d1134",
       "movie_a_title": "3 Body Problem S01E01",
@@ -978,11 +979,25 @@
       "similarity": 1.0
     },
     {
+      "movie_a_id": "videa-isten-malmai-2-phg7rb",
+      "movie_a_title": "Isten malmai 2",
+      "movie_b_id": "videa-isten-malmai-1-mgzeib",
+      "movie_b_title": "Isten malmai 1",
+      "similarity": 0.929
+    },
+    {
       "movie_a_id": "videa-it-welcome-to-derry-2-resz-4ezxby",
       "movie_a_title": "IT Welcome to Derry 2.rész",
       "movie_b_id": "videa-it-welcome-to-derry-4-resz-elfouf",
       "movie_b_title": "IT Welcome to Derry 4. rész",
       "similarity": 0.962
+    },
+    {
+      "movie_a_id": "tmdb-16096",
+      "movie_a_title": "Micsoda buli 2.",
+      "movie_b_id": "tmdb-16094",
+      "movie_b_title": "Micsoda buli",
+      "similarity": 0.923
     },
     {
       "movie_a_id": "tmdb-97020",
@@ -1237,6 +1252,13 @@
       "similarity": 0.95
     },
     {
+      "movie_a_id": "videa-ejjeli-menedekhely-2-chnlyz",
+      "movie_a_title": "Éjjeli menedékhely 2",
+      "movie_b_id": "videa-ejjeli-menedekhely-1-wfiqdd",
+      "movie_b_title": "Éjjeli menedékhely 1",
+      "similarity": 0.95
+    },
+    {
       "movie_a_id": "videa-350025-1023-lv3jfg",
       "movie_a_title": "350025 1023",
       "movie_b_id": "videa-352025-1023-0uf1gk",
@@ -1482,6 +1504,13 @@
       "similarity": 0.929
     },
     {
+      "movie_a_id": "videa-wen-28607951-a-dgcqrq",
+      "movie_a_title": "wen 28607951 a",
+      "movie_b_id": "videa-wen-28607951-d-j6tgmu",
+      "movie_b_title": "wen 28607951 d",
+      "similarity": 0.929
+    },
+    {
       "movie_a_id": "videa-7-27-cvswx5",
       "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ27",
       "movie_b_id": "videa-7-25-pnchhc",
@@ -1510,6 +1539,48 @@
       "similarity": 0.93
     },
     {
+      "movie_a_id": "videa-7-27-cvswx5",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ27",
+      "movie_b_id": "videa-7-7-bmmedu",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "similarity": 0.977
+    },
+    {
+      "movie_a_id": "videa-7-27-cvswx5",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ27",
+      "movie_b_id": "videa-7-6-nw74ka",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-27-cvswx5",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ27",
+      "movie_b_id": "videa-7-5-327qdz",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-27-cvswx5",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ27",
+      "movie_b_id": "videa-7-4-rigm1n",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-27-cvswx5",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ27",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-27-cvswx5",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ27",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.93
+    },
+    {
       "movie_a_id": "videa-7-25-pnchhc",
       "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ25",
       "movie_b_id": "videa-7-12-0kllmn",
@@ -1531,6 +1602,48 @@
       "similarity": 0.93
     },
     {
+      "movie_a_id": "videa-7-25-pnchhc",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ25",
+      "movie_b_id": "videa-7-7-bmmedu",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-25-pnchhc",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ25",
+      "movie_b_id": "videa-7-6-nw74ka",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-25-pnchhc",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ25",
+      "movie_b_id": "videa-7-5-327qdz",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "similarity": 0.977
+    },
+    {
+      "movie_a_id": "videa-7-25-pnchhc",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ25",
+      "movie_b_id": "videa-7-4-rigm1n",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-25-pnchhc",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ25",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-25-pnchhc",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ25",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.93
+    },
+    {
       "movie_a_id": "videa-7-12-0kllmn",
       "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ12",
       "movie_b_id": "videa-7-10-5zedss",
@@ -1545,11 +1658,242 @@
       "similarity": 0.93
     },
     {
+      "movie_a_id": "videa-7-12-0kllmn",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ12",
+      "movie_b_id": "videa-7-7-bmmedu",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-12-0kllmn",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ12",
+      "movie_b_id": "videa-7-6-nw74ka",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-12-0kllmn",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ12",
+      "movie_b_id": "videa-7-5-327qdz",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-12-0kllmn",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ12",
+      "movie_b_id": "videa-7-4-rigm1n",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-12-0kllmn",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ12",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-12-0kllmn",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ12",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.977
+    },
+    {
       "movie_a_id": "videa-7-10-5zedss",
       "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ10",
       "movie_b_id": "videa-7-9-kbhl6c",
       "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ9",
       "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-10-5zedss",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ10",
+      "movie_b_id": "videa-7-7-bmmedu",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-10-5zedss",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ10",
+      "movie_b_id": "videa-7-6-nw74ka",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-10-5zedss",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ10",
+      "movie_b_id": "videa-7-5-327qdz",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-10-5zedss",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ10",
+      "movie_b_id": "videa-7-4-rigm1n",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-10-5zedss",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ10",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.93
+    },
+    {
+      "movie_a_id": "videa-7-10-5zedss",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ10",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.977
+    },
+    {
+      "movie_a_id": "videa-7-9-kbhl6c",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ9",
+      "movie_b_id": "videa-7-7-bmmedu",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-9-kbhl6c",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ9",
+      "movie_b_id": "videa-7-6-nw74ka",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-9-kbhl6c",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ9",
+      "movie_b_id": "videa-7-5-327qdz",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-9-kbhl6c",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ9",
+      "movie_b_id": "videa-7-4-rigm1n",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-9-kbhl6c",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ9",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-9-kbhl6c",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ9",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-7-bmmedu",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "movie_b_id": "videa-7-6-nw74ka",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-7-bmmedu",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "movie_b_id": "videa-7-5-327qdz",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-7-bmmedu",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "movie_b_id": "videa-7-4-rigm1n",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-7-bmmedu",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-7-bmmedu",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-6-nw74ka",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "movie_b_id": "videa-7-5-327qdz",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-6-nw74ka",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "movie_b_id": "videa-7-4-rigm1n",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-6-nw74ka",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-6-nw74ka",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-5-327qdz",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "movie_b_id": "videa-7-4-rigm1n",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-5-327qdz",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-5-327qdz",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-4-rigm1n",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "movie_b_id": "videa-7-3-vxlgog",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-4-rigm1n",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.952
+    },
+    {
+      "movie_a_id": "videa-7-3-vxlgog",
+      "movie_a_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "movie_b_id": "videa-7-1-yfaisr",
+      "movie_b_title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "similarity": 0.952
     }
   ],
   "uncertain_identifications": [
@@ -6151,6 +6495,244 @@
       "year": 2026,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-1054863",
+      "title": "V.A.Z.I.O .",
+      "year": null,
+      "confidence": 0.45,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.45)"
+    },
+    {
+      "id": "videa-seminol-53-xhkqyf",
+      "title": "Seminol 53",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-scipio-the-african-the-defeat-of-hannibal-dvbrip-1937",
+      "title": "Scipio the African, The Defeat of Hannibal DVBRip VHS TrDual",
+      "year": 1937,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-plunder-road-turkce-dublaj-1957",
+      "title": "Plunder Road Türkçe Dublaj",
+      "year": 1957,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-7-bmmedu",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ7",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-6-nw74ka",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ6",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-5-327qdz",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ5",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-4-rigm1n",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ4",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pearl-harbor-vcd-dublaj-2001",
+      "title": "Pearl Harbor VCD Dublajı",
+      "year": 2001,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-3-vxlgog",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ3",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-1-yfaisr",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ1",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-menyemre-tk-2026",
+      "title": "Menyemre-tk",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-kedves-mikulas-csaladi-romantikus-s-d-ts-2010",
+      "title": "Kedves Mikulás (Családi-romantikus s d ts",
+      "year": 2010,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-hobbibol-szerelem-romantikus-2023",
+      "title": "Hobbiból szerelem (Romantikus)",
+      "year": 2023,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-don-camillo-vigjatek-akcio-2-o-6-p-1983",
+      "title": "Don Camillo . ‧ Vígjáték Akció ‧ 2 ó 6 p",
+      "year": 1983,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-mf-kalandozasaim-a-mikulassal-csaladi-romantikus-2019",
+      "title": "MF Kalandozásaim a Mikulással (Családi-Romantikus",
+      "year": 2019,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-isten-malmai-2-phg7rb",
+      "title": "Isten malmai 2",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-isten-malmai-1-mgzeib",
+      "title": "Isten malmai 1",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-no-retreat-no-surrender-2-turkce-dublaj-1987",
+      "title": "No Retreat, No Surrender 2 Türkçe Dublaj",
+      "year": 1987,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ejjeli-menedekhely-2-chnlyz",
+      "title": "Éjjeli menedékhely 2",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ejjeli-menedekhely-1-wfiqdd",
+      "title": "Éjjeli menedékhely 1",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-newer-so-five-4vabto",
+      "title": "Newer So Five",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-forro-kadas-idogep-1-2010",
+      "title": "Forró Kádas időgép 1.",
+      "year": 2010,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-veszelyes-neveles-amzn-lajos32-ha-tamogatni-szer-2025",
+      "title": "Veszélyes nevelés. .AMZN. . -Lajos32--Ha támogatni szeretnél-Kattins a film alatti linkre",
+      "year": 2025,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-pasim-kutyai-expasik-kutyai-2014",
+      "title": "A pasim kutyái (Expasik kutyái",
+      "year": 2014,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-enmienda-xiv-fvbswg",
+      "title": "Enmienda XIV",
+      "year": null,
+      "confidence": 0.24642857142857144,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-wen-28607951-a-dgcqrq",
+      "title": "wen 28607951 a",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-wen-28607951-d-j6tgmu",
+      "title": "wen 28607951 d",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-chritmas-carol-latino-2009",
+      "title": "A Chritmas Carol LATINO",
+      "year": 2009,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-feszek-melede-zycvyn",
+      "title": "A FÉSZEK MELEDE",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-loj-a-vadaszra1986-rfvgbe",
+      "title": "LŐJ A VADÁSZRA1986",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-elok-1979",
+      "title": "ÉLŐK",
+      "year": 1979,
+      "confidence": 0.39558823529411763,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-e-t-a-f-d-nk-vu-1982",
+      "title": "E.T., a føłdønk!vüł!",
+      "year": 1982,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-hattyuk-tava-mese-qpljg7",
+      "title": "A hattyúk tava mese",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
   "excluded_ids": [
@@ -6161,5 +6743,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 23129411
+  "database_size_bytes": 23930892
 }
