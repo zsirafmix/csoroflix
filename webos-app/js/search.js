@@ -223,13 +223,36 @@
       '</div>';
     vk.innerHTML = html;
 
+    var ADMIN_SECRET_CODE = "190000";
+
+    function checkAdminTrigger() {
+      var trimmed = String(state.query || "").replace(/^\s+|\s+$/g, "");
+      if (trimmed === ADMIN_SECRET_CODE && helpers && typeof helpers.openAdmin === "function") {
+        state.query = "";
+        helpers.openAdmin();
+        return true;
+      }
+      return false;
+    }
+
+    var searchAnalyticsTimer = null;
+    if (checkAdminTrigger()) return;
+
     var allEntries = [];
     function refreshResults() {
+      if (checkAdminTrigger()) return;
       var disp = document.getElementById("searchQueryDisplay");
       if (disp) {
         disp.innerHTML = state.query
           ? escapeHtml(state.query)
           : '<span style="color:#9ca3af">Írjon be filmcímet, színészt, rendezőt vagy évet...</span>';
+      }
+      var trimmedQ = String(state.query || "").replace(/^\s+|\s+$/g, "");
+      if (trimmedQ.length >= 2 && trimmedQ !== ADMIN_SECRET_CODE && helpers && typeof helpers.trackEvent === "function") {
+        if (searchAnalyticsTimer) clearTimeout(searchAnalyticsTimer);
+        searchAnalyticsTimer = setTimeout(function () {
+          helpers.trackEvent("search", { query: trimmedQ });
+        }, 1200);
       }
       var matches = filterEntries(allEntries);
       var countEl = document.getElementById("searchCountTitle");

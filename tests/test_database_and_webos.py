@@ -75,6 +75,28 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         self.assertNotIn("videa.hu/player", b_txt)
         self.assertIn("enc_payload", b_txt)
 
+    def test_sidebar_menu_donate_fb_admin_and_responsive(self):
+        with open(os.path.join(WEBOS_DIR, "index.html"), "r", encoding="utf-8") as fh:
+            html_txt = fh.read()
+        for removed in ('data-nav="watchlater"', 'data-nav="status"', 'data-nav="addmovie"'):
+            self.assertNotIn(removed, html_txt, f"Törlendő menüpont még jelen van: {removed}")
+        home_pos = html_txt.index('data-nav="home"')
+        don_pos = html_txt.index('data-nav="donate"')
+        fb_pos = html_txt.index('data-nav="fbgroup"')
+        self.assertLess(home_pos, don_pos)
+        self.assertLess(don_pos, fb_pos)
+        self.assertIn("nav-item-donate", html_txt)
+        self.assertIn("nav-item-fb", html_txt)
+
+        with open(os.path.join(WEBOS_DIR, "js", "search.js"), "r", encoding="utf-8") as fh:
+            search_txt = fh.read()
+        self.assertIn("190000", search_txt)
+        with open(os.path.join(WEBOS_DIR, "js", "app.js"), "r", encoding="utf-8") as fh:
+            app_txt = fh.read()
+        self.assertIn("https://www.facebook.com/groups/1837812180817321", app_txt)
+        self.assertIn("renderAdminView", app_txt)
+        self.assertIn("káromkodás áll", app_txt)
+
     def test_webos_appinfo_and_es5_js_syntax(self):
         for app_dir in (WEBOS_DIR, os.path.join(ROOT_DIR, "player-compat-test")):
             appinfo = os.path.join(app_dir, "appinfo.json")

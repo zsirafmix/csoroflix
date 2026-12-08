@@ -36,7 +36,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFilename": "CSOROFLIX-android-v${APP_VER}.apk",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "VideaKid.hu mese- és családi filmek integrálása, valamint PayPal sörös támogatói QR-kód és hivatkozás beépítése."
+  "changelog": "Piros Támogatás és kék FB csoport gomb, menü egyszerűsítés, 190000 Admin statisztikai oldal, teljes VideaKid.hu indexelés és többképernyős reszponzív megjelenés."
 }
 EOF
 

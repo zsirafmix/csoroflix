@@ -26,8 +26,8 @@ VIDEA_SITEMAP_INDEX = "https://videa.hu/sitemap/sitemap.xml"
 
 VIDEAKID_BASE = "https://videakid.hu"
 VIDEAKID_CATEGORY_URLS = (
-    f"{VIDEAKID_BASE}/kategoriak/animacio",
     f"{VIDEAKID_BASE}/kategoriak/mese",
+    f"{VIDEAKID_BASE}/kategoriak/animacio",
     f"{VIDEAKID_BASE}/kategoriak/termeszet",
     f"{VIDEAKID_BASE}/kategoriak/bab",
 )
@@ -72,6 +72,8 @@ TRAILER_KEYWORDS = (
 FULL_MOVIE_HINTS = (
     "teljes film",
     "teljesfilm",
+    "teljes rajzfilm",
+    "teljes mese",
     "full movie",
     "egesz film",
     "egész film",
@@ -98,12 +100,31 @@ QUALITY_PATTERNS = [
 ]
 
 NOISE_PATTERNS = [
-    re.compile(r"[\[\(]?\s*(?:teljes\s*film(?:\s+magyarul)?|full\s*movie)\s*[\]\)]?", re.I),
+    re.compile(r"[\[\(]?\s*(?:teljes\s*(?:film|rajzfilm|mese)(?:\s+magyarul)?|full\s*movie)\s*[\]\)]?", re.I),
     re.compile(r"[\[\(]?\s*(?:magyarul|magyar\s*szinkron(?:nal)?|szinkronos|szinkronizalt|szinkronizált|hun\s*dub|hundub|hun|hu)\s*[\]\)]?", re.I),
     re.compile(r"[\[\(]?\s*(?:magyar\s*felirat(?:tal|os)?|feliratos|hun\s*sub|hunsub)\s*[\]\)]?", re.I),
     re.compile(r"[\[\(]?\s*(?:2160p|4k|uhd|1080p|720p|480p|360p|full\s*hd|fhd|hd|dvdrip|bdrip|brrip|webrip|web-dl|hdtv|xvid|x264|x265)\s*[\]\)]?", re.I),
-    re.compile(r"[\[\(]?\s*(?:videa|indavideo|online|ingyen|filmek|mozi)\s*[\]\)]?", re.I),
+    re.compile(r"[\[\(]?\s*(?:videa|videakid|indavideo|online|ingyen|filmek|mozi|animacio|animáció)\s*[\]\)]?", re.I),
+    re.compile(r"\b(?:6|12|16|18)\+", re.I),
 ]
+
+HOMOGLYPH_TABLE = str.maketrans({
+    "ø": "o", "Ø": "O",
+    "ł": "l", "Ł": "L",
+    "€": "e",
+    "ă": "a", "Ă": "A",
+    "ş": "s", "Ş": "S",
+    "ţ": "t", "Ţ": "T",
+})
+
+
+def normalize_obfuscated_text(text: str) -> str:
+    """Normalize uploader leetspeak/homoglyph obfuscations in Hungarian titles."""
+    t = unicodedata.normalize("NFKC", (text or "").strip()).translate(HOMOGLYPH_TABLE)
+    t = re.sub(r"(?<=[A-Za-zÀ-ž])@(?=[A-Za-zÀ-ž])", "a", t)
+    t = re.sub(r"(?<=[A-Za-zÀ-ž])!(?=[A-Za-zÀ-ž])", "i", t)
+    t = re.sub(r"(?<=[A-Za-zÀ-ž])!", "i", t)
+    return t
 
 VCODE_FROM_URL_RE = re.compile(r"(?:[?&]v=|/player/v/|-)([A-Za-z0-9]{16})(?:[/?#&]|$)")
 RAW_VCODE_RE = re.compile(r"^[A-Za-z0-9]{16}$")
@@ -235,7 +256,7 @@ def detect_quality(title: str, width: Optional[int] = None, height: Optional[int
 
 def clean_upload_title(raw_title: str) -> Dict[str, Any]:
     """Clean upload noise, extract year, and split Hungarian/original titles."""
-    text = unicodedata.normalize("NFKC", (raw_title or "").strip())
+    text = normalize_obfuscated_text(raw_title)
     year_guess = None
     years = YEAR_RE.findall(text)
     if years:
@@ -504,7 +525,12 @@ class VideaClient:
                 continue
             seen.add(vcode)
 
-            title = (link.get("title") or link.get_text(" ", strip=True) or "").strip()
+            title = (
+                link.get("title")
+                or link.get_text(" ", strip=True)
+                or (img_box.select_one("a[aria-label]").get("aria-label") if (img_box := item.select_one(".image-container")) and img_box.select_one("a[aria-label]") else "")
+                or ""
+            ).strip()
             len_el = item.select_one(".length")
             dur_sec = parse_duration_to_seconds(len_el.get_text(strip=True)) if len_el else None
             img_box = item.select_one(".image-container")

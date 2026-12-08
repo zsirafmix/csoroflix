@@ -3,7 +3,8 @@
 const DB_BASE = "https://zsirafmix.github.io/csoroflix/database/";
 const WEBAPP_URL = "https://zsirafmix.github.io/csoroflix/webos-app/index.html";
 const DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
-const DONATE_TEXT = "Ha tetszik, amit látsz, hívj meg egy sörre! Köszi!";
+const DONATE_TEXT = "🍺 Ha tetszik, amit látsz, hívj meg egy sörre!\n\nA CSOROFLIX egy lelkesedésből, szabadidőben fejlesztett projekt, amely mögött rengeteg munka, tesztelés és káromkodás áll. 😄\n\nAz alkalmazás ingyenes, nincs előfizetés és nincs kötelező havidíj. Ha azonban tetszik a projekt, hasznosnak találod az alkalmazást, és szeretnéd támogatni a további fejlesztését, meghívhatsz egy virtuális sörre! 🍻\n\nMinden támogatás hozzájárul a projekt fejlődéséhez, az új funkciók elkészítéséhez és persze a fejlesztő motivációjának fenntartásához.\n\n💛 A támogatás teljesen önkéntes, és bármilyen összegnek örülök!\n\nKattints a söröskorsóra a PayPal támogatási oldal megnyitásához, vagy olvasd be telefonoddal a QR-kódot.\n\nKöszönöm, hogy támogatod a CSOROFLIX fejlődését!";
+const FB_GROUP_URL = "https://www.facebook.com/groups/1837812180817321";
 const BEER_SVG = `<svg viewBox="0 0 64 64" width="24" height="24" style="vertical-align:middle;margin-right:6px;" aria-hidden="true"><path d="M18 18h24a4 4 0 0 1 4 4v26a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V22a4 4 0 0 1 2-4z" fill="#FFB800" stroke="#0B111C" stroke-width="2.5"/><path d="M46 24h5a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-5" fill="none" stroke="#0B111C" stroke-width="3" stroke-linecap="round"/><path d="M16 19c-2-5 2-9 7-8 2-4 9-5 13-1 4-2 10 0 10 5 3 1 3 5 0 6H16z" fill="#FFFFFF"/></svg>`;
 const KIDS_BLOCKED_SLUGS = new Set(["horror", "thriller", "bunugyi", "akcio", "zombifilmek", "posztapokaliptikus", "misztikus", "háborús", "haborus"]);
 
@@ -1052,11 +1053,12 @@ async function boot() {
   document.getElementById("btnFooterDonate")?.addEventListener("click", () => {
     showModal(
       "Támogatás",
-      `<p><strong>${escapeHtml(DONATE_TEXT)}</strong></p>
-       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;">
+      `<p style="white-space:pre-line;line-height:1.45;">${escapeHtml(DONATE_TEXT)}</p>
+       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap;">
          <a href="${DONATE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="display:inline-flex;align-items:center;text-decoration:none;">
            ${BEER_SVG} PayPal megnyitása
          </a>
+         <a href="${FB_GROUP_URL}" target="_blank" rel="noopener noreferrer" class="btn" style="background:#1877F2;color:#fff;text-decoration:none;">FB csoport</a>
          <img src="assets/donate-qr.png" alt="PayPal QR" style="width:110px;height:110px;background:#fff;padding:6px;border-radius:8px;">
        </div>`,
       [{ label: "Bezárás", primary: true, onClick: closeModal }]

@@ -212,7 +212,8 @@ class MainActivity : AppCompatActivity() {
                 request: WebResourceRequest
             ): Boolean {
                 val uri = request.url
-                if (request.isForMainFrame && uri.host?.lowercase()?.contains("paypal.com") == true) {
+                val host = uri.host?.lowercase() ?: ""
+                if (request.isForMainFrame && (host.contains("paypal.com") || host.contains("facebook.com") || host.contains("fb.com"))) {
                     try {
                         startActivity(Intent(Intent.ACTION_VIEW, uri))
                     } catch (_: Exception) {

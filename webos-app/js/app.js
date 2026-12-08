@@ -2,8 +2,10 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.15";
+  var APP_VERSION = "1.0.16";
   var DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
+  var FB_GROUP_URL = "https://www.facebook.com/groups/1837812180817321";
+  var DEFAULT_STATS_URL = "https://csoroflix.giraffeland.hu/api/stats.php";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
     { slug: "folytasd", name: "Folytasd a filmnézést", special: true },
@@ -929,6 +931,7 @@
         '</section>';
 
       function startPlayback(sec) {
+        trackAnalyticsEvent("play", { movieId: movie.id || "", movieTitle: movie.hungarian_title || movie.title || "" });
         global.CsoroflixPlayer.open(movie, selectedSourceIdx, sec, function () {
           renderMovieDetail(params);
         });
@@ -1438,16 +1441,381 @@
     });
   }
 
-  function openDonateExternally() {
+  function openExternalUrl(url) {
+    if (!url) return;
     if (global.CsoroflixAndroid && global.CsoroflixAndroid.openExternalUrl) {
       try {
-        global.CsoroflixAndroid.openExternalUrl(DONATE_URL);
+        global.CsoroflixAndroid.openExternalUrl(url);
         return;
       } catch (e) {}
     }
     try {
-      global.open(DONATE_URL, "_blank", "noopener,noreferrer");
+      global.open(url, "_blank", "noopener,noreferrer");
     } catch (e2) {}
+  }
+
+  function openDonateExternally() {
+    openExternalUrl(DONATE_URL);
+  }
+
+  function getStatsApiUrl() {
+    try {
+      if (global.location && (global.location.protocol === "http:" || global.location.protocol === "https:") &&
+          global.location.hostname && global.location.hostname.indexOf("github.io") === -1 &&
+          global.location.hostname !== "appassets.androidplatform.net" &&
+          global.location.hostname !== "localhost" && global.location.hostname !== "127.0.0.1") {
+        return "./api/stats.php";
+      }
+    } catch (e) {}
+    return DEFAULT_STATS_URL;
+  }
+
+  function getAnonClientId() {
+    var key = "csoroflix_anon_uid";
+    try {
+      var cur = global.localStorage.getItem(key);
+      if (cur) return cur;
+      var gen = "u_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      global.localStorage.setItem(key, gen);
+      return gen;
+    } catch (e) {
+      return "u_ephemeral";
+    }
+  }
+
+  function detectClientPlatformLabel() {
+    if (global.CsoroflixAndroid) {
+      return global.CSOROFLIX_IS_GENUINE_TV ? "Android TV" : "Android Mobil";
+    }
+    if (global.webOS && global.webOS.platform && global.webOS.platform.tv) {
+      return "LG webOS TV";
+    }
+    return global.CSOROFLIX_IS_MOBILE ? "Web / Mobil" : "Web / Asztali";
+  }
+
+  function trackAnalyticsEvent(type, extra) {
+    var url = getStatsApiUrl() + "?action=track";
+    var payload = {
+      type: type || "heartbeat",
+      clientId: getAnonClientId(),
+      platform: detectClientPlatformLabel(),
+      version: APP_VERSION,
+      screen: String(global.innerWidth || 0) + "x" + String(global.innerHeight || 0)
+    };
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) payload[k] = extra[k];
+      }
+    }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", url, true);
+      xhr.timeout = 4000;
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.send(JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function fetchServerUserStats(cb) {
+    var url = getStatsApiUrl() + "?action=summary&_t=" + Date.now();
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.timeout = 5000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var data = JSON.parse(xhr.responseText);
+            cb(null, data);
+            return;
+          } catch (pe) {}
+        }
+        cb({ message: "HTTP " + xhr.status }, null);
+      };
+      xhr.ontimeout = function () { cb({ message: "Időtúllépés" }, null); };
+      xhr.onerror = function () { cb({ message: "Hálózati hiba" }, null); };
+      xhr.send(null);
+    } catch (e) {
+      cb(e, null);
+    }
+  }
+
+  function formatBytesHu(bytes) {
+    var b = Number(bytes || 0);
+    if (b < 1024) return b + " B";
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+    return (b / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function renderAdminBarRows(items, labelKey, countKey, totalRef) {
+    if (!items || !items.length) return '<p class="info-text">Nincs adat.</p>';
+    var maxVal = 1;
+    var sum = 0;
+    for (var i = 0; i < items.length; i++) {
+      var v = Number(items[i][countKey] || 0);
+      if (v > maxVal) maxVal = v;
+      sum += v;
+    }
+    var denom = totalRef || sum || 1;
+    var html = '<div class="admin-bars">';
+    for (var j = 0; j < items.length; j++) {
+      var lbl = String(items[j][labelKey] || "-");
+      var cnt = Number(items[j][countKey] || 0);
+      var pct = Math.max(2, Math.round((cnt / maxVal) * 100));
+      var share = Math.round((cnt / denom) * 100);
+      html +=
+        '<div class="admin-bar-row">' +
+          '<div class="admin-bar-head"><span>' + escapeHtml(lbl) + '</span><strong>' + cnt + ' db (' + share + '%)</strong></div>' +
+          '<div class="admin-bar-track"><div class="admin-bar-fill" style="width:' + pct + '%;"></div></div>' +
+        '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function mapToSortedRows(obj, labelKey, countKey) {
+    var out = [];
+    if (!obj) return out;
+    for (var k in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, k)) {
+        var row = {};
+        row[labelKey] = k;
+        row[countKey] = Number(obj[k] || 0);
+        out.push(row);
+      }
+    }
+    out.sort(function (a, b) { return b[countKey] - a[countKey]; });
+    return out;
+  }
+
+  function renderAdminView() {
+    viewContainer.innerHTML =
+      '<div class="admin-head-row">' +
+        '<h1 class="page-title">Admin statisztikák (190000)</h1>' +
+        '<div class="admin-head-actions">' +
+          '<button id="btnAdminRefresh" class="tv-btn tv-btn-primary focusable" data-focus-id="adm-refresh">Frissítés</button>' +
+          '<button id="btnAdminBack" class="tv-btn focusable" data-focus-id="adm-back">Vissza</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="info-text">Indexelt filmadatbázis és felhasználói statisztikák betöltése...</p>';
+
+    var bBack = document.getElementById("btnAdminBack");
+    if (bBack) bBack.onclick = goBack;
+
+    var doneCount = 0;
+    var stateBag = { st: null, rep: null, doc: null, usr: null, usrErr: null };
+
+    function maybeRender() {
+      doneCount++;
+      if (doneCount < 4) return;
+      var st = stateBag.st || {};
+      var rep = stateBag.rep || {};
+      var doc = stateBag.doc || {};
+      var usr = stateBag.usr;
+      var sc = doc.status_counts || {};
+      var dc = doc.checks || {};
+      var profiles = (global.CsoroflixStorage && global.CsoroflixStorage.listProfiles) ? global.CsoroflixStorage.listProfiles() : [];
+
+      var localTotalMin = 0;
+      var localTotalStarted = 0;
+      var localTotalCompleted = 0;
+      var localTotalFavs = 0;
+      var profRowsHtml = "";
+      for (var p = 0; p < profiles.length; p++) {
+        var pr = profiles[p];
+        var pst = pr.stats || {};
+        localTotalMin += Number(pst.totalMinutes || 0);
+        localTotalStarted += Number(pst.startedCount || 0);
+        localTotalCompleted += Number(pst.completedCount || 0);
+        localTotalFavs += (pr.favorites || []).length;
+        profRowsHtml +=
+          '<div class="admin-list-row">' +
+            '<div><strong>' + escapeHtml(pr.name) + '</strong> ' + (pr.isChild ? '<span class="admin-tag">Gyerek (' + (pr.maxAgeRating || 12) + '+)</span>' : '<span class="admin-tag">Felnőtt</span>') + '</div>' +
+            '<div class="admin-row-meta">Indítás: <strong>' + (pst.startedCount || 0) + '</strong> • Végignézve: <strong>' + (pst.completedCount || 0) + '</strong> • Idő: <strong>' + (pst.totalMinutes || 0) + ' p</strong> • Kedvencek: <strong>' + (pr.favorites || []).length + '</strong> • Előzmény: <strong>' + (pr.history || []).length + '</strong></div>' +
+          '</div>';
+      }
+
+      var providerRows = (rep.provider_stats || []).map(function (pv) {
+        var nm = String(pv.provider || "egyéb").toUpperCase();
+        if (nm === "VIDEA") nm = "Videa.hu";
+        else if (nm === "VIDEAKID") nm = "VideaKid.hu";
+        else if (nm === "INDAVIDEO") nm = "Indavideo";
+        else if (nm === "YOUTUBE") nm = "YouTube";
+        else if (nm === "ARCHIVE") nm = "Internet Archive (MP4)";
+        return { name: nm, count: pv.sources || pv.movies || 0 };
+      });
+
+      var userSectionHtml = "";
+      if (usr && usr.ok) {
+        var platRows = mapToSortedRows(usr.platforms, "name", "count");
+        var verRows = mapToSortedRows(usr.versions, "name", "count");
+        var dailyArr = usr.daily || [];
+        var maxDaily = 1;
+        for (var d = 0; d < dailyArr.length; d++) {
+          if ((dailyArr[d].plays || 0) > maxDaily) maxDaily = dailyArr[d].plays;
+          if ((dailyArr[d].unique_users || 0) > maxDaily) maxDaily = dailyArr[d].unique_users;
+        }
+        var dailyBarsHtml = '<div class="admin-daily-chart">';
+        for (var di = 0; di < dailyArr.length; di++) {
+          var dr = dailyArr[di];
+          var hPct = Math.max(8, Math.round((((dr.unique_users || 0) + (dr.plays || 0)) / Math.max(1, maxDaily * 1.5)) * 100));
+          dailyBarsHtml +=
+            '<div class="admin-day-col" title="' + escapeHtml(dr.date) + ': ' + dr.unique_users + ' felhasználó, ' + dr.plays + ' indítás">' +
+              '<div class="admin-day-bar" style="height:' + hPct + '%;"></div>' +
+              '<span class="admin-day-val">' + dr.unique_users + '</span>' +
+              '<span class="admin-day-lbl">' + escapeHtml((dr.date || "").slice(5)) + '</span>' +
+            '</div>';
+        }
+        dailyBarsHtml += '</div>';
+
+        var topMovHtml = (usr.top_movies || []).length
+          ? (usr.top_movies || []).map(function (tm, idx) {
+              return '<div class="admin-list-row"><span>' + (idx + 1) + '. ' + escapeHtml(tm.title) + '</span><strong>' + tm.plays + ' indítás</strong></div>';
+            }).join("")
+          : '<p class="info-text">Még nincs rögzített globális lejátszás.</p>';
+
+        var topSrchHtml = (usr.top_searches || []).length
+          ? (usr.top_searches || []).map(function (ts) {
+              return '<div class="admin-chip-stat"><span>' + escapeHtml(ts.query) + '</span><strong>' + ts.count + '×</strong></div>';
+            }).join("")
+          : '<p class="info-text">Még nincs rögzített keresés.</p>';
+
+        userSectionHtml =
+          '<div class="admin-kpi-grid">' +
+            '<div class="admin-kpi-card"><span>Online most (5p)</span><strong>' + (usr.online_now || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Aktív (24 óra)</span><strong>' + (usr.active_24h || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Aktív (7 nap)</span><strong>' + (usr.active_7d || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Összes egyedi eszköz</span><strong>' + (usr.total_unique_clients || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Munkamenetek</span><strong>' + (usr.total_sessions || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Összes filmindítás</span><strong>' + (usr.total_plays || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Összes keresés</span><strong>' + (usr.total_searches || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Aktív TV távirányítók</span><strong>' + (usr.active_remote_rooms || 0) + '</strong></div>' +
+          '</div>' +
+          '<div class="admin-two-col">' +
+            '<div class="panel-box"><h3 class="category-title">Platformok szerinti felhasználók</h3>' + renderAdminBarRows(platRows, "name", "count", usr.total_unique_clients) + '</div>' +
+            '<div class="panel-box"><h3 class="category-title">Alkalmazás verziók (felhasználók)</h3>' + renderAdminBarRows(verRows, "name", "count", usr.total_unique_clients) + '</div>' +
+          '</div>' +
+          '<div class="panel-box"><h3 class="category-title">Elmúlt 14 nap aktivitása (egyedi eszközök / nap)</h3>' + dailyBarsHtml + '</div>' +
+          '<div class="admin-two-col">' +
+            '<div class="panel-box"><h3 class="category-title">Legnézettebb filmek (globális)</h3><div class="admin-list">' + topMovHtml + '</div></div>' +
+            '<div class="panel-box"><h3 class="category-title">Népszerű keresések</h3><div class="admin-chips-wrap">' + topSrchHtml + '</div></div>' +
+          '</div>';
+      } else {
+        userSectionHtml =
+          '<div class="panel-box"><p class="info-text">A globális felhasználói statisztikai szerver jelenleg nem elérhető (' + escapeHtml(stateBag.usrErr ? stateBag.usrErr.message : "offline") + '). Az alábbi helyi eszközstatisztikák aktívak.</p></div>';
+      }
+
+      var newMoviesHtml = (rep.newly_added || []).length
+        ? (rep.newly_added || []).slice(0, 20).map(function (nm) {
+            return '<div class="admin-list-row"><span>' + escapeHtml(nm.title) + ' (' + escapeHtml(nm.year || "-") + ')</span><strong>' + escapeHtml((nm.added_at || "").slice(0, 10)) + '</strong></div>';
+          }).join("")
+        : '<p class="info-text">Az utolsó futásban nem került be új film.</p>';
+
+      var topRatedHtml = (rep.top_rated || []).length
+        ? (rep.top_rated || []).map(function (tr, i) {
+            return '<div class="admin-list-row"><span>' + (i + 1) + '. ' + escapeHtml(tr.title) + ' (' + escapeHtml(tr.year || "-") + ')</span><strong>★ ' + tr.rating + '</strong></div>';
+          }).join("")
+        : '<p class="info-text">Nincs adat.</p>';
+
+      var brokenHtml = (rep.broken_sources || []).length
+        ? (rep.broken_sources || []).slice(0, 15).map(function (b) {
+            return '<div class="admin-list-row"><span>' + escapeHtml(b.title) + ' [' + escapeHtml(b.vcode || "-") + ']</span><strong>' + escapeHtml(b.error || "hiba") + '</strong></div>';
+          }).join("")
+        : '<p class="info-text">Jelenleg nincs hibás videóforrás.</p>';
+
+      viewContainer.innerHTML =
+        '<div class="admin-head-row">' +
+          '<h1 class="page-title">Admin Központ &amp; Statisztikák</h1>' +
+          '<div class="admin-head-actions">' +
+            '<button id="btnAdminRefresh" class="tv-btn tv-btn-primary focusable" data-focus-id="adm-refresh">Frissítés</button>' +
+            '<button id="btnAdminReload" class="tv-btn focusable" data-focus-id="adm-reload">Adatbázis újratöltése</button>' +
+            '<button id="btnAdminBack" class="tv-btn focusable" data-focus-id="adm-back">Vissza</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<h2 class="category-title">Katalógus &amp; Rendszer áttekintés</h2>' +
+        '<div class="admin-kpi-grid">' +
+          '<div class="admin-kpi-card"><span>Indexelt aktív filmek</span><strong>' + (st.total_movies || rep.total_movies || 0) + '</strong></div>' +
+          '<div class="admin-kpi-card"><span>Elérhető források</span><strong>' + (st.available_sources_count || rep.available_sources || 0) + '</strong></div>' +
+          '<div class="admin-kpi-card"><span>TV-kompatibilis forrás</span><strong>' + (rep.tv_compatible_sources || sc.tv_compatible || 0) + '</strong></div>' +
+          '<div class="admin-kpi-card"><span>Hibás / inaktív forrás</span><strong>' + (st.broken_sources_count || rep.broken_sources_count || 0) + '</strong></div>' +
+          '<div class="admin-kpi-card"><span>TMDB párosított film</span><strong>' + (rep.tmdb_matched_count || 0) + '</strong></div>' +
+          '<div class="admin-kpi-card"><span>Gyerekbarát tartalom</span><strong>' + (rep.kids_friendly_count || 0) + '</strong></div>' +
+          '<div class="admin-kpi-card"><span>Átlagos játékidő</span><strong>' + (rep.avg_runtime_minutes || 0) + ' perc</strong></div>' +
+          '<div class="admin-kpi-card"><span>Adatbázis mérete</span><strong>' + formatBytesHu(st.database_size_bytes || rep.database_size_bytes) + '</strong></div>' +
+          '<div class="admin-kpi-card"><span>Katalógus verzió</span><strong>' + escapeHtml(st.catalog_version || rep.catalog_version || "-") + '</strong></div>' +
+          '<div class="admin-kpi-card"><span>Új filmek utolsó futás</span><strong>' + (st.new_movies_count || 0) + '</strong></div>' +
+        '</div>' +
+        '<p class="info-text" style="margin-bottom:16px;">Utolsó frissítés (UTC): <strong>' + escapeHtml(st.last_successful_update || "-") + '</strong> • App verzió: <strong>' + APP_VERSION + '</strong></p>' +
+
+        '<h2 class="category-title">Felhasználói statisztikák (Globális &amp; Helyi)</h2>' +
+        userSectionHtml +
+        '<div class="panel-box">' +
+          '<h3 class="category-title">Helyi eszköz profiljai (' + profiles.length + ' profil • Összesen: ' + localTotalStarted + ' indítás, ' + localTotalCompleted + ' végignézve, ' + localTotalMin + ' perc, ' + localTotalFavs + ' kedvenc)</h3>' +
+          '<div class="admin-list">' + profRowsHtml + '</div>' +
+        '</div>' +
+
+        '<h2 class="category-title">Indexelt filmek statisztikái</h2>' +
+        '<div class="admin-two-col">' +
+          '<div class="panel-box"><h3 class="category-title">Videóforrás szolgáltatók</h3>' + renderAdminBarRows(providerRows, "name", "count", st.available_sources_count || rep.available_sources) + '</div>' +
+          '<div class="panel-box"><h3 class="category-title">Minőség eloszlás</h3>' + renderAdminBarRows(rep.quality_stats || [], "name", "count", st.total_movies) + '</div>' +
+        '</div>' +
+        '<div class="admin-two-col">' +
+          '<div class="panel-box"><h3 class="category-title">Nyelvek szerinti bontás</h3>' + renderAdminBarRows(rep.language_stats || [], "name", "count", st.total_movies) + '</div>' +
+          '<div class="panel-box"><h3 class="category-title">Korhatár besorolás</h3>' + renderAdminBarRows(rep.certification_stats || [], "name", "count", st.total_movies) + '</div>' +
+        '</div>' +
+        '<div class="admin-two-col">' +
+          '<div class="panel-box"><h3 class="category-title">Műfajok szerinti bontás</h3>' + renderAdminBarRows(rep.genre_stats || [], "name", "count", st.total_movies) + '</div>' +
+          '<div class="panel-box"><h3 class="category-title">Évtizedek szerinti bontás</h3>' + renderAdminBarRows((rep.decade_stats || []).slice(0, 12), "name", "count", st.total_movies) + '</div>' +
+        '</div>' +
+
+        '<div class="panel-box">' +
+          '<h3 class="category-title">CSOROFLIX Doctor állapot &amp; karbantartás</h3>' +
+          '<div class="doctor-stats-grid">' +
+            '<div class="doctor-stat-pill"><span>🟢 Ellenőrzött</span><strong>' + (sc.verified || 0) + '</strong></div>' +
+            '<div class="doctor-stat-pill"><span>🔵 TV-kompatibilis</span><strong>' + (sc.tv_compatible || 0) + '</strong></div>' +
+            '<div class="doctor-stat-pill"><span>🟡 Bizonytalan</span><strong>' + (sc.uncertain || 0) + '</strong></div>' +
+            '<div class="doctor-stat-pill"><span>🔴 Nem elérhető</span><strong>' + (sc.unavailable || 0) + '</strong></div>' +
+            '<div class="doctor-stat-pill"><span>⚪ Függőben</span><strong>' + (sc.pending || 0) + '</strong></div>' +
+            '<div class="doctor-stat-pill"><span>Duplikáció-gyanú</span><strong>' + (rep.duplicates || []).length + '</strong></div>' +
+            '<div class="doctor-stat-pill"><span>Bizonytalan cím</span><strong>' + (rep.uncertain_identifications || []).length + '</strong></div>' +
+            '<div class="doctor-stat-pill"><span>Összevont duplikált</span><strong>' + (dc.duplicates_merged || 0) + '</strong></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="admin-two-col">' +
+          '<div class="panel-box"><h3 class="category-title">Legmagasabbra értékelt filmek</h3><div class="admin-list">' + topRatedHtml + '</div></div>' +
+          '<div class="panel-box"><h3 class="category-title">Legutóbb hozzáadott filmek</h3><div class="admin-list">' + newMoviesHtml + '</div></div>' +
+        '</div>' +
+        '<div class="panel-box"><h3 class="category-title">Hibás videóforrások</h3><div class="admin-list">' + brokenHtml + '</div></div>';
+
+      var rBtn = document.getElementById("btnAdminRefresh");
+      var rlBtn = document.getElementById("btnAdminReload");
+      var bBtn = document.getElementById("btnAdminBack");
+      if (rBtn) rBtn.onclick = renderAdminView;
+      if (rlBtn) rlBtn.onclick = reloadCatalog;
+      if (bBtn) bBtn.onclick = goBack;
+      global.CsoroflixNav.focusById("adm-refresh");
+    }
+
+    global.CsoroflixCatalog.fetchEndpoint("status.json", { forceRefresh: true, allowDemoFallback: true }, function (_e, d) {
+      stateBag.st = d;
+      maybeRender();
+    });
+    global.CsoroflixCatalog.fetchEndpoint("admin_report.json", { forceRefresh: true, allowDemoFallback: true }, function (_e, d) {
+      stateBag.rep = d;
+      maybeRender();
+    });
+    global.CsoroflixCatalog.fetchEndpoint("doctor_report.json", { forceRefresh: true, allowDemoFallback: true }, function (_e, d) {
+      stateBag.doc = d;
+      maybeRender();
+    });
+    fetchServerUserStats(function (err, data) {
+      stateBag.usrErr = err;
+      stateBag.usr = data;
+      maybeRender();
+    });
   }
 
   function buildDonatePanelHtml(focusPrefix) {
@@ -1464,8 +1832,13 @@
       '<div class="panel-box donate-panel">' +
         '<div class="donate-grid">' +
           '<div class="donate-copy-col">' +
-            '<h2 class="category-title" style="color:#FFB800;">Ha tetszik, amit látsz, hívj meg egy sörre! Köszi!</h2>' +
-            '<p class="info-text" style="margin-bottom:14px;">Kattints a söröskorsóra a PayPal támogatási oldal megnyitásához, vagy olvasd be telefonoddal a QR-kódot:</p>' +
+            '<h2 class="category-title" style="color:#FFB800;">🍺 Ha tetszik, amit látsz, hívj meg egy sörre!</h2>' +
+            '<p class="info-text donate-p">A CSOROFLIX egy lelkesedésből, szabadidőben fejlesztett projekt, amely mögött rengeteg munka, tesztelés és káromkodás áll. 😄</p>' +
+            '<p class="info-text donate-p">Az alkalmazás ingyenes, nincs előfizetés és nincs kötelező havidíj. Ha azonban tetszik a projekt, hasznosnak találod az alkalmazást, és szeretnéd támogatni a további fejlesztését, meghívhatsz egy virtuális sörre! 🍻</p>' +
+            '<p class="info-text donate-p">Minden támogatás hozzájárul a projekt fejlődéséhez, az új funkciók elkészítéséhez és persze a fejlesztő motivációjának fenntartásához.</p>' +
+            '<p class="info-text donate-p" style="color:#FDE68A;font-weight:700;">💛 A támogatás teljesen önkéntes, és bármilyen összegnek örülök!</p>' +
+            '<p class="info-text donate-p">Kattints a söröskorsóra a PayPal támogatási oldal megnyitásához, vagy olvasd be telefonoddal a QR-kódot.</p>' +
+            '<p class="info-text donate-p" style="margin-bottom:16px;">Köszönöm, hogy támogatod a CSOROFLIX fejlődését!</p>' +
             '<a id="' + focusPrefix + '-beer-link" href="' + DONATE_URL + '" target="_blank" rel="noopener noreferrer" class="donate-beer-btn focusable" data-focus-id="' + focusPrefix + '-beer">' +
               beerSvg +
               '<span class="donate-beer-txt">Hívj meg egy sörre! (PayPal)</span>' +
@@ -1473,7 +1846,7 @@
           '</div>' +
           '<div class="donate-qr-col">' +
             '<div class="donate-qr-wrap"><img src="assets/donate-qr.png" alt="PayPal támogatás QR-kód" class="donate-qr-img"></div>' +
-            '<span class="info-text" style="font-size:15px;margin-top:6px;">Telefonos QR-kód PayPal-hoz</span>' +
+            '<span class="info-text" style="font-size:15px;margin-top:8px;">Telefonos QR-kód PayPal-hoz</span>' +
           '</div>' +
         '</div>' +
       '</div>'
@@ -1565,6 +1938,8 @@
         promptPinAction(title || "PIN-kód szükséges", desc || "Adja meg a 4 számjegyű PIN-kódot:", "MEGERŐSÍTÉS", false, cb);
       },
       reloadCatalog: reloadCatalog,
+      openAdmin: function () { navigate("admin", {}); },
+      trackEvent: trackAnalyticsEvent,
       getAllCategoryDefs: function () { return ALL_CATEGORY_DEFS; },
       getOrderedCategoryDefs: getOrderedCategoryDefs
     };
@@ -1586,6 +1961,7 @@
     else if (r.name === "settings") global.CsoroflixSettings.renderSettingsView(viewContainer, helpers);
     else if (r.name === "status") renderServerStatusView();
     else if (r.name === "donate") renderDonateView();
+    else if (r.name === "admin") renderAdminView();
     else if (r.name === "about") renderAboutView();
     else if (r.name === "detail") renderMovieDetail(r.params);
   }
@@ -1679,6 +2055,7 @@
           closeMobileDrawer();
           var target = btn.getAttribute("data-nav");
           if (target === "exit") confirmExit();
+          else if (target === "fbgroup") openExternalUrl(FB_GROUP_URL);
           else if (target === "sleep") openSleepTimerModal();
           else if (target === "kids") toggleKidsModeFromSidebar();
           else navigate(target, {});
@@ -1733,11 +2110,33 @@
     return "";
   }
 
+  function syncResponsiveLayoutState() {
+    var genuineTv = !!global.CSOROFLIX_IS_GENUINE_TV;
+    var mobileNow = !genuineTv && global.innerWidth <= 1180;
+    var prevMobile = !!global.CSOROFLIX_IS_MOBILE;
+    global.CSOROFLIX_IS_MOBILE = mobileNow;
+    global.CSOROFLIX_IS_TV = genuineTv || !mobileNow;
+    if (prevMobile !== mobileNow && global.CsoroflixSettings) {
+      global.CsoroflixSettings.applyVisualSettings();
+    }
+  }
+
   function boot() {
+    syncResponsiveLayoutState();
     global.CsoroflixSettings.applyVisualSettings();
     initSidebar();
     updateClock();
     setInterval(updateClock, 30000);
+    trackAnalyticsEvent("session", {});
+    setInterval(function () { trackAnalyticsEvent("heartbeat", {}); }, 240000);
+
+    var resizeTimer = null;
+    if (global.addEventListener) {
+      global.addEventListener("resize", function () {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(syncResponsiveLayoutState, 120);
+      });
+    }
 
     global.CsoroflixNav.setBackHandler(goBack);
     global.CsoroflixAndroidBack = goBack;

@@ -9,21 +9,25 @@
   <script src="js/webOSTV.js"></script>
   <script>
     (function () {
+      var isGenuineTv = false;
       var isTv = false;
       var isAndroid = !!(window.CsoroflixAndroid);
       try {
         if (window.CsoroflixAndroid && window.CsoroflixAndroid.getDeviceInfoJson) {
-          isTv = !!JSON.parse(window.CsoroflixAndroid.getDeviceInfoJson()).isTv;
+          isGenuineTv = !!JSON.parse(window.CsoroflixAndroid.getDeviceInfoJson()).isTv;
+          isTv = isGenuineTv;
         } else if (window.webOS && window.webOS.platform && window.webOS.platform.tv) {
+          isGenuineTv = true;
           isTv = true;
-        } else if (window.screen && window.screen.width >= 1280 && !("ontouchstart" in window)) {
+        } else if (window.innerWidth >= 1181 && !("ontouchstart" in window)) {
           isTv = true;
         }
       } catch (e) {}
       var vp = document.getElementById("appViewportMeta");
-      if (isTv && vp) {
+      if (isGenuineTv && vp) {
         vp.setAttribute("content", "width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no");
       }
+      window.CSOROFLIX_IS_GENUINE_TV = isGenuineTv;
       window.CSOROFLIX_IS_MOBILE = !isTv;
       window.CSOROFLIX_IS_ANDROID = isAndroid;
       window.CSOROFLIX_IS_TV = isTv;
@@ -62,6 +66,14 @@
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
           <span class="nav-txt">Kezdőlap</span>
         </button>
+        <button class="nav-item nav-item-donate focusable" data-nav="donate" data-focus-id="nav-donate">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M5 8h12v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M5 8a3 3 0 0 1 3-3 3 3 0 0 1 6 0 3 3 0 0 1 3 3"/></svg></span>
+          <span class="nav-txt">Támogatás</span>
+        </button>
+        <button class="nav-item nav-item-fb focusable" data-nav="fbgroup" data-focus-id="nav-fbgroup">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
+          <span class="nav-txt">FB csoport</span>
+        </button>
         <button class="nav-item focusable" data-nav="all" data-focus-id="nav-all">
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="3" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="21" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/></svg></span>
           <span class="nav-txt">Összes film</span>
@@ -86,10 +98,6 @@
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 7.5a5 5 0 0 0-8.8-3.2L12 5l-.1-.7a5 5 0 0 0-8.7 3.2c0 4.5 8.8 11.5 8.8 11.5s8.8-7 8.8-11.5z"/></svg></span>
           <span class="nav-txt">Kedvenceim</span>
         </button>
-        <button class="nav-item focusable" data-nav="watchlater" data-focus-id="nav-watchlater">
-          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg></span>
-          <span class="nav-txt">Megnézendő</span>
-        </button>
         <button class="nav-item focusable" data-nav="history" data-focus-id="nav-history">
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
           <span class="nav-txt">Előzmények</span>
@@ -106,10 +114,6 @@
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="8" r="1.5"/><line x1="10" y1="13" x2="14" y2="13"/><line x1="12" y1="11" x2="12" y2="15"/><circle cx="12" cy="18.5" r="0.8" fill="currentColor"/></svg></span>
           <span class="nav-txt">Távirányító</span>
         </button>
-        <button class="nav-item focusable" data-nav="addmovie" data-focus-id="nav-addmovie">
-          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
-          <span class="nav-txt">Film hozzáadása</span>
-        </button>
         <button id="navSleepBtn" class="nav-item focusable" data-nav="sleep" data-focus-id="nav-sleep">
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
           <span id="navSleepLabel" class="nav-txt">Elalvásidőzítő</span>
@@ -121,14 +125,6 @@
         <button class="nav-item focusable" data-nav="settings" data-focus-id="nav-settings">
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <span class="nav-txt">Beállítások</span>
-        </button>
-        <button class="nav-item focusable" data-nav="status" data-focus-id="nav-status">
-          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></span>
-          <span class="nav-txt">Szerverállapot</span>
-        </button>
-        <button class="nav-item focusable" data-nav="donate" data-focus-id="nav-donate">
-          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M5 8h12v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M5 8a3 3 0 0 1 3-3 3 3 0 0 1 6 0 3 3 0 0 1 3 3"/></svg></span>
-          <span class="nav-txt">Támogatás</span>
         </button>
         <button class="nav-item focusable" data-nav="about" data-focus-id="nav-about">
           <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8" r="0.8" fill="currentColor"/></svg></span>
