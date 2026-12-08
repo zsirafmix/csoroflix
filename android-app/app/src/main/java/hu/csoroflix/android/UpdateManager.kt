@@ -144,7 +144,13 @@ class UpdateManager(private val activity: Activity) {
                     if (apkId.isBlank()) {
                         val targetApkName = obj.optString("apkFilename", "")
                         apkId = files.firstOrNull { (_, n) ->
-                            n.equals(targetApkName, ignoreCase = true) || n.endsWith(".apk", ignoreCase = true)
+                            targetApkName.isNotBlank() && n.equals(targetApkName, ignoreCase = true)
+                        }?.first ?: files.filter { (_, n) ->
+                            n.endsWith(".apk", ignoreCase = true)
+                        }.maxWithOrNull { a, b ->
+                            val va = Regex("""v?(\d+\.\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE).find(a.second)?.groupValues?.getOrNull(1) ?: "0"
+                            val vb = Regex("""v?(\d+\.\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE).find(b.second)?.groupValues?.getOrNull(1) ?: "0"
+                            compareSemVer(va, vb)
                         }?.first.orEmpty()
                     }
                     if (apkId.isNotBlank() && vName.isNotBlank()) {
