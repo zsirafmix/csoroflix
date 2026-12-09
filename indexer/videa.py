@@ -26,6 +26,7 @@ VIDEA_SITEMAP_INDEX = "https://videa.hu/sitemap/sitemap.xml"
 
 VIDEAKID_BASE = "https://videakid.hu"
 VIDEAKID_CATEGORY_URLS = (
+    f"{VIDEAKID_BASE}/",
     f"{VIDEAKID_BASE}/kategoriak/mese",
     f"{VIDEAKID_BASE}/kategoriak/animacio",
     f"{VIDEAKID_BASE}/kategoriak/termeszet",
@@ -99,31 +100,79 @@ QUALITY_PATTERNS = [
     (re.compile(r"\b(?:360p|sd|cam|ts)\b", re.I), "SD"),
 ]
 
+def _boundary_noise(body: str) -> re.Pattern:
+    return re.compile(rf"(?:[\[\(]\s*(?:{body})\s*[\]\)]|\b(?:{body})\b)", re.I)
+
+
 NOISE_PATTERNS = [
-    re.compile(r"[\[\(]?\s*(?:teljes\s*(?:film|rajzfilm|mese)(?:\s+magyarul)?|full\s*movie)\s*[\]\)]?", re.I),
-    re.compile(r"[\[\(]?\s*(?:magyarul|magyar\s*szinkron(?:nal)?|szinkronos|szinkronizalt|szinkronizált|hun\s*dub|hundub|hun|hu)\s*[\]\)]?", re.I),
-    re.compile(r"[\[\(]?\s*(?:magyar\s*felirat(?:tal|os)?|feliratos|hun\s*sub|hunsub)\s*[\]\)]?", re.I),
-    re.compile(r"[\[\(]?\s*(?:2160p|4k|uhd|1080p|720p|480p|360p|full\s*hd|fhd|hd|dvdrip|bdrip|brrip|webrip|web-dl|hdtv|xvid|x264|x265)\s*[\]\)]?", re.I),
-    re.compile(r"[\[\(]?\s*(?:videa|videakid|indavideo|online|ingyen|filmek|mozi|animacio|animáció)\s*[\]\)]?", re.I),
-    re.compile(r"\b(?:6|12|16|18)\+", re.I),
+    _boundary_noise(r"teljes\s*(?:film|rajzfilm|mese)(?:\s+magyarul)?|full\s*movie"),
+    _boundary_noise(r"magyarul|magyar\s*szinkron(?:nal)?|szinkronos|szinkronizalt|szinkronizált|hun\s*dub|hundub|hun|hu"),
+    _boundary_noise(r"magyar\s*felirat(?:tal|os)?|feliratos|hun\s*sub|hunsub"),
+    _boundary_noise(r"2160p|4k|uhd|1080p|720p|480p|360p|full\s*hd|fhd|hd|dvdrip|bdrip|brrip|webrip|web-dl|hdtv|xvid|x264|x265"),
+    _boundary_noise(r"videa|videakid|indavideo|online|ingyen|filmek|mozi|animacio|animáció"),
+    re.compile(r"(?<![0-9])\b(?:6|12|16|18)\+", re.I),
 ]
 
 HOMOGLYPH_TABLE = str.maketrans({
     "ø": "o", "Ø": "O",
     "ł": "l", "Ł": "L",
+    "Đ": "D", "đ": "d",
     "€": "e",
     "ă": "a", "Ă": "A",
     "ş": "s", "Ş": "S",
     "ţ": "t", "Ţ": "T",
+    "î": "i", "Î": "I",
 })
+
+
+def _deobfuscate_hyphen_and_digit_word(tok: str) -> str:
+    """Repair titles like 'D-ó0r-a', 'k-a1l-a2n-d3r-a', 'f-e4l' while keeping real hyphens."""
+    # Preserve trailing punctuation when analyzing chunks
+    m_punct = re.match(r"^(.*?)([,.;:!?)]*)$", tok)
+    core = m_punct.group(1) if m_punct else tok
+    tail = m_punct.group(2) if m_punct else ""
+    has_hyphen_chain = core.count("-") >= 2 or bool(
+        re.match(r"^[A-Za-zÀ-ž]{1,2}-[A-Za-zÀ-ž0-9]", core) and re.search(r"[A-Za-zÀ-ž]\d+[A-Za-zÀ-ž]", core)
+    )
+    has_inner_digit = bool(
+        re.search(r"[A-Za-zÀ-ž]\d+[A-Za-zÀ-ž]", core)
+        and not re.match(r"^(?:s\d+e\d+|4k|1080p|720p|480p|360p|3d|2160p|mp4)$", core, re.I)
+    )
+    cleaned = core
+    if has_hyphen_chain or (has_inner_digit and "-" in core):
+        cleaned = re.sub(r"(?<=[A-Za-zÀ-ž])\d+(?=[A-Za-zÀ-ž])", "", cleaned)
+        parts = [p for p in cleaned.split("-") if p != ""]
+        if parts and all(len(p) <= 4 for p in parts) and any(len(p) <= 2 for p in parts):
+            cleaned = "".join(parts)
+    return cleaned + tail
 
 
 def normalize_obfuscated_text(text: str) -> str:
     """Normalize uploader leetspeak/homoglyph obfuscations in Hungarian titles."""
-    t = unicodedata.normalize("NFKC", (text or "").strip()).translate(HOMOGLYPH_TABLE)
-    t = re.sub(r"(?<=[A-Za-zÀ-ž])@(?=[A-Za-zÀ-ž])", "a", t)
-    t = re.sub(r"(?<=[A-Za-zÀ-ž])!(?=[A-Za-zÀ-ž])", "i", t)
-    t = re.sub(r"(?<=[A-Za-zÀ-ž])!", "i", t)
+    t = unicodedata.normalize("NFKC", (text or "").strip())
+    # Check hyphen-split + counting-digit obfuscation BEFORE replacing '0' -> 'o'
+    t = " ".join(_deobfuscate_hyphen_and_digit_word(tok) for tok in t.split(" "))
+    t = t.translate(HOMOGLYPH_TABLE).replace("\ufffd", "")
+    t = re.sub(r"\s*-{2,}\s*", " - ", t)
+    # Obfuscated 4-char years like 2O16, 2oo2, 20o1
+    t = re.sub(
+        r"\b((?:19|2[0Oo]))([0-9Oo]{2})\b",
+        lambda m: (m.group(1) + m.group(2)).replace("O", "0").replace("o", "0"),
+        t,
+    )
+    # Spaced single letters like '@ n a c o n d a' or 'S h r e k'
+    t = re.sub(
+        r"(?<![A-Za-zÀ-ž])(?:[A-Za-zÀ-ž@!]\s+){3,}[A-Za-zÀ-ž@!](?![A-Za-zÀ-ž])",
+        lambda m: re.sub(r"\s+", "", m.group(0)),
+        t,
+    )
+    # Leet characters embedded/attached to words (keep standalone ' & ' and trailing '!')
+    t = re.sub(r"(?<=[A-Za-zÀ-ž0-9])@|@(?=[A-Za-zÀ-ž])", "a", t)
+    t = re.sub(r"(?<=[A-Za-zÀ-ž])\$|\$(?=[A-Za-zÀ-ž])", "s", t)
+    t = re.sub(r"(?<=[A-Za-zÀ-ž])&|&(?=[A-Za-zÀ-ž])", "a", t)
+    t = re.sub(r"(?<=\.)!(?=\.)", "I", t)
+    t = re.sub(r"!(?=[A-Za-zÀ-ž0-9])", "i", t)
+    t = re.sub(r"(?<=[A-Za-zÀ-ž])0(?=[A-Za-zÀ-ž\-]|$)", "o", t)
     return t
 
 VCODE_FROM_URL_RE = re.compile(r"(?:[?&]v=|/player/v/|-)([A-Za-z0-9]{16})(?:[/?#&]|$)")
@@ -349,7 +398,7 @@ class VideaClient:
         self.openapi_key = (openapi_key or "").strip()
         self.allowed_origin = (allowed_origin or "").strip()
         self._openapi_broken = False
-        self.request_delay = max(0.5, float(request_delay))
+        self.request_delay = max(0.25, float(request_delay))
         self.timeout = timeout
         self._last_req_ts = 0.0
         self.session = requests.Session()
@@ -515,8 +564,8 @@ class VideaClient:
         cards: List[Dict[str, Any]] = []
         seen = set()
 
-        for item in soup.select(".videa-video-list-item"):
-            link = item.select_one("h2.title a[href]") or item.select_one("a[href*='/videok/']")
+        for item in soup.select(".videa-video-list-item, .video-item"):
+            link = item.select_one("h2.title a[href]") or item.select_one("a[href*='/videok/']:not([aria-label])") or item.select_one("a[href*='/videok/']")
             if not link:
                 continue
             href = urllib.parse.urljoin(base_url, link["href"])
@@ -525,16 +574,19 @@ class VideaClient:
                 continue
             seen.add(vcode)
 
+            img_box = item.select_one(".image-container")
             title = (
                 link.get("title")
                 or link.get_text(" ", strip=True)
-                or (img_box.select_one("a[aria-label]").get("aria-label") if (img_box := item.select_one(".image-container")) and img_box.select_one("a[aria-label]") else "")
+                or (img_box.select_one("a[aria-label]").get("aria-label") if img_box and img_box.select_one("a[aria-label]") else "")
                 or ""
             ).strip()
-            len_el = item.select_one(".length")
+            len_el = item.select_one(".length, .duration")
             dur_sec = parse_duration_to_seconds(len_el.get_text(strip=True)) if len_el else None
-            img_box = item.select_one(".image-container")
             thumb = (img_box.get("data-image") or "").strip() if img_box else ""
+            if not thumb:
+                img_el = item.select_one("img[src]")
+                thumb = (img_el.get("src") or "").strip() if img_el else ""
             if thumb and thumb.startswith("//"):
                 thumb = "https:" + thumb
             up_el = item.select_one(".uploader a:not(.uploader-logo)") or item.select_one(".uploader a")
@@ -578,26 +630,34 @@ class VideaClient:
         category_url: str = f"{VIDEA_BASE}/kategoriak/film-animacio",
         limit: int = 30,
         max_pages: int = 12,
+        start_page: int = 1,
         skip_vcodes: Optional[set] = None,
         min_duration_seconds: int = 3300,
     ) -> List[Dict[str, Any]]:
         """Paginate public Videa category listings and return full-movie candidate dicts."""
         results: List[Dict[str, Any]] = []
         seen = set(skip_vcodes or set())
+        self.last_page_exhausted = False
+        self.last_scanned_page = max(1, int(start_page))
 
-        for page in range(1, max(1, int(max_pages)) + 1):
+        first_page = max(1, int(start_page))
+        for page in range(first_page, first_page + max(1, int(max_pages))):
             sep = "&" if "?" in category_url else "?"
             page_url = category_url if page == 1 else f"{category_url}{sep}page={page}"
             if not self.can_fetch(page_url):
+                self.last_page_exhausted = True
                 break
             try:
                 resp = self._get(page_url)
                 if resp.status_code != 200:
                     LOGGER.warning("Category page %s returned HTTP %s", page_url, resp.status_code)
+                    self.last_page_exhausted = True
                     break
                 cards = self.parse_category_cards(resp.text, base_url=self.base_url)
                 if not cards:
+                    self.last_page_exhausted = True
                     break
+                self.last_scanned_page = page
                 for card in cards:
                     vc = card["vcode"]
                     if vc in seen:

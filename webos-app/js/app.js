@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.16";
+  var APP_VERSION = "1.0.17";
   var DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
   var FB_GROUP_URL = "https://www.facebook.com/groups/1837812180817321";
   var DEFAULT_STATS_URL = "https://csoroflix.giraffeland.hu/api/stats.php";
@@ -558,17 +558,17 @@
                 continue;
               }
               if (cat.slug === "kiemelt") {
-                appendMovieRow(cat.name, cat.slug, featuredItems.slice(0, 12), null);
+                appendMovieRow(cat.name, cat.slug, featuredItems.slice(0, 16), null);
               } else if (cat.slug === "folytasd") {
                 var histItems = prof.history;
                 if (isAndroid) histItems = histItems.filter(function (m) { return !global.CsoroflixCatalog.isArchiveMovie(m); });
-                if (histItems.length > 0) appendMovieRow(cat.name, cat.slug, histItems.slice(0, 12), null);
+                if (histItems.length > 0) appendMovieRow(cat.name, cat.slug, histItems.slice(0, 16), null);
               } else if (cat.slug === "ujonnan") {
-                appendMovieRow(cat.name, cat.slug, latestItems.slice(0, 12), null);
+                appendMovieRow(cat.name, cat.slug, latestItems.slice(0, 16), null);
               } else if (cat.slug === "nepszeru") {
-                appendMovieRow(cat.name, cat.slug, popItems.slice(0, 12), null);
+                appendMovieRow(cat.name, cat.slug, popItems.slice(0, 16), null);
               } else if (cat.slug === "ajanlott") {
-                var recs = global.CsoroflixRecommendations.rankForUser(dedupPool, 12);
+                var recs = global.CsoroflixRecommendations.rankForUser(dedupPool, 16);
                 appendMovieRow(cat.name, cat.slug, recs, null);
               } else if (cat.slug === "kedvencek") {
                 var favs = dedupPool.filter(function (m) { return prof.favorites.indexOf(m.id) !== -1; });
@@ -630,7 +630,7 @@
 
     var track = document.createElement("div");
     track.className = "row-track";
-    var limit = Math.min(items.length, 10);
+    var limit = Math.min(items.length, 16);
     var preload = [];
     for (var i = 0; i < limit; i++) {
       track.appendChild(createMovieCard(items[i], slug + "-" + i));
@@ -1685,20 +1685,62 @@
         var topSubnets = (ipA.top_subnets || []).map(function (sb) {
           return { name: sb.subnet + " (" + sb.unique_ips + " IP)", count: sb.hits || 0 };
         });
+        var countryRows = mapToSortedRows(ipA.countries, "name", "count");
+        var cityRows = mapToSortedRows(ipA.cities, "name", "count");
+        var ispRows = mapToSortedRows(ipA.isps, "name", "count");
+        var osRows = mapToSortedRows(ipA.operating_systems, "name", "count");
+        var browserRows = mapToSortedRows(ipA.browsers, "name", "count");
+        var formatIpDetailRow = function (ipRow, rankIdx) {
+          var prefix = typeof rankIdx === "number" ? ((rankIdx + 1) + ". ") : "";
+          var geoParts = [];
+          if (ipRow.country) geoParts.push(ipRow.country + (ipRow.country_code ? " (" + ipRow.country_code + ")" : ""));
+          if (ipRow.region) geoParts.push(ipRow.region);
+          if (ipRow.city) geoParts.push((ipRow.zip ? ipRow.zip + " " : "") + ipRow.city);
+          var geoStr = geoParts.length ? geoParts.join(" • ") : "Helyadat feldolgozás alatt / ismeretlen";
+          var netBadges = [];
+          if (ipRow.isp) netBadges.push("ISP: " + ipRow.isp);
+          if (ipRow.org && ipRow.org !== ipRow.isp) netBadges.push("Org: " + ipRow.org);
+          if (ipRow.as) netBadges.push(ipRow.as);
+          if (ipRow.timezone) netBadges.push("Időzóna: " + ipRow.timezone);
+          if (ipRow.lat !== null && ipRow.lat !== undefined && ipRow.lon !== null && ipRow.lon !== undefined) {
+            netBadges.push("GPS: " + ipRow.lat + ", " + ipRow.lon);
+          }
+          var devParts = [];
+          if (ipRow.os) devParts.push(ipRow.os);
+          if (ipRow.browser) devParts.push(ipRow.browser);
+          if (ipRow.device_model) devParts.push(ipRow.device_model);
+          if (ipRow.screen) devParts.push(ipRow.screen);
+          if (ipRow.accept_lang) devParts.push("Nyelv: " + ipRow.accept_lang);
+          var flagTags = '<span class="admin-tag">' + escapeHtml(ipRow.ip_version || "IPv4") + ' • ' + escapeHtml(ipRow.platform || "-") + '</span>';
+          if (ipRow.mobile) flagTags += ' <span class="admin-tag">Mobilnet</span>';
+          if (ipRow.proxy) flagTags += ' <span class="admin-tag">VPN / Proxy</span>';
+          if (ipRow.hosting) flagTags += ' <span class="admin-tag">Adatközpont / Hosting</span>';
+          var activityLine = '';
+          if (ipRow.recent_movies && ipRow.recent_movies.length) {
+            activityLine += '<div class="admin-row-meta">Nézett filmek: ' + escapeHtml(ipRow.recent_movies.join(", ")) + '</div>';
+          }
+          if (ipRow.recent_searches && ipRow.recent_searches.length) {
+            activityLine += '<div class="admin-row-meta">Keresések: ' + escapeHtml(ipRow.recent_searches.join(", ")) + '</div>';
+          }
+          return '<div class="admin-list-row" style="flex-direction:column;align-items:flex-start;gap:4px;">' +
+            '<div style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:6px;">' +
+              '<div><strong>' + prefix + escapeHtml(ipRow.ip) + '</strong> ' + flagTags + '</div>' +
+              '<div class="admin-row-meta">Eszköz: <strong>' + (ipRow.unique_devices || 1) + '</strong> • Munkamenet: <strong>' + (ipRow.sessions || 0) + '</strong> • Indítás: <strong>' + (ipRow.plays || 0) + '</strong> • Keresés: <strong>' + (ipRow.searches || 0) + '</strong></div>' +
+            '</div>' +
+            '<div class="admin-row-meta">📍 ' + escapeHtml(geoStr) + '</div>' +
+            (netBadges.length ? '<div class="admin-row-meta">🌐 ' + escapeHtml(netBadges.join(" • ")) + '</div>' : '') +
+            '<div class="admin-row-meta">📱 ' + escapeHtml(devParts.join(" • ") || "-") + ' • Utoljára: ' + escapeHtml((ipRow.last_seen_iso || "").replace("T", " ").replace("Z", " UTC")) + '</div>' +
+            activityLine +
+          '</div>';
+        };
         var topIpsHtml = (ipA.top_ips || []).length
           ? (ipA.top_ips || []).map(function (ipRow, idx) {
-              return '<div class="admin-list-row">' +
-                '<div><strong>' + (idx + 1) + '. ' + escapeHtml(ipRow.ip) + '</strong> <span class="admin-tag">' + escapeHtml(ipRow.platform || "-") + '</span></div>' +
-                '<div class="admin-row-meta">Eszköz: <strong>' + (ipRow.unique_devices || 1) + '</strong> • Munkamenet: <strong>' + (ipRow.sessions || 0) + '</strong> • Indítás: <strong>' + (ipRow.plays || 0) + '</strong> • Keresés: <strong>' + (ipRow.searches || 0) + '</strong></div>' +
-              '</div>';
+              return formatIpDetailRow(ipRow, idx);
             }).join("")
           : '<p class="info-text">Még nincs rögzített IP statisztika.</p>';
         var recentIpsHtml = (ipA.recent_ips || []).length
           ? (ipA.recent_ips || []).map(function (ipRow) {
-              return '<div class="admin-list-row">' +
-                '<div><strong>' + escapeHtml(ipRow.ip) + '</strong> <span class="admin-tag">' + escapeHtml(ipRow.ip_version || "IPv4") + ' • ' + escapeHtml(ipRow.platform || "-") + '</span></div>' +
-                '<div class="admin-row-meta">' + escapeHtml(ipRow.screen || "-") + ' • ' + escapeHtml((ipRow.last_seen_iso || "").replace("T", " ").replace("Z", " UTC")) + '</div>' +
-              '</div>';
+              return formatIpDetailRow(ipRow, null);
             }).join("")
           : '<p class="info-text">Még nincs friss csatlakozás.</p>';
 
@@ -1722,19 +1764,28 @@
             '<div class="panel-box"><h3 class="category-title">Legnézettebb filmek (globális)</h3><div class="admin-list">' + topMovHtml + '</div></div>' +
             '<div class="panel-box"><h3 class="category-title">Népszerű keresések</h3><div class="admin-chips-wrap">' + topSrchHtml + '</div></div>' +
           '</div>' +
-          '<h2 class="category-title">IP elemzés &amp; Hálózati statisztikák</h2>' +
+          '<h2 class="category-title">IP elemzés, Földrajzi hely &amp; Hálózati adatok</h2>' +
           '<div class="admin-kpi-grid">' +
             '<div class="admin-kpi-card"><span>Összes egyedi IP</span><strong>' + (ipA.unique_ips || 0) + '</strong></div>' +
             '<div class="admin-kpi-card"><span>Aktív IP (24 óra)</span><strong>' + (ipA.active_ips_24h || 0) + '</strong></div>' +
             '<div class="admin-kpi-card"><span>Online IP (5 perc)</span><strong>' + (ipA.active_ips_5m || 0) + '</strong></div>' +
             '<div class="admin-kpi-card"><span>IPv4 / IPv6</span><strong>' + (ipA.ipv4_count || 0) + ' / ' + (ipA.ipv6_count || 0) + '</strong></div>' +
             '<div class="admin-kpi-card"><span>Egyedi alhálózatok</span><strong>' + (ipA.unique_subnets || 0) + '</strong></div>' +
+            '<div class="admin-kpi-card"><span>Mobilhálózat / VPN-Proxy</span><strong>' + (ipA.mobile_ips || 0) + ' / ' + (ipA.proxy_ips || 0) + '</strong></div>' +
           '</div>' +
           '<div class="admin-two-col">' +
-            '<div class="panel-box"><h3 class="category-title">Legaktívabb IP címek</h3><div class="admin-list">' + topIpsHtml + '</div></div>' +
+            '<div class="panel-box"><h3 class="category-title">Országok szerinti megoszlás</h3>' + (countryRows.length ? renderAdminBarRows(countryRows, "name", "count", ipA.unique_ips || 1) : '<p class="info-text">Még nincs rögzített geo adat.</p>') + '</div>' +
+            '<div class="panel-box"><h3 class="category-title">Városok / Régiók</h3>' + (cityRows.length ? renderAdminBarRows(cityRows, "name", "count", ipA.unique_ips || 1) : '<p class="info-text">Még nincs rögzített város adat.</p>') + '</div>' +
+          '</div>' +
+          '<div class="admin-two-col">' +
+            '<div class="panel-box"><h3 class="category-title">Internetszolgáltatók (ISP)</h3>' + (ispRows.length ? renderAdminBarRows(ispRows, "name", "count", ipA.unique_ips || 1) : '<p class="info-text">Még nincs rögzített ISP adat.</p>') + '</div>' +
+            '<div class="panel-box"><h3 class="category-title">Operációs rendszerek &amp; Böngészők</h3>' + renderAdminBarRows(osRows, "name", "count", ipA.unique_ips || 1) + renderAdminBarRows(browserRows, "name", "count", ipA.unique_ips || 1) + '</div>' +
+          '</div>' +
+          '<div class="admin-two-col">' +
+            '<div class="panel-box"><h3 class="category-title">Legaktívabb IP címek (teljes profil)</h3><div class="admin-list">' + topIpsHtml + '</div></div>' +
             '<div class="panel-box"><h3 class="category-title">Alhálózatok (/24 / /64) megoszlása</h3>' + renderAdminBarRows(topSubnets, "name", "count", usr.total_sessions || ipA.unique_ips || 1) + '</div>' +
           '</div>' +
-          '<div class="panel-box"><h3 class="category-title">Legutóbbi IP csatlakozások</h3><div class="admin-list">' + recentIpsHtml + '</div></div>';
+          '<div class="panel-box"><h3 class="category-title">Legutóbbi IP csatlakozások &amp; felhasználói adatok</h3><div class="admin-list">' + recentIpsHtml + '</div></div>';
       } else {
         userSectionHtml =
           '<div class="panel-box"><p class="info-text">A globális felhasználói statisztikai szerver jelenleg nem elérhető (' + escapeHtml(stateBag.usrErr ? stateBag.usrErr.message : "offline") + '). Az alábbi helyi eszközstatisztikák aktívak.</p></div>';
@@ -2146,11 +2197,12 @@
 
   function syncResponsiveLayoutState() {
     var genuineTv = !!global.CSOROFLIX_IS_GENUINE_TV;
-    var mobileNow = !genuineTv && global.innerWidth <= 1180;
+    var mobileNow = !genuineTv && global.innerWidth <= 1023;
     var prevMobile = !!global.CSOROFLIX_IS_MOBILE;
+    var prevTv = !!global.CSOROFLIX_IS_TV;
     global.CSOROFLIX_IS_MOBILE = mobileNow;
     global.CSOROFLIX_IS_TV = genuineTv || !mobileNow;
-    if (prevMobile !== mobileNow && global.CsoroflixSettings) {
+    if ((prevMobile !== mobileNow || prevTv !== global.CSOROFLIX_IS_TV) && global.CsoroflixSettings) {
       global.CsoroflixSettings.applyVisualSettings();
     }
   }

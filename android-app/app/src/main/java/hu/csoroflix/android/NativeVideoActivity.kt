@@ -19,11 +19,14 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 
 class NativeVideoActivity : AppCompatActivity() {
 
+    private lateinit var aspectContainer: AspectRatioFrameLayout
     private lateinit var playerView: PlayerView
     private lateinit var topBarOverlay: LinearLayout
     private lateinit var titleText: TextView
@@ -43,7 +46,10 @@ class NativeVideoActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_native_video)
 
+        aspectContainer = findViewById(R.id.videoAspectContainer)
+        aspectContainer.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
         playerView = findViewById(R.id.exoPlayerView)
+        playerView.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
         topBarOverlay = findViewById(R.id.topBarOverlay)
         titleText = findViewById(R.id.videoTitleText)
         osdText = findViewById(R.id.osdFeedbackText)
@@ -102,6 +108,15 @@ class NativeVideoActivity : AppCompatActivity() {
         }
         exo.playWhenReady = true
         exo.addListener(object : Player.Listener {
+            override fun onVideoSizeChanged(videoSize: VideoSize) {
+                if (videoSize.height > 0 && videoSize.width > 0) {
+                    val aspectRatio = (videoSize.width * videoSize.pixelWidthHeightRatio) / videoSize.height.toFloat()
+                    if (aspectRatio > 0.1f) {
+                        aspectContainer.setAspectRatio(aspectRatio)
+                    }
+                }
+            }
+
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_ENDED) {
                     completed = true

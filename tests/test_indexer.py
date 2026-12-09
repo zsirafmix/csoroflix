@@ -625,6 +625,32 @@ class TestDoctorAndLiveChannels(unittest.TestCase):
             is_tv_compatible_source({"status": "available", "provider": "videakid", "embed_url": cand.embed_url})
         )
 
+    def test_title_deobfuscation_and_noise_boundary_safety(self):
+        cases = [
+            ("D-ó0r-a, k-a1l-a2n-d3r-a f-e4l", "Dóra, kalandra fel"),
+            ("!nváz!0", "invázio"),
+            ("@ n a c o n d a", "anaconda"),
+            ("A N@gyF@ł 2O16", "A NagyFal"),
+            ("Hush (Csitt!) 2016 teljes film magyar felirat", "Hush (Csitt!)"),
+            ("Hulla-jó szilveszter", "Hulla-jó szilveszter"),
+            ("Külønvélemény (2øø2)", "Külonvélemény"),
+            ("Fr€&ky", "Freaky"),
+        ]
+        for raw, expected_title in cases:
+            cleaned = clean_upload_title(raw)
+            self.assertEqual(cleaned["hungarian_title_guess"], expected_title, f"Failed for {raw!r}: {cleaned}")
+
+        alt_html = """
+        <div class="video-item">
+          <a href="/videok/scooby-doo-es-a-virtualis-vadaszat-abc1234567890xyz">Scooby-Doo és a virtuális vadászat</a>
+          <span class="length">1:12:00</span>
+        </div>
+        """
+        alt_cards = VideaClient.parse_category_cards(alt_html, base_url=VIDEAKID_BASE)
+        self.assertEqual(len(alt_cards), 1)
+        self.assertEqual(alt_cards[0]["title"], "Scooby-Doo és a virtuális vadászat")
+        self.assertEqual(alt_cards[0]["duration"], 4320)
+
 
 if __name__ == "__main__":
     unittest.main()

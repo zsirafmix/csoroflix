@@ -95,14 +95,47 @@ class UpdateManager(private val activity: Activity) {
         }
     }
 
+    fun cleanupStaleInstallers(deleteAll: Boolean = false) {
+        try {
+            val updatesDir = File(activity.cacheDir, "updates")
+            if (!updatesDir.exists() || !updatesDir.isDirectory) return
+            val (curCode, _) = getInstalledVersion()
+            val pendingPath = pendingApkFile?.absolutePath
+            updatesDir.listFiles()?.forEach { f ->
+                if (!f.name.endsWith(".apk") && !f.name.endsWith(".part")) return@forEach
+                if (deleteAll || f.name.endsWith(".part")) {
+                    f.delete()
+                    return@forEach
+                }
+                if (pendingPath != null && f.absolutePath == pendingPath) return@forEach
+                val pkgInfo = try {
+                    @Suppress("DEPRECATION")
+                    activity.packageManager.getPackageArchiveInfo(f.absolutePath, 0)
+                } catch (_: Exception) {
+                    null
+                }
+                val apkCode = if (pkgInfo != null) PackageInfoCompat.getLongVersionCode(pkgInfo) else -1L
+                if (apkCode <= 0L || apkCode <= curCode || pendingApkFile == null) {
+                    f.delete()
+                }
+            }
+        } catch (_: Exception) {
+        }
+    }
+
     fun resumePendingInstallIfPermitted() {
-        val pending = pendingApkFile ?: return
+        val pending = pendingApkFile ?: run {
+            cleanupStaleInstallers()
+            return
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {
             return
         }
         pendingApkFile = null
         if (pending.exists() && pending.length() >= 100_000L) {
             installApkFile(pending)
+        } else {
+            cleanupStaleInstallers()
         }
     }
 
@@ -374,6 +407,8 @@ class UpdateManager(private val activity: Activity) {
 
                         PackageInstaller.STATUS_SUCCESS -> {
                             unregisterSafe(this)
+                            pendingApkFile = null
+                            cleanupStaleInstallers(deleteAll = true)
                             showToast("CSOROFLIX frissítés sikeresen telepítve!")
                         }
 

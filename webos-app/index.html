@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
   <meta charset="utf-8">
-  <meta id="appViewportMeta" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta id="appViewportMeta" name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>CSOROFLIX</title>
   <link rel="icon" type="image/png" href="assets/logo-256.png">
   <link rel="stylesheet" href="css/style.css">
@@ -19,14 +19,10 @@
         } else if (window.webOS && window.webOS.platform && window.webOS.platform.tv) {
           isGenuineTv = true;
           isTv = true;
-        } else if (window.innerWidth >= 1181 && !("ontouchstart" in window)) {
+        } else if (window.innerWidth >= 1024 && !("ontouchstart" in window)) {
           isTv = true;
         }
       } catch (e) {}
-      var vp = document.getElementById("appViewportMeta");
-      if (isGenuineTv && vp) {
-        vp.setAttribute("content", "width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no");
-      }
       window.CSOROFLIX_IS_GENUINE_TV = isGenuineTv;
       window.CSOROFLIX_IS_MOBILE = !isTv;
       window.CSOROFLIX_IS_ANDROID = isAndroid;

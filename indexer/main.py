@@ -235,7 +235,7 @@ def run_indexer_pipeline(
     }
 
     videa = VideaClient(openapi_key=videa_oapi_key, allowed_origin=videa_origin)
-    videakid = VideaClient(base_url=VIDEAKID_BASE, request_delay=0.55)
+    videakid = VideaClient(base_url=VIDEAKID_BASE, request_delay=0.35)
     indavideo = IndavideoClient()
     youtube = YouTubeDiscoveryClient(api_key=youtube_key)
     tmdb = TMDBClient(api_key=tmdb_key, cache_path=os.path.join(INDEXER_DIR, "cache", "tmdb_cache.json"))
@@ -324,11 +324,15 @@ def run_indexer_pipeline(
                     discovery_stats["category_candidates"] += 1
 
     if videakid_limit > 0:
+        cursor_path = os.path.join(INDEXER_DIR, "state", "videakid_cursor.json")
+        kid_cursors = load_json_file(cursor_path, {})
+        if not isinstance(kid_cursors, dict):
+            kid_cursors = {}
         skip_kid = excluded_vcodes | known_vcodes | {extract_vcode(e["url"]) for e in discovered_entries if extract_vcode(e["url"])}
         kid_collected = 0
         ordered_kid_cats = sorted(
             VIDEAKID_CATEGORY_URLS,
-            key=lambda u: 0 if ("/bab" in u or "/termeszet" in u) else (1 if "/mese" in u else 2),
+            key=lambda u: 0 if ("/bab" in u or "/termeszet" in u) else (1 if "/mese" in u else (2 if u.rstrip("/") == VIDEAKID_BASE else 3)),
         )
         num_kid_cats = max(1, len(ordered_kid_cats))
         for cat_idx, kid_cat_url in enumerate(ordered_kid_cats):
@@ -336,17 +340,38 @@ def run_indexer_pipeline(
             if remaining_total <= 0:
                 break
             cats_left = max(1, num_kid_cats - cat_idx)
-            # Distribute quota evenly across all VideaKid categories (animacio, mese, termeszet, bab)
             cat_quota = max(1, (remaining_total + cats_left - 1) // cats_left)
             cat_genres = ["Dokumentumfilm", "Családi"] if "/termeszet" in kid_cat_url else ["Animáció", "Családi"]
-            kid_cards = videakid.discover_category_candidates(
-                category_url=kid_cat_url,
-                limit=cat_quota,
-                max_pages=max(1, int(videakid_pages)),
-                skip_vcodes=skip_kid,
-                min_duration_seconds=2100,
-            )
-            for card in kid_cards:
+            saved_start = max(1, int(kid_cursors.get(kid_cat_url, 1) or 1))
+            batch_cards: List[Dict[str, Any]] = []
+            # Always scan newest pages 1..3 when rotating deeper so fresh uploads never wait
+            if saved_start > 1:
+                batch_cards.extend(
+                    videakid.discover_category_candidates(
+                        category_url=kid_cat_url,
+                        limit=cat_quota,
+                        max_pages=3,
+                        start_page=1,
+                        skip_vcodes=skip_kid,
+                        min_duration_seconds=2100,
+                    )
+                )
+            deep_limit = max(0, cat_quota - len(batch_cards))
+            if deep_limit > 0:
+                deep_cards = videakid.discover_category_candidates(
+                    category_url=kid_cat_url,
+                    limit=deep_limit,
+                    max_pages=max(1, int(videakid_pages)),
+                    start_page=saved_start,
+                    skip_vcodes=skip_kid,
+                    min_duration_seconds=2100,
+                )
+                batch_cards.extend(deep_cards)
+                if getattr(videakid, "last_page_exhausted", False):
+                    kid_cursors[kid_cat_url] = 1
+                else:
+                    kid_cursors[kid_cat_url] = int(getattr(videakid, "last_scanned_page", saved_start)) + 1
+            for card in batch_cards:
                 vc = card.get("vcode")
                 if not vc or vc in skip_kid:
                     continue
@@ -369,6 +394,7 @@ def run_indexer_pipeline(
                 )
                 discovery_stats["videakid_candidates"] += 1
                 kid_collected += 1
+        save_json_file(cursor_path, kid_cursors)
 
     # Deduplicate pending discoveries by vcode
     pending_by_vcode: Dict[str, Dict[str, Any]] = {}

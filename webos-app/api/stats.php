@@ -103,6 +103,204 @@ function sanitizeLabel(string $s, int $maxLen = 64): string {
     return substr($clean, 0, $maxLen);
 }
 
+function isPublicRoutableIp(string $ip): bool {
+    return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+}
+
+function parseUserAgentDetails(string $ua): array {
+    $os = 'Ismeretlen';
+    $browser = 'Ismeretlen';
+    $model = '';
+
+    if (stripos($ua, 'Android') !== false) {
+        if (stripos($ua, 'Android TV') !== false || stripos($ua, 'BRAVIA') !== false || stripos($ua, 'MiBOX') !== false || stripos($ua, 'SHIELD') !== false || stripos($ua, 'AFT') !== false) {
+            $os = 'Android TV';
+        } elseif (preg_match('/Android\s+([0-9._]+)/i', $ua, $m)) {
+            $os = 'Android ' . $m[1];
+        } else {
+            $os = 'Android';
+        }
+        if (preg_match('/Android[^;)]*;\s*(?:[^;)]*;\s*)?([^;)]+?)\s*(?:Build\/|\))/i', $ua, $mm)) {
+            $candModel = sanitizeLabel($mm[1], 40);
+            if ($candModel !== '' && stripos($candModel, 'wv') === false && strtoupper($candModel) !== 'K') {
+                $model = $candModel;
+            }
+        }
+    } elseif (stripos($ua, 'Web0S') !== false || stripos($ua, 'webOS') !== false) {
+        $os = 'LG webOS';
+    } elseif (stripos($ua, 'Tizen') !== false) {
+        $os = 'Samsung Tizen';
+    } elseif (stripos($ua, 'iPhone') !== false) {
+        $os = 'iOS';
+        $model = 'iPhone';
+    } elseif (stripos($ua, 'iPad') !== false) {
+        $os = 'iPadOS';
+        $model = 'iPad';
+    } elseif (stripos($ua, 'Windows NT 10.0') !== false) {
+        $os = 'Windows 10/11';
+    } elseif (stripos($ua, 'Windows') !== false) {
+        $os = 'Windows';
+    } elseif (stripos($ua, 'Mac OS X') !== false) {
+        $os = 'macOS';
+    } elseif (stripos($ua, 'CrOS') !== false) {
+        $os = 'ChromeOS';
+    } elseif (stripos($ua, 'Linux') !== false) {
+        $os = 'Linux';
+    }
+
+    if (stripos($ua, 'CsoroflixAndroid') !== false || stripos($ua, '; wv)') !== false) {
+        $browser = 'Android WebView';
+    } elseif (preg_match('/Edg(?:A|iOS)?\/([0-9.]+)/i', $ua, $m)) {
+        $browser = 'Edge ' . explode('.', $m[1])[0];
+    } elseif (preg_match('/OPR\/([0-9.]+)/i', $ua, $m)) {
+        $browser = 'Opera ' . explode('.', $m[1])[0];
+    } elseif (preg_match('/Firefox\/([0-9.]+)/i', $ua, $m)) {
+        $browser = 'Firefox ' . explode('.', $m[1])[0];
+    } elseif (preg_match('/SamsungBrowser\/([0-9.]+)/i', $ua, $m)) {
+        $browser = 'Samsung Browser ' . explode('.', $m[1])[0];
+    } elseif (preg_match('/Chrome\/([0-9.]+)/i', $ua, $m)) {
+        $browser = 'Chrome ' . explode('.', $m[1])[0];
+    } elseif (preg_match('/Version\/([0-9.]+).*Safari/i', $ua, $m)) {
+        $browser = 'Safari ' . explode('.', $m[1])[0];
+    } elseif (stripos($ua, 'Safari') !== false) {
+        $browser = 'Safari';
+    }
+
+    return [
+        'os' => $os,
+        'browser' => $browser,
+        'device_model' => $model,
+    ];
+}
+
+function parseAcceptLanguageHeader(): string {
+    $raw = (string)($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '');
+    if ($raw === '') {
+        return '';
+    }
+    $first = explode(',', $raw)[0] ?? '';
+    $first = explode(';', $first)[0] ?? '';
+    return sanitizeLabel(trim($first), 16);
+}
+
+function lookupGeoIp(string $ip, int $now): ?array {
+    if (!isPublicRoutableIp($ip)) {
+        return [
+            'country' => 'Helyi hálózat',
+            'country_code' => 'LAN',
+            'region' => '',
+            'city' => 'Privát IP',
+            'zip' => '',
+            'lat' => null,
+            'lon' => null,
+            'timezone' => '',
+            'isp' => 'Helyi / LAN',
+            'org' => '',
+            'as' => '',
+            'mobile' => false,
+            'proxy' => false,
+            'hosting' => false,
+            'fetched_at' => $now,
+        ];
+    }
+
+    $url = 'http://ip-api.com/json/' . rawurlencode($ip)
+        . '?fields=status,country,countryCode,regionName,city,zip,lat,lon,timezone,isp,org,as,mobile,proxy,hosting&lang=hu';
+    $rawJson = '';
+
+    if (function_exists('curl_init')) {
+        $ch = @curl_init($url);
+        if ($ch) {
+            @curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT_MS => 1200,
+                CURLOPT_TIMEOUT_MS => 1600,
+                CURLOPT_FOLLOWLOCATION => false,
+                CURLOPT_USERAGENT => 'CSOROFLIX-Stats/1.0',
+            ]);
+            $res = @curl_exec($ch);
+            if (is_string($res)) {
+                $rawJson = $res;
+            }
+            @curl_close($ch);
+        }
+    }
+    if ($rawJson === '' && ini_get('allow_url_fopen')) {
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'timeout' => 1.5,
+                'ignore_errors' => true,
+                'header' => "User-Agent: CSOROFLIX-Stats/1.0\r\n",
+            ],
+        ]);
+        $res = @file_get_contents($url, false, $ctx);
+        if (is_string($res)) {
+            $rawJson = $res;
+        }
+    }
+
+    $geo = json_decode($rawJson ?: '{}', true);
+    if (!is_array($geo) || ($geo['status'] ?? '') !== 'success') {
+        $cfCountry = sanitizeLabel((string)($_SERVER['HTTP_CF_IPCOUNTRY'] ?? ''), 8);
+        if ($cfCountry !== '' && $cfCountry !== 'XX') {
+            return [
+                'country' => $cfCountry,
+                'country_code' => $cfCountry,
+                'region' => '',
+                'city' => '',
+                'zip' => '',
+                'lat' => null,
+                'lon' => null,
+                'timezone' => '',
+                'isp' => '',
+                'org' => '',
+                'as' => '',
+                'mobile' => false,
+                'proxy' => false,
+                'hosting' => false,
+                'fetched_at' => $now,
+            ];
+        }
+        return null;
+    }
+
+    return [
+        'country' => sanitizeLabel((string)($geo['country'] ?? ''), 48),
+        'country_code' => sanitizeLabel((string)($geo['countryCode'] ?? ''), 8),
+        'region' => sanitizeLabel((string)($geo['regionName'] ?? ''), 48),
+        'city' => sanitizeLabel((string)($geo['city'] ?? ''), 48),
+        'zip' => sanitizeLabel((string)($geo['zip'] ?? ''), 16),
+        'lat' => isset($geo['lat']) && is_numeric($geo['lat']) ? round((float)$geo['lat'], 4) : null,
+        'lon' => isset($geo['lon']) && is_numeric($geo['lon']) ? round((float)$geo['lon'], 4) : null,
+        'timezone' => sanitizeLabel((string)($geo['timezone'] ?? ''), 40),
+        'isp' => sanitizeLabel((string)($geo['isp'] ?? ''), 64),
+        'org' => sanitizeLabel((string)($geo['org'] ?? ''), 64),
+        'as' => sanitizeLabel((string)($geo['as'] ?? ''), 64),
+        'mobile' => !empty($geo['mobile']),
+        'proxy' => !empty($geo['proxy']),
+        'hosting' => !empty($geo['hosting']),
+        'fetched_at' => $now,
+    ];
+}
+
+function appendUniqueRecent(array $list, string $val, int $max = 5): array {
+    if ($val === '') {
+        return $list;
+    }
+    $out = [$val];
+    foreach ($list as $item) {
+        $s = (string)$item;
+        if ($s !== '' && $s !== $val) {
+            $out[] = $s;
+        }
+        if (count($out) >= $max) {
+            break;
+        }
+    }
+    return $out;
+}
+
 $storePath = resolveStorePath();
 $fh = @fopen($storePath, 'c+');
 if (!$fh) {
@@ -139,6 +337,8 @@ if ($action === 'track') {
     $screen = sanitizeLabel((string)($input['screen'] ?? ''), 24);
     $clientIp = getClientIp();
     $netInfo = ipSubnetInfo($clientIp);
+    $uaInfo = parseUserAgentDetails((string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
+    $acceptLang = parseAcceptLanguageHeader();
 
     if (!isset($data['clients'][$cid]) || !is_array($data['clients'][$cid])) {
         $data['clients'][$cid] = [
@@ -172,6 +372,12 @@ if ($action === 'track') {
             'platform' => $platform,
             'version' => $version,
             'screen' => $screen,
+            'os' => $uaInfo['os'],
+            'browser' => $uaInfo['browser'],
+            'device_model' => $uaInfo['device_model'],
+            'accept_lang' => $acceptLang,
+            'recent_movies' => [],
+            'recent_searches' => [],
             'clients' => [],
         ];
     }
@@ -184,10 +390,30 @@ if ($action === 'track') {
     if ($screen !== '') {
         $ipRec['screen'] = $screen;
     }
+    if ($uaInfo['os'] !== 'Ismeretlen' || empty($ipRec['os'])) {
+        $ipRec['os'] = $uaInfo['os'];
+    }
+    if ($uaInfo['browser'] !== 'Ismeretlen' || empty($ipRec['browser'])) {
+        $ipRec['browser'] = $uaInfo['browser'];
+    }
+    if ($uaInfo['device_model'] !== '') {
+        $ipRec['device_model'] = $uaInfo['device_model'];
+    }
+    if ($acceptLang !== '') {
+        $ipRec['accept_lang'] = $acceptLang;
+    }
     if (!is_array($ipRec['clients'] ?? null)) {
         $ipRec['clients'] = [];
     }
     $ipRec['clients'][$cid] = true;
+
+    $geoAge = $now - (int)($ipRec['geo']['fetched_at'] ?? 0);
+    if (($evType === 'session' || empty($ipRec['geo'])) && (empty($ipRec['geo']) || $geoAge > 7 * 86400)) {
+        $geoRes = lookupGeoIp($clientIp, $now);
+        if (is_array($geoRes)) {
+            $ipRec['geo'] = $geoRes;
+        }
+    }
 
     if (!isset($data['daily'][$today]) || !is_array($data['daily'][$today])) {
         $data['daily'][$today] = ['clients' => [], 'sessions' => 0, 'plays' => 0, 'searches' => 0];
@@ -218,6 +444,7 @@ if ($action === 'track') {
             $data['top_movies'][$mid]['title'] = $mtitle;
             $data['top_movies'][$mid]['plays'] = (int)$data['top_movies'][$mid]['plays'] + 1;
             $data['top_movies'][$mid]['last_played'] = $now;
+            $ipRec['recent_movies'] = appendUniqueRecent(is_array($ipRec['recent_movies'] ?? null) ? $ipRec['recent_movies'] : [], $mtitle, 5);
         }
     } elseif ($evType === 'search') {
         $q = sanitizeLabel((string)($input['query'] ?? ''), 48);
@@ -227,6 +454,7 @@ if ($action === 'track') {
             $ipRec['searches'] = (int)($ipRec['searches'] ?? 0) + 1;
             $data['daily'][$today]['searches'] = (int)$data['daily'][$today]['searches'] + 1;
             $data['top_searches'][$qKey] = (int)($data['top_searches'][$qKey] ?? 0) + 1;
+            $ipRec['recent_searches'] = appendUniqueRecent(is_array($ipRec['recent_searches'] ?? null) ? $ipRec['recent_searches'] : [], $q, 5);
         }
     }
 
@@ -335,13 +563,33 @@ $activeIps24h = 0;
 $activeIps5m = 0;
 $ipv4Count = 0;
 $ipv6Count = 0;
+$mobileIps = 0;
+$proxyIps = 0;
+$hostingIps = 0;
+$countriesMap = [];
+$citiesMap = [];
+$ispsMap = [];
+$osMap = [];
+$browsersMap = [];
 $subnetMap = [];
 $ipRows = [];
-foreach ($data['ips'] as $ipAddr => $ipInfo) {
+$geoBackfillCount = 0;
+$geoDirty = false;
+
+foreach ($data['ips'] as $ipAddr => &$ipInfo) {
     if (!is_array($ipInfo)) {
         continue;
     }
+    if (empty($ipInfo['geo']) && $geoBackfillCount < 3 && isPublicRoutableIp((string)$ipAddr)) {
+        $geoBackfillCount++;
+        $geoRes = lookupGeoIp((string)$ipAddr, $now);
+        if (is_array($geoRes)) {
+            $ipInfo['geo'] = $geoRes;
+            $geoDirty = true;
+        }
+    }
     $ls = (int)($ipInfo['last_seen'] ?? 0);
+    $fs = (int)($ipInfo['first_seen'] ?? $ls);
     $diff = $now - $ls;
     if ($diff <= 300) {
         $activeIps5m++;
@@ -363,6 +611,43 @@ foreach ($data['ips'] as $ipAddr => $ipInfo) {
     $hits = (int)($ipInfo['sessions'] ?? 0) + (int)($ipInfo['plays'] ?? 0) + (int)($ipInfo['searches'] ?? 0);
     $subnetMap[$snet]['hits'] += max(1, $hits);
 
+    $geo = is_array($ipInfo['geo'] ?? null) ? $ipInfo['geo'] : [];
+    $country = (string)($geo['country'] ?? '');
+    $countryCode = (string)($geo['country_code'] ?? '');
+    $region = (string)($geo['region'] ?? '');
+    $city = (string)($geo['city'] ?? '');
+    $isp = (string)($geo['isp'] ?? '');
+    $isMob = !empty($geo['mobile']);
+    $isProxy = !empty($geo['proxy']);
+    $isHosting = !empty($geo['hosting']);
+    if ($isMob) {
+        $mobileIps++;
+    }
+    if ($isProxy) {
+        $proxyIps++;
+    }
+    if ($isHosting) {
+        $hostingIps++;
+    }
+    if ($country !== '') {
+        $countriesMap[$country] = (int)($countriesMap[$country] ?? 0) + 1;
+    }
+    if ($city !== '') {
+        $cityLbl = $countryCode !== '' ? ($city . ' (' . $countryCode . ')') : $city;
+        $citiesMap[$cityLbl] = (int)($citiesMap[$cityLbl] ?? 0) + 1;
+    }
+    if ($isp !== '') {
+        $ispsMap[$isp] = (int)($ispsMap[$isp] ?? 0) + 1;
+    }
+    $osVal = (string)($ipInfo['os'] ?? '');
+    if ($osVal !== '' && $osVal !== 'Ismeretlen') {
+        $osMap[$osVal] = (int)($osMap[$osVal] ?? 0) + 1;
+    }
+    $brVal = (string)($ipInfo['browser'] ?? '');
+    if ($brVal !== '' && $brVal !== 'Ismeretlen') {
+        $browsersMap[$brVal] = (int)($browsersMap[$brVal] ?? 0) + 1;
+    }
+
     $ipRows[] = [
         'ip' => (string)$ipAddr,
         'subnet' => $snet,
@@ -372,13 +657,48 @@ foreach ($data['ips'] as $ipAddr => $ipInfo) {
         'searches' => (int)($ipInfo['searches'] ?? 0),
         'unique_devices' => is_array($ipInfo['clients'] ?? null) ? count($ipInfo['clients']) : 1,
         'platform' => (string)($ipInfo['platform'] ?? 'Web'),
-        'version' => (string)($ipInfo['version'] ?? '1.0.16'),
+        'version' => (string)($ipInfo['version'] ?? '1.0.17'),
         'screen' => (string)($ipInfo['screen'] ?? ''),
+        'os' => $osVal,
+        'browser' => $brVal,
+        'device_model' => (string)($ipInfo['device_model'] ?? ''),
+        'accept_lang' => (string)($ipInfo['accept_lang'] ?? ''),
+        'country' => $country,
+        'country_code' => $countryCode,
+        'region' => $region,
+        'city' => $city,
+        'zip' => (string)($geo['zip'] ?? ''),
+        'lat' => $geo['lat'] ?? null,
+        'lon' => $geo['lon'] ?? null,
+        'timezone' => (string)($geo['timezone'] ?? ''),
+        'isp' => $isp,
+        'org' => (string)($geo['org'] ?? ''),
+        'as' => (string)($geo['as'] ?? ''),
+        'mobile' => $isMob,
+        'proxy' => $isProxy,
+        'hosting' => $isHosting,
+        'recent_movies' => array_values(is_array($ipInfo['recent_movies'] ?? null) ? $ipInfo['recent_movies'] : []),
+        'recent_searches' => array_values(is_array($ipInfo['recent_searches'] ?? null) ? $ipInfo['recent_searches'] : []),
+        'first_seen' => $fs,
+        'first_seen_iso' => gmdate('Y-m-d\TH:i:s\Z', $fs),
         'last_seen' => $ls,
         'last_seen_iso' => gmdate('Y-m-d\TH:i:s\Z', $ls),
         '_score' => $hits * 1000 + $ls,
     ];
 }
+unset($ipInfo);
+
+if ($geoDirty) {
+    ftruncate($fh, 0);
+    rewind($fh);
+    fwrite($fh, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+}
+
+arsort($countriesMap);
+arsort($citiesMap);
+arsort($ispsMap);
+arsort($osMap);
+arsort($browsersMap);
 
 $topSubnets = array_values($subnetMap);
 usort($topSubnets, static function ($a, $b) {
@@ -410,7 +730,15 @@ $ipAnalysis = [
     'active_ips_5m' => $activeIps5m,
     'ipv4_count' => $ipv4Count,
     'ipv6_count' => $ipv6Count,
+    'mobile_ips' => $mobileIps,
+    'proxy_ips' => $proxyIps,
+    'hosting_ips' => $hostingIps,
     'unique_subnets' => count($subnetMap),
+    'countries' => array_slice($countriesMap, 0, 15, true),
+    'cities' => array_slice($citiesMap, 0, 15, true),
+    'isps' => array_slice($ispsMap, 0, 15, true),
+    'operating_systems' => array_slice($osMap, 0, 12, true),
+    'browsers' => array_slice($browsersMap, 0, 12, true),
     'top_subnets' => $topSubnets,
     'top_ips' => $topIps,
     'recent_ips' => $recentIps,
