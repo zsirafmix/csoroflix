@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.08.1542",
-  "total_items": 2191,
+  "version": "2026.12.09.1222",
+  "total_items": 2239,
   "chunk_size": 50,
   "chunks": [
     {
@@ -171,7 +171,7 @@
     {
       "path": "search/chunks/chunk-034.json",
       "count": 50,
-      "bytes": 25988
+      "bytes": 25997
     },
     {
       "path": "search/chunks/chunk-035.json",
@@ -220,8 +220,13 @@
     },
     {
       "path": "search/chunks/chunk-044.json",
-      "count": 41,
-      "bytes": 21655
+      "count": 50,
+      "bytes": 27268
+    },
+    {
+      "path": "search/chunks/chunk-045.json",
+      "count": 39,
+      "bytes": 22054
     }
   ],
   "facets": {
@@ -302,6 +307,7 @@
       1953,
       1951,
       1950,
+      1949,
       1947,
       1946,
       1945,
@@ -312,7 +318,8 @@
       1937,
       1936,
       1932,
-      1930
+      1930,
+      1929
     ],
     "decades": [
       2020,
@@ -324,7 +331,8 @@
       1960,
       1950,
       1940,
-      1930
+      1930,
+      1920
     ],
     "certifications": [
       "12",
@@ -355,6 +363,7 @@
       "PG13",
       "R",
       "R-13",
+      "R18",
       "TP",
       "U",
       "U/A 13+",

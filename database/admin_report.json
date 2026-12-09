@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-08T15:42:36Z",
-  "catalog_version": "2026.12.08.1542",
+  "generated_at": "2026-12-09T12:22:38Z",
+  "catalog_version": "2026.12.09.1222",
   "demo_mode": false,
-  "total_movies": 2191,
-  "available_sources": 2390,
-  "tv_compatible_sources": 2390,
+  "total_movies": 2239,
+  "available_sources": 2441,
+  "tv_compatible_sources": 2441,
   "broken_sources_count": 0,
-  "tmdb_matched_count": 1081,
-  "tmdb_unmatched_count": 1110,
-  "kids_friendly_count": 1065,
+  "tmdb_matched_count": 1099,
+  "tmdb_unmatched_count": 1140,
+  "kids_friendly_count": 1100,
   "avg_runtime_minutes": 97,
   "provider_stats": [
     {
       "provider": "videa",
-      "movies": 1608,
-      "sources": 1798,
-      "tv_compatible": 1798
+      "movies": 1655,
+      "sources": 1848,
+      "tv_compatible": 1848
     },
     {
       "provider": "videakid",
@@ -24,14 +24,14 @@
       "tv_compatible": 549
     },
     {
-      "provider": "archive",
-      "movies": 19,
-      "sources": 20,
-      "tv_compatible": 20
+      "provider": "indavideo",
+      "movies": 21,
+      "sources": 21,
+      "tv_compatible": 21
     },
     {
-      "provider": "indavideo",
-      "movies": 20,
+      "provider": "archive",
+      "movies": 19,
       "sources": 20,
       "tv_compatible": 20
     },
@@ -51,47 +51,47 @@
     {
       "slug": "horror",
       "name": "Horror",
-      "count": 722
+      "count": 724
     },
     {
       "slug": "scifi",
       "name": "Sci-fi",
-      "count": 518
+      "count": 522
     },
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 368
+      "count": 369
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 410
+      "count": 413
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 184
+      "count": 190
     },
     {
       "slug": "fantasy",
       "name": "Fantasy",
-      "count": 96
+      "count": 102
     },
     {
       "slug": "kaland",
       "name": "Kaland",
-      "count": 185
+      "count": 191
     },
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 467
+      "count": 490
     },
     {
       "slug": "bunugyi",
       "name": "Bűnügyi",
-      "count": 73
+      "count": 74
     },
     {
       "slug": "misztikus",
@@ -101,7 +101,7 @@
     {
       "slug": "haborus",
       "name": "Háborús",
-      "count": 12
+      "count": 14
     },
     {
       "slug": "western",
@@ -111,7 +111,7 @@
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 41
+      "count": 42
     },
     {
       "slug": "dokumentumfilm",
@@ -121,27 +121,27 @@
     {
       "slug": "animacio",
       "name": "Animáció",
-      "count": 492
+      "count": 496
     },
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 570
+      "count": 574
     },
     {
       "slug": "magyar-filmek",
       "name": "Magyar filmek",
-      "count": 27
+      "count": 28
     },
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 375
+      "count": 383
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 118
+      "count": 124
     },
     {
       "slug": "katasztrofafilmek",
@@ -162,15 +162,15 @@
   "language_stats": [
     {
       "name": "ismeretlen",
-      "count": 1934
+      "count": 1980
     },
     {
       "name": "magyar",
-      "count": 141
+      "count": 142
     },
     {
       "name": "feliratos",
-      "count": 123
+      "count": 124
     },
     {
       "name": "eredeti",
@@ -180,23 +180,23 @@
   "quality_stats": [
     {
       "name": "ismeretlen",
-      "count": 1334
+      "count": 1362
     },
     {
       "name": "720p",
-      "count": 555
+      "count": 571
     },
     {
       "name": "1080p",
-      "count": 254
+      "count": 256
     },
     {
       "name": "SD",
-      "count": 23
+      "count": 24
     },
     {
       "name": "480p",
-      "count": 20
+      "count": 21
     },
     {
       "name": "HD",
@@ -210,31 +210,31 @@
   "decade_stats": [
     {
       "name": "2020-es",
-      "count": 546
+      "count": 558
     },
     {
       "name": "2010-es",
-      "count": 399
+      "count": 404
     },
     {
       "name": "2000-es",
-      "count": 321
+      "count": 326
     },
     {
       "name": "1990-es",
-      "count": 230
+      "count": 234
     },
     {
       "name": "1980-es",
-      "count": 158
+      "count": 160
     },
     {
       "name": "1970-es",
-      "count": 76
+      "count": 78
     },
     {
       "name": "1960-es",
-      "count": 26
+      "count": 27
     },
     {
       "name": "1950-es",
@@ -242,17 +242,21 @@
     },
     {
       "name": "1940-es",
-      "count": 10
+      "count": 11
     },
     {
       "name": "1930-es",
-      "count": 9
+      "count": 12
+    },
+    {
+      "name": "1920-es",
+      "count": 1
     }
   ],
   "certification_stats": [
     {
       "name": "KN",
-      "count": 688
+      "count": 719
     },
     {
       "name": "6",
@@ -260,35 +264,35 @@
     },
     {
       "name": "R",
-      "count": 267
+      "count": 269
     },
     {
       "name": "16",
-      "count": 214
+      "count": 215
     },
     {
       "name": "18",
-      "count": 140
+      "count": 142
     },
     {
       "name": "12",
-      "count": 97
+      "count": 101
     },
     {
       "name": "PG-13",
-      "count": 63
+      "count": 66
     },
     {
       "name": "NR",
-      "count": 60
+      "count": 61
     },
     {
       "name": "PG",
-      "count": 37
+      "count": 39
     },
     {
       "name": "15",
-      "count": 30
+      "count": 31
     },
     {
       "name": "G",
@@ -385,6 +389,10 @@
     {
       "name": "TP",
       "count": 1
+    },
+    {
+      "name": "R18",
+      "count": 1
     }
   ],
   "top_rated": [
@@ -419,6 +427,12 @@
       "rating": 8.5
     },
     {
+      "id": "tmdb-791523",
+      "title": "Wildwood - A tiltott Vadon",
+      "year": 2026,
+      "rating": 8.4
+    },
+    {
       "id": "tmdb-27205",
       "title": "Eredet",
       "year": 2010,
@@ -441,3116 +455,308 @@
       "title": "A vad robot",
       "year": 2024,
       "rating": 8.3
-    },
-    {
-      "id": "tmdb-28",
-      "title": "Apokalipszis most",
-      "year": 1979,
-      "rating": 8.3
     }
   ],
   "newly_added": [
     {
-      "id": "videa-garfield-2004",
-      "title": "Γκάρφιλντ Η Ταινία Garfield",
-      "year": 2004,
-      "added_at": "2026-12-07T15:45:06Z"
-    },
-    {
-      "id": "videa-francesco-froggy-fairbank-quick-live-3fxixx",
-      "title": "Francesco (Froggy) Fairbank Quick live",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-golya-szitakoto-lepkek-voros-gem-k6nrkn",
-      "title": "Gólya Szitakötó Lepkék Vörös gém",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-duna-part-kalvaria-if9azf",
-      "title": "Duna part Kálvária",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vizimadarak-d7r7mi",
-      "title": "Vizimadarak",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-festetics-kastely-parkja-deg-es-hollandi-haz-b5uajc",
-      "title": "Festetics kastély parkja Dég és Hollandi ház",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-aranyhalak-teknosok-isxykh",
-      "title": "Aranyhalak teknősök",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-butykos-aso-lud-tqgweq",
-      "title": "Bütykös ásó lud",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-romai-furdo-tengerszem-a-bakonyban-073nvf",
-      "title": "Római fürdő, Tengerszem a Bakonyban",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-arboretum-0bogwb",
-      "title": "Arborétum",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-lilla-forras-dunapart-arteri-erdo-6acit7",
-      "title": "Lilla forrás Dunapart Ártéri erdő",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-eredeti-sosto-cmejc0",
-      "title": "Az Eredeti Sóstó",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-szeszelyes-aprilis-khxnwg",
-      "title": "Szeszélyes április",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-nadasdy-mxodnm",
-      "title": "Nádasdy",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bakonybeli-borostyan-kut-szent-kut-kapolna-qajo2q",
-      "title": "Bakonybéli Borostyán-kút (Szent-kút) kápolna",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kastelypark-lakoi-csll86",
-      "title": "Kastélypark lakói",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-banyato-gyonyoru-lakoi-chtuh9",
-      "title": "Bányató gyönyörű lakói",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ho-fedte-papod-hegy-eoogzd",
-      "title": "Hó fedte Papod hegy",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kiskertunk-madar-vendegei-bkt1ys",
-      "title": "Kiskertünk madár vendégei",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-monostori-fuveskert-erplbq",
-      "title": "Monostori Füveskert",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egerszaloki-kp4zp1",
-      "title": "Egerszalóki",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tarna-1vlczy",
-      "title": "Tarna",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-duna-part-rxoo6p",
-      "title": "Duna part",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-jeg-csodak-tihany-levzkg",
-      "title": "Jég csodák Tihany",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-allatkert-lakoi-49z7o2",
-      "title": "Állatkert lakói",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-olvadek-viz-gaja-patak-xijnxx",
-      "title": "Olvadék víz Gaja patak",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-seta-a-tavaknal-x4po7n",
-      "title": "Séta a tavaknál",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kilatok-a-bakonyban-mp4-mp4-uyoieh",
-      "title": "Kilatok a Bakonyban . mp4.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-erdo-az-erdoben-mp4-mp4-ziflf8",
-      "title": "Erdő az Erdőben . mp4.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-velencei-hegyseg-apro-lakoi-es-a-lyukasko-mp-qmafne",
-      "title": "Velencei hegység apró lakói és a Lyukaskő. mp",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-varazslatos-novenyek-mp4-mp4-v8juca",
-      "title": "Varázslatos növények . mp4.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vizi-madarak-edenkertje-mp4-d3csru",
-      "title": "Vízi madarak édenkertje.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-patak-zeneje-mp4-1pfask",
-      "title": "Patak zenéje . mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tavaszi-zsongas-a-soston-mp4-mp4-mghznd",
-      "title": "Tavaszi zsongás a Sóstón . mp4.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vizi-elet-a-tanosvenyen-mp4-mp4-coqifn",
-      "title": "Vízi élet a Tanösvényen . mp4.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tavaszi-seta-a-gaja-volgyben-mp4-gcaghp",
-      "title": "Tavaszi séta a Gaja völgyben.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tavasz-a-tanosvenyen-mp4-kpxycb",
-      "title": "Tavasz a Tanösvényen.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pihenteto-termeszet-mp4-duergu",
-      "title": "Pihentető Természet . mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tanosveny-madarai-mp4-1yhw9l",
-      "title": "Tanösvény madarai.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-eplenyi-seta-mp4-i1dhv1",
-      "title": "Eplényi séta.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vacratot-mp4-og7eft",
-      "title": "Vácrátót.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-akvariumok-lakoi-mp4-6kscpw",
-      "title": "Akváriumok lakói.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bregyo-to-kornyeke-mp4-27hi80",
-      "title": "Bregyó tó környéke.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-velencei-hegy-apro-lakoi-mp4-2d31k8",
-      "title": "Velencei hegy apró lakói.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tura-a-matraban-parad-2-mp4-wdqbsh",
-      "title": "Túra a Mátrában Parád 2.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-feherben-a-gaja-volgy-mp4-kjtffz",
-      "title": "Fehérben a Gaja völgy.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-racalmas-dunaag-mp4-ofykn0",
-      "title": "Rácalmás Dunaág.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tura-a-matraban-parad-mp4-kdcot2",
-      "title": "Túra a Mátrában Parád.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-garnelak-kagylok-halak-mp4-mqv16h",
-      "title": "Garnélák, kagylók, halak.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bakonynana-romai-furdo-tengerszem-mp4-o3dt7x",
-      "title": "Bakonynána Római fürdő Tengerszem.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-banyato-madarai-avi-mopqrc",
-      "title": "Bányató madarai.avi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-osz-a-gajavolgyben-mp4-yzdtek",
-      "title": "Ősz a Gajavölgyben.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bakonynana-romai-furdo-epleny-tengerszem-a-ooqjyu",
-      "title": "Bakonynána Római fürdő, Eplény Tengerszem a",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-nyari-seta-eplenyben-mp4-w2uwgc",
-      "title": "Nyári séta Eplényben.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-halaim-mp4-gj6eod",
-      "title": "Halaim.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tel-az-amos-hegyen-mp4-grwyiq",
-      "title": "Tél az Ámos hegyen.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-aranyhalak-es-teknosok-mp4-nq0x2i",
-      "title": "Aranyhalak és Teknősök.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-sotetseg-birodalma-1964",
-      "title": "A sötétség birodalma",
-      "year": 1964,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-fold-2007",
-      "title": "A Föld",
-      "year": 2007,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-jacques-cousteau-utazas-a-vilag-vegere-xe6ukc",
-      "title": "Jacques Cousteau : Utazás a világ végére",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-zqp8iy",
-      "title": "Vadvilág sorozat",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-a-nagy-feher-capa-y3aj0l",
-      "title": "Vadvilág sorozat – A nagy fehér cápa",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-x4u1vh",
-      "title": "Vadvilág sorozat",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-rrq2ix",
-      "title": "Vadvilág Sorozat",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-h7jwen",
-      "title": "Vadvilág sorozat",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-1qq0ws",
-      "title": "Vadvilág sorozat",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-tigris-iewkvk",
-      "title": "Vadvilág sorozat -Tigris",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-bicnn2",
-      "title": "Vadvilág sorozat",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-leopard-vncy85",
-      "title": "Vadvilág sorozat – Leopárd",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadvilag-sorozat-hbzffz",
-      "title": "Vadvilág sorozat",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-oriaspolip-qdjheu",
-      "title": "Az Óriáspolip",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-eszaki-feny-otthona-35hvnb",
-      "title": "Az északi fény otthona",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tati-az-orangutanfiu-jxcgga",
-      "title": "Tati, Az orángutánfiú",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ragadozo-madarak-spumot",
-      "title": "Ragadozó madarak",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-renszarvasok-birodalma-ebxblz",
-      "title": "Rénszarvasok birodalma",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-komodoi-sarkany-funvr2",
-      "title": "A komodói sárkány",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-emberszabasu-majmok-88o3gk",
-      "title": "Emberszabású majmok",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-azsiai-elefant-dmlfyc",
-      "title": "Az ázsiai elefánt",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-nagy-sziberiai-grizzly-gvz0re",
-      "title": "A Nagy Szibériai Grizzly",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-baratsagban-a-farkasokkal-4iuxct",
-      "title": "Barátságban a farkasokkal",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egy-bolygo-szuletese-etxzpk",
-      "title": "Egy bolygó születése",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-szem-ooxsni",
-      "title": "A szem",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-allkapcsok-49dsmd",
-      "title": "Állkapcsok",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-minions-and-monsters-hindi-dubbed-amzn-2026",
-      "title": "Minions and Monsters Hindi Dubbed AMZN",
+      "id": "tmdb-1341138",
+      "title": "Csajos hétvége",
       "year": 2026,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-03T16:03:17Z"
     },
     {
-      "id": "videa-alice-miranda-pdvtbp",
-      "title": "Alice Miranda",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pinokkio-eredeti-szinkron-mtv1-1992",
-      "title": "Pinokkió [eredeti szinkron] (MTV1",
-      "year": 1992,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-jazminesjaffar-mp4-rdtl3e",
-      "title": "Jazminesjaffar.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-capacsali-2-46bdvh",
-      "title": "Capacsali.2",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-jurassic-world-2-bukott-birodalom-dinos-jatek-tw801o",
-      "title": "Jurassic World 2 Bukott birodalom dínós játék",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-pal-utcai-fiuk-2026",
-      "title": "A pál utcai fiúk",
+      "id": "tmdb-1137888",
+      "title": "Zsákos",
       "year": 2026,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-04T01:39:02Z"
     },
     {
-      "id": "videa-lilian-hercegkisasszony-es-a-kis-egyszarvu-b3axuh",
-      "title": "Lilian hercegkisasszony és a kis egyszarvú",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-boszorkanyok-2020",
-      "title": "Boszorkányok",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kutyak-es-macskak-3-2020",
-      "title": "Kutyák és macskák 3.",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kutyak-es-macskak-2-2010",
-      "title": "Kutyák és macskák 2.",
-      "year": 2010,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kung-fu-panda-2-hzpbqa",
-      "title": "Kung Fu Panda 2",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-vegzet-oraja-2018",
-      "title": "A végzet órája",
-      "year": 2018,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-e-t-a-foldonkivuli-1982",
-      "title": "E.T., a foldonkivüli",
-      "year": 1982,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egy-ropi-naploja-2011",
-      "title": "Egy ropi naploja",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-macskaland-2023",
-      "title": "Macskaland",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egertanya-1997",
-      "title": "Egértanya",
-      "year": 1997,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pata-csata-2005",
-      "title": "Pata-csata",
-      "year": 2005,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-malac-a-pacban-2006",
-      "title": "Malac a pácban",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hacsi-a-leghusegesebb-barat-2009",
-      "title": "Hacsi, a leghűségesebb barát",
-      "year": 2009,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-spiderwick-kronikak-2008",
-      "title": "A Spiderwick krónikák",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dragam-a-kolykok-osszementeki-1989",
-      "title": "Drágám, a kölykök összementeki",
-      "year": 1989,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-maci-laci-2010",
-      "title": "Maci Laci",
-      "year": 2010,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dragan-add-a-retedet-2010",
-      "title": "Drágán add a rétedet",
-      "year": 2010,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-hattyuk-tava-mese-qpljg7",
-      "title": "A hattyúk tava mese",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-alice-csodaorszagban-2010",
-      "title": "Alice Csodaországban",
-      "year": 2010,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tukrom-tukrom-2012",
-      "title": "Tükröm, tükröm",
-      "year": 2012,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-delfines-kaland-2-2014",
-      "title": "Delfines kaland 2",
-      "year": 2014,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-101-kiskutya-1996",
-      "title": "101 kiskutya",
-      "year": 1996,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egy-kutya-hazater-2019",
-      "title": "Egy kutya hazatér",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-nem-ferek-a-borodbe-2003",
-      "title": "Nem férek a bőrödbe",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-grincs-n29mzh",
-      "title": "Grincs",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csekkben-a-tenger-bianko-banko-1994",
-      "title": "Csekkben a tenger – Biankó bankó",
-      "year": 1994,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-g-force-2009",
-      "title": "G-Force",
-      "year": 2009,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ufok-a-padlason-2009",
-      "title": "Ufók a padláson",
-      "year": 2009,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-paulie-1998",
-      "title": "Paulie",
-      "year": 1998,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-richie-rich-1994",
-      "title": "Richie Rich",
-      "year": 1994,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-holdhercegno-2008",
-      "title": "Holdhercegnő",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egy-ropi-naploja-2010",
-      "title": "Egy ropi naplója",
-      "year": 2010,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hogyan-mukodik-5-91aqxm",
-      "title": "Hogyan működik 5",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hogyan-mukodik-3-aq1bmm",
-      "title": "Hogyan működik 3",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hogyan-mukodik-4-8x3z3b",
-      "title": "Hogyan működik 4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hogyan-mukodik-2-kcviin",
-      "title": "Hogyan működik 2",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hogyan-mukodik-1-xotcod",
-      "title": "Hogyan működik 1",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-gondozoo-2011",
-      "title": "A gondozoo",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-delfines-kaland-2011",
-      "title": "Delfines kaland",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hopp-2011",
-      "title": "Hopp",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-harold-es-a-varazsceruza-2024",
-      "title": "Harold és a varázsceruza",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-napoleon-1995",
-      "title": "Napóleon",
-      "year": 1995,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-lemony-snicket-2004",
-      "title": "Lemony Snicket",
-      "year": 2004,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egy-kutya-negy-elete-2017",
-      "title": "Egy kutya négy élete",
+      "id": "tmdb-455551",
+      "title": "A látogatók",
       "year": 2017,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-marley-meg-en-2008",
-      "title": "Marley meg én",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-repulo-osztaly-2003",
-      "title": "A repülő osztály",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egy-minecraft-film-2025",
-      "title": "Egy Minecraft film",
-      "year": 2025,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ovobacsik-1994",
-      "title": "Óvóbácsik",
-      "year": 1994,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-fogtunder-2-2012",
-      "title": "Fogtündér 2",
+      "id": "tmdb-123945",
+      "title": "A körzet",
       "year": 2012,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-fogtunder-2010",
-      "title": "Fogtündér",
-      "year": 2010,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hobol-is-megart-a-sok-2000",
-      "title": "Hóból is megárt a sok",
-      "year": 2000,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-telbratyo-2007",
-      "title": "Télbratyó",
-      "year": 2007,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-vilag-kozepe-1979",
-      "title": "A világ közepe",
-      "year": 1979,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-grincs-2000",
-      "title": "A Grincs",
-      "year": 2000,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-diotoro-es-a-negy-birodalom-2018",
-      "title": "A diótörő és a négy birodalom",
-      "year": 2018,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-space-jam-2021",
-      "title": "Space Jam",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-macska-2003",
-      "title": "A macska",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-cipopipoke-2022",
-      "title": "Cipőpipőke",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hamupipoke-1997",
-      "title": "Hamupipőke",
-      "year": 1997,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hamupipoke-2021",
-      "title": "Hamupipőke",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ejszaka-a-muzeumban-2014",
-      "title": "Éjszaka a múzeumban",
-      "year": 2014,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ejszaka-a-muzeumban-2-2009",
-      "title": "Éjszaka a múzeumban 2",
+      "id": "tmdb-17979",
+      "title": "Karácsonyi ének",
       "year": 2009,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-ejszaka-a-muzeumban-2006",
-      "title": "Éjszaka a múzeumban",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-www-darknetmovies-onion-alias-rukmini-telugu-2026",
+      "title": "www Darknetmovies onion--Alias-Rukmini- -Telugu-",
+      "year": 2026,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-dr-dolittle-2009",
-      "title": "Dr. Dolittle",
-      "year": 2009,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dr-dolittle-2008",
-      "title": "Dr. Dolittle",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dr-dolittle-3-2006",
-      "title": "Dr. Dolittle 3",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dr-dolittle-2-2001",
-      "title": "Dr. Dolittle 2",
-      "year": 2001,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dr-dolittle-1998",
-      "title": "Dr. Dolittle",
-      "year": 1998,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bigyo-felugyelo-2-2003",
-      "title": "Bigyó felügyelő 2",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bigyo-felugyelo-1999",
-      "title": "Bigyó felügyelő",
-      "year": 1999,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bolondos-dallamok-2003",
-      "title": "Bolondos dallamok",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-elnokcsemete-1996",
-      "title": "Elnökcsemete",
-      "year": 1996,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-boszorkanyok-199o-bzduk5",
-      "title": "Boszorkányok (199o)",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hamm-burger-1997",
-      "title": "Hamm Burger",
-      "year": 1997,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dagi-albert-2004",
-      "title": "Dagi Albert",
-      "year": 2004,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-fogtunder-kiseger-2006",
-      "title": "Fogtündér kisegér",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egy-uj-tundermese-2011",
-      "title": "Egy új tündérmese",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hamupipoke-tortenet-2008",
-      "title": "Hamupipőke-történet",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-space-jam-1996",
-      "title": "Space Jam",
-      "year": 1996,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-szuloi-felugyelet-nelkul-2012",
-      "title": "Szülői felügyelet nélkül",
-      "year": 2012,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-los-angeles-i-tundermese-2004",
-      "title": "Los Angeles-i tündérmese",
-      "year": 2004,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-kolyok-2000",
-      "title": "A kölyök",
-      "year": 2000,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-igen-nap-2021",
-      "title": "Igen nap",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ovizsaru-1990",
-      "title": "Ovizsaru",
-      "year": 1990,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-gagyi-mami-2-2006",
-      "title": "Gagyi mami 2",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kepzeletbeli-baratok-2024",
-      "title": "Képzeletbeli barátok",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-gagyi-mami-2000",
-      "title": "Gagyi mami",
-      "year": 2000,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hamupipoke-2015",
-      "title": "Hamupipőke",
-      "year": 2015,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kutyak-es-macskak-2001",
-      "title": "Kutyák és macskák",
-      "year": 2001,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-beethoven-1992",
-      "title": "Beethoven",
-      "year": 1992,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-babe-1995",
-      "title": "Babe",
-      "year": 1995,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-dzsungel-konyve-2016",
-      "title": "A dzsungel könyve",
-      "year": 2016,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ebadta-kutyakolykok-1966",
-      "title": "Ebadta kutyakölykök",
-      "year": 1966,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-apad-anyad-idejojjoni-1998",
-      "title": "Apád-anyád idejöjjöni",
-      "year": 1998,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-koagy-ornagy-1995",
-      "title": "Kőagy őrnagy",
-      "year": 1995,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-esti-mesek-2008",
-      "title": "Esti mesék",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-gorilla-bacsi-2005",
-      "title": "Gorilla bácsi",
-      "year": 2005,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pikek-torpikek-2-2013",
-      "title": "pikék törpikék 2",
-      "year": 2013,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pikek-torpikek-2011",
-      "title": "pikék törpikék",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tor-tura-2-2007",
-      "title": "Tor-túra 2",
-      "year": 2007,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tor-tura-2005",
-      "title": "Tor-túra",
-      "year": 2005,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-garfield-2-2006",
-      "title": "Garfield 2",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hazibuli-2-1982",
-      "title": "Házibuli 2",
-      "year": 1982,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hazibuli-1980",
-      "title": "Házibuli",
-      "year": 1980,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-amerikai-hofeherke-2007",
-      "title": "Amerikai Hófehérke",
-      "year": 2007,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egyszer-volt-hol-nem-volt-2023",
-      "title": "Egyszer volt, hol nem volt",
+      "id": "tmdb-1071950",
+      "title": "Megtervezett szerelem",
       "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-nyul-peter-es-baratai-dqojbn",
-      "title": "Nyúl Péter es barátai",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-www-darknetmovies-onion-alias-rukmini-telugu-hq--2026",
+      "title": "www Darknetmovies onion--Alias-Rukmini- -Telugu- -HQ-Clean-AAC-700MB",
+      "year": 2026,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-apollo-es-a-csodabogarak-varazslatos-kertje-ojkhnt",
-      "title": "Apollo és a csodabogarak varázslatos kertje",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-t-the-wicked-2024",
+      "title": "t The Wicked",
+      "year": 2024,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-a-ket-lotti-2017",
-      "title": "A két Lotti",
-      "year": 2017,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-apadanyadidejojjon-1998",
-      "title": "apadanyadidejojjon",
-      "year": 1998,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-apad-anyad-idejojjon-1961",
-      "title": "Apád anyád idejöjjön",
-      "year": 1961,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-ket-lotti-1950",
-      "title": "A két Lotti",
-      "year": 1950,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-sonic-a-sundiszno-2-qxbyu4",
-      "title": "Sonic, a sündisznó 2",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-repulo-osztaly-5kpive",
-      "title": "A repülő osztály",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-varazsceruza-1970",
-      "title": "A VARÁZSCERUZA",
-      "year": 1970,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-lolka-es-bolka-3-mjpny2",
-      "title": "Lolka és Bolka 3",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-lolka-es-bolka-2-iu6mcw",
-      "title": "Lolka és Bolka 2",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-lolka-es-bolka-1-sbg6js",
-      "title": "Lolka és Bolka 1",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-thomas-and-friends-truesty-friends-jrcwsl",
-      "title": "Thomas and Friends truesty friends",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-diesels-day-8fcovz",
-      "title": "Diesels day",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-thomas-and-friends-season-12-dvy3xf",
-      "title": "Thomas and Friends season 12",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oslenyek-orszaga-iii-6dfvd4",
-      "title": "Őslények Országa III",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oslenyek-orszaga-uj1tyd",
-      "title": "Őslények Országa",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-12-honap-lelarh",
-      "title": "A 12 hónap",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-monte-cristo-grofja-mp4-2kryur",
-      "title": "Monte Cristo grófja.mp4",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-fekete-nyil-3wwy41",
-      "title": "A fekete nyil",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-koldus-es-kiralyfi-1977",
-      "title": "Koldus és királyfi",
-      "year": 1977,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kipurcant-a-bebicsosz-anyanak-egy-szot-1991",
-      "title": "Kipurcant a bébicsősz,anyának egy szót",
-      "year": 1991,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-ezernevu-lany-1979",
-      "title": "Az ezernevű lány",
-      "year": 1979,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-walt-disney-bemutatja-2022",
-      "title": "Walt Disney Bemutatja",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-utodok-2-duna-tv-2019",
-      "title": "Utódok 2. (Duna TV",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-richie-rich-k0dcoa",
-      "title": "Richie Rich",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-locsolkocsi-ywmbxr",
-      "title": "A locsolkocsi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-starstruck-en4jac",
-      "title": "StarStruck",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csingiling-es-a-nagy-tundermetes-rts1-2020",
-      "title": "Csingiling és a nagy tündérmetés (RTS1",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csingiling-es-az-elveszett-kincs-m2-2021",
-      "title": "Csingiling és az elveszett kincs (M2",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-mary-poppins-1964",
-      "title": "Mary Poppins",
-      "year": 1964,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-mary-poppins-2018",
-      "title": "Mary Poppins",
-      "year": 2018,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-mary-poppins-duna-tv-12-19-2020",
-      "title": "Mary Poppins (Duna TV .12.19.)",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dragam-a-kolyok-marha-nagy-letti-mtv1-1997",
-      "title": "Drágám, a kölyök marha nagy letti (MTV1",
-      "year": 1997,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oliver-es-tarsai-mtv1-1998",
-      "title": "Oliver és Társai (MTV1",
-      "year": 1998,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hazibuli-2-xovjru",
-      "title": "Hazibuli 2",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csillaglany-1984",
-      "title": "Csillaglány",
-      "year": 1984,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csingiling-es-a-soharem-legendaja-rts1-2019",
-      "title": "Csingiling és a Soharém Legendája (RTS1",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-zsebradio-karacsonyi-mesecsomagja-md9s4s",
-      "title": "A ZsebRádió karácsonyi mesecsomagja",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pinokkio-yvy4mt",
-      "title": "Pinokkió",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-kis-hableany-2-a-tenger-visszavar-s2nnlx",
-      "title": "A kis hableány 2. – a tenger visszavár",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bubaj-duna-tv-2018",
-      "title": "Bűbáj (Duna TV",
-      "year": 2018,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pan-peter-mtv1-1999",
-      "title": "Pán Péter (MTV1",
-      "year": 1999,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-koldus-es-kiralyfi-qktxpf",
-      "title": "Koldus és királyfi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-repuloelefant-tgr61o",
-      "title": "Repuloelefant",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-micsoda-pasi-ez-a-lanyi-6wvqu9",
-      "title": "Micsoda pasi ez a lányi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-szepseg-es-a-szornyeteg-hohvmi",
-      "title": "Szépség és a szörnyeteg",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-rbti-80ibzp",
-      "title": "rbti",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-aladdin-hvkwdp",
-      "title": "Aladdin",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ricsi-a-golya-mbjipc",
-      "title": "Ricsi, a gólya",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-jatekteszt-tabor-nagyfilm-roqhad",
-      "title": "Játékteszt Tábor NAGYFILM",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-the-christmas-bunny-2010",
-      "title": "The Christmas Bunny",
-      "year": 2010,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-legyetek-jok-ha-tudtok-1983",
-      "title": "Legyetek jók, ha tudtok",
-      "year": 1983,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-thomas-es-baratai-tul-sodoron-yzpgth",
-      "title": "Thomas és barátai Túl Sodoron",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-elorei-2002",
-      "title": "Előrei",
-      "year": 2002,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-doktor-szoszik-2009",
-      "title": "Doktor Szöszik",
-      "year": 2009,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kapd-el-a-kolykoti-2004",
-      "title": "Kapd el a kölyköti",
+      "id": "tmdb-673",
+      "title": "Harry Potter és az Azkabani fogoly",
       "year": 2004,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-az-aranyfej-the-golden-head-1964",
-      "title": "Az aranyfej (The Golden Head)",
-      "year": 1964,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "tmdb-671",
+      "title": "Harry Potter és a Bölcsek köve",
+      "year": 2001,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-valosagos-zseni-1985",
-      "title": "Valóságos zseni",
+      "id": "videa-the-drums-turkce-dublaj-1938",
+      "title": "The Drums Türkçe Dublaj",
+      "year": 1938,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "tmdb-1408",
+      "title": "A kincses sziget kalózai",
+      "year": 1995,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "videa-the-cocoanuts-turkce-marx-brothers-film-1929",
+      "title": "The Cocoanuts Türkce Marx Brothers Film",
+      "year": 1929,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "tmdb-1368833",
+      "title": "VHS",
+      "year": 2023,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "videa-the-blue-angel-turkce-dublaj-1930",
+      "title": "The Blue Angel Türkçe Dublaj",
+      "year": 1930,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "tmdb-1465063",
+      "title": "Elfelejtett sziget",
+      "year": 2026,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "videa-naptaras-gyilkos-amzn-h264-ddp5-1-eng-sub-lajos3-2023",
+      "title": "Naptáras gyilkos. .AMZN. . .H264.DDP5.1.ENG. Sub-Lajos32",
+      "year": 2023,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "videa-zack-snyder-300-2007",
+      "title": "Zack Snyder: 300",
+      "year": 2007,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "tmdb-11863",
+      "title": "Jade - Amikor a fantázia túl messzire megy",
+      "year": 1995,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "videa-susno-leto-2-epizoda-lharfj",
+      "title": "Susno Leto 2 Epizoda",
+      "year": null,
+      "added_at": "2026-12-09T12:14:08Z"
+    },
+    {
+      "id": "tmdb-210889",
+      "title": "Latino",
       "year": 1985,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-ket-tojas-szaz-bajt-csinal-1993",
-      "title": "Két tojás száz bajt csinál",
-      "year": 1993,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "tmdb-1400940",
+      "title": "Agyagpofa",
+      "year": 2026,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-focianyu-2008",
-      "title": "Focianyu",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-wen-34890576-a-itvocy",
+      "title": "wen 34890576 a",
+      "year": null,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-a-gepard-1989",
-      "title": "A gepárd",
-      "year": 1989,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-en-jatszom-a-rockyt-hz4aom",
+      "title": "Én Játszom A Rockyt",
+      "year": null,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-jeghercegno-2005",
-      "title": "Jéghercegnő",
-      "year": 2005,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-micsoda-srac-ez-a-lanyi-2006",
-      "title": "Micsoda srác ez a lányi",
+      "id": "tmdb-1165",
+      "title": "A királynő",
       "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-katicak-avagy-hajra-csajoki-1992",
-      "title": "Katicák, avagy hajrá, csajoki",
-      "year": 1992,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-santa-clausula-1994",
+      "title": "🎬🍿 Santa Clausula 🎄🎁",
+      "year": 1994,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-a-tel-hercege-2017",
-      "title": "A tél hercege",
-      "year": 2017,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "tmdb-791523",
+      "title": "Wildwood - A tiltott Vadon",
+      "year": 2026,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-allati-nagy-szokes-3nlns0",
-      "title": "Állati nagy szökés",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-matt-bettinelli-olpin-es-tyler-gillett-aki-bujt-2019",
+      "title": "Matt Bettinelli-Olpin és Tyler Gillett: Aki bújt",
+      "year": 2019,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-tizenket-honap-1972",
-      "title": "Tizenkét hónap",
-      "year": 1972,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "tmdb-929340",
+      "title": "Egy új karácsonyi történet",
+      "year": 2022,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-my-little-pony-az-orok-szabadsag-legendaja-cf4jb5",
-      "title": "My little Pony- Az örök szabadság legendája",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bambi-1942",
-      "title": "Bambi",
-      "year": 1942,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ketton-all-a-vasar-1995",
-      "title": "Kettőn áll a vásár",
-      "year": 1995,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pillllllllllllllango-uyugdj",
-      "title": "Pillllllllllllllangó",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hazibuli-la-boum-1980",
-      "title": "Házibuli La Boum",
-      "year": 1980,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-rigocsor-kiraly-1984",
-      "title": "Rigócsőr király",
-      "year": 1984,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-bajaja-herceg-1971",
-      "title": "Bajaja herceg",
-      "year": 1971,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-aranyhaj-1973",
-      "title": "Aranyhaj",
-      "year": 1973,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-ket-lotti-charlie-louise-1993",
-      "title": "A két Lotti Charlie & Louise",
-      "year": 1993,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-madagaszkar-2-2008",
-      "title": "Madagaszkár 2",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-telapo-a-varosban-yny3dp",
-      "title": "Télapó a városban",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kis-angyalkak-karacsonya-v4bxdg",
-      "title": "Kis angyalkák karácsonya",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kilenc-kutya-karacsonya-6uzad1",
-      "title": "Kilenc kutya karácsonya",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ico-a-bator-lovacska-b3epab",
-      "title": "Ico, a bátor lovacska",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hagymacska-nhfv2y",
-      "title": "Hagymácska",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-gyuszi-nyuszi-kalandjai-uuw5o1",
-      "title": "Gyuszi Nyuszi kalandjai",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-bekaherceg-yhajba",
-      "title": "A Békaherceg",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-gulliver-utazasai-duewds",
-      "title": "Gulliver utazásai",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-elottunk-a-vizozon-n2mxul",
-      "title": "Előttünk a vízözön",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-diotoro-wlxvdg",
-      "title": "Diótörő",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dexi-es-bumbi-pekiov",
-      "title": "Dexi és Bumbi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-cindy-mesei-rk8gui",
-      "title": "Cindy meséi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-kis-tucsok-kalandjai-kmobnv",
-      "title": "A Kis Tücsök kalandjai",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-huka-avi-2003",
-      "title": "húka .avi",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pluto-es-puck-xj4pbg",
-      "title": "Plútó és Puck",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-aranyfej-9zbqxx",
-      "title": "Az aranyfej",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-alvin-es-a-mokusok-2-m0wxhc",
-      "title": "Alvin és a Mókusok 2",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hattyuherceg-2001",
-      "title": "Hattyúherceg",
-      "year": 2001,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-jeghercegno-audvl4",
-      "title": "A Jéghercegnő",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-jancsi-es-juliska-jvz2tl",
-      "title": "Jancsi és Juliska",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadhattyuk-rajzfilm-td46ym",
-      "title": "Vadhattyúk rajzfilm",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vacak-a-hetedik-testver-v5k6yr",
-      "title": "Vacak a hetedik testvér",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vacak-az-erdo-hose-fcq4ty",
-      "title": "Vacak az erdő hőse",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tesz-vesz-varos-oe2g1r",
-      "title": "Tesz-Vesz város",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tatonka-tortenetei-aj2jd2",
-      "title": "Tatonka történetei",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tappancs-csalad-cjicmf",
-      "title": "Tappancs Család",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-rudolf-a-renszarvas-rajzfilm-qv7lk2",
-      "title": "Rudolf, a Rénszarvas rajzfilm",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pinokkio-lsqfsu",
-      "title": "Pinokkió",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-noddy-kalandjai-jatekvarosban-pmwy0u",
-      "title": "Noddy kalandjai játékvárosban",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-negy-dino-new-yorkban-exqtsh",
-      "title": "Négy dinó New Yorkban",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-micimacko-rywxns",
-      "title": "Micimackó",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-telapo-nyomaban-lsxqt4",
-      "title": "A télapó nyomában",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kilenc-kutya-karacsonya-eqyktu",
-      "title": "Kilenc Kutya Karácsonya",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-eperke-sqq1bv",
-      "title": "Eperke",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-elottunk-a-vizozoni-xklsuz",
-      "title": "Elöttünk a vízözöni",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-baby-bolondos-dallamok-husveti-nyuszi-hpopih",
-      "title": "Baby Bolondos Dallamok: Húsvéti nyuszi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-asterix-12-probaja-3twxnm",
-      "title": "Asterix 12 próbája",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-asterix-es-kleopatra-doi2cn",
-      "title": "Asterix és Kleopátra",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-aladdin-es-a-csodalampa-gw32wt",
-      "title": "Aladdin és a Csodalámpa",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-libapasztorlany-grimm-mese-g9lnm5",
-      "title": "A libapásztorlány (Grimm-mese)",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-hattyuk-tava-mesefilm-36v5zx",
-      "title": "A hattyúk tava mesefilm",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-harom-kismalac-imwoux",
-      "title": "A három kismalac",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-dzsungel-konyve-1942",
-      "title": "A dzsungel könyve",
-      "year": 1942,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-waverly-varazslok-angyalok-ellen-navkaj",
-      "title": "Waverly: Varázslók Angyalok ellen",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-varazslok-a-waverly-helybol-3x09-z0mr1y",
-      "title": "Varázslók a Waverly Helyből 3x09",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-animania-vol-1-2r7rm6",
-      "title": "ANIMANIA VOL 1",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ezust-mesekonyv-zmgrlr",
-      "title": "Ezüst mesekönyv",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-mikulas-csizmaja-gmwexx",
-      "title": "A Mikulás csizmája",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-zacc-kave-film-awqva9",
-      "title": "Zacc Kávé film",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tojaskaland-byu5fu",
-      "title": "Tojáskaland",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-varazslatos-utazas-i3dyow",
-      "title": "A varázslatos utazás",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-telapo-a-varosban-3a1nqe",
-      "title": "Télapó a városban",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tatonka-tortenetei-edprwf",
-      "title": "Tatonka történetei",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-mikulas-es-a-varazsdob-vaq0bz",
-      "title": "Mikulás és a varázsdob",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kilenc-kutya-karacsonya-pnfufc",
-      "title": "Kilenc kutya karácsonya",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ico-a-bator-lovacska-teljes-atmcdz",
-      "title": "Ico, a bátor lovacska (teljes)",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csippolino-a-hagymacska-xl0m8z",
-      "title": "Csippolino a hagymácska",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csendes-ej-viq2ts",
-      "title": ": Csendes éj",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-elvarazsolt-erdo-3dv1k6",
-      "title": "Az elvarázsolt erdő",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-repulo-osztaly-qggg2d",
-      "title": "A repülő osztály",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-mikulas-karacsonya-teljes-nmugwb",
-      "title": "A Mikulás karácsonya (teljes)",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-harom-testor-teljes-711vzw",
-      "title": "A három testőr (teljes)",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-utolso-egyszarvu-wtsp7v",
-      "title": "Az utolsó egyszarvú",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-sherlock-gnomes-2018",
-      "title": "Sherlock Gnomes",
-      "year": 2018,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hangya-boy-2006",
-      "title": "Hangya boy",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-t-ncolo-t-lp-k-2011",
-      "title": "T&ncolo t&lp&k Ƨ",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-t-ncolo-t-lp-k-2006",
-      "title": "T&ncolo t&lp&k",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-pikek-torpikek-2025",
-      "title": "A pikék törpikék",
-      "year": 2025,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pikek-torpikek-2017",
-      "title": "pikék törpikék",
-      "year": 2017,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-lorax-2012",
-      "title": "Lorax",
+      "id": "tmdb-125504",
+      "title": "Karácsonyi történet 2.",
       "year": 2012,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-hibas-ron-2021",
-      "title": "Hibás Ron",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-spongyabob-kaloz-kaland-4iuiix",
-      "title": "spongyabob kaloz kaland",
+      "id": "videa-k-z-lc-k-serbeti-121-bolum-tek-parca-izle-zinzb8",
+      "title": "Kızılcık Serbeti 121. Bölüm Tek Parça İzle",
       "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-csibefutam-2-2023",
-      "title": "Csibefutam 2.",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-sustal-ceylan-1-bolum-mjzypy",
+      "title": "Sustalı Ceylan 1 Bölüm",
+      "year": null,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-gnomeo-es-julia-2011",
-      "title": "Gnómeó és Júlia",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-zskos-lu7s8l",
+      "title": "zskos",
+      "year": null,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-hangyas-kincskereses-am-ms-f-2019",
-      "title": "Hangyás Kincskeresés.Am.ms.f",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-the-battle-of-el-alamein-turkce-dublaj-1969",
+      "title": "The Battle of El Alamein Türkçe Dublaj",
+      "year": 1969,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-niko-1-2008",
-      "title": "Niko 1.",
-      "year": 2008,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-7-47-ulxcrz",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ47 ΤΕΛΟΣ",
+      "year": null,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-spongyabob-2020",
-      "title": "Spongyabob",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-7-43-ajm7ew",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ43",
+      "year": null,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-elefantos-kaland-2024",
-      "title": "Elefántos kaland",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-7-41-kaiq5s",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ41",
+      "year": null,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-leo-2023",
-      "title": "Leó",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ruby-gillman-tinikraken-2023",
-      "title": "Ruby Gillman, tinikráken",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-nico-2-2012",
-      "title": "Nico 2.",
-      "year": 2012,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-flamik-2021",
-      "title": "Flamik",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-aladdin-1992",
-      "title": "Aladdin",
-      "year": 1992,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-el-cid-2003",
-      "title": "El Cid",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kiralyok-kiralya-2025",
-      "title": "Királyok királya",
-      "year": 2025,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-apro-hosok-2022",
-      "title": "Apró hősök",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-utolso-esoerdo-1992",
-      "title": "Az utolsó esőerdő",
-      "year": 1992,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oslenyek-orszaga-vi-1998",
-      "title": "Őslények országa VI.",
-      "year": 1998,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-polar-expressz-2004",
-      "title": "Polar Expressz",
-      "year": 2004,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oslenyek-orszaga-v-1997",
-      "title": "Őslények országa V.",
-      "year": 1997,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oslenyek-orszaga-iv-1996",
-      "title": "Őslények országa IV.",
-      "year": 1996,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-elrabolt-hercegno-2018",
-      "title": "Az elrabolt hercegnő",
+      "id": "videa-c-ck-berry-dokumentumfilm-joe-2018",
+      "title": "C ck Berry Dokumentumfilm-Joe",
       "year": 2018,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-nico-a-renszarvas-3-2024",
-      "title": "Nico,a rénszarvas 3.",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-the-barbarians-turkce-dublaj-film-1987",
+      "title": "The Barbarians Türkce Dublaj Film",
+      "year": 1987,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-impy-a-kis-dinoszaurusz-2006",
-      "title": "Impy, a kis dinoszaurusz",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-raya-es-az-utolso-sarkany-2021",
-      "title": "Raya és az utolsó sárkány",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-kivansagsarkany-2021",
-      "title": "A kívánságsárkány",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kockas-nindzsa-2018",
-      "title": "Kockás nindzsa",
-      "year": 2018,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kertitorpe-kommando-2017",
-      "title": "Kertitörpe-kommandó",
-      "year": 2017,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-alomepitok-2020",
-      "title": "Álomépítők",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hamupipoke-3-2007",
-      "title": "Hamupipőke 3.",
-      "year": 2007,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hamupipoke-2-2002",
-      "title": "Hamupipőke 2.",
-      "year": 2002,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-hamupipoke-1950",
-      "title": "Hamupipőke",
-      "year": 1950,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-buscando-a-nemo-valerina-cappuchina-nt8nta",
-      "title": "Buscando a Nemo --- Valerina Cappuchina",
+      "id": "videa-7-38-jcyxil",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ38",
       "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-a-lego-kaland-2-2019",
-      "title": "A Lego kaland 2",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-lego-kaland-2014",
-      "title": "A Lego kaland",
-      "year": 2014,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-robinson-csalad-titka-2007",
-      "title": "A Robinson család titka",
-      "year": 2007,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-mikulas-karacsonya-1999",
-      "title": "A Mikulás karácsonya",
-      "year": 1999,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-turbo-2013",
-      "title": "Turbó",
-      "year": 2013,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-nemo-nyomaban-2003",
-      "title": "Némó nyomában",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kacsalabon-2023",
-      "title": "Kacsalábon",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-fekete-ust-1985",
-      "title": "A fekete üst",
-      "year": 1985,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-o-2011",
-      "title": "Я!o",
-      "year": 2011,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-pirosszka-1-2005",
-      "title": "Pirosszka 1.",
-      "year": 2005,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-spongyabob-2015",
-      "title": "Spongyabob",
-      "year": 2015,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-halott-menyasszony-2005",
-      "title": "A halott menyasszony",
-      "year": 2005,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-szornyen-boldog-halloween-2019",
-      "title": "Szörnyen boldog Halloween",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-spongyabob-2004",
-      "title": "Spongyabob",
-      "year": 2004,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-tuz-gyermeke-2009",
-      "title": "A tűz gyermeke",
-      "year": 2009,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-megaagy-2010",
-      "title": "Megaagy",
-      "year": 2010,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-mackotestver-2-2006",
-      "title": "Mackótestvér 2",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-mackotestver-2003",
-      "title": "Mackótestvér",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dc-szuperallatok-ligaja-2022",
-      "title": "DC Szuperállatok Ligája",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-robotok-2005",
-      "title": "Robotok",
-      "year": 2005,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oliver-es-tarsai-1988",
-      "title": "Olivér és társai",
-      "year": 1988,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-streber-2004",
-      "title": "Stréber",
-      "year": 2004,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-roka-es-a-kutya-2-2006",
-      "title": "A róka és a kutya 2",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-roka-es-a-kutya-1981",
-      "title": "A róka és a kutya",
-      "year": 1981,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oslenyek-orszaga-iii-1995",
-      "title": "Őslények országa III.",
-      "year": 1995,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csodapark-2019",
-      "title": "Csodapark",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-terra-willy-2019",
-      "title": "Terra Willy",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-halali-allatok-hajnala-2024",
-      "title": "Haláli állatok hajnala",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-segitseg-hal-lettemi-2000",
-      "title": "Segítség, hal lettemi",
-      "year": 2000,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-trollok-2016",
-      "title": "Trollok",
-      "year": 2016,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-negy-dino-new-yorkban-1993",
-      "title": "Négy dínó New Yorkban",
-      "year": 1993,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-norm-az-eszaki-2016",
-      "title": "Norm, az északi",
-      "year": 2016,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-vadkaland-2006",
-      "title": "Vadkaland",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oslenyek-orszaga-ii-1994",
-      "title": "Őslények országa II.",
-      "year": 1994,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-oslenyek-orszaga-1988",
-      "title": "Őslények országa",
-      "year": 1988,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-feliam-msf-2009",
-      "title": "FeliAm.msf",
-      "year": 2009,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-micimacko-1977",
-      "title": "Micimackó",
-      "year": 1977,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-robin-hood-1973",
-      "title": "Robin Hood",
-      "year": 1973,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-enekelji-2-2021",
-      "title": "Énekelji 2",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-enekelji-2016",
-      "title": "Énekelji",
-      "year": 2016,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-super-mario-bros-2023",
-      "title": "Super Mario Bros.",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-oroszlankiraly-1994",
-      "title": "Az oroszlánkirály",
-      "year": 1994,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-101-kiskutya-2-2003",
-      "title": "101 kiskutya 2.",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-101-kiskutya-1961",
-      "title": "101 kiskutya",
-      "year": 1961,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-balto-1995",
-      "title": "Balto",
-      "year": 1995,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egon-donci-2007",
-      "title": "Egon & Dönci",
-      "year": 2007,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-e-j0sz-a1k-a-a-m-u2z-e3u-m4b-a5n-k-a-h-m-u-n-r-a-2022",
-      "title": "É-j0sz-a1k-a a m-ú2z-e3u-m4b-a5n: K-a-h-m-u-n-r-a-h v-i-s-s-z-a-t-é-r",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-e-g0y-r-o1p-i-n-a2p-l3o-j4a-r-o-d-r-i-c-k-a-k-i--2022",
-      "title": "E-g0y r-o1p-i n-a2p-l3ó-j4a: R-o-d-r-i-c-k a k-i-r-á-l-y",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-sonic-a-sundiszno-0xkuy8",
-      "title": "Sonic, a sündisznó",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-e-g0y-r-o1p-i-n-a2p-l3o-j4a-2023",
-      "title": "E-g0y r-o1p-i n-a2p-l3ó-j4a",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-e-g0y-r-o1p-i-n-a2p-l3o-j4a-2021",
-      "title": "E-g0y r-o1p-i n-a2p-l3ó-j4a",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-e-g0y-h-a1z-h-a2r-o3m-c-s4a-l5a-d-2022",
-      "title": "E-g0y h-á1z, h-á2r-o3m c-s4a-l5á-d",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dora-a-felfedezo5x11-i2iczq",
-      "title": "Dóra A Felfedező5x11",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-d-z0s-u1n-g2e-l-m-e3n-t4o-a5k-c6i-o-2-a-v-i-l-a--2023",
-      "title": "D-z0s-u1n-g2e-l-m-e3n-t4ő-a5k-c6i-ó 2: A v-i-l-á-g k-ö-r-ü-l",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-d-o0u-n1i-a-e-s-a-l2e-p3p-o-h-e4r-c5e-g6n-o7j-e-2022",
-      "title": "D-o0u-n1i-a é-s A-l2e-p3p-ó h-e4r-c5e-g6n-ő7j-e",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-d-o0r-a-k-a1l-a2n-d3r-a-f-e4l-2023",
-      "title": "D-ó0r-a, k-a1l-a2n-d3r-a f-e4l",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-malac-a-pacban-am-ms-f-1973",
-      "title": "Malac a pácban.Am.ms.f",
-      "year": 1973,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-d-c-s-z0u-p1e-r2a-l3l-a4t-o5k-l-i6g-a7j-a-2022",
-      "title": "D-C S-z0u-p1e-r2á-l3l-a4t-o5k L-i6g-á7j-a",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-d-a-l-i-a-e-s-a-v-o-r-o-s-k-o-n-y-v-2024",
-      "title": "D-á-l-i-a é-s a v-ö-r-ö-s k-ö-n-y-v",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-d-a-v-i-n-c-i-a-f-e-l-t-a-l-a-l-o-2023",
-      "title": "D-a V-i-n-c-i a f-e-l-t-a-l-á-l-ó",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-c-s-i-l-l-a-g-s-u-g-a-r-uj-e-vi-ka-land-ja-2021",
-      "title": "C-s-i-l-l-a-g-s-u-g-á-r új-é-vi ka-land-ja",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-c-s-i-l-l-a-g-k-u-t-y-a-k-tro-pu-si-ka-land-2020",
-      "title": "C-s-i-l-l-a-g-k-u-t-y-á-k: Tró-pu-si ka-land",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-c-s-i-b-e-f-u-t-a-m-2-a-csir-ke-fa-la-tok-haj-na-2023",
-      "title": "C-s-i-b-e-f-u-t-a-m 2: A csir-ke-fa-la-tok haj-na-la",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-c-r-o-o-d-e-k-egy-uj-kor-x-2020",
-      "title": "X -C-r-o-o-d-é-k: Egy új kor- X",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-b-u-s-t-e-r-meg-men-ti-a-ka-ra-csonyt-x-2021",
-      "title": "X -B-u-s-t-e-r meg-men-ti a ka-rá-csonyt- X",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-b-o-b-bur-ger-fa-lo-da-ja-a-film-x-2022",
-      "title": "X -B-o-b bur-ger-fa-lo-dá-ja-A film- X",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-b-l-a-c-k-c-l-o-v-e-r-a-va-razs-lo-ki-raly-kar-2023",
-      "title": "X -B-l-a-c-k C-l-o-v-e-r: A va-rázs-ló-ki-rály kard-ja",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-bi-ki-ni-fe-nek-meg-men-te-se-szan-di-cso-vi-n-2024",
-      "title": "X -Bi-ki-ni-fe-nék-meg-men-té-se-Szan-di-Cso-vi-nagy-ka-land-ja- X",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-b-e-r-c-i-es-a-vi-lag-leg-ap-robb-ka-land-ja-x-2023",
-      "title": "X -B-e-r-c-i-és-a-vi-lág-leg-ap-róbb-ka-land-ja- X",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-b-e-l-u-a-leg-bat-rabb-bal-na-x-2023",
-      "title": "X -B-e-l-u,-a-leg-bát-rabb-bál-na- X",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-b-e-b-i-u-r-ka-ra-cso-nyi-ju-ta-lom-x-2022",
-      "title": "X -B-é-b-i-ú-r-ka-rá-cso-nyi-ju-ta-lom- X",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-b-a-t-m-a-n-a-v-e-g-z-e-t-g-o-t-h-a-m-b-e-e-r--2023",
-      "title": "X -B-a-t-m-a-n: A-v-é-g-z-e-t-G-o-t-h-a-m-b-e-é-r-k-e-z-i-k- X",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-b-a-r-b-i-e-sel-lo-e-ro-x-2022",
-      "title": "X -B-a-r-b-i-e-Sel-lő e-rő- X",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-barbie-es-chelsea-az-elveszet-szuletesnap-x-2021",
-      "title": "X-Barbie és Chelsea: Az elveszet születésnap-X",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-harom-kiralyok-2003",
-      "title": "A Három Királyok",
-      "year": 2003,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-azon-a-karacsonyon-x-2024",
-      "title": "X-Azon a karácsonyon-X",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-vegtelen-vilagok-valsaga-2-x-2024",
-      "title": "X-Végtelen világok válsága 2-X",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-vegtelen-vilagok-valsaga-1-x-2024",
-      "title": "X-Végtelen világok válsága 1-X",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-az-eletteli-vivo-x-2021",
-      "title": "X-Az életteli Vivo-X",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-apro-hosok-kalandos-vizeken-x-2022",
-      "title": "X-Apró hősök: Kalandos vizeken-X",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-apam-sarkanya-x-2022",
-      "title": "X-Apám sárkánya-X",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-x-a-lom-e-pi-tokx-2020",
-      "title": "X-Á-lom-é-pí-tőkX",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xallan-es-az-idegen-zur-az-urbolx-2022",
-      "title": "XAllan és az idegen: Zűr az űrbőlX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-mentocsapat-am-ms-f-1977",
-      "title": "A mentőcsapat.Am.ms.f",
-      "year": 1977,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xallati-szovetsegx-2019",
-      "title": "XÁllati szövetségX",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xainbo-a-dzsungel-hercegnojex-2021",
-      "title": "XAinbo: A dzsungel hercegnőjeX",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xagymanokx-2015",
-      "title": "XAgymanókX",
-      "year": 2015,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xaddams-family-2x-2021",
-      "title": "XAddams Family 2X",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-vakmerox-2020",
-      "title": "XA vakmerőX",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-tini-nindzsa-tekno-cok-felemelkedese-a-filmx-2022",
-      "title": "XA Tini nindzsa teknő- cök felemelkedése: A filmX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-tengeri-fenevadx-2022",
-      "title": "XA tengeri fenevadX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-rosszfiukx-2022",
-      "title": "XA rosszfiúkX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-rettenthetetlen-foka-csapatx-2021",
-      "title": "XA rettenthetetlen Fóka csapatX",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-kivansagsarkanyx-2021",
-      "title": "XA kívánságsárkányX",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-kepzelmenyx-2023",
-      "title": "XA képzelményX",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-hokiralyno-es-a-hercegnox-2022",
-      "title": "XA hókirálynő és a hercegnőX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-haz-lelkex-2022",
-      "title": "XA ház lelkeX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-dora-angol-szerint-amugy-nem-tudom-hanyas-g3jbgk",
-      "title": "Dóra Angol Szerint Amugy Nem Tudom Hanyas",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-gyuruk-ura-a-rohirok-haborujax-2024",
-      "title": "XA Gyűrűk Ura: A rohírok háborújaX",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-focis-filmx-2022",
-      "title": "xA focis filmx",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-buvesz-elefantjax-2023",
-      "title": "XA bűvész elefántjaX",
-      "year": 2023,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xyakari-a-filmx-2020",
-      "title": "XYakari: A filmX",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xthomas-a-gozmozdony-verseny-a-sodor-kupaertx-2021",
-      "title": "XThomas, a gőzmozdony: Verseny A Sodor KupáértX",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xsarkanylovasx-2020",
-      "title": "XSárkánylovasX",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xpokemon-a-dzsungel-titkax-2021",
-      "title": "XPokémon: A dzsungel titkaX",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xpokemon-az-elso-film-1998",
-      "title": "XPokémon: Az első film",
-      "year": 1998,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xkoatix-2021",
-      "title": "XKoatiX",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xcsorike-kiralyx-2022",
-      "title": "XCsőrike királyX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xchip-es-dale-a-csipet-csapatx-2022",
-      "title": "XChip és Dale: A Csipet CsapatX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xapollo-10-5-urkorszaki-gyerekkorx-2022",
-      "title": "XApollo-10,5: Űrkorszaki gyerekkorX",
-      "year": 2022,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xalomepitokx-2020",
-      "title": "XÁlomépítőkX",
-      "year": 2020,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xa-larmas-csalad-2021",
-      "title": "XA Lármás család",
-      "year": 2021,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-xpaddington-perubanx-2024",
-      "title": "XPaddington PerubanX",
-      "year": 2024,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-giszaku-es-a-buvos-kapu-en-sb-2005",
-      "title": "Giszaku és a bűvös kapu [EN] sb]",
-      "year": 2005,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-egy-bogar-elete-am-ms-f-1998",
-      "title": "Egy Bogár Élete.Am.ms.f",
-      "year": 1998,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-laputa-1986",
-      "title": "Laputa",
-      "year": 1986,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-nauszika-1984",
-      "title": "Nauszika",
-      "year": 1984,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-huvelyk-panna-am-ms-f-1994",
-      "title": "Hüvelyk Panna.Am.ms.f",
-      "year": 1994,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-jozsef-az-almok-kiralya-izb7kt",
-      "title": "József Az Álmok Királya",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-nimh-titka-rem-mese-1-1982",
-      "title": "A NIMH titka (Rém-mese) -1]",
-      "year": 1982,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-kis-nemo-alomorszagban-1989",
-      "title": "Kis Némó Álomországban",
-      "year": 1989,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-iii-lupin-1979",
-      "title": "III. Lupin",
+      "id": "tmdb-10912",
+      "title": "Nyugaton a helyzet változatlan",
       "year": 1979,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-phineas-es-ferb-a-2-dimenzioban-f7fsn6",
-      "title": "phineas és Ferb a 2. dimenzióban",
+      "id": "videa-7-36-jnwq1o",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ36",
       "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-titan-a-e-2000",
-      "title": "Titan A.E.",
-      "year": 2000,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-the-angels-wash-their-faces-turkce-dublaj-1939",
+      "title": "The Angels Wash Their Faces Türkçe Dublaj",
+      "year": 1939,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-ozmozis-jones-2001",
-      "title": "Ozmózis Jones",
-      "year": 2001,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "tmdb-1204680",
+      "title": "Prérifarkas visszavág",
+      "year": 2026,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-irany-eldorado-2000",
-      "title": "Irány Eldorádó",
-      "year": 2000,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-atlantisz-2001",
-      "title": "Atlantisz",
-      "year": 2001,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-kincses-bolygo-2002",
-      "title": "A kincses bolygó",
-      "year": 2002,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-csipkerozsika-2-1959",
-      "title": "Csipkerózsika -2]",
-      "year": 1959,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-szuper-haver-1999",
-      "title": "Szuper haver",
-      "year": 1999,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-a-mikulas-tanonc-es-a-varazshopehely-a-varazslat-ojusg4",
-      "title": "A Mikulás tanonc és a varázshópehely A varázslatos hópehely",
+      "id": "videa-texas-polisi-trt-1-cekim-nqadgb",
+      "title": "Texas Polisi ( TRT 1 ÇEKİM)",
       "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-elemi-fpfh35",
-      "title": "Elemi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-rab-ember-fiai-mtva-rip-lajos32-1979",
+      "title": "Rab ember fiai. .MTVA. . Rip-Lajos32",
+      "year": 1979,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-a-hianyzo-lancszem-am-ms-f-2019",
-      "title": "A Hiányzó Láncszem.Am.ms.f",
-      "year": 2019,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-take-me-out-to-the-ball-game-turkce-dublaj-1949",
+      "title": "Take Me Out to the Ball Game Türkçe Dublaj",
+      "year": 1949,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-szofia-hercegno-a-uszo-palota-heyabj",
-      "title": "Szófia Hercegnő A úszó palota",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "videa-love-to-kill-yeuk-ji-luen-1993",
+      "title": "Love to Kill (Yeuk ji luen)",
+      "year": 1993,
+      "added_at": "2026-12-09T12:14:08Z"
     },
     {
-      "id": "videa-mickey-eger-jatszotere-valentin-napi-pwqs3g",
-      "title": "Mickey Egér jatszótere valentin napi",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-ferdinand-am-ms-f-2017",
-      "title": "Ferdinánd.Am.Ms.f",
-      "year": 2017,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-umizoomi-csapat-s4x18-z2ywh0",
-      "title": "Umizoomi Csapat S4x18",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-tul-a-sovenyen-am-ms-f-2006",
-      "title": "Túl a sövényen.Am.ms.f",
-      "year": 2006,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-az-elrabolt-hercegno-ukr-ms-f-2018",
-      "title": "Az Elrabolt Hercegnő.Ukr.ms.f",
-      "year": 2018,
-      "added_at": "2026-12-08T15:42:18Z"
-    },
-    {
-      "id": "videa-barataim-tigris-es-micimacko-ez-a-mi-vilagunk-japqai",
-      "title": "barátaim tigris és micimackó ez a mi világunk",
-      "year": null,
-      "added_at": "2026-12-08T15:42:18Z"
+      "id": "indavideo-zenedoboz-december-8-2026",
+      "title": "Zenedoboz . December. 8",
+      "year": 2026,
+      "added_at": "2026-12-09T12:14:08Z"
     }
   ],
   "broken_sources": [],
@@ -9306,7 +6512,7 @@
     },
     {
       "id": "videa-2026-2026",
-      "title": "2026",
+      "title": "TN 2026",
       "year": 2026,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
@@ -12922,6 +10128,223 @@
       "year": null,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-17979",
+      "title": "Karácsonyi ének",
+      "year": 2009,
+      "confidence": 0.684,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.68)"
+    },
+    {
+      "id": "videa-www-darknetmovies-onion-alias-rukmini-telugu-2026",
+      "title": "www Darknetmovies onion--Alias-Rukmini- -Telugu-",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-www-darknetmovies-onion-alias-rukmini-telugu-hq--2026",
+      "title": "www Darknetmovies onion--Alias-Rukmini- -Telugu- -HQ-Clean-AAC-700MB",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-t-the-wicked-2024",
+      "title": "t The Wicked",
+      "year": 2024,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-drums-turkce-dublaj-1938",
+      "title": "The Drums Türkçe Dublaj",
+      "year": 1938,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-cocoanuts-turkce-marx-brothers-film-1929",
+      "title": "The Cocoanuts Türkce Marx Brothers Film",
+      "year": 1929,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-blue-angel-turkce-dublaj-1930",
+      "title": "The Blue Angel Türkçe Dublaj",
+      "year": 1930,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-naptaras-gyilkos-amzn-h264-ddp5-1-eng-sub-lajos3-2023",
+      "title": "Naptáras gyilkos. .AMZN. . .H264.DDP5.1.ENG. Sub-Lajos32",
+      "year": 2023,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-zack-snyder-300-2007",
+      "title": "Zack Snyder: 300",
+      "year": 2007,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-susno-leto-2-epizoda-lharfj",
+      "title": "Susno Leto 2 Epizoda",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-wen-34890576-a-itvocy",
+      "title": "wen 34890576 a",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-en-jatszom-a-rockyt-hz4aom",
+      "title": "Én Játszom A Rockyt",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-santa-clausula-1994",
+      "title": "🎬🍿 Santa Clausula 🎄🎁",
+      "year": 1994,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-matt-bettinelli-olpin-es-tyler-gillett-aki-bujt-2019",
+      "title": "Matt Bettinelli-Olpin és Tyler Gillett: Aki bújt",
+      "year": 2019,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-k-z-lc-k-serbeti-121-bolum-tek-parca-izle-zinzb8",
+      "title": "Kızılcık Serbeti 121. Bölüm Tek Parça İzle",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-sustal-ceylan-1-bolum-mjzypy",
+      "title": "Sustalı Ceylan 1 Bölüm",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-zskos-lu7s8l",
+      "title": "zskos",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-battle-of-el-alamein-turkce-dublaj-1969",
+      "title": "The Battle of El Alamein Türkçe Dublaj",
+      "year": 1969,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-47-ulxcrz",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ47 ΤΕΛΟΣ",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-43-ajm7ew",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ43",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-41-kaiq5s",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ41",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-c-ck-berry-dokumentumfilm-joe-2018",
+      "title": "C ck Berry Dokumentumfilm-Joe",
+      "year": 2018,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-barbarians-turkce-dublaj-film-1987",
+      "title": "The Barbarians Türkce Dublaj Film",
+      "year": 1987,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-38-jcyxil",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ38",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-7-36-jnwq1o",
+      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ36",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-angels-wash-their-faces-turkce-dublaj-1939",
+      "title": "The Angels Wash Their Faces Türkçe Dublaj",
+      "year": 1939,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-texas-polisi-trt-1-cekim-nqadgb",
+      "title": "Texas Polisi ( TRT 1 ÇEKİM)",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rab-ember-fiai-mtva-rip-lajos32-1979",
+      "title": "Rab ember fiai. .MTVA. . Rip-Lajos32",
+      "year": 1979,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-take-me-out-to-the-ball-game-turkce-dublaj-1949",
+      "title": "Take Me Out to the Ball Game Türkçe Dublaj",
+      "year": 1949,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-love-to-kill-yeuk-ji-luen-1993",
+      "title": "Love to Kill (Yeuk ji luen)",
+      "year": 1993,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "indavideo-zenedoboz-december-8-2026",
+      "title": "Zenedoboz . December. 8",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
   "excluded_ids": [
@@ -12932,5 +10355,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 28823899
+  "database_size_bytes": 29446024
 }
