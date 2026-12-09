@@ -16,19 +16,19 @@ Ez a dokumentáció a **CSOROFLIX** alkalmazás Android okostelefonokra és tabl
 
 ### A) LocalSend segítségével (vezeték nélkül, helyi hálózaton)
 1. Telepítse a **LocalSend** alkalmazást a telefonra/tabletre (Google Play / F-Droid).
-2. Küldje át a `dist/CSOROFLIX-android-v1.0.14.apk` fájlt a számítógépről a telefon IP-címére.
+2. Küldje át a `dist/CSOROFLIX-android-v1.0.17.apk` fájlt a számítógépről a telefon IP-címére.
 3. Nyissa meg a beérkezett APK fájlt, és szükség esetén engedélyezze az *Ismeretlen forrásból származó alkalmazások telepítését* a LocalSend számára.
 
 ### B) ADB segítségével (USB kábellel)
 1. Engedélyezze a telefonon a *Fejlesztői beállítások → USB hibakeresés* opciót.
 2. Csatlakoztassa a készüléket a géphez, majd futtassa:
    ```bash
-   adb install -r dist/CSOROFLIX-android-v1.0.14.apk
+   adb install -r dist/CSOROFLIX-android-v1.0.17.apk
    ```
 
 ### C) Automatikus frissítés Google Drive-ról (`UpdateManager.kt`)
 - Az alkalmazás minden induláskor (valamint a **Névjegy → Frissítés ellenőrzése (Google Drive)** gombbal kézzel is) ellenőrzi a megadott nyilvános Google Drive frissítési mappát (`csoroflix-update.json` / `.apk`).
-- Újabb verzió esetén letölti az APK-t, ellenőrzi a csomagot, majd `FileProvider` segítségével elindítja az Android telepítőjét (Android 8+ alatt első alkalommal engedélyezni kell a *CSOROFLIX → Ismeretlen alkalmazások telepítése* opciót).
+- Újabb verzió esetén letölti az APK-t, ellenőrzi az SHA-256 lenyomatot, majd `PackageInstaller.Session` / `FileProvider` segítségével elindítja az Android telepítőjét. Sikeres frissítés után automatikusan törli a letöltött `.apk` és `.part` telepítőfájlokat (`cleanupStaleInstallers`).
 
 ---
 

@@ -6,9 +6,10 @@ Ez a dokumentáció a **CSOROFLIX** Android TV-s (televíziók, Chromecast with 
 
 ## 1. Platformjellemzők Android TV-n
 
-- **Leanback támogatás**: A `AndroidManifest.xml` tartalmazza a `LEANBACK_LAUNCHER` intent szűrőt és az 16:9 arányú `tv_banner` erőforrást (`res/drawable/tv_banner.png`), így az alkalmazás megjelenik a TV főképernyőjén.
-- **Automatikus TV felismerés**: A `MainActivity.kt` automatikusan TV módba kapcsolja az UI-t, ha az eszköz `UI_MODE_TYPE_TELEVISION` módban fut, **vagy** ha nincs érintőképernyője (`!FEATURE_TOUCHSCREEN`, pl. AOSP TV-boxok és projektorok esetén).
-- **1920×1080-as TV elrendezés**: Állandó, áttekinthető bal oldali menü (`290px`, az aktív menüpont `#FFB800` kapszulában), kompaktabb Hero-carousel és optimális méretű poszterkártyák, hogy a filmek több sorban is jól láthatók és könnyen olvashatók legyenek a kanapéról.
+- **Leanback és többképernyős manifest támogatás**: A `AndroidManifest.xml` tartalmazza a `LEANBACK_LAUNCHER` intent szűrőt, a 16:9 arányú `tv_banner` erőforrást (`res/drawable/tv_banner.png`), `<supports-screens>` képernyőméret-minősítőket (`small`/`normal`/`large`/`xlargeScreens`, `anyDensity="true"`), valamint `resizeableActivity="true"` és `faketouch required="false"` beállításokat.
+- **Automatikus TV és projektor felismerés**: A `MainActivity.kt` automatikusan TV módba kapcsolja az UI-t, ha az eszköz `UI_MODE_TYPE_TELEVISION` módban fut, nincs érintőképernyője (`!FEATURE_TOUCHSCREEN`), vagy nagy fekvő HDMI/projektor kijelzőként azonosítható.
+- **Aránytartó `AspectRatioFrameLayout` és `ConstraintLayout` + 5%-os overscan margó**: A `res/layout-television/` és `res/layout-xlarge/` nézetek százalékos `ConstraintLayout` `Guideline`-okkal (`0.05` / `0.95`) tartják a képszélektől távol az UI-t, a HTML5 és natív videólejátszó pedig középre igazított `AspectRatioFrameLayout` (`resize_mode="fit"`) konténerben jelenik meg (`720p`, `1080p`, `4K`, `21:9` felbontásokon is levágás nélkül).
+- **Reszponzív több soros TV elrendezés**: Állandó, arányosan skálázódó bal oldali menü (az aktív menüpont `#FFB800` kapszulában), kompakt Hero-carousel és viewport-arányos poszterkártyák (`clamp()`), így minden képernyőméreten legalább **8 filmborító látható minimum 2 sorban** egyidejűleg.
 
 ---
 
@@ -19,15 +20,15 @@ Ez a dokumentáció a **CSOROFLIX** Android TV-s (televíziók, Chromecast with 
 2. Csatlakozzon a TV IP-címére és telepítse az APK-t:
    ```bash
    adb connect <TV_IP_CIME>:5555
-   adb install -r dist/CSOROFLIX-android-v1.0.14.apk
+   adb install -r dist/CSOROFLIX-android-v1.0.17.apk
    ```
 
 ### B) Fájlátvitellel (pl. Send Files to TV / LocalSend / USB pendrive)
-1. Küldje át a `dist/CSOROFLIX-android-v1.0.14.apk` fájlt a TV-re.
+1. Küldje át a `dist/CSOROFLIX-android-v1.0.17.apk` fájlt a TV-re.
 2. Nyissa meg a TV-n egy fájlkezelőből (pl. *File Commander*, *X-plore*), és engedélyezze az ismeretlen alkalmazások telepítését.
 
-### C) Automatikus Google Drive frissítés TV-n
-- A TV verzió is induláskor (vagy a **Névjegy → Frissítés ellenőrzése (Google Drive)** gombbal) ellenőrzi a Drive frissítési mappát, és újabb verzió esetén párbeszédablakban felajánlja a letöltést és telepítést távirányítóval is kezelhetően.
+### C) Automatikus Google Drive frissítés TV-n és takarítás
+- A TV verzió is induláskor (valamint a **Névjegy → Frissítés ellenőrzése (Google Drive)** gombbal) ellenőrzi a Drive frissítési mappát, és újabb verzió esetén párbeszédablakban felajánlja a letöltést és telepítést távirányítóval is kezelhetően. Sikeres telepítés után (`UpdateManager.kt`) automatikusan törli a letöltött `.apk` telepítőfájlt.
 
 ---
 

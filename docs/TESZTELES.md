@@ -7,22 +7,23 @@ cd CSOROFLIX
 ./scripts/build.sh
 ```
 
-A szkript automatikusan ellenőrzi (`25` Python teszt + JS szintaxis-vizsgálat):
+A szkript automatikusan ellenőrzi (`33` Python/JS teszt + szintaxis-vizsgálat):
 - Minden `webos-app/js/*.js` és `admin/*.js` fájl ES5/JS szintaxisát (`node --check`).
-- A Videa URL/vcode kinyerést, cím-tisztítást, előzetes/klip szűrést (`indexer/videa.py`).
+- A Videa.hu és VideaKid.hu URL/vcode kinyerést, `.video-item` kártyaszelektálást, cím-tisztítást és álcázott karakterek normalizálását, előzetes/klip szűrést (`indexer/videa.py`).
 - Az **Indavideo.hu** nyilvános címke-/kategória-szűrését (`magyar_hang` / `magyar_felirat`), `≥ 50` perces hossz-ellenőrzést és halott beágyazó-felismerést (`indexer/indavideo.py`, `validator.py`).
 - A **YouTube (`@TE_MOZID`, `oEmbed`, API v3)** és **VideoCentrum** kártyafeldolgozást, cím-tisztítást, előzetesszűrést és élő `oEmbed` validációt (`indexer/youtube_source.py`, `validator.py`).
 - Az **`AES-256-CTR + HMAC-SHA256`** titkosítási és manipuláció-észlelési teszteket, valamint hogy a `database/movies/*.json` és a `demo-bundle.js` nem tartalmaz titkosítatlan videólinkeket (`TestCryptoVault`, `test_movie_payloads_and_bundle_are_encrypted`).
+- A TV/projektor `ConstraintLayout` százalékos `Guideline`, `AspectRatioFrameLayout`, `AndroidManifest.xml` `<supports-screens>`, `UpdateManager` APK takarítás és `stats.php` GeoIP/UA analitikai szabályokat (`test_tv_projector_aspect_ratio_overscan_and_installer_cleanup`).
 - A műfaj- és speciális gyűjtemény-besorolást (`indexer/classifier.py`).
 - A duplikáció-összevonást és több videóváltozat kezelését (`indexer/deduplicator.py`).
 - Az ékezetfüggetlen keresési indexet (`halál` ↔ `halal`) és lapozott JSON-határokat (≤ 30 elem/oldal).
-- A biztonsági szabályt: nincs API-kulcs vagy GitHub token a nyilvános fájlokban.
+- A biztonsági szabályt: nincs API-kulcs, titkos belépőkód vagy GitHub token a nyilvános fájlokban.
 
 Android oldali egységtesztek és APK fordítás:
 ```bash
 ./scripts/build-android.sh
 ```
-Ellenőrzi a `PlayerUtilsTest` és a `SecurityAndUpdateTest` (Drive mappa `CSRX1` dekódolás, szemantikus verzió-összehasonlítás, `RemoteControlServer` OTP/pairing URI, `AdBlocker` hoszt- és átirányítás-szűrési tesztek) teszteket, és legyártja a `dist/CSOROFLIX-android-v1.0.14.apk` + `dist/csoroflix-update.json` csomagot.
+Ellenőrzi a `PlayerUtilsTest` és a `SecurityAndUpdateTest` (Drive mappa `CSRX1` dekódolás, szemantikus verzió-összehasonlítás, `RemoteControlServer` OTP/pairing URI, `AdBlocker` hoszt- és átirányítás-szűrési tesztek) teszteket, és legyártja a `dist/CSOROFLIX-android-v1.0.17.apk` + `dist/csoroflix-update.json` csomagot.
 
 ## 2. Első fejlesztési lépés: Videa-lejátszási kompatibilitási teszt a TV-n
 
