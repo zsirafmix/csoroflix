@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-09T12:22:38Z",
-  "catalog_version": "2026.12.09.1222",
+  "generated_at": "2026-12-09T14:29:44Z",
+  "catalog_version": "2026.12.09.1429",
   "demo_mode": false,
-  "total_movies": 2239,
-  "available_sources": 2441,
-  "tv_compatible_sources": 2441,
+  "total_movies": 2286,
+  "available_sources": 2491,
+  "tv_compatible_sources": 2491,
   "broken_sources_count": 0,
-  "tmdb_matched_count": 1099,
-  "tmdb_unmatched_count": 1140,
-  "kids_friendly_count": 1100,
+  "tmdb_matched_count": 1124,
+  "tmdb_unmatched_count": 1162,
+  "kids_friendly_count": 1131,
   "avg_runtime_minutes": 97,
   "provider_stats": [
     {
       "provider": "videa",
-      "movies": 1655,
-      "sources": 1848,
-      "tv_compatible": 1848
+      "movies": 1702,
+      "sources": 1898,
+      "tv_compatible": 1898
     },
     {
       "provider": "videakid",
@@ -51,42 +51,42 @@
     {
       "slug": "horror",
       "name": "Horror",
-      "count": 724
+      "count": 726
     },
     {
       "slug": "scifi",
       "name": "Sci-fi",
-      "count": 522
+      "count": 524
     },
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 369
+      "count": 376
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 413
+      "count": 420
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 190
+      "count": 196
     },
     {
       "slug": "fantasy",
       "name": "Fantasy",
-      "count": 102
+      "count": 108
     },
     {
       "slug": "kaland",
       "name": "Kaland",
-      "count": 191
+      "count": 198
     },
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 490
+      "count": 511
     },
     {
       "slug": "bunugyi",
@@ -101,7 +101,7 @@
     {
       "slug": "haborus",
       "name": "Háborús",
-      "count": 14
+      "count": 16
     },
     {
       "slug": "western",
@@ -111,7 +111,7 @@
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 42
+      "count": 45
     },
     {
       "slug": "dokumentumfilm",
@@ -121,12 +121,12 @@
     {
       "slug": "animacio",
       "name": "Animáció",
-      "count": 496
+      "count": 498
     },
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 574
+      "count": 580
     },
     {
       "slug": "magyar-filmek",
@@ -136,12 +136,12 @@
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 383
+      "count": 394
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 124
+      "count": 126
     },
     {
       "slug": "katasztrofafilmek",
@@ -162,15 +162,15 @@
   "language_stats": [
     {
       "name": "ismeretlen",
-      "count": 1980
+      "count": 2024
     },
     {
       "name": "magyar",
-      "count": 142
+      "count": 143
     },
     {
       "name": "feliratos",
-      "count": 124
+      "count": 126
     },
     {
       "name": "eredeti",
@@ -180,15 +180,15 @@
   "quality_stats": [
     {
       "name": "ismeretlen",
-      "count": 1362
+      "count": 1375
     },
     {
       "name": "720p",
-      "count": 571
+      "count": 602
     },
     {
       "name": "1080p",
-      "count": 256
+      "count": 259
     },
     {
       "name": "SD",
@@ -210,31 +210,31 @@
   "decade_stats": [
     {
       "name": "2020-es",
-      "count": 558
+      "count": 569
     },
     {
       "name": "2010-es",
-      "count": 404
+      "count": 413
     },
     {
       "name": "2000-es",
-      "count": 326
+      "count": 333
     },
     {
       "name": "1990-es",
-      "count": 234
+      "count": 239
     },
     {
       "name": "1980-es",
-      "count": 160
+      "count": 167
     },
     {
       "name": "1970-es",
-      "count": 78
+      "count": 79
     },
     {
       "name": "1960-es",
-      "count": 27
+      "count": 28
     },
     {
       "name": "1950-es",
@@ -256,7 +256,7 @@
   "certification_stats": [
     {
       "name": "KN",
-      "count": 719
+      "count": 746
     },
     {
       "name": "6",
@@ -264,23 +264,23 @@
     },
     {
       "name": "R",
-      "count": 269
+      "count": 272
     },
     {
       "name": "16",
-      "count": 215
+      "count": 216
     },
     {
       "name": "18",
-      "count": 142
+      "count": 144
     },
     {
       "name": "12",
-      "count": 101
+      "count": 107
     },
     {
       "name": "PG-13",
-      "count": 66
+      "count": 68
     },
     {
       "name": "NR",
@@ -288,15 +288,15 @@
     },
     {
       "name": "PG",
-      "count": 39
+      "count": 42
     },
     {
       "name": "15",
-      "count": 31
+      "count": 32
     },
     {
       "name": "G",
-      "count": 13
+      "count": 15
     },
     {
       "name": "NC-17",
@@ -459,308 +459,309 @@
   ],
   "newly_added": [
     {
-      "id": "tmdb-1341138",
-      "title": "Csajos hétvége",
-      "year": 2026,
-      "added_at": "2026-12-03T16:03:17Z"
+      "id": "tmdb-8814",
+      "title": "Doom",
+      "year": 2005,
+      "added_at": "2026-12-02T15:42:19Z"
     },
     {
-      "id": "tmdb-1137888",
-      "title": "Zsákos",
-      "year": 2026,
-      "added_at": "2026-12-04T01:39:02Z"
+      "id": "tmdb-9945",
+      "title": "Vámpírok",
+      "year": 1998,
+      "added_at": "2026-12-02T15:42:19Z"
     },
     {
-      "id": "tmdb-455551",
-      "title": "A látogatók",
-      "year": 2017,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-123945",
-      "title": "A körzet",
-      "year": 2012,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-17979",
-      "title": "Karácsonyi ének",
-      "year": 2009,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-www-darknetmovies-onion-alias-rukmini-telugu-2026",
-      "title": "www Darknetmovies onion--Alias-Rukmini- -Telugu-",
-      "year": 2026,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-1071950",
-      "title": "Megtervezett szerelem",
-      "year": 2023,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-www-darknetmovies-onion-alias-rukmini-telugu-hq--2026",
-      "title": "www Darknetmovies onion--Alias-Rukmini- -Telugu- -HQ-Clean-AAC-700MB",
-      "year": 2026,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-t-the-wicked-2024",
-      "title": "t The Wicked",
-      "year": 2024,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-673",
-      "title": "Harry Potter és az Azkabani fogoly",
-      "year": 2004,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-671",
-      "title": "Harry Potter és a Bölcsek köve",
-      "year": 2001,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-the-drums-turkce-dublaj-1938",
-      "title": "The Drums Türkçe Dublaj",
-      "year": 1938,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-1408",
-      "title": "A kincses sziget kalózai",
-      "year": 1995,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-the-cocoanuts-turkce-marx-brothers-film-1929",
-      "title": "The Cocoanuts Türkce Marx Brothers Film",
-      "year": 1929,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-1368833",
-      "title": "VHS",
-      "year": 2023,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-the-blue-angel-turkce-dublaj-1930",
-      "title": "The Blue Angel Türkçe Dublaj",
-      "year": 1930,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-1465063",
-      "title": "Elfelejtett sziget",
-      "year": 2026,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-naptaras-gyilkos-amzn-h264-ddp5-1-eng-sub-lajos3-2023",
-      "title": "Naptáras gyilkos. .AMZN. . .H264.DDP5.1.ENG. Sub-Lajos32",
-      "year": 2023,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-zack-snyder-300-2007",
-      "title": "Zack Snyder: 300",
-      "year": 2007,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-11863",
-      "title": "Jade - Amikor a fantázia túl messzire megy",
-      "year": 1995,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-susno-leto-2-epizoda-lharfj",
-      "title": "Susno Leto 2 Epizoda",
+      "id": "videa-shahiid-anime-net-detective-conan-movie-29-highw-weceat",
+      "title": "[Shahiid-anime net] Detective Conan Movie 29 Highway no Datenshi (BD",
       "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "tmdb-210889",
-      "title": "Latino",
-      "year": 1985,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-1400940",
-      "title": "Agyagpofa",
-      "year": 2026,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-wen-34890576-a-itvocy",
-      "title": "wen 34890576 a",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-en-jatszom-a-rockyt-hz4aom",
-      "title": "Én Játszom A Rockyt",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-1165",
-      "title": "A királynő",
+      "id": "videa-llamok-hatan-2006",
+      "title": "llámok hátán",
       "year": 2006,
-      "added_at": "2026-12-09T12:14:08Z"
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "videa-santa-clausula-1994",
-      "title": "🎬🍿 Santa Clausula 🎄🎁",
-      "year": 1994,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-791523",
-      "title": "Wildwood - A tiltott Vadon",
-      "year": 2026,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-matt-bettinelli-olpin-es-tyler-gillett-aki-bujt-2019",
-      "title": "Matt Bettinelli-Olpin és Tyler Gillett: Aki bújt",
-      "year": 2019,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-929340",
-      "title": "Egy új karácsonyi történet",
-      "year": 2022,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "tmdb-125504",
-      "title": "Karácsonyi történet 2.",
-      "year": 2012,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-k-z-lc-k-serbeti-121-bolum-tek-parca-izle-zinzb8",
-      "title": "Kızılcık Serbeti 121. Bölüm Tek Parça İzle",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-sustal-ceylan-1-bolum-mjzypy",
-      "title": "Sustalı Ceylan 1 Bölüm",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-zskos-lu7s8l",
-      "title": "zskos",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-the-battle-of-el-alamein-turkce-dublaj-1969",
-      "title": "The Battle of El Alamein Türkçe Dublaj",
-      "year": 1969,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-7-47-ulxcrz",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ47 ΤΕΛΟΣ",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-7-43-ajm7ew",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ43",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-7-41-kaiq5s",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ41",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-c-ck-berry-dokumentumfilm-joe-2018",
-      "title": "C ck Berry Dokumentumfilm-Joe",
-      "year": 2018,
-      "added_at": "2026-12-09T12:14:08Z"
-    },
-    {
-      "id": "videa-the-barbarians-turkce-dublaj-film-1987",
-      "title": "The Barbarians Türkce Dublaj Film",
+      "id": "tmdb-12704",
+      "title": "Ishtar",
       "year": 1987,
-      "added_at": "2026-12-09T12:14:08Z"
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "videa-7-38-jcyxil",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ38",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
+      "id": "tmdb-14821",
+      "title": "Menekülés a Boszorkány hegyre",
+      "year": 1975,
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "tmdb-10912",
-      "title": "Nyugaton a helyzet változatlan",
-      "year": 1979,
-      "added_at": "2026-12-09T12:14:08Z"
+      "id": "tmdb-522938",
+      "title": "Rambo V - Utolsó vér",
+      "year": 2019,
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "videa-7-36-jnwq1o",
-      "title": "ΟΔΟΣ ΠΑΡΑΔΕΙΣΟΥ 7 Επ36",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
+      "id": "tmdb-7555",
+      "title": "John Rambo",
+      "year": 2008,
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "videa-the-angels-wash-their-faces-turkce-dublaj-1939",
-      "title": "The Angels Wash Their Faces Türkçe Dublaj",
-      "year": 1939,
-      "added_at": "2026-12-09T12:14:08Z"
+      "id": "videa-karacsonyi-ima-720-2025",
+      "title": "Karácsonyi ima 720",
+      "year": 2025,
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "tmdb-1204680",
-      "title": "Prérifarkas visszavág",
+      "id": "tmdb-1370",
+      "title": "Rambo 3.",
+      "year": 1988,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-rambo-2-a-kuldetes-1985",
+      "title": "Rambo 2. – A küldetés",
+      "year": 1985,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-643496",
+      "title": "Nyár Algarvében",
+      "year": 2019,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-1368",
+      "title": "Rambo",
+      "year": 1982,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-kirakatgyerek-1080-2025",
+      "title": "Kirakatgyerek 1080",
+      "year": 2025,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-77949",
+      "title": "Kísértetek",
+      "year": 2011,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-934632",
+      "title": "Rebel Moon – 2. rész: A sebejtő",
+      "year": 2024,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-50337",
+      "title": "A tűz gyermeke",
+      "year": 2010,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-kirakatgyerek-2025",
+      "title": "Kirakatgyerek",
+      "year": 2025,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-www-darknetmovies-onion-alias-rukmini-2026",
+      "title": "www Darknetmovies onion--Alias-Rukmini-",
       "year": 2026,
-      "added_at": "2026-12-09T12:14:08Z"
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "videa-texas-polisi-trt-1-cekim-nqadgb",
-      "title": "Texas Polisi ( TRT 1 ÇEKİM)",
-      "year": null,
-      "added_at": "2026-12-09T12:14:08Z"
+      "id": "tmdb-767",
+      "title": "Harry Potter és a Félvér herceg",
+      "year": 2009,
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "videa-rab-ember-fiai-mtva-rip-lajos32-1979",
-      "title": "Rab ember fiai. .MTVA. . Rip-Lajos32",
-      "year": 1979,
-      "added_at": "2026-12-09T12:14:08Z"
+      "id": "tmdb-675",
+      "title": "Harry Potter és a Főnix rendje",
+      "year": 2007,
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "videa-take-me-out-to-the-ball-game-turkce-dublaj-1949",
-      "title": "Take Me Out to the Ball Game Türkçe Dublaj",
-      "year": 1949,
-      "added_at": "2026-12-09T12:14:08Z"
+      "id": "tmdb-453201",
+      "title": "A párizsi vonat",
+      "year": 2018,
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "videa-love-to-kill-yeuk-ji-luen-1993",
-      "title": "Love to Kill (Yeuk ji luen)",
-      "year": 1993,
-      "added_at": "2026-12-09T12:14:08Z"
+      "id": "tmdb-672",
+      "title": "Harry Potter és a Titkok kamrája",
+      "year": 2002,
+      "added_at": "2026-12-09T14:21:46Z"
     },
     {
-      "id": "indavideo-zenedoboz-december-8-2026",
-      "title": "Zenedoboz . December. 8",
+      "id": "tmdb-68056",
+      "title": "Térden állva jövök hozzád",
+      "year": 1964,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-blp8sdzwjdlgjos6",
+      "title": "Заложници Бг субтитри",
+      "year": 1998,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-6957",
+      "title": "A 40 éves szűz",
+      "year": 2005,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-fkarqawpnaghfl2n",
+      "title": "Закон и чест Бг субтитри",
+      "year": 1998,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-csoda-new-yorkban-amzn-h264-ddp2-0-lajos32-1994",
+      "title": "Csoda New Yorkban .AMZN. . .H264.DDP2.0. -Lajos32",
+      "year": 1994,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-bucsuvacsora-amzn-sub-lajos32-2026",
+      "title": "Búcsúvacsora. .AMZN. . . Sub-Lajos32",
       "year": 2026,
-      "added_at": "2026-12-09T12:14:08Z"
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-a-vizsga-mtva-rip-lajos32-2011",
+      "title": "A vizsga. .MTVA. . Rip-Lajos32",
+      "year": 2011,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-a-karacsonyi-kihivas-romantikus-ts-2022",
+      "title": "A Karácsonyi kihívás (Romantikus ts",
+      "year": 2022,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-850",
+      "title": "Karácsonyi történet",
+      "year": 1983,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-g-i-t-b-aeq8mf",
+      "title": "G.I.T.B",
+      "year": null,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-super-polis-super-fuzz-terence-hill-turkce-dubla-1980",
+      "title": "Süper Polis Super Fuzz Terence Hill Türkce Dublaj Film",
+      "year": 1980,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-straight-out-of-brooklyn-turkce-dublaj-1991",
+      "title": "Straight Out of Brooklyn Türkçe Dublaj",
+      "year": 1991,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-forro-kadas-idogep-2-2014",
+      "title": "Forró Kádas időgép 2.",
+      "year": 2014,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-550096",
+      "title": "Karácsonyi felismerés",
+      "year": 2018,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-lars-von-trier-europa-1991",
+      "title": "Lars von Trier: Európa",
+      "year": 1991,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-33321",
+      "title": "MX bandita",
+      "year": 1985,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-354025-1023-s6zmqd",
+      "title": "354025 1023",
+      "year": null,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-alt-ustu-istanbul-24-bolum-sub-zuk8zq",
+      "title": "Altı Üstü Istanbul 24. Bölüm Sub",
+      "year": null,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-1781502",
+      "title": "RISE 195",
+      "year": 2026,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-1311821",
+      "title": "Szeretsz vagy meghalsz",
+      "year": 2024,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-1629706",
+      "title": "Nyomozás a szerelem után",
+      "year": 2026,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-a-szerelem-osvenyei-182-188-qotpdh",
+      "title": "A szerelem ösvényei 182 188",
+      "year": null,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "videa-bh9-fzylbs",
+      "title": "BH9",
+      "year": null,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-13706",
+      "title": "Micimackó: Boldog Új Mackóévet!",
+      "year": 2002,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-554241",
+      "title": "Ne játssz a tűzzel",
+      "year": 2019,
+      "added_at": "2026-12-09T14:21:46Z"
+    },
+    {
+      "id": "tmdb-1097405",
+      "title": "181",
+      "year": 2022,
+      "added_at": "2026-12-09T14:21:46Z"
     }
   ],
   "broken_sources": [],
   "duplicates": [
+    {
+      "movie_a_id": "tmdb-1556783",
+      "movie_a_title": "TN 2026",
+      "movie_b_id": "videa-2026-2026",
+      "movie_b_title": "TN 2026",
+      "similarity": 1.0
+    },
     {
       "movie_a_id": "videa-kilenc-kutya-karacsonya-6uzad1",
       "movie_a_title": "Kilenc kutya karácsonya",
@@ -830,6 +831,20 @@
       "movie_b_id": "videa-a-szerelem-osvenyei-120-125-8q6gsg",
       "movie_b_title": "A szerelem ösvényei 120-125",
       "similarity": 0.926
+    },
+    {
+      "movie_a_id": "videa-a-szerelem-osvenyei-126-132-5gqmqw",
+      "movie_a_title": "A szerelem ösvényei 126 -132",
+      "movie_b_id": "videa-a-szerelem-osvenyei-182-188-qotpdh",
+      "movie_b_title": "A szerelem ösvényei 182 188",
+      "similarity": 0.889
+    },
+    {
+      "movie_a_id": "videa-a-szerelem-osvenyei-120-125-8q6gsg",
+      "movie_a_title": "A szerelem ösvényei 120-125",
+      "movie_b_id": "videa-a-szerelem-osvenyei-182-188-qotpdh",
+      "movie_b_title": "A szerelem ösvényei 182 188",
+      "similarity": 0.889
     },
     {
       "movie_a_id": "indavideo-a-zsakos-ember-2026",
@@ -914,6 +929,13 @@
       "movie_b_id": "videa-a-lego-kaland-2014",
       "movie_b_title": "A Lego kaland",
       "similarity": 0.929
+    },
+    {
+      "movie_a_id": "videa-a-tuz-gyermeke-2009",
+      "movie_a_title": "A tűz gyermeke",
+      "movie_b_id": "tmdb-50337",
+      "movie_b_title": "A tűz gyermeke",
+      "similarity": 1.0
     },
     {
       "movie_a_id": "videa-a-roka-es-a-kutya-2-2006",
@@ -1124,6 +1146,13 @@
       "movie_b_id": "tmdb-196",
       "movie_b_title": "Vissza a jövőbe III.",
       "similarity": 0.973
+    },
+    {
+      "movie_a_id": "videa-alt-ustu-istanbul-23-bolum-sub-eh1hgs",
+      "movie_a_title": "Altı Üstü Istanbul 23. Bölüm Sub",
+      "movie_b_id": "videa-alt-ustu-istanbul-24-bolum-sub-zuk8zq",
+      "movie_b_title": "Altı Üstü Istanbul 24. Bölüm Sub",
+      "similarity": 0.968
     },
     {
       "movie_a_id": "videa-aladdin-hvkwdp",
@@ -2125,41 +2154,6 @@
       "movie_b_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
       "movie_b_title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
       "similarity": 0.968
-    },
-    {
-      "movie_a_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
-      "movie_a_title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "movie_b_id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
-      "movie_b_title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "similarity": 0.939
-    },
-    {
-      "movie_a_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
-      "movie_a_title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "movie_b_id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
-      "movie_b_title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "similarity": 0.969
-    },
-    {
-      "movie_a_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
-      "movie_a_title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "movie_b_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
-      "movie_b_title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "similarity": 0.968
-    },
-    {
-      "movie_a_id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
-      "movie_a_title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "movie_b_id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
-      "movie_b_title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "similarity": 0.939
-    },
-    {
-      "movie_a_id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
-      "movie_a_title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "movie_b_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
-      "movie_b_title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
-      "similarity": 0.938
     }
   ],
   "uncertain_identifications": [
@@ -10345,6 +10339,174 @@
       "year": 2026,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-shahiid-anime-net-detective-conan-movie-29-highw-weceat",
+      "title": "[Shahiid-anime net] Detective Conan Movie 29 Highway no Datenshi (BD",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-llamok-hatan-2006",
+      "title": "llámok hátán",
+      "year": 2006,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-karacsonyi-ima-720-2025",
+      "title": "Karácsonyi ima 720",
+      "year": 2025,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rambo-2-a-kuldetes-1985",
+      "title": "Rambo 2. – A küldetés",
+      "year": 1985,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-kirakatgyerek-1080-2025",
+      "title": "Kirakatgyerek 1080",
+      "year": 2025,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-kirakatgyerek-2025",
+      "title": "Kirakatgyerek",
+      "year": 2025,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-www-darknetmovies-onion-alias-rukmini-2026",
+      "title": "www Darknetmovies onion--Alias-Rukmini-",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-blp8sdzwjdlgjos6",
+      "title": "Заложници Бг субтитри",
+      "year": 1998,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-fkarqawpnaghfl2n",
+      "title": "Закон и чест Бг субтитри",
+      "year": 1998,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-csoda-new-yorkban-amzn-h264-ddp2-0-lajos32-1994",
+      "title": "Csoda New Yorkban .AMZN. . .H264.DDP2.0. -Lajos32",
+      "year": 1994,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-bucsuvacsora-amzn-sub-lajos32-2026",
+      "title": "Búcsúvacsora. .AMZN. . . Sub-Lajos32",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-vizsga-mtva-rip-lajos32-2011",
+      "title": "A vizsga. .MTVA. . Rip-Lajos32",
+      "year": 2011,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-karacsonyi-kihivas-romantikus-ts-2022",
+      "title": "A Karácsonyi kihívás (Romantikus ts",
+      "year": 2022,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-g-i-t-b-aeq8mf",
+      "title": "G.I.T.B",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-super-polis-super-fuzz-terence-hill-turkce-dubla-1980",
+      "title": "Süper Polis Super Fuzz Terence Hill Türkce Dublaj Film",
+      "year": 1980,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-straight-out-of-brooklyn-turkce-dublaj-1991",
+      "title": "Straight Out of Brooklyn Türkçe Dublaj",
+      "year": 1991,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-forro-kadas-idogep-2-2014",
+      "title": "Forró Kádas időgép 2.",
+      "year": 2014,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-lars-von-trier-europa-1991",
+      "title": "Lars von Trier: Európa",
+      "year": 1991,
+      "confidence": 0.3200617283950617,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-354025-1023-s6zmqd",
+      "title": "354025 1023",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-alt-ustu-istanbul-24-bolum-sub-zuk8zq",
+      "title": "Altı Üstü Istanbul 24. Bölüm Sub",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-1781502",
+      "title": "RISE 195",
+      "year": 2026,
+      "confidence": 0.605,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.60)"
+    },
+    {
+      "id": "videa-a-szerelem-osvenyei-182-188-qotpdh",
+      "title": "A szerelem ösvényei 182 188",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-bh9-fzylbs",
+      "title": "BH9",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-13706",
+      "title": "Micimackó: Boldog Új Mackóévet!",
+      "year": 2002,
+      "confidence": 0.533,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.53)"
     }
   ],
   "excluded_ids": [
@@ -10355,5 +10517,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 29446024
+  "database_size_bytes": 30054170
 }
