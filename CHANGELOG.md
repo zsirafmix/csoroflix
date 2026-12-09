@@ -1,0 +1,42 @@
+# CSOROFLIX – Változásnapló (Changelog)
+
+## [1.0.17] – 2026-12-09
+
+### Android TV, Projektor és Többképernyős Megjelenítés
+- **Aránytartó videólejátszó konténer**: A natív `PlayerView` ([activity_native_video.xml](android-app/app/src/main/res/layout/activity_native_video.xml)) és a beágyazott HTML5 fullscreen videó ([activity_main.xml](android-app/app/src/main/res/layout/activity_main.xml)) középre igazított `androidx.media3.ui.AspectRatioFrameLayout` (`resize_mode="fit"`) alá került; [NativeVideoActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/NativeVideoActivity.kt) az `onVideoSizeChanged` eseményre állítja a forrás képarányát. A webes lejátszóban a `.player-frame-host` flex központosítást, `object-fit: contain`-t és 16:9 aránytartást kapott.
+- **Százalékos elrendezés és TV-specifikus layoutok**: A fix `dp`/`px` méretek és erőltetett `1920x1080` viewport helyett százalékos `ConstraintLayout` `Guideline`-ok (`layout-television/`, `layout-xlarge/`) és viewport-arányos CSS (`clamp()`, `vw`/`vh`) léptek életbe.
+- **5%-os biztonsági overscan margó és TV/projektor detektálás**: TV-n és projektoron (`0.05` / `0.95` ConstraintLayout irányvonalak, illetve weben `body.tv-mode:not(.android-app) .app-shell { padding: 2.5vh 2.5vw; }`) a felület szélei nem lógnak le a képernyőről.
+- **Minimum 8 borító 2+ sorban minden felbontáson**: Igazolva `1280×720` (720p), `1920×1080` (1080p), `2560×1080` (21:9), `3840×2160` (4K) és `390×844` (mobil) nézeteken vágás és vízszintes túlcsordulás nélkül.
+
+### Katalógus, Indexelés és Címjavítás
+- **Teljes VideaKid.hu visszatöltés**: Beépítettük a `videakid.hu/` főoldalt, a `.video-item` kártyaszelektálást és a forgó oldalkurzort (`indexer/state/videakid_cursor.json`). Több száz kategóriaoldal feldolgozásával **407 új VideaKid film** került be (köztük több Scooby-Doo! film is; összesen 2 580 aktív film, ebből 930 VideaKid-forrás).
+- **Álcázott filmcímek tisztítása**: Javított `NOISE_PATTERNS` szóhatárok (`Hush`, `Hulla-jó`) és bővített karakternormalizálás (`_deobfuscate_hyphen_and_digit_word()`, `normalize_obfuscated_text()` – pl. `D-ó0r-a, k-a1l-a2n-d3r-a f-e4l` → `Dóra, kalandra fel`), több mint 100 meglévő cím helyreállításával.
+
+### Admin Analitika és Android OTA Takarítás
+- **Bővített IP- és eszközanalitika ([stats.php](webos-app/api/stats.php), [app.js](webos-app/js/app.js))**: Cache-elt GeoIP lekérdezés (ország, régió, város, GPS, időzóna, ISP/AS, mobilnet/VPN-proxy/hosting), `User-Agent` (OS, böngésző, modell) és `Accept-Language` elemzés, valamint IP-nkénti legutóbbi filmindítások és keresések.
+- **Telepítőfájl törlése telepítés után ([UpdateManager.kt](android-app/app/src/main/java/hu/csoroflix/android/UpdateManager.kt))**: A `PackageInstaller.STATUS_SUCCESS` után és induláskor automatikusan törli a letöltött `.apk` / `.part` telepítőfájlokat.
+
+---
+
+## [1.0.16] – 2026-12-08
+
+- **Piros Támogatás gomb és részletes támogatói nézet** PayPal linkkel + QR-kóddal közvetlenül a Kezdőlap gomb alatt.
+- **Kék FB csoport gomb** a CSOROFLIX Facebook közösség közvetlen megnyitásához.
+- **Egyszerűsített oldalsáv**: felesleges menüpontok kivezetése.
+- **Admin statisztikai nézet & IP-alhálózat elemzés** (`api/stats.php` és `renderAdminView`).
+- **Továbbfejlesztett VideaKid indexelés** és többképernyős reszponzív igazítások.
+- **Drive OTA frissítő** pontos APK-fájlnév egyezés és `apkFileId` támogatás.
+
+---
+
+## [1.0.15] – 2026-12-07
+
+- **VideaKid.hu** gyerek- és családi filmek integrálása.
+- **Támogatás** nézet PayPal QR-kóddal.
+- **Web / PWA verzió (`web-pwa` ág)** élesítése a `csoroflix.giraffeland.hu` domainen.
+
+---
+
+## [1.0.14] – 2026-12-06
+
+- **Android TV / Mobil / Web / Chrome & Edge bővítmény** egyesített kiadás (LIVE 10 csatorna, Wi-Fi TV távirányító, Doctor minőségjelzés, Gyerekzár, AdBlock, `CSRX1` titkosítás).
