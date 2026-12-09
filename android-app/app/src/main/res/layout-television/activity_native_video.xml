@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- 5% TV/Projector overscan safety margins -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideSafeStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideSafeEnd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideSafeTop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideSafeBottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.95" />
+
+    <androidx.media3.ui.AspectRatioFrameLayout
+        android:id="@+id/videoAspectContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/guideSafeBottom"
+        app:layout_constraintEnd_toStartOf="@id/guideSafeEnd"
+        app:layout_constraintStart_toEndOf="@id/guideSafeStart"
+        app:layout_constraintTop_toBottomOf="@id/guideSafeTop"
+        app:resize_mode="fit">
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/exoPlayerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:keepScreenOn="true"
+            app:controller_layout_id="@null"
+            app:resize_mode="fit"
+            app:show_buffering="when_playing"
+            app:use_controller="true" />
+    </androidx.media3.ui.AspectRatioFrameLayout>
+
+    <LinearLayout
+        android:id="@+id/topBarOverlay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="#CC0C111B"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toStartOf="@id/guideSafeEnd"
+        app:layout_constraintStart_toEndOf="@id/guideSafeStart"
+        app:layout_constraintTop_toBottomOf="@id/guideSafeTop"
+        app:layout_constraintWidth_percent="0.90">
+
+        <TextView
+            android:id="@+id/videoTitleText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="CSOROFLIX Lejátszó"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnCloseNativeVideo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#9F1239"
+            android:focusable="true"
+            android:text="LEÁLLÍTÁS / VISSZA"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/osdFeedbackText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="#CC0C111B"
+        android:textColor="#FFB800"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/guideSafeBottom"
+        app:layout_constraintEnd_toStartOf="@id/guideSafeEnd"
+        app:layout_constraintStart_toEndOf="@id/guideSafeStart"
+        app:layout_constraintTop_toBottomOf="@id/guideSafeTop" />
+</androidx.constraintlayout.widget.ConstraintLayout>

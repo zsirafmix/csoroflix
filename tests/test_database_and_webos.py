@@ -102,11 +102,48 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         with open(os.path.join(WEBOS_DIR, "api", "stats.php"), "r", encoding="utf-8") as fh:
             stats_txt = fh.read()
         self.assertIn("ip_analysis", stats_txt)
+        self.assertIn("lookupGeoIp", stats_txt)
+        self.assertIn("parseUserAgentDetails", stats_txt)
+        self.assertIn("recent_movies", stats_txt)
         self.assertNotIn("190000", stats_txt)
         with open(os.path.join(ROOT_DIR, "scripts", "build-android.sh"), "r", encoding="utf-8") as fh:
             build_and_txt = fh.read()
         self.assertNotIn("190000", build_and_txt)
         self.assertNotIn("19019", build_and_txt)
+
+    def test_tv_projector_aspect_ratio_overscan_and_installer_cleanup(self):
+        with open(os.path.join(WEBOS_DIR, "css", "style.css"), "r", encoding="utf-8") as fh:
+            css_txt = fh.read()
+        self.assertIn("body.tv-mode:not(.android-app) .app-shell", css_txt)
+        self.assertIn("padding: 2.5vh 2.5vw;", css_txt)
+        self.assertIn("aspect-ratio: 16 / 9;", css_txt)
+        self.assertIn("grid-template-columns: repeat(4, minmax(0, 1fr));", css_txt)
+
+        android_dir = os.path.join(ROOT_DIR, "android-app", "app", "src", "main")
+        with open(os.path.join(android_dir, "AndroidManifest.xml"), "r", encoding="utf-8") as fh:
+            mf_txt = fh.read()
+        self.assertIn("<supports-screens", mf_txt)
+        self.assertIn('android:resizeableActivity="true"', mf_txt)
+
+        for rel_layout in (
+            "res/layout/activity_main.xml",
+            "res/layout/activity_native_video.xml",
+            "res/layout-television/activity_main.xml",
+            "res/layout-television/activity_native_video.xml",
+            "res/layout-xlarge/activity_main.xml",
+        ):
+            p = os.path.join(android_dir, rel_layout)
+            self.assertTrue(os.path.exists(p), f"Hiányzó layout: {rel_layout}")
+            with open(p, "r", encoding="utf-8") as fh:
+                xml_txt = fh.read()
+            self.assertIn("ConstraintLayout", xml_txt)
+            self.assertIn("layout_constraintGuide_percent", xml_txt)
+            self.assertIn("AspectRatioFrameLayout", xml_txt)
+
+        with open(os.path.join(android_dir, "java", "hu", "csoroflix", "android", "UpdateManager.kt"), "r", encoding="utf-8") as fh:
+            um_txt = fh.read()
+        self.assertIn("cleanupStaleInstallers", um_txt)
+        self.assertIn("deleteAll = true", um_txt)
 
     def test_webos_appinfo_and_es5_js_syntax(self):
         for app_dir in (WEBOS_DIR, os.path.join(ROOT_DIR, "player-compat-test")):

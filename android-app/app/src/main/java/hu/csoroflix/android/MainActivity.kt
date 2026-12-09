@@ -27,15 +27,18 @@ import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.Guideline
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.webkit.WebViewAssetLoader
 import org.json.JSONObject
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private lateinit var fullscreenAspectContainer: AspectRatioFrameLayout
     private lateinit var fullscreenContainer: FrameLayout
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
@@ -67,7 +70,11 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         webView = findViewById(R.id.csoroflixWebView)
+        fullscreenAspectContainer = findViewById(R.id.fullscreenAspectContainer)
         fullscreenContainer = findViewById(R.id.fullscreenVideoContainer)
+        fullscreenAspectContainer.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+        fullscreenAspectContainer.setAspectRatio(16f / 9f)
+        applyTvSafeOverscanMargins()
 
         enableImmersiveMode()
         AdBlocker.init(this)
@@ -89,14 +96,34 @@ class MainActivity : AppCompatActivity() {
 
         webView.loadUrl(buildInitialLoadUrl(intent))
         webView.requestFocus()
-        UpdateManager(this).checkForUpdatesAsync(interactive = false)
+        val updater = UpdateManager(this)
+        updater.cleanupStaleInstallers()
+        updater.checkForUpdatesAsync(interactive = false)
     }
 
     private fun detectIsTvDevice(): Boolean {
         val uiMode = (getSystemService(UI_MODE_SERVICE) as? UiModeManager)?.currentModeType
         val isTvMode = uiMode == Configuration.UI_MODE_TYPE_TELEVISION
         val hasTouch = packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
-        return isTvMode || !hasTouch
+        val cfg = resources.configuration
+        val screenMask = cfg.screenLayout and Configuration.SCREENLAYOUT_SIZE_MASK
+        val isLargeDisplay = screenMask >= Configuration.SCREENLAYOUT_SIZE_LARGE && cfg.orientation == Configuration.ORIENTATION_LANDSCAPE
+        return isTvMode || !hasTouch || isLargeDisplay
+    }
+
+    private fun applyTvSafeOverscanMargins() {
+        val isTv = detectIsTvDevice()
+        val startMargin = if (isTv) 0.05f else 0.0f
+        val endMargin = if (isTv) 0.95f else 1.0f
+        findViewById<Guideline?>(R.id.guideSafeStart)?.setGuidelinePercent(startMargin)
+        findViewById<Guideline?>(R.id.guideSafeEnd)?.setGuidelinePercent(endMargin)
+        findViewById<Guideline?>(R.id.guideSafeTop)?.setGuidelinePercent(startMargin)
+        findViewById<Guideline?>(R.id.guideSafeBottom)?.setGuidelinePercent(endMargin)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        applyTvSafeOverscanMargins()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -178,6 +205,8 @@ class MainActivity : AppCompatActivity() {
         settings.allowFileAccess = false
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = true
+        settings.textZoom = 100
+        webView.setInitialScale(0)
         val adBlockEnabled = AdBlocker.isEnabled(this)
         settings.javaScriptCanOpenWindowsAutomatically = !adBlockEnabled
         settings.setSupportMultipleWindows(true)
@@ -263,6 +292,7 @@ class MainActivity : AppCompatActivity() {
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
                 )
+                fullscreenAspectContainer.visibility = View.VISIBLE
                 fullscreenContainer.visibility = View.VISIBLE
                 webView.visibility = View.GONE
                 enableImmersiveMode()
@@ -272,6 +302,7 @@ class MainActivity : AppCompatActivity() {
                 customView?.let { fullscreenContainer.removeView(it) }
                 customView = null
                 customViewCallback = null
+                fullscreenAspectContainer.visibility = View.GONE
                 fullscreenContainer.visibility = View.GONE
                 webView.visibility = View.VISIBLE
                 enableImmersiveMode()
