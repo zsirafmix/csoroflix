@@ -194,8 +194,8 @@
     var activeTag = document.activeElement ? document.activeElement.tagName : "";
     var isTextInput = activeTag === "INPUT" && (document.activeElement.type === "text" || document.activeElement.type === "password");
 
-    // Back keys: webOS Back (461), Escape (27), Android BrowserBack/GoBack, Backspace (8 when not typing)
-    if (kc === 461 || kc === 27 || keyName === "Escape" || keyName === "BrowserBack" || keyName === "GoBack" || (kc === 8 && !isTextInput)) {
+    // Back keys: Android KEYCODE_BACK (4), webOS Back (461), Escape (27), Android BrowserBack/GoBack/Back, Backspace (8 when not typing)
+    if (kc === 4 || kc === 461 || kc === 27 || keyName === "Escape" || keyName === "BrowserBack" || keyName === "GoBack" || keyName === "Back" || keyName === "XF86Back" || (kc === 8 && !isTextInput)) {
       e.preventDefault();
       if (onBackHandler) onBackHandler();
       return;

@@ -200,11 +200,14 @@
     }
 
     document.getElementById("btnAddAdultProf").onclick = function () {
-      var name = document.getElementById("newProfileName").value;
+      var name = String(document.getElementById("newProfileName").value || "").replace(/^\s+|\s+$/g, "");
+      if (!name) {
+        helpers.showModal("Hiányzó profilnév", "<p>Kérjük, írja be az új normál profil nevét a beviteli mezőbe!</p>");
+        return;
+      }
       var doCreate = function () {
         if (global.CsoroflixStorage.createProfile(name, false)) {
-          applyVisualSettings();
-          renderSettingsView(container, helpers);
+          rerenderAndFocus("set-add-prof");
         }
       };
       if (prof.isChild) {
@@ -214,10 +217,13 @@
       }
     };
     document.getElementById("btnAddChildProf").onclick = function () {
-      var name = document.getElementById("newProfileName").value;
+      var name = String(document.getElementById("newProfileName").value || "").replace(/^\s+|\s+$/g, "");
+      if (!name) {
+        helpers.showModal("Hiányzó profilnév", "<p>Kérjük, írja be az új gyerekprofil nevét a beviteli mezőbe!</p>");
+        return;
+      }
       if (global.CsoroflixStorage.createProfile(name, true)) {
-        applyVisualSettings();
-        renderSettingsView(container, helpers);
+        rerenderAndFocus("set-add-child");
       }
     };
 
@@ -253,6 +259,7 @@
       var opts = [0, 5, 10, 20];
       var next = opts[(opts.indexOf(s.autoDimMinutes || 0) + 1) % opts.length];
       global.CsoroflixStorage.updateSettings({ autoDimMinutes: next });
+      if (helpers.resetDimTimer) helpers.resetDimTimer();
       rerenderAndFocus("set-dim");
     };
     document.getElementById("btnSetSleep").onclick = function () {
