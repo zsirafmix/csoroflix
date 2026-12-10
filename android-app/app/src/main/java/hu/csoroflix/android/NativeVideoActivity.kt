@@ -120,9 +120,7 @@ class NativeVideoActivity : AppCompatActivity() {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_ENDED) {
                     completed = true
-                    showOsd("Lejátszás véget ért")
-                    topBarOverlay.visibility = View.VISIBLE
-                    playerView.showController()
+                    finishWithResult()
                 }
             }
 

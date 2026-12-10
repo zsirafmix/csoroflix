@@ -48,6 +48,22 @@
     return "";
   }
 
+  function resolveWatchUrl(src) {
+    if (!src) return "";
+    var vcode = src.test_embed_vcode || src.vcode || "";
+    var u = src.watch_url || src.embed_url || (vcode ? (unsealUrl(SEALED_VIDEA_EMBED) + encodeURIComponent(vcode)) : "");
+    if (u.indexOf("//") === 0) u = "https:" + u;
+    return u;
+  }
+
+  function launchExternalAndReturnToMenu(src) {
+    var targetUrl = resolveWatchUrl(src);
+    if (targetUrl) {
+      openWatchInBrowser(targetUrl);
+    }
+    close();
+  }
+
   function openWatchInBrowser(targetUrl) {
     if (!targetUrl) return;
     if (global.CsoroflixAndroid && global.CsoroflixAndroid.openExternalUrl) {
@@ -283,13 +299,7 @@
     }
 
     if (isLegacyVideaBlockedEngine() && !forceLegacyVideaOnce) {
-      var watchUrl = src.watch_url || (unsealUrl(SEALED_VIDEA_EMBED) + encodeURIComponent(src.test_embed_vcode || src.vcode || ""));
-      showError(
-        "Nem támogatott TV böngészőmotor (Chrome " + getChromeMajorVersion() + ")",
-        "A beágyazott lejátszó nem támogatja az LG webOS 4.x beépített böngészőmotorját (Chrome " +
-          getChromeMajorVersion() + "). Telefonon, PC-n vagy újabb TV-n megnyitható a " + unsealUrl(SEALED_WEB_FALLBACK) + " címen, illetve a TV rendszerböngészőjében: " + watchUrl,
-        { showBrowserLaunch: true, showForceEmbed: true, hideNext: true, hideRetry: true }
-      );
+      launchExternalAndReturnToMenu(src);
       return;
     }
     forceLegacyVideaOnce = false;
@@ -321,6 +331,16 @@
                 progressTimer = setInterval(updateApiProgressUI, 2000);
                 global.CsoroflixNav.setScope("#playerOverlay");
                 global.CsoroflixNav.focusById("ply-toggle");
+              },
+              onStateChange: function (ev) {
+                var st = ev && (ev.data !== undefined ? ev.data : ev.state);
+                if (st === 0 || st === "ended" || ev === 0) {
+                  if (currentMovie) {
+                    var dMin = currentMovie.runtime || Math.round(((apiPlayer && apiPlayer.getDuration) ? apiPlayer.getDuration() : 0) / 60);
+                    global.CsoroflixStorage.markWatched(currentMovie.id, dMin);
+                  }
+                  close();
+                }
               },
               onKeyError: function () {
                 // Gracefully fall back to standard official embed without broken API controls
@@ -372,11 +392,7 @@
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen");
     iframe.onerror = function () {
-      if (global.CsoroflixStorage.getSettings().autoOfferNextSource && currentMovie.sources.length > 1) {
-        showError("A videóforrás nem tölthető be", "Próbáljon meg másik elérhető videóváltozatot választani.");
-      } else {
-        showError("Videólejátszási hiba", "A beágyazott videólejátszó betöltése sikertelen.");
-      }
+      launchExternalAndReturnToMenu(src);
     };
     frameHost.appendChild(iframe);
 
@@ -442,10 +458,10 @@
       if (currentMovie) {
         global.CsoroflixStorage.markWatched(currentMovie.id, currentMovie.runtime || Math.round((vid.duration || 0) / 60));
       }
-      showHud();
+      close();
     };
     vid.onerror = function () {
-      showError("Videólejátszási hiba", "A közvetlen videófolyam nem tölthető be vagy nem támogatott formátumú.");
+      launchExternalAndReturnToMenu(src);
     };
     frameHost.appendChild(vid);
     try {
@@ -659,6 +675,25 @@
     sourceIdx = (sourceIdx + 1) % currentMovie.sources.length;
     startSource(0);
   };
+
+  if (global.addEventListener) {
+    global.addEventListener("message", function (ev) {
+      if (overlay.classList.contains("hidden") || !ev || !ev.data) return;
+      try {
+        var msg = typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data;
+        if (!msg || typeof msg !== "object") return;
+        var isEnded = (msg.event === "infoDelivery" && msg.info && msg.info.playerState === 0) ||
+          (msg.event === "onStateChange" && (msg.info === 0 || msg.data === 0)) ||
+          msg.event === "ended";
+        if (isEnded) {
+          if (currentMovie) {
+            global.CsoroflixStorage.markWatched(currentMovie.id, currentMovie.runtime || 0);
+          }
+          close();
+        }
+      } catch (e) {}
+    });
+  }
 
   global.CsoroflixPlayer = {
     open: open,

@@ -145,6 +145,21 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         self.assertIn("cleanupStaleInstallers", um_txt)
         self.assertIn("deleteAll = true", um_txt)
 
+        with open(os.path.join(WEBOS_DIR, "js", "player.js"), "r", encoding="utf-8") as fh:
+            ply_txt = fh.read()
+        self.assertIn("launchExternalAndReturnToMenu", ply_txt)
+        self.assertNotIn("Nem támogatott TV böngészőmotor", ply_txt)
+
+        with open(os.path.join(WEBOS_DIR, "js", "app.js"), "r", encoding="utf-8") as fh:
+            app_txt = fh.read()
+        self.assertIn("returnToMainMenuFromPlayer", app_txt)
+        self.assertIn("resetDimTimer: resetDimTimer", app_txt)
+
+        with open(os.path.join(WEBOS_DIR, "css", "style.css"), "r", encoding="utf-8") as fh:
+            css2 = fh.read()
+        self.assertIn("body.tv-mode .poster-title {\n  font-size: calc((10.5px + 0.42vw) * var(--ui-scale));", css2)
+        self.assertIn("body.mobile-mode .tv-btn {", css2)
+
     def test_webos_appinfo_and_es5_js_syntax(self):
         for app_dir in (WEBOS_DIR, os.path.join(ROOT_DIR, "player-compat-test")):
             appinfo = os.path.join(app_dir, "appinfo.json")

@@ -313,7 +313,8 @@ class MainActivity : AppCompatActivity() {
     private fun isRemoteBackKey(keyCode: Int): Boolean {
         return keyCode == KeyEvent.KEYCODE_BACK ||
             keyCode == KeyEvent.KEYCODE_ESCAPE ||
-            keyCode == KeyEvent.KEYCODE_BUTTON_B
+            keyCode == KeyEvent.KEYCODE_BUTTON_B ||
+            keyCode == KeyEvent.KEYCODE_NAVIGATE_PREVIOUS
     }
 
     private fun handleBackNavigation() {

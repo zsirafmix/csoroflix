@@ -238,6 +238,11 @@
     renderCurrentRoute();
   }
 
+  function returnToMainMenuFromPlayer() {
+    viewStack = [];
+    navigate("home", {}, false);
+  }
+
   function goBack() {
     var sb = document.getElementById("sidebar");
     if (sb && sb.classList.contains("drawer-open")) {
@@ -250,6 +255,9 @@
     }
     if (global.CsoroflixPlayer.isOpen()) {
       global.CsoroflixPlayer.close();
+      if (currentRoute && currentRoute.name !== "home") {
+        returnToMainMenuFromPlayer();
+      }
       return;
     }
     if (viewStack.length > 0) {
@@ -515,6 +523,7 @@
               var startHeroRotate = function () {
                 clearHeroRotateTimer();
                 if (heroSlides.length <= 1) return;
+                if (global.CsoroflixStorage.getSettings().energySave) return;
                 heroRotateTimer = setInterval(function () {
                   if (currentRoute.name !== "home") {
                     clearHeroRotateTimer();
@@ -932,9 +941,7 @@
 
       function startPlayback(sec) {
         trackAnalyticsEvent("play", { movieId: movie.id || "", movieTitle: movie.hungarian_title || movie.title || "" });
-        global.CsoroflixPlayer.open(movie, selectedSourceIdx, sec, function () {
-          renderMovieDetail(params);
-        });
+        global.CsoroflixPlayer.open(movie, selectedSourceIdx, sec, returnToMainMenuFromPlayer);
       }
 
       if (document.getElementById("btnDetPlay")) {
@@ -2023,6 +2030,7 @@
         promptPinAction(title || "PIN-kód szükséges", desc || "Adja meg a 4 számjegyű PIN-kódot:", "MEGERŐSÍTÉS", false, cb);
       },
       reloadCatalog: reloadCatalog,
+      resetDimTimer: resetDimTimer,
       openAdmin: function () { navigate("admin", {}); },
       trackEvent: trackAnalyticsEvent,
       getAllCategoryDefs: function () { return ALL_CATEGORY_DEFS; },
