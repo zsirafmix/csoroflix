@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.17";
+  var APP_VERSION = "1.0.18";
   var DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
   var FB_GROUP_URL = "https://www.facebook.com/groups/1837812180817321";
   var DEFAULT_STATS_URL = "https://csoroflix.giraffeland.hu/api/stats.php";

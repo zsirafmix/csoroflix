@@ -1,14 +1,18 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.18] – 2026-12-10
+
+- **Kezelőfelület méretezés & Chrome 66 kompatibilitás**: A `--ui-scale` (`0.85` / `1.0` / `1.2`) szorzó minden TV, projektor és mobil felületi elemre (`nav-item`, gombok, borítók, fejlécek, kereső) kiterjesztve Chrome 66+ kompatibilis `calc()` formulákkal; ellenőrizve a Beállítások menü minden eleme (automatikus elsötétítés időzítő azonnali frissítése, üres profilnév visszajelzés, energiatakarékos hero-megállítás, oldalsáv témázása).
+- **Wanbo Dali 1 (Chrome 66) & külső böngészős indítás**: Ha a beágyazott motor nem támogatja a lejátszást (pl. Chrome < 68 vagy lejátszási hiba), hibaüzenet helyett közvetlenül böngészőben nyílik a film linkje, és lezárul a háttérlejátszó.
+- **Vissza gomb, film vége és megszakítás → Főmenü**: Minden eszközön (Android TV, projektor, mobil, web/PWA, Natív ExoPlayer) film vége, leállítás vagy Vissza gomb (`KEYCODE_BACK`, `ESCAPE`, `BUTTON_B`, `NAVIGATE_PREVIOUS`) esetén közvetlenül a főmenübe tér vissza az alkalmazás.
+
 ## [1.0.17] – 2026-12-09
 
 ### Android TV, Projektor és Többképernyős Megjelenítés
 - **Aránytartó videólejátszó konténer**: A natív `PlayerView` ([activity_native_video.xml](android-app/app/src/main/res/layout/activity_native_video.xml)) és a beágyazott HTML5 fullscreen videó ([activity_main.xml](android-app/app/src/main/res/layout/activity_main.xml)) középre igazított `androidx.media3.ui.AspectRatioFrameLayout` (`resize_mode="fit"`) alá került; [NativeVideoActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/NativeVideoActivity.kt) az `onVideoSizeChanged` eseményre állítja a forrás képarányát. A webes lejátszóban a `.player-frame-host` flex központosítást, `object-fit: contain`-t és 16:9 aránytartást kapott.
-- **Százalékos elrendezés és TV-specifikus layoutok**: A fix `dp`/`px` méretek és erőltetett `1920x1080` viewport helyett százalékos `ConstraintLayout` `Guideline`-ok (`layout-television/`, `layout-xlarge/`) és viewport-arányos CSS (`clamp()`, `vw`/`vh`) léptek életbe.
+- **Százalékos elrendezés és TV-specifikus layoutok**: A fix `dp`/`px` méretek és erőltetett `1920x1080` viewport helyett százalékos `ConstraintLayout` `Guideline`-ok (`layout-television/`, `layout-xlarge/`) és viewport-arányos CSS léptek életbe.
 - **5%-os biztonsági overscan margó és TV/projektor detektálás**: TV-n és projektoron (`0.05` / `0.95` ConstraintLayout irányvonalak, illetve weben `body.tv-mode:not(.android-app) .app-shell { padding: 2.5vh 2.5vw; }`) a felület szélei nem lógnak le a képernyőről.
 - **Minimum 8 borító 2+ sorban minden felbontáson**: Igazolva `1280×720` (720p), `1920×1080` (1080p), `2560×1080` (21:9), `3840×2160` (4K) és `390×844` (mobil) nézeteken vágás és vízszintes túlcsordulás nélkül.
-- **Kezelőfelület méretezés & Chrome 66 kompatibilitás**: A `--ui-scale` szorzó minden TV, projektor és mobil felületi elemre (`nav-item`, gombok, borítók, fejlécek, kereső) alkalmazva lett `calc()` segítségével; javítva a Beállítások menü minden opciója (automatikus elsötétítés időzítő frissítése, üres profilnév visszajelzés, energiatakarékos hero-megállítás, oldalsáv témák).
-- **Külső böngészős indítás & Főmenübe visszatérés**: Ha a beágyazott motor nem támogatja a lejátszást (pl. régebbi Android TV WebView Chrome 66), hibaüzenet helyett azonnal böngészőben nyílik a film linkje; film vége, leállítás vagy Vissza gomb esetén minden eszközön közvetlenül a főmenübe tér vissza az alkalmazás.
 
 ### Katalógus, Indexelés és Címjavítás
 - **Teljes VideaKid.hu visszatöltés**: Beépítettük a `videakid.hu/` főoldalt, a `.video-item` kártyaszelektálást és a forgó oldalkurzort (`indexer/state/videakid_cursor.json`). Több száz kategóriaoldal feldolgozásával **407 új VideaKid film** került be (köztük több Scooby-Doo! film is; összesen 2 580 aktív film, ebből 930 VideaKid-forrás).

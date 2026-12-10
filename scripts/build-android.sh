@@ -29,7 +29,7 @@ APK_PATH="$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
 cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$APK_PATH"
 
 APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
-APK_FILE_ID="16QYRCKVIX631Q4qKXQ7sVlGXUxFxWYDb"
+APK_FILE_ID="15t_8ybQ59YqmAav4QQr8ISEwS1w1blsZ"
 cat > "$DIST_DIR/csoroflix-update.json" << EOF
 {
   "versionCode": ${APP_CODE},
@@ -38,7 +38,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFileId": "${APK_FILE_ID}",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Piros Támogatás és kék FB csoport gomb, menü egyszerűsítés, kibővített statisztikák, teljes VideaKid.hu indexelés és többképernyős reszponzív megjelenés."
+  "changelog": "Kezelőfelület-méretezés minden elemre (Chrome 66+), Beállítások javítása, automatikus böngészős nyitás nem támogatott beágyazott motor esetén, és főmenübe visszatérés film végén/megszakításakor."
 }
 EOF
 
