@@ -1,9 +1,9 @@
 {
-  "versionCode": 18,
-  "versionName": "1.0.17",
-  "apkFilename": "CSOROFLIX-android-v1.0.17.apk",
-  "apkFileId": "16QYRCKVIX631Q4qKXQ7sVlGXUxFxWYDb",
-  "sha256": "1bc3a7b539ffc579e441758ff27fa2bfa9644e30c0a9c092fd58310a2ac2cd90",
+  "versionCode": 19,
+  "versionName": "1.0.18",
+  "apkFilename": "CSOROFLIX-android-v1.0.18.apk",
+  "apkFileId": "15t_8ybQ59YqmAav4QQr8ISEwS1w1blsZ",
+  "sha256": "36e9b479b62c5fea6b505b1f90633e4949a304c0681462d62a2d2a142af44b71",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Piros Támogatás és kék FB csoport gomb, menü egyszerűsítés, kibővített statisztikák, teljes VideaKid.hu indexelés és többképernyős reszponzív megjelenés."
+  "changelog": "Kezelőfelület-méretezés minden elemre (Chrome 66+), Beállítások javítása, automatikus böngészős nyitás nem támogatott beágyazott motor esetén, és főmenübe visszatérés film végén/megszakításakor."
 }
