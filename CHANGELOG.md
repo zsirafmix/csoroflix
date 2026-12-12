@@ -1,5 +1,11 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.19] – 2026-12-12
+
+- **TV kereső OK-gomb, billentyűzet-elrendezés és KERESÉS gomb ([navigation.js](webos-app/js/navigation.js), [search.js](webos-app/js/search.js), [style.css](webos-app/css/style.css))**: A TV-s keresőben az `OK`/`Enter` lenyomása többé nem dob vissza a főmenübe (a `Kezdőlap` oldalsáv gomb helyett a `#viewContainer`-en belüli fókusz marad aktív, az `<input>` mezőn az `Enter` elindítja a keresést). A képernyő-billentyűzet 12 oszlopos fix rácsba rendeződött (`vk-grid` + `vk-actions-grid`) szétcsúszás nélkül, közvetlen **KERESÉS** gombbal a keresőmező mellett és a billentyűzet műveleti sorában.
+- **Teljes képernyős, káva-nélküli videólejátszás TV-n és projektoron ([MainActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/MainActivity.kt), [style.css](webos-app/css/style.css))**: Az Android TV `0.05..0.95` overscan biztonsági margó immár csak a menü- és katalógusnézetekre vonatkozik; videólejátszás közben (`isPlayerOverlayActive || isPlayerFullscreenActive`) dinamikusan `0.0..1.0` teljes képernyőre nyílik, megszüntetve a körkörös fekete kávát.
+- **Távirányító (D-pad) átvétel, nagyítás és beletekerés lejátszás közben ([MainActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/MainActivity.kt), [player.js](webos-app/js/player.js), [index.html](webos-app/index.html))**: Lejátszás közben az Android `dispatchKeyEvent` továbbítja a nyilakat és az `OK` gombot a lejátszó HUD-jának a kereszt-domain `iframe`-ek helyett (szükség esetén a „Belső vezérlés” kapcsolóval átadható a fókusz), működik az alsó vezérlősáv `iframe-mode` esetén is (`-30 mp` / `-10 mp` / `+10 mp` / `+30 mp` tekerés), valamint elérhető a 3 fokozatú **Nagyítás** (`Alap` / `Közepes` / `Teljes`).
+
 ## [1.0.18] – 2026-12-10
 
 - **Kezelőfelület méretezés & Chrome 66 kompatibilitás**: A `--ui-scale` (`0.85` / `1.0` / `1.2`) szorzó minden TV, projektor és mobil felületi elemre (`nav-item`, gombok, borítók, fejlécek, kereső) kiterjesztve Chrome 66+ kompatibilis `calc()` formulákkal; ellenőrizve a Beállítások menü minden eleme (automatikus elsötétítés időzítő azonnali frissítése, üres profilnév visszajelzés, energiatakarékos hero-megállítás, oldalsáv témázása).

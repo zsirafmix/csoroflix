@@ -33,7 +33,7 @@ A CSOROFLIX nem gyűjt személyes adatokat, nem használ külső analitikát, é
 TÁMOGATÁS
 Hibabejelentés és javaslatok: https://github.com/zsirafmix/csoroflix/issues
 
-Verzió: 1.0.18 — Teljes CSOROFLIX funkciókészlet (LIVE, Remote, Doctor, Gyerekzár, Oldalsáv, Reklámszűrő, Támogatás & FB csoport).
+Verzió: 1.0.19 — Teljes CSOROFLIX funkciókészlet (LIVE, Remote, Doctor, Gyerekzár, Oldalsáv, Reklámszűrő, Támogatás & FB csoport).
 
 **Category**
 Fun (Szórakozás)
@@ -96,13 +96,14 @@ https://zsirafmix.github.io/csoroflix/webos-app/privacy.html
 - **Regions**: All regions
 - **Homepage URL**: https://zsirafmix.github.io/csoroflix/
 - **Support URL**: https://github.com/zsirafmix/csoroflix/issues
-- **Package ZIP**: `dist/CSOROFLIX-chrome-extension-v1.0.18.zip`
+- **Package ZIP**: `dist/CSOROFLIX-chrome-extension-v1.0.19.zip`
 
 ## Version History
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 1.0.18 | 2026-12-10 | Full UI scale support across Chrome 66+, Settings fixes, direct browser launch on unsupported engines, and return to main menu after playback ends/stops. | Ready |
+| 1.0.19 | 2026-12-12 | Fixed TV search OK-button focus bounce, 12-col virtual keyboard with KERESÉS action, edge-to-edge zero-bezel playback on TV, and D-pad zoom/seek HUD controls. | Ready |
+| 1.0.18 | 2026-12-10 | Full UI scale support across Chrome 66+, Settings fixes, direct browser launch on unsupported engines, and return to main menu after playback ends/stops. | Released |
 | 1.0.17 | 2026-12-09 | Full VideaKid.hu catalog backfill, obfuscated title repair, responsive multi-screen scaling, and extended visitor/GeoIP analytics. | Released |
 | 1.0.16 | 2026-12-08 | Red Donate & blue FB group buttons, simplified sidebar menu, Admin analytics dashboard, and responsive polish. | Released |
 | 1.0.15 | 2026-12-07 | Added VideaKid.hu kids & family film support and optional PayPal support QR/link modal. | Released |

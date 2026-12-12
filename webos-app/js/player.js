@@ -22,10 +22,13 @@
   var btnFwd10 = document.getElementById("btnPlyFwd10");
   var btnFwd30 = document.getElementById("btnPlyFwd30");
   var btnSource = document.getElementById("btnPlySource");
+  var btnZoom = document.getElementById("btnPlyZoom");
   var btnQuality = document.getElementById("btnPlyQuality");
   var btnAudio = document.getElementById("btnPlyAudio");
   var btnSleep = document.getElementById("btnPlySleep");
   var btnStop = document.getElementById("btnPlyStop");
+  var btnTopZoom = document.getElementById("btnPlyTopZoom");
+  var btnTopIframe = document.getElementById("btnPlyTopIframe");
   var btnTopSource = document.getElementById("btnPlyTopSource");
   var btnTopBrowser = document.getElementById("btnPlyTopBrowser");
   var btnTopStop = document.getElementById("btnPlyTopStop");
@@ -90,6 +93,14 @@
   var apiPlayer = null;
   var apiReady = false;
   var nativeVideoEl = null;
+  var activeIframeEl = null;
+  var activeIframeSource = null;
+  var iframeElapsedSec = 0;
+  var iframePlaying = true;
+  var iframePaused = false;
+  var iframeDurationSec = 0;
+  var zoomMode = 0;
+  var iframeInteractive = false;
   var apiScriptLoadedForKey = "";
   var hudTimer = null;
   var progressTimer = null;
@@ -135,15 +146,58 @@
   }
 
   function setApiControlsVisible(supported) {
-    var apiOnly = [btnToggle, btnBack30, btnBack10, btnFwd10, btnFwd30, btnAudio, timelineRow];
+    var apiOnly = [btnQuality, btnAudio];
     for (var i = 0; i < apiOnly.length; i++) {
-      if (supported) apiOnly[i].classList.remove("hidden");
-      else apiOnly[i].classList.add("hidden");
+      if (apiOnly[i]) {
+        if (supported) apiOnly[i].classList.remove("hidden");
+        else apiOnly[i].classList.add("hidden");
+      }
+    }
+    var alwaysUseful = [btnToggle, btnBack30, btnBack10, btnFwd10, btnFwd30, timelineRow];
+    for (var j = 0; j < alwaysUseful.length; j++) {
+      if (alwaysUseful[j]) {
+        alwaysUseful[j].classList.remove("hidden");
+      }
     }
     if (supported && apiPlayer && apiPlayer.getVersions && apiPlayer.getVersions().length > 1) {
       btnQuality.classList.remove("hidden");
-    } else {
+    } else if (btnQuality) {
       btnQuality.classList.add("hidden");
+    }
+  }
+
+  function applyZoomUi() {
+    frameHost.classList.remove("player-zoom-1", "player-zoom-2");
+    if (zoomMode === 1) frameHost.classList.add("player-zoom-1");
+    else if (zoomMode === 2) frameHost.classList.add("player-zoom-2");
+    var labels = ["Nagyítás: Alap", "Nagyítás: Közepes", "Nagyítás: Teljes"];
+    var lbl = labels[zoomMode] || labels[0];
+    if (btnZoom) btnZoom.textContent = lbl;
+    if (btnTopZoom) btnTopZoom.textContent = lbl;
+    if (global.CsoroflixAndroid && global.CsoroflixAndroid.setVideoScaleMode) {
+      try { global.CsoroflixAndroid.setVideoScaleMode(zoomMode); } catch (e) {}
+    }
+  }
+
+  function cycleZoomMode() {
+    zoomMode = (zoomMode + 1) % 3;
+    applyZoomUi();
+    try {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (overlay.requestFullscreen) overlay.requestFullscreen();
+        else if (overlay.webkitRequestFullscreen) overlay.webkitRequestFullscreen();
+      }
+    } catch (e) {}
+    showHud();
+  }
+
+  function setIframeInteractiveState(flag) {
+    iframeInteractive = !!flag;
+    if (btnTopIframe) {
+      btnTopIframe.textContent = iframeInteractive ? "TV távirányító mód" : "Belső vezérlés";
+    }
+    if (global.CsoroflixAndroid && global.CsoroflixAndroid.setIframeInteractiveMode) {
+      try { global.CsoroflixAndroid.setIframeInteractiveMode(iframeInteractive); } catch (e) {}
     }
   }
 
@@ -152,7 +206,7 @@
     if (btnWakeHud) btnWakeHud.classList.add("hidden");
     if (hudTimer) clearTimeout(hudTimer);
     var isIframe = overlay.classList.contains("iframe-mode");
-    var hideDelay = isIframe ? 3500 : ((global.CsoroflixAndroid && !apiReady) ? 2600 : 5000);
+    var hideDelay = isIframe ? 4500 : ((global.CsoroflixAndroid && !apiReady) ? 3500 : 5000);
     hudTimer = setTimeout(function () {
       if (errBox.classList.contains("hidden")) {
         hudEl.classList.add("hud-hidden");
@@ -168,20 +222,37 @@
     if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
   }
 
-  function normalizeEmbedUrl(src) {
+  function replaceOrAppendQueryParam(url, key, val) {
+    var re = new RegExp("([?&])" + key + "=[^&#]*", "i");
+    if (re.test(url)) {
+      return url.replace(re, "$1" + key + "=" + encodeURIComponent(val));
+    }
+    var hashIdx = url.indexOf("#");
+    var base = hashIdx !== -1 ? url.slice(0, hashIdx) : url;
+    var hash = hashIdx !== -1 ? url.slice(hashIdx) : "";
+    return base + (base.indexOf("?") !== -1 ? "&" : "?") + key + "=" + encodeURIComponent(val) + hash;
+  }
+
+  function normalizeEmbedUrl(src, seekSeconds) {
     var vcode = src.test_embed_vcode || src.vcode || "";
     var url = src.embed_url || (unsealUrl(SEALED_VIDEA_EMBED) + encodeURIComponent(vcode));
     if (url.indexOf("//") === 0) url = "https:" + url;
-    if ((url.indexOf("videa.hu") !== -1 || url.indexOf("videakid.hu") !== -1) && url.indexOf("autoplay=") === -1) {
-      url += (url.indexOf("?") !== -1 ? "&" : "?") + "autoplay=1";
-    } else if (url.indexOf("indavideo.hu") !== -1 && url.indexOf("autostart=") === -1) {
-      url += (url.indexOf("?") !== -1 ? "&" : "?") + "autostart=1";
+    var seekVal = typeof seekSeconds === "number" ? Math.max(0, Math.floor(seekSeconds)) : (activeResumeSeconds > 10 ? Math.floor(activeResumeSeconds) : 0);
+    if (url.indexOf("videa.hu") !== -1 || url.indexOf("videakid.hu") !== -1) {
+      if (url.indexOf("autoplay=") === -1) url = replaceOrAppendQueryParam(url, "autoplay", "1");
+      if (seekVal > 0) url = replaceOrAppendQueryParam(url, "t", String(seekVal));
+    } else if (url.indexOf("indavideo.hu") !== -1) {
+      if (url.indexOf("autostart=") === -1) url = replaceOrAppendQueryParam(url, "autostart", "1");
+      if (seekVal > 0) url = replaceOrAppendQueryParam(url, "start", String(seekVal));
     } else if (url.indexOf("youtube.com") !== -1 || url.indexOf("youtu.be") !== -1) {
       if (url.indexOf("autoplay=") === -1) {
         url += (url.indexOf("?") !== -1 ? "&" : "?") + "autoplay=1&rel=0&playsinline=1";
       }
-      if (activeResumeSeconds > 10 && url.indexOf("start=") === -1) {
-        url += "&start=" + Math.floor(activeResumeSeconds);
+      if (url.indexOf("enablejsapi=") === -1) {
+        url = replaceOrAppendQueryParam(url, "enablejsapi", "1");
+      }
+      if (seekVal > 0) {
+        url = replaceOrAppendQueryParam(url, "start", String(seekVal));
       }
     }
     return url;
@@ -377,16 +448,45 @@
     showHud();
   }
 
+  function isYouTubeEmbedUrl(u) {
+    var s = String(u || "").toLowerCase();
+    return s.indexOf("youtube.com") !== -1 || s.indexOf("youtu.be") !== -1;
+  }
+
+  function updateIframeTimelineUI() {
+    var dur = iframeDurationSec > 0 ? iframeDurationSec : ((currentMovie && currentMovie.runtime) ? currentMovie.runtime * 60 : 0);
+    if (elapsedEl) elapsedEl.textContent = formatTime(iframeElapsedSec);
+    if (remainingEl) remainingEl.textContent = dur > 0 ? "-" + formatTime(Math.max(0, dur - iframeElapsedSec)) : "--:--";
+    if (timelineFill) timelineFill.style.width = (dur > 0 ? Math.min(100, (iframeElapsedSec / dur) * 100) : 0) + "%";
+    if (btnToggle) btnToggle.textContent = iframePaused ? "LEJÁTSZÁS" : "SZÜNET";
+  }
+
+  function sendYouTubeCommand(func, args) {
+    if (!activeIframeEl || !activeIframeEl.contentWindow) return false;
+    try {
+      activeIframeEl.contentWindow.postMessage(JSON.stringify({
+        event: "command",
+        func: func,
+        args: args || []
+      }), "*");
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function mountStandardIframe(src) {
     setApiControlsVisible(false);
     overlay.classList.add("iframe-mode");
+    setIframeInteractiveState(false);
     if (btnTopSource) {
       if (currentMovie && currentMovie.sources && currentMovie.sources.length > 1) btnTopSource.classList.remove("hidden");
       else btnTopSource.classList.add("hidden");
     }
     frameHost.innerHTML = "";
     var iframe = document.createElement("iframe");
-    iframe.src = normalizeEmbedUrl(src);
+    var embedUrl = normalizeEmbedUrl(src);
+    iframe.src = embedUrl;
     iframe.setAttribute("allowfullscreen", "allowfullscreen");
     iframe.setAttribute("webkitallowfullscreen", "webkitallowfullscreen");
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
@@ -395,18 +495,32 @@
       launchExternalAndReturnToMenu(src);
     };
     frameHost.appendChild(iframe);
+    activeIframeEl = iframe;
+    activeIframeSource = src;
+    iframeElapsedSec = activeResumeSeconds || 0;
+    iframeDurationSec = (currentMovie && currentMovie.runtime) ? currentMovie.runtime * 60 : 0;
+    iframePaused = false;
+    iframePlaying = true;
+    updateIframeTimelineUI();
+    applyZoomUi();
 
-    // Record watch start and fallback elapsed counter every 15s
-    var fallbackElapsed = activeResumeSeconds || 0;
-    global.CsoroflixStorage.savePlaybackPosition(currentMovie, fallbackElapsed, (currentMovie.runtime || 0) * 60);
+    global.CsoroflixStorage.savePlaybackPosition(currentMovie, iframeElapsedSec, iframeDurationSec);
     progressTimer = setInterval(function () {
-      fallbackElapsed += 15;
-      global.CsoroflixStorage.savePlaybackPosition(currentMovie, fallbackElapsed, (currentMovie.runtime || 0) * 60);
-    }, 15000);
+      if (!iframePaused) {
+        iframeElapsedSec += 5;
+        if (iframeDurationSec > 0 && iframeElapsedSec > iframeDurationSec) {
+          iframeElapsedSec = iframeDurationSec;
+        }
+        updateIframeTimelineUI();
+        if (iframeElapsedSec % 15 === 0) {
+          global.CsoroflixStorage.savePlaybackPosition(currentMovie, iframeElapsedSec, iframeDurationSec);
+        }
+      }
+    }, 5000);
 
     global.CsoroflixNav.setScope("#playerOverlay");
     if (!global.CSOROFLIX_IS_MOBILE) {
-      global.CsoroflixNav.focusById("ply-top-stop");
+      global.CsoroflixNav.focusById("ply-top-zoom");
     }
     showHud();
   }
@@ -477,10 +591,16 @@
     currentMovie = movie;
     sourceIdx = startSourceIndex || 0;
     onCloseCallback = onClose || null;
+    zoomMode = 0;
+    applyZoomUi();
+    setIframeInteractiveState(false);
 
     global.CsoroflixCatalog.pauseBackgroundTasks();
     global.CsoroflixNav.pushFocus();
     overlay.classList.remove("hidden");
+    if (global.CsoroflixAndroid && global.CsoroflixAndroid.setPlayerOverlayState) {
+      try { global.CsoroflixAndroid.setPlayerOverlayState(true); } catch (e) {}
+    }
     if (global.CsoroflixAndroid && global.CsoroflixAndroid.enterPlayerFullscreen) {
       try { global.CsoroflixAndroid.enterPlayerFullscreen(); } catch (e) {}
     }
@@ -496,6 +616,14 @@
     if (nativeVideoEl) {
       try { nativeVideoEl.pause(); nativeVideoEl.removeAttribute("src"); nativeVideoEl.load(); } catch (e) {}
       nativeVideoEl = null;
+    }
+    activeIframeEl = null;
+    activeIframeSource = null;
+    zoomMode = 0;
+    applyZoomUi();
+    setIframeInteractiveState(false);
+    if (global.CsoroflixAndroid && global.CsoroflixAndroid.setPlayerOverlayState) {
+      try { global.CsoroflixAndroid.setPlayerOverlayState(false); } catch (e) {}
     }
     if (global.CsoroflixAndroid && global.CsoroflixAndroid.exitPlayerFullscreen) {
       try { global.CsoroflixAndroid.exitPlayerFullscreen(); } catch (e) {}
@@ -562,29 +690,74 @@
   }
 
   // Bind HUD controls
-  btnToggle.onclick = function () {
+  function togglePlayPause() {
     showHud();
-    if (!apiReady || !apiPlayer) return;
-    if (apiPlayer.isPlaying()) apiPlayer.pauseVideo();
-    else apiPlayer.playVideo();
-    updateApiProgressUI();
-  };
+    if (apiReady && apiPlayer) {
+      if (apiPlayer.isPlaying()) apiPlayer.pauseVideo();
+      else apiPlayer.playVideo();
+      updateApiProgressUI();
+      return;
+    }
+    if (activeIframeEl && activeIframeSource) {
+      if (isYouTubeEmbedUrl(activeIframeEl.src)) {
+        if (iframePaused) {
+          sendYouTubeCommand("playVideo", []);
+          iframePaused = false;
+        } else {
+          sendYouTubeCommand("pauseVideo", []);
+          iframePaused = true;
+        }
+        updateIframeTimelineUI();
+      } else {
+        setIframeInteractiveState(!iframeInteractive);
+      }
+    }
+  }
+
+  btnToggle.onclick = togglePlayPause;
 
   function seekDelta(delta) {
     showHud();
-    if (!apiReady || !apiPlayer) return;
-    var cur = Number(apiPlayer.getCurrentTime() || 0);
-    var dur = Number(apiPlayer.getDuration() || 0);
-    var target = Math.max(0, cur + delta);
-    if (dur > 0) target = Math.min(dur - 1, target);
-    apiPlayer.seekTo(target);
-    updateApiProgressUI();
+    if (apiReady && apiPlayer) {
+      var cur = Number(apiPlayer.getCurrentTime() || 0);
+      var dur = Number(apiPlayer.getDuration() || 0);
+      var target = Math.max(0, cur + delta);
+      if (dur > 0) target = Math.min(dur - 1, target);
+      apiPlayer.seekTo(target);
+      updateApiProgressUI();
+      return;
+    }
+    if (activeIframeEl && activeIframeSource) {
+      var durI = iframeDurationSec > 0 ? iframeDurationSec : ((currentMovie && currentMovie.runtime) ? currentMovie.runtime * 60 : 0);
+      var targetI = Math.max(0, iframeElapsedSec + delta);
+      if (durI > 0) targetI = Math.min(durI - 2, targetI);
+      iframeElapsedSec = targetI;
+      iframePaused = false;
+      updateIframeTimelineUI();
+      if (currentMovie) {
+        global.CsoroflixStorage.savePlaybackPosition(currentMovie, iframeElapsedSec, durI);
+      }
+      if (isYouTubeEmbedUrl(activeIframeEl.src)) {
+        sendYouTubeCommand("seekTo", [targetI, true]);
+        sendYouTubeCommand("playVideo", []);
+      } else {
+        activeIframeEl.src = normalizeEmbedUrl(activeIframeSource, targetI);
+      }
+    }
   }
 
   btnBack30.onclick = function () { seekDelta(-30); };
   btnBack10.onclick = function () { seekDelta(-10); };
   btnFwd10.onclick = function () { seekDelta(10); };
   btnFwd30.onclick = function () { seekDelta(30); };
+  if (btnZoom) btnZoom.onclick = cycleZoomMode;
+  if (btnTopZoom) btnTopZoom.onclick = cycleZoomMode;
+  if (btnTopIframe) {
+    btnTopIframe.onclick = function () {
+      setIframeInteractiveState(!iframeInteractive);
+      showHud();
+    };
+  }
 
   btnSource.onclick = function () {
     showHud();
@@ -714,20 +887,58 @@
       if (overlay.classList.contains("hidden") || !errBox.classList.contains("hidden")) return false;
       if (hudEl.classList.contains("hud-hidden")) {
         showHud();
-        if (apiReady && apiPlayer) {
-          if (kc === 37) { seekDelta(-10); return true; }
-          if (kc === 39) { seekDelta(10); return true; }
-          if (kc === 13) {
-            if (apiPlayer.isPlaying()) apiPlayer.pauseVideo();
-            else apiPlayer.playVideo();
-            updateApiProgressUI();
+        if (kc === 37) {
+          seekDelta(-10);
+          global.CsoroflixNav.focusById("ply-back10");
+          return true;
+        }
+        if (kc === 39) {
+          seekDelta(10);
+          global.CsoroflixNav.focusById("ply-fwd10");
+          return true;
+        }
+        if (kc === 13) {
+          if (apiReady && apiPlayer) {
+            togglePlayPause();
             global.CsoroflixNav.focusById("ply-toggle");
-            return true;
+          } else {
+            global.CsoroflixNav.focusById("ply-top-zoom") || global.CsoroflixNav.ensureFocus();
           }
+          return true;
+        }
+        if (kc === 38) {
+          global.CsoroflixNav.focusById("ply-top-zoom") || global.CsoroflixNav.ensureFocus();
+          return true;
+        }
+        if (kc === 40) {
+          global.CsoroflixNav.focusById("ply-fwd10") || global.CsoroflixNav.ensureFocus();
+          return true;
         }
         global.CsoroflixNav.ensureFocus();
         return true;
       }
+      return false;
+    },
+    handlePlayerKey: function (kc) {
+      if (overlay.classList.contains("hidden")) return false;
+      if (!errBox.classList.contains("hidden")) {
+        showHud();
+        if (kc === 37) return global.CsoroflixNav.move("left");
+        if (kc === 38) return global.CsoroflixNav.move("up");
+        if (kc === 39) return global.CsoroflixNav.move("right");
+        if (kc === 40) return global.CsoroflixNav.move("down");
+        if (kc === 13) return global.CsoroflixNav.activateFocused();
+        return false;
+      }
+      if (hudEl.classList.contains("hud-hidden")) {
+        return global.CsoroflixPlayer.handleNavKey(kc);
+      }
+      showHud();
+      if (kc === 37) return global.CsoroflixNav.move("left");
+      if (kc === 38) return global.CsoroflixNav.move("up");
+      if (kc === 39) return global.CsoroflixNav.move("right");
+      if (kc === 40) return global.CsoroflixNav.move("down");
+      if (kc === 13) return global.CsoroflixNav.activateFocused();
       return false;
     },
     handleMediaKey: function (kc) {

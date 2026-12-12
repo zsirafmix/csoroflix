@@ -59,7 +59,7 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
 - `webos-app/` – Megosztott reszponzív felületi és PWA réteg (`HTML5`, `CSS3`, ES5 `JavaScript` + `crypto.js`, `api/stats.php`, `sw.js`, `manifest.webmanifest`)
 - `indexer/` – Moduláris Python filmindexelő (`videa.py`, `indavideo.py`, `youtube_source.py`, `doctor.py`, `live_channels.py`, `crypto_vault.py`), VideaKid visszatöltő kurzorral, cím-deobfuszkálással, TMDB-gazdagítóval és keresőindex-generálóval
 - `database/` – Titkosított, lapozott JSON-adatbázis (`catalog.json`, `status.json`, `live_tv.json`, `doctor_report.json`, `genres/`, `movies/`, `search/`)
-- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.18.apk`), Chrome/Microsoft Edge kiegészítő csomagok (`CSOROFLIX-chrome-extension-v1.0.18.zip`, `CSOROFLIX-edge-extension-v1.0.18.zip`), webes PWA tárhely csomag (`CSOROFLIX-web-site-v1.0.18.zip`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
+- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.19.apk`), Chrome/Microsoft Edge kiegészítő csomagok (`CSOROFLIX-chrome-extension-v1.0.19.zip`, `CSOROFLIX-edge-extension-v1.0.19.zip`), webes PWA tárhely csomag (`CSOROFLIX-web-site-v1.0.19.zip`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
 - `chrome-extension/` & `edge-extension/` – Manifest V3 böngésző-kiegészítők (gyorskereső, napi kiemelt ajánló, videólink-felismerés, Side Panel, `declarativeNetRequest` AdBlock, Támogatás & FB csoport link)
 - `admin/` – Böngészős adminisztrációs áttekintő felület
 - `.github/workflows/` – Napi automatikus frissítés (`daily-update.yml`), GitHub Pages publikálás (`deploy-pages.yml`)
@@ -78,7 +78,7 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.18.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`), a Chrome/Edge kiegészítők pedig a `chrome-extension/` / `edge-extension/` mappákból vagy a `dist/CSOROFLIX-*-extension-v1.0.18.zip` fájlokból telepíthetők.
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.19.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`), a Chrome/Edge kiegészítők pedig a `chrome-extension/` / `edge-extension/` mappákból vagy a `dist/CSOROFLIX-*-extension-v1.0.19.zip` fájlokból telepíthetők.
 
 Önálló Indavideo.hu és YouTube/VideoCentrum teljes film indexelés futtatása:
 ```bash
