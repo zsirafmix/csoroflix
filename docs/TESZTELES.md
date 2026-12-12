@@ -23,7 +23,7 @@ Android oldali egységtesztek és APK fordítás:
 ```bash
 ./scripts/build-android.sh
 ```
-Ellenőrzi a `PlayerUtilsTest` és a `SecurityAndUpdateTest` (Drive mappa `CSRX1` dekódolás, szemantikus verzió-összehasonlítás, `RemoteControlServer` OTP/pairing URI, `AdBlocker` hoszt- és átirányítás-szűrési tesztek) teszteket, és legyártja a `dist/CSOROFLIX-android-v1.0.18.apk` + `dist/csoroflix-update.json` csomagot.
+Ellenőrzi a `PlayerUtilsTest` és a `SecurityAndUpdateTest` (Drive mappa `CSRX1` dekódolás, szemantikus verzió-összehasonlítás, `RemoteControlServer` OTP/pairing URI, `AdBlocker` hoszt- és átirányítás-szűrési tesztek) teszteket, és legyártja a `dist/CSOROFLIX-android-v1.0.19.apk` + `dist/csoroflix-update.json` csomagot.
 
 ## 2. Első fejlesztési lépés: Videa-lejátszási kompatibilitási teszt a TV-n
 

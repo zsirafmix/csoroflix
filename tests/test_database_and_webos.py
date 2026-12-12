@@ -116,10 +116,14 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
             css_txt = fh.read()
         self.assertIn("body.tv-mode:not(.android-app) .app-shell", css_txt)
         self.assertIn("padding: 2.5vh 2.5vw;", css_txt)
-        self.assertIn("aspect-ratio: 16 / 9;", css_txt)
+        self.assertIn("object-fit: contain;", css_txt)
         self.assertIn("grid-template-columns: repeat(4, minmax(0, 1fr));", css_txt)
 
         android_dir = os.path.join(ROOT_DIR, "android-app", "app", "src", "main")
+        with open(os.path.join(android_dir, "java", "hu", "csoroflix", "android", "MainActivity.kt"), "r", encoding="utf-8") as fh:
+            act_txt = fh.read()
+        self.assertIn("isPlayerOverlayActive", act_txt)
+        self.assertIn("setVideoScaleMode", act_txt)
         with open(os.path.join(android_dir, "AndroidManifest.xml"), "r", encoding="utf-8") as fh:
             mf_txt = fh.read()
         self.assertIn("<supports-screens", mf_txt)
@@ -148,17 +152,26 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         with open(os.path.join(WEBOS_DIR, "js", "player.js"), "r", encoding="utf-8") as fh:
             ply_txt = fh.read()
         self.assertIn("launchExternalAndReturnToMenu", ply_txt)
+        self.assertIn("setPlayerOverlayState", ply_txt)
+        self.assertIn("setVideoScaleMode", ply_txt)
         self.assertNotIn("Nem támogatott TV böngészőmotor", ply_txt)
+
+        with open(os.path.join(WEBOS_DIR, "js", "search.js"), "r", encoding="utf-8") as fh:
+            srch_txt = fh.read()
+        self.assertIn("btnSearchSubmit", srch_txt)
+        self.assertIn("vk-actions-grid", srch_txt)
 
         with open(os.path.join(WEBOS_DIR, "js", "app.js"), "r", encoding="utf-8") as fh:
             app_txt = fh.read()
         self.assertIn("returnToMainMenuFromPlayer", app_txt)
         self.assertIn("resetDimTimer: resetDimTimer", app_txt)
+        self.assertIn("CsoroflixAndroidPlayerKey", app_txt)
 
         with open(os.path.join(WEBOS_DIR, "css", "style.css"), "r", encoding="utf-8") as fh:
             css2 = fh.read()
         self.assertIn("body.tv-mode .poster-title {\n  font-size: calc((10.5px + 0.42vw) * var(--ui-scale));", css2)
         self.assertIn("body.mobile-mode .tv-btn {", css2)
+        self.assertIn(".player-zoom-2", css2)
 
     def test_webos_appinfo_and_es5_js_syntax(self):
         for app_dir in (WEBOS_DIR, os.path.join(ROOT_DIR, "player-compat-test")):

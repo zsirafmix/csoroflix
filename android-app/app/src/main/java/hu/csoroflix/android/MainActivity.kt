@@ -45,6 +45,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var remoteServer: RemoteControlServer
     @Volatile
     private var cachedTvStateJson: String = """{"route":"home","isPlayerOpen":false,"title":""}"""
+    @Volatile
+    private var isPlayerOverlayActive: Boolean = false
+    @Volatile
+    private var isIframeInteractive: Boolean = false
+    private var isPlayerFullscreenActive: Boolean = false
+    private var currentVideoResizeMode: Int = AspectRatioFrameLayout.RESIZE_MODE_FIT
 
     private val nativePlayerLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -113,8 +119,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun applyTvSafeOverscanMargins() {
         val isTv = detectIsTvDevice()
-        val startMargin = if (isTv) 0.05f else 0.0f
-        val endMargin = if (isTv) 0.95f else 1.0f
+        val applySafeInset = isTv && !isPlayerFullscreenActive && !isPlayerOverlayActive
+        val startMargin = if (applySafeInset) 0.05f else 0.0f
+        val endMargin = if (applySafeInset) 0.95f else 1.0f
         findViewById<Guideline?>(R.id.guideSafeStart)?.setGuidelinePercent(startMargin)
         findViewById<Guideline?>(R.id.guideSafeEnd)?.setGuidelinePercent(endMargin)
         findViewById<Guideline?>(R.id.guideSafeTop)?.setGuidelinePercent(startMargin)
@@ -285,6 +292,9 @@ class MainActivity : AppCompatActivity() {
                 }
                 customView = view
                 customViewCallback = callback
+                isPlayerFullscreenActive = true
+                applyTvSafeOverscanMargins()
+                fullscreenAspectContainer.resizeMode = currentVideoResizeMode
                 fullscreenContainer.addView(
                     view,
                     FrameLayout.LayoutParams(
@@ -302,9 +312,11 @@ class MainActivity : AppCompatActivity() {
                 customView?.let { fullscreenContainer.removeView(it) }
                 customView = null
                 customViewCallback = null
+                isPlayerFullscreenActive = false
                 fullscreenAspectContainer.visibility = View.GONE
                 fullscreenContainer.visibility = View.GONE
                 webView.visibility = View.VISIBLE
+                applyTvSafeOverscanMargins()
                 enableImmersiveMode()
             }
         }
@@ -343,9 +355,29 @@ class MainActivity : AppCompatActivity() {
         // Intercept Android TV / Bluetooth remote Back keys BEFORE focused WebView iframes can swallow them
         if (isRemoteBackKey(event.keyCode)) {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                isIframeInteractive = false
                 handleBackNavigation()
             }
             return true
+        }
+        if (isPlayerOverlayActive && !isIframeInteractive) {
+            val mappedPlayerKey = when (event.keyCode) {
+                KeyEvent.KEYCODE_DPAD_LEFT -> 37
+                KeyEvent.KEYCODE_DPAD_UP -> 38
+                KeyEvent.KEYCODE_DPAD_RIGHT -> 39
+                KeyEvent.KEYCODE_DPAD_DOWN -> 40
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> 13
+                else -> 0
+            }
+            if (mappedPlayerKey != 0) {
+                if (event.action == KeyEvent.ACTION_DOWN && (event.repeatCount == 0 || mappedPlayerKey == 37 || mappedPlayerKey == 39)) {
+                    webView.evaluateJavascript(
+                        "if (window.CsoroflixAndroidPlayerKey) { window.CsoroflixAndroidPlayerKey($mappedPlayerKey); }",
+                        null
+                    )
+                }
+                return true
+            }
         }
         if (event.action == KeyEvent.ACTION_DOWN) {
             val mappedWebOsKey = when (event.keyCode) {
@@ -398,9 +430,11 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun enterPlayerFullscreen() {
             runOnUiThread {
+                isPlayerFullscreenActive = true
                 if (!detectIsTvDevice()) {
                     requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 }
+                applyTvSafeOverscanMargins()
                 enableImmersiveMode()
             }
         }
@@ -408,12 +442,44 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun exitPlayerFullscreen() {
             runOnUiThread {
+                isPlayerFullscreenActive = false
                 requestedOrientation = if (detectIsTvDevice()) {
                     ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
                 } else {
                     ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                 }
+                applyTvSafeOverscanMargins()
                 enableImmersiveMode()
+            }
+        }
+
+        @JavascriptInterface
+        fun setPlayerOverlayState(open: Boolean) {
+            isPlayerOverlayActive = open
+            if (!open) {
+                isIframeInteractive = false
+                isPlayerFullscreenActive = false
+            }
+            runOnUiThread {
+                applyTvSafeOverscanMargins()
+                enableImmersiveMode()
+            }
+        }
+
+        @JavascriptInterface
+        fun setIframeInteractiveMode(interactive: Boolean) {
+            isIframeInteractive = interactive
+        }
+
+        @JavascriptInterface
+        fun setVideoScaleMode(mode: Int) {
+            currentVideoResizeMode = when (mode) {
+                1 -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                2 -> AspectRatioFrameLayout.RESIZE_MODE_FILL
+                else -> AspectRatioFrameLayout.RESIZE_MODE_FIT
+            }
+            runOnUiThread {
+                fullscreenAspectContainer.resizeMode = currentVideoResizeMode
             }
         }
 

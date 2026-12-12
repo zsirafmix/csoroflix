@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.10.1510",
-  "total_items": 2631,
+  "version": "2026.12.11.1753",
+  "total_items": 2722,
   "chunk_size": 50,
   "chunks": [
     {
@@ -96,7 +96,7 @@
     {
       "path": "search/chunks/chunk-019.json",
       "count": 50,
-      "bytes": 30143
+      "bytes": 30169
     },
     {
       "path": "search/chunks/chunk-020.json",
@@ -161,7 +161,7 @@
     {
       "path": "search/chunks/chunk-032.json",
       "count": 50,
-      "bytes": 29743
+      "bytes": 29737
     },
     {
       "path": "search/chunks/chunk-033.json",
@@ -265,8 +265,18 @@
     },
     {
       "path": "search/chunks/chunk-053.json",
-      "count": 31,
-      "bytes": 17831
+      "count": 50,
+      "bytes": 30189
+    },
+    {
+      "path": "search/chunks/chunk-054.json",
+      "count": 50,
+      "bytes": 27180
+    },
+    {
+      "path": "search/chunks/chunk-055.json",
+      "count": 22,
+      "bytes": 13733
     }
   ],
   "facets": {
@@ -350,6 +360,7 @@
       1947,
       1946,
       1945,
+      1944,
       1942,
       1940,
       1939,
@@ -372,6 +383,8 @@
       1930
     ],
     "certifications": [
+      "0",
+      "10",
       "12",
       "12+",
       "12A",
@@ -387,6 +400,7 @@
       "19",
       "6",
       "A",
+      "AP",
       "C",
       "G",
       "III",

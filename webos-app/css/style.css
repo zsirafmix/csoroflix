@@ -719,6 +719,24 @@ body.energy-save .app-shell {
   flex: 1;
 }
 
+.search-bar-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+
+.search-bar-row .tv-input {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-bar-row .tv-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .search-display {
   font-size: calc(34px * var(--ui-scale));
   font-weight: 800;
@@ -732,27 +750,44 @@ body.energy-save .app-shell {
 }
 
 .vk-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.vk-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+  margin-bottom: 14px;
 }
 
 .vk-key {
-  min-width: 56px;
-  min-height: 72px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 3px solid var(--border-soft);
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 6px 2px;
+  border-radius: 9px;
+  border: 2px solid var(--border-soft);
   background: var(--bg-button);
   color: #ffffff;
-  font-size: calc(30px * var(--ui-scale));
+  font-size: calc(22px * var(--ui-scale));
   font-weight: 800;
+  text-align: center;
   cursor: pointer;
 }
 
 .vk-wide {
-  min-width: 150px;
+  min-width: 0;
+  padding: 6px 4px;
+}
+
+.vk-search-cmd {
+  background: var(--gold);
+  color: #0C111B;
+  border-color: var(--gold);
 }
 
 .filter-row {
@@ -840,19 +875,25 @@ body.energy-save .app-shell {
   background: #000000;
 }
 
+.player-frame-host.player-zoom-1 iframe,
+.player-frame-host.player-zoom-1 video,
+.player-frame-host.player-zoom-1 #csoroflixVideaApiMount {
+  transform: scale(1.18);
+  transform-origin: center center;
+}
+
+.player-frame-host.player-zoom-2 iframe,
+.player-frame-host.player-zoom-2 video,
+.player-frame-host.player-zoom-2 #csoroflixVideaApiMount {
+  transform: scale(1.36);
+  transform-origin: center center;
+}
+
 .player-overlay.iframe-mode .player-frame-host iframe {
   width: 100%;
   height: 100%;
   max-width: 100%;
   max-height: 100%;
-}
-
-@supports (width: min(1px, 2px)) {
-  .player-overlay.iframe-mode .player-frame-host iframe {
-    width: min(100%, calc(100vh * 16 / 9));
-    height: min(100%, calc(100vw * 9 / 16));
-    aspect-ratio: 16 / 9;
-  }
 }
 
 .player-hud {
@@ -863,16 +904,15 @@ body.energy-save .app-shell {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 48px 72px;
-  background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.92) 100%);
+  padding: 28px 36px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 68%, rgba(0,0,0,0.92) 100%);
   transition: opacity 0.2s ease;
 }
 
-/* Standard iframe mode (no PlayerAPI): NEVER cover the center/bottom iframe where GDPR or player controls sit */
+/* Standard iframe mode: slim top & bottom control bars keeping center unobstructed while allowing full D-pad seek/zoom */
 .player-overlay.iframe-mode .player-hud {
-  bottom: auto;
-  padding: 12px 16px;
-  background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 100%);
+  padding: 12px 18px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 76%, rgba(0,0,0,0.86) 100%);
 }
 
 .player-overlay.iframe-mode .player-hud-top {
@@ -881,13 +921,18 @@ body.energy-save .app-shell {
 }
 
 .player-overlay.iframe-mode .player-hud-bottom {
-  display: none !important;
-  pointer-events: none !important;
+  pointer-events: none;
+}
+
+.player-overlay.iframe-mode .player-hud-bottom .player-controls,
+.player-overlay.iframe-mode .player-hud-bottom .player-timeline-row {
+  pointer-events: auto;
 }
 
 .player-overlay.iframe-mode .player-top-quick-actions {
   display: flex !important;
   gap: 8px;
+  flex-wrap: wrap;
   pointer-events: auto;
 }
 
@@ -1452,7 +1497,8 @@ body.mobile-mode .search-display {
   margin-bottom: 10px;
 }
 
-body.mobile-mode .vk-grid {
+body.mobile-mode .vk-grid,
+body.mobile-mode .vk-actions-grid {
   display: none;
 }
 
@@ -2014,12 +2060,13 @@ body.tv-mode:not(.android-app) .app-shell {
   padding: 2.5vh 2.5vw;
 }
 
+/* Video player stays edge-to-edge without any bezel around it */
 body.tv-mode:not(.android-app) .player-frame-host {
-  padding: 2.5vh 2.5vw;
+  padding: 0;
 }
 
 body.tv-mode:not(.android-app) .player-hud {
-  padding: calc(14px + 1.6vh) calc(18px + 2vw);
+  padding: calc(12px + 1vh) calc(16px + 1.5vw);
 }
 
 /* Viewport-proportional TV & Projector layout compatible with Chrome 66+ (calc + vw/vh * --ui-scale) */
@@ -2227,9 +2274,14 @@ body.tv-mode .tv-input {
 }
 
 body.tv-mode .vk-key {
-  min-width: calc((26px + 1.4vw) * var(--ui-scale));
-  min-height: calc((28px + 2.2vh) * var(--ui-scale));
-  font-size: calc((11px + 0.55vw) * var(--ui-scale));
+  min-width: 0;
+  min-height: calc((28px + 2vh) * var(--ui-scale));
+  padding: calc(4px + 0.3vh) 2px;
+  font-size: calc((10px + 0.5vw) * var(--ui-scale));
+}
+
+body.tv-mode .vk-actions-grid .vk-key {
+  font-size: calc((10px + 0.42vw) * var(--ui-scale));
 }
 
 /* Laptops & 720p/1280px TV/Desktop tuning */

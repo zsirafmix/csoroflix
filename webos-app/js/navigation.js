@@ -96,7 +96,15 @@
       var scope = getScopeElement();
       if (!scope || scope.contains(currentFocusEl)) return currentFocusEl;
     }
-    var list = getFocusables(getScopeElement());
+    var scopeEl = getScopeElement();
+    var list = [];
+    if (scopeEl) {
+      list = getFocusables(scopeEl);
+    } else {
+      var viewRoot = document.getElementById("viewContainer");
+      if (viewRoot) list = getFocusables(viewRoot);
+      if (!list.length) list = getFocusables(document);
+    }
     if (list.length > 0) {
       setFocus(list[0]);
       return list[0];
@@ -190,9 +198,9 @@
     var kc = e.keyCode || e.which;
     var keyName = e.key || "";
 
-    // Allow native typing if an <input> / <select> is directly focused
+    // Allow native typing if an <input> / <textarea> is directly focused
     var activeTag = document.activeElement ? document.activeElement.tagName : "";
-    var isTextInput = activeTag === "INPUT" && (document.activeElement.type === "text" || document.activeElement.type === "password");
+    var isTextInput = (activeTag === "INPUT" || activeTag === "TEXTAREA");
 
     // Back keys: Android KEYCODE_BACK (4), webOS Back (461), Escape (27), Android BrowserBack/GoBack/Back, Backspace (8 when not typing)
     if (kc === 4 || kc === 461 || kc === 27 || keyName === "Escape" || keyName === "BrowserBack" || keyName === "GoBack" || keyName === "Back" || keyName === "XF86Back" || (kc === 8 && !isTextInput)) {
@@ -247,12 +255,31 @@
 
     // Enter / OK (13, 23 Android DPAD_CENTER, 160 NUMPAD_ENTER) or Space (32 when not typing)
     if (kc === 13 || kc === 23 || kc === 160 || keyName === "Enter" || keyName === "Select" || (kc === 32 && !isTextInput)) {
+      if (isTextInput) {
+        if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("focusable")) {
+          currentFocusEl = document.activeElement;
+        }
+        return;
+      }
       var focused = ensureFocus();
-      if (focused && focused.tagName !== "INPUT" && focused.tagName !== "SELECT") {
+      if (focused && focused.tagName !== "INPUT" && focused.tagName !== "SELECT" && focused.tagName !== "TEXTAREA") {
         e.preventDefault();
         focused.click();
       }
     }
+  }
+
+  function bindFocusSync() {
+    document.addEventListener("focusin", function (ev) {
+      var t = ev && ev.target;
+      if (t && t.classList && t.classList.contains("focusable") && isVisible(t)) {
+        if (currentFocusEl && currentFocusEl !== t && currentFocusEl.classList) {
+          currentFocusEl.classList.remove("is-focused");
+        }
+        currentFocusEl = t;
+        t.classList.add("is-focused");
+      }
+    });
   }
 
   function bindMagicRemoteSync() {
@@ -276,6 +303,7 @@
 
   document.addEventListener("keydown", handleKeyDown);
   bindMagicRemoteSync();
+  bindFocusSync();
 
   function move(dir) {
     var target = findNextSpatial(dir);

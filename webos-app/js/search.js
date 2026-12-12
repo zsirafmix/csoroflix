@@ -182,10 +182,10 @@
       '<h1 class="page-title">Keresés és szűrés</h1>' +
       '<div class="search-layout">' +
         '<div class="search-left">' +
-          (isMobile
-            ? '<input id="mobileSearchInput" type="text" class="tv-input" value="' + escapeHtml(state.query) + '" placeholder="Írjon be filmcímet, színészt, rendezőt vagy évet...">'
-            : '<div id="searchQueryDisplay" class="search-display">' + (state.query ? escapeHtml(state.query) : '<span style="color:#9ca3af">Írjon be filmcímet, színészt, rendezőt vagy évet...</span>') + '</div>'
-          ) +
+          '<div class="search-bar-row">' +
+            '<input id="tvSearchInput" type="text" class="tv-input focusable" data-focus-id="search-input" value="' + escapeHtml(state.query) + '" placeholder="Írjon be filmcímet, színészt, rendezőt vagy évet...">' +
+            '<button id="btnSearchSubmit" type="button" class="tv-btn tv-btn-primary focusable" data-focus-id="vk-submit">KERESÉS</button>' +
+          '</div>' +
           '<div id="vkContainer"></div>' +
           '<div class="filter-row">' +
             '<button id="fltGenre" class="tv-btn focusable" data-focus-id="flt-genre">Műfaj: ' + (state.genre || "Mind") + '</button>' +
@@ -212,14 +212,15 @@
       html += '<div class="vk-grid">';
       for (var c = 0; c < KEY_ROWS[r].length; c++) {
         var ch = KEY_ROWS[r][c];
-        html += '<button class="vk-key focusable" data-key="' + ch + '" data-focus-id="vk-' + r + '-' + c + '">' + ch + '</button>';
+        html += '<button type="button" class="vk-key focusable" data-key="' + ch + '" data-focus-id="vk-' + r + '-' + c + '">' + ch + '</button>';
       }
       html += '</div>';
     }
-    html += '<div class="vk-grid">' +
-      '<button class="vk-key vk-wide focusable" data-key="SPACE" data-focus-id="vk-space">SZÓKÖZ</button>' +
-      '<button class="vk-key vk-wide focusable" data-key="BACK" data-focus-id="vk-back">TÖRLÉS</button>' +
-      '<button class="vk-key vk-wide focusable" data-key="CLEAR" data-focus-id="vk-clear">MIND TÖRLÉSE</button>' +
+    html += '<div class="vk-actions-grid">' +
+      '<button type="button" class="vk-key vk-wide focusable" data-key="SPACE" data-focus-id="vk-space">SZÓKÖZ</button>' +
+      '<button type="button" class="vk-key vk-wide focusable" data-key="BACK" data-focus-id="vk-back">TÖRLÉS</button>' +
+      '<button type="button" class="vk-key vk-wide focusable" data-key="CLEAR" data-focus-id="vk-clear">TÖRÖL</button>' +
+      '<button type="button" class="vk-key vk-wide vk-search-cmd focusable" data-key="SUBMIT" data-focus-id="vk-cmd-search">KERESÉS</button>' +
       '</div>';
     vk.innerHTML = html;
 
@@ -241,11 +242,9 @@
     var allEntries = [];
     function refreshResults() {
       if (checkAdminTrigger()) return;
-      var disp = document.getElementById("searchQueryDisplay");
-      if (disp) {
-        disp.innerHTML = state.query
-          ? escapeHtml(state.query)
-          : '<span style="color:#9ca3af">Írjon be filmcímet, színészt, rendezőt vagy évet...</span>';
+      var inp = document.getElementById("tvSearchInput");
+      if (inp && inp.value !== state.query) {
+        inp.value = state.query;
       }
       var trimmedQ = String(state.query || "").replace(/^\s+|\s+$/g, "");
       if (trimmedQ.length >= 2 && trimmedQ !== ADMIN_SECRET_CODE && helpers && typeof helpers.trackEvent === "function") {
@@ -270,12 +269,39 @@
       }
     }
 
-    var mobileInp = document.getElementById("mobileSearchInput");
-    if (mobileInp) {
-      mobileInp.addEventListener("input", function () {
-        state.query = mobileInp.value || "";
+    function submitSearch(moveFocusToResult) {
+      var inp = document.getElementById("tvSearchInput");
+      if (inp) {
+        state.query = inp.value || state.query || "";
+        try { inp.blur(); } catch (e) {}
+      }
+      refreshResults();
+      if (moveFocusToResult !== false && global.CsoroflixNav) {
+        if (!global.CsoroflixNav.focusById("card-search-0")) {
+          global.CsoroflixNav.focusById("vk-submit");
+        }
+      }
+    }
+
+    var searchInp = document.getElementById("tvSearchInput");
+    if (searchInp) {
+      searchInp.addEventListener("input", function () {
+        state.query = searchInp.value || "";
         refreshResults();
       });
+      searchInp.addEventListener("keydown", function (ev) {
+        var kc = ev.keyCode || ev.which;
+        if (kc === 13 || kc === 23 || kc === 160 || ev.key === "Enter") {
+          ev.preventDefault();
+          ev.stopPropagation();
+          submitSearch(true);
+        }
+      });
+    }
+
+    var submitBtn = document.getElementById("btnSearchSubmit");
+    if (submitBtn) {
+      submitBtn.onclick = function () { submitSearch(true); };
     }
 
     var vkButtons = vk.querySelectorAll(".vk-key");
@@ -283,6 +309,10 @@
       vkButtons[k].onclick = (function (btn) {
         return function () {
           var key = btn.getAttribute("data-key");
+          if (key === "SUBMIT") {
+            submitSearch(true);
+            return;
+          }
           if (key === "SPACE") state.query += " ";
           else if (key === "BACK") state.query = state.query.slice(0, -1);
           else if (key === "CLEAR") state.query = "";
@@ -290,6 +320,10 @@
           refreshResults();
         };
       })(vkButtons[k]);
+    }
+
+    if (!isMobile && global.CsoroflixNav) {
+      global.CsoroflixNav.focusById("vk-1-0");
     }
 
     function cycleOption(btnId, field, options, labelsMap) {
