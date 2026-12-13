@@ -615,6 +615,52 @@ body.energy-save .app-shell {
   padding: 8px 4px 26px;
 }
 
+.genres-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 8px 4px 26px;
+  width: 100%;
+}
+
+.genre-hub-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  white-space: normal;
+  overflow: hidden;
+}
+
+.genre-hub-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  line-height: 1.25;
+}
+
+.genre-hub-count {
+  flex-shrink: 0;
+  margin-left: 10px;
+  white-space: nowrap;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.86em;
+  font-weight: 800;
+  background: rgba(255, 184, 0, 0.16);
+  border: 1px solid rgba(255, 184, 0, 0.5);
+  color: var(--gold);
+}
+
+.genre-hub-btn.is-focused .genre-hub-count,
+.genre-hub-btn:focus .genre-hub-count {
+  background: rgba(12, 17, 27, 0.72);
+  color: #FFE082;
+}
+
 .pagination-bar {
   display: flex;
   align-items: center;
@@ -2211,6 +2257,17 @@ body.tv-mode .movies-grid {
   gap: calc(6px + 0.55vw);
 }
 
+body.tv-mode .genres-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(8px + 0.5vw);
+}
+
+body.tv-mode .genre-hub-btn {
+  padding: calc(8px + 0.4vh) calc(10px + 0.6vw);
+  font-size: calc((11px + 0.48vw) * var(--ui-scale));
+}
+
 body.tv-mode .poster-card {
   width: calc((72px + 5.8vw) * var(--ui-scale));
   max-width: 240px;
@@ -2297,6 +2354,7 @@ body.tv-mode .vk-actions-grid .vk-key {
   .detail-top { flex-direction: column; gap: 18px; }
   .detail-poster { width: 190px; height: 280px; }
   .admin-two-col { grid-template-columns: 1fr; }
+  .genres-btn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Small Tablets & Large Phones (<= 820px) */
@@ -2343,6 +2401,7 @@ body.tv-mode .vk-actions-grid .vk-key {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
   }
+  .genres-btn-grid { grid-template-columns: 1fr; }
   .poster-img-wrap { height: 112px !important; }
   body.mobile-mode .poster-body { padding: 5px; }
   body.mobile-mode .poster-title { font-size: calc(11px * var(--ui-scale)); }

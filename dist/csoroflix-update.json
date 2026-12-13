@@ -1,9 +1,9 @@
 {
-  "versionCode": 20,
-  "versionName": "1.0.19",
-  "apkFilename": "CSOROFLIX-android-v1.0.19.apk",
-  "apkFileId": "1CHOjJLPoCm3jTQsDNWqVQozbyQrmPd_S",
-  "sha256": "eb22dddc1ef64b01e6cc00455dc660024632fe71fb362efa22d93b9fdbfec58c",
+  "versionCode": 21,
+  "versionName": "1.0.20",
+  "apkFilename": "CSOROFLIX-android-v1.0.20.apk",
+  "apkFileId": "1G6umRsOoRI11OdVTpeWMXNB-5NKyAKJy",
+  "sha256": "2a1652f3c608595e524fd9f76ce97dd7e697dbbff284f0161fa3d78cf695d8d7",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "TV kereső OK-gomb és billentyűzet elrendezés javítása (KERESÉS gombbal), teljes képernyős káva-nélküli videólejátszás, D-pad távirányító átvétel nagyítással és tekeréssel."
+  "changelog": "Műfajok nézet jobb oldali darabszámának teljes láthatósága TV-n és böngészőben, valamint a telefonos távirányító TV-n indítás funkciójának javítása."
 }

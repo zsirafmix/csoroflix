@@ -611,7 +611,7 @@
     startSource(resumeSeconds || 0);
   }
 
-  function close() {
+  function close(skipOnClose) {
     clearPlaybackTimers();
     if (nativeVideoEl) {
       try { nativeVideoEl.pause(); nativeVideoEl.removeAttribute("src"); nativeVideoEl.load(); } catch (e) {}
@@ -647,7 +647,7 @@
     if (!global.CsoroflixNav.popFocus()) {
       global.CsoroflixNav.ensureFocus();
     }
-    if (onCloseCallback) onCloseCallback();
+    if (!skipOnClose && onCloseCallback) onCloseCallback();
   }
 
   function setSleepTimer(minutes) {
@@ -871,9 +871,15 @@
   global.CsoroflixPlayer = {
     open: open,
     close: close,
+    closePlayer: function (silent) {
+      if (!overlay.classList.contains("hidden")) {
+        close(!!silent);
+      }
+    },
     isOpen: function () { return !overlay.classList.contains("hidden"); },
     getCurrentMovieTitle: function () { return currentMovie ? (currentMovie.hungarian_title || currentMovie.title || "") : ""; },
     showHud: showHud,
+    togglePlayPause: togglePlayPause,
     setSleepTimer: setSleepTimer,
     seekRelative: seekDelta,
     nextSource: function () {
