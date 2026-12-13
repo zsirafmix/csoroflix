@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.13.1410",
-  "total_items": 2835,
+  "version": "2026.12.13.1547",
+  "total_items": 2868,
   "chunk_size": 50,
   "chunks": [
     {
@@ -81,7 +81,7 @@
     {
       "path": "search/chunks/chunk-016.json",
       "count": 50,
-      "bytes": 30968
+      "bytes": 30980
     },
     {
       "path": "search/chunks/chunk-017.json",
@@ -126,7 +126,7 @@
     {
       "path": "search/chunks/chunk-025.json",
       "count": 50,
-      "bytes": 30486
+      "bytes": 30487
     },
     {
       "path": "search/chunks/chunk-026.json",
@@ -276,7 +276,7 @@
     {
       "path": "search/chunks/chunk-055.json",
       "count": 50,
-      "bytes": 29624
+      "bytes": 29625
     },
     {
       "path": "search/chunks/chunk-056.json",
@@ -285,12 +285,18 @@
     },
     {
       "path": "search/chunks/chunk-057.json",
-      "count": 35,
-      "bytes": 21596
+      "count": 50,
+      "bytes": 30643
+    },
+    {
+      "path": "search/chunks/chunk-058.json",
+      "count": 18,
+      "bytes": 9670
     }
   ],
   "facets": {
     "years": [
+      2027,
       2026,
       2025,
       2024,

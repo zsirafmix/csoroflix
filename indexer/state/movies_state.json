@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:02:16Z",
+  "updated_at": "2026-12-13T15:39:39Z",
   "movies": [
     {
       "id": "videa-nvaz-0-2007",
@@ -54099,7 +54099,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:38Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54116,7 +54116,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:38Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -54201,7 +54201,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:37Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54218,7 +54218,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:37Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -54302,7 +54302,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:37Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54319,7 +54319,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:37Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Alacsony TMDB-egyezési pontszám (0.59)",
@@ -54367,7 +54367,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:37Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54384,7 +54384,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:37Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -54455,7 +54455,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:37Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54472,7 +54472,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:37Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -54562,7 +54562,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:37Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54579,7 +54579,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:37Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -54659,7 +54659,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:37Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54676,7 +54676,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:37Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -54764,7 +54764,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:36Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54781,7 +54781,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:36Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -54866,7 +54866,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:36Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54883,7 +54883,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:36Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -54970,7 +54970,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:36Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -54987,7 +54987,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:36Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -55068,7 +55068,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:36Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55085,7 +55085,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:36Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -55167,7 +55167,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:35Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55184,7 +55184,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:35Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -55285,7 +55285,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:35Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55302,7 +55302,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:35Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -55388,7 +55388,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:35Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55405,7 +55405,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:35Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -55483,7 +55483,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:35Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55500,7 +55500,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:35Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -55552,7 +55552,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:35Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55569,7 +55569,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:35Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -55652,7 +55652,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:34Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55669,7 +55669,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:34Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -55756,7 +55756,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:34Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55773,7 +55773,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:34Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -55889,7 +55889,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:34Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -55906,7 +55906,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:34Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56009,7 +56009,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:34Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56026,7 +56026,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:34Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56117,7 +56117,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:34Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56134,7 +56134,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:34Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56211,7 +56211,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:33Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56226,7 +56226,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:33Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56243,7 +56243,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:33Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56330,7 +56330,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:33Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56347,7 +56347,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:33Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56421,7 +56421,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:33Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56438,7 +56438,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:33Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56532,7 +56532,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:32Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56549,7 +56549,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:32Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56637,7 +56637,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:32Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56654,7 +56654,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:32Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56742,7 +56742,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:32Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56759,7 +56759,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:32Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56848,7 +56848,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:32Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56865,7 +56865,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:32Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -56951,7 +56951,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:32Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -56968,7 +56968,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:32Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -57065,7 +57065,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:31Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57082,7 +57082,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:31Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -57128,7 +57128,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:31Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57145,7 +57145,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:31Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -57233,7 +57233,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:31Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57250,7 +57250,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:31Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -57298,7 +57298,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:31Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57315,7 +57315,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:31Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -57363,7 +57363,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:31Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57380,7 +57380,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:31Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -57454,7 +57454,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:30Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57471,7 +57471,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:30Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Alacsony TMDB-egyezési pontszám (0.67)",
@@ -57519,7 +57519,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:30Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57536,7 +57536,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:30Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -57582,7 +57582,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:30Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57599,7 +57599,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:30Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -57692,7 +57692,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:30Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57709,7 +57709,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:30Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -57802,7 +57802,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:30Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57819,7 +57819,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:30Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -57865,7 +57865,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:29Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57882,7 +57882,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:29Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -57968,7 +57968,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:29Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -57983,7 +57983,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:29Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58000,7 +58000,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:29Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -58079,7 +58079,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:29Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58096,7 +58096,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:29Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -58188,7 +58188,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:28Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58205,7 +58205,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:28Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -58282,7 +58282,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:28Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58299,7 +58299,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:28Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -58400,7 +58400,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:28Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58417,7 +58417,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:28Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -58492,7 +58492,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:28Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58509,7 +58509,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:28Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -58589,7 +58589,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:28Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58606,7 +58606,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:28Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -58691,7 +58691,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:27Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58708,7 +58708,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:27Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -58754,7 +58754,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:27Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58771,7 +58771,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:27Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -58819,7 +58819,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:27Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58836,7 +58836,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:27Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -58925,7 +58925,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:27Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58940,7 +58940,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:27Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -58957,7 +58957,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:27Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -59003,7 +59003,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:26Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -59020,7 +59020,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:26Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -59068,7 +59068,7 @@
           "quality": "1080p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:26Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -59085,7 +59085,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:26Z",
       "availability_status": "available",
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító; Hiányzó plakátkép",
@@ -59168,7 +59168,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:26Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -59185,7 +59185,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:26Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -59277,7 +59277,7 @@
           "quality": "720p",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:26Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -59294,7 +59294,7 @@
       ],
       "best_quality": "720p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:26Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -59383,7 +59383,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:26Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -59400,7 +59400,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:26Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -59478,7 +59478,7 @@
           "quality": "ismeretlen",
           "status": "available",
           "consecutive_failures": 0,
-          "last_checked": "2026-12-02T15:42:19Z",
+          "last_checked": "2026-12-13T15:47:25Z",
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
@@ -59495,7 +59495,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-02T15:42:19Z",
+      "last_checked": "2026-12-13T15:47:25Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -78726,20 +78726,40 @@
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
+        },
+        {
+          "vcode": "hKKMYVQRsI4j5rvI",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, magyar)",
+          "watch_url": "https://videa.hu/videok/film-animacio/a-masik-mami-other-mommy-alec-secareanu-arian-moayed-hKKMYVQRsI4j5rvI",
+          "embed_url": "https://videa.hu/player?v=hKKMYVQRsI4j5rvI",
+          "language": "magyar",
+          "subtitles": "nincs",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
         }
       ],
       "available_languages": [
-        "ismeretlen"
+        "ismeretlen",
+        "magyar"
       ],
       "subtitles": [
-        "ismeretlen"
+        "ismeretlen",
+        "nincs"
       ],
       "qualities": [
-        "ismeretlen"
+        "ismeretlen",
+        "1080p"
       ],
-      "best_quality": "ismeretlen",
+      "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-11T17:53:45Z",
+      "last_checked": "2026-12-13T15:39:39Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -92795,6 +92815,23 @@
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
+        },
+        {
+          "vcode": "D7w5lRd4zRfBD7Mj",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/supergirl-2026-film-animacio-D7w5lRd4zRfBD7Mj",
+          "embed_url": "https://videa.hu/player?v=D7w5lRd4zRfBD7Mj",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
         }
       ],
       "available_languages": [
@@ -92811,7 +92848,7 @@
       ],
       "best_quality": "1080p",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-11T17:45:56Z",
+      "last_checked": "2026-12-13T15:39:39Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -92902,6 +92939,23 @@
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
+        },
+        {
+          "vcode": "l2Yxu1BdskbAQ11u",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/superhero-2008-film-animacio-l2Yxu1BdskbAQ11u",
+          "embed_url": "https://videa.hu/player?v=l2Yxu1BdskbAQ11u",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
         }
       ],
       "available_languages": [
@@ -92915,7 +92969,7 @@
       ],
       "best_quality": "ismeretlen",
       "added_at": "2026-12-02T15:42:19Z",
-      "last_checked": "2026-12-07T11:10:55Z",
+      "last_checked": "2026-12-13T15:39:39Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -119616,6 +119670,23 @@
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
+        },
+        {
+          "vcode": "znYgJtojLprS17QQ",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, magyar)",
+          "watch_url": "https://videa.hu/videok/film-animacio/kapj-el-ha-tudsz-catch-amy-adams-me-if-you-can-znYgJtojLprS17QQ",
+          "embed_url": "https://videa.hu/player?v=znYgJtojLprS17QQ",
+          "language": "magyar",
+          "subtitles": "nincs",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
         }
       ],
       "available_languages": [
@@ -119625,11 +119696,12 @@
         "nincs"
       ],
       "qualities": [
-        "720p"
+        "720p",
+        "1080p"
       ],
-      "best_quality": "720p",
+      "best_quality": "1080p",
       "added_at": "2026-12-03T16:03:17Z",
-      "last_checked": "2026-12-03T16:03:17Z",
+      "last_checked": "2026-12-13T15:39:39Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -225673,6 +225745,23 @@
           "last_error": "",
           "tv_compatible": true,
           "doctor_status": "tv_compatible"
+        },
+        {
+          "vcode": "DAdLJCGHyDP9Ell5",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/lokott-testorok-2-ordogi-kaland-film-animacio-DAdLJCGHyDP9Ell5",
+          "embed_url": "https://videa.hu/player?v=DAdLJCGHyDP9Ell5",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
         }
       ],
       "available_languages": [
@@ -225683,11 +225772,12 @@
       ],
       "qualities": [
         "720p",
-        "ismeretlen"
+        "ismeretlen",
+        "1080p"
       ],
-      "best_quality": "720p",
+      "best_quality": "1080p",
       "added_at": "2026-12-12T15:16:37Z",
-      "last_checked": "2026-12-12T16:37:21Z",
+      "last_checked": "2026-12-13T15:39:39Z",
       "availability_status": "available",
       "uncertain": false,
       "uncertain_reason": "",
@@ -234085,6 +234175,2663 @@
       "uncertain": true,
       "uncertain_reason": "Nincs TMDB-azonosító",
       "match_confidence": 0.12763157894736843,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-the-rational-life-1-5-yrapra",
+      "tmdb_id": null,
+      "hungarian_title": "The Rational Life 1 5",
+      "original_title": "The Rational Life 1 5",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 61,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3914438.2276700.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3914438.2276700.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3914438.2276700.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "YRApRArTq3R2fbEe",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/the-rational-life-1-5-film-animacio-YRApRArTq3R2fbEe",
+          "embed_url": "https://videa.hu/player?v=YRApRArTq3R2fbEe",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-tarr-bela-a-londoni-ferfi-2007",
+      "tmdb_id": null,
+      "hungarian_title": "Tarr Béla: A londoni férfi",
+      "original_title": "Tarr Béla: A londoni férfi",
+      "year": 2007,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 133,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3914383.2506194.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3914383.2506194.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3914383.2506194.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "n1mWCUNOVzGlIoBD",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/tarr-bela-a-londoni-ferfi-film-animacio-n1mWCUNOVzGlIoBD",
+          "embed_url": "https://videa.hu/player?v=n1mWCUNOVzGlIoBD",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-31682",
+      "tmdb_id": 31682,
+      "hungarian_title": "A hihetetlenül zsugorodó ember",
+      "original_title": "The Incredible Shrinking Man",
+      "year": 1957,
+      "genres": [
+        "Sci-Fi",
+        "Horror"
+      ],
+      "overview": "Egy különös sugárzás és egy rovarirtó együttes hatásának köszönhetően Scott Carey elképesztő módon zsugorodni kezd. A folyamat visszafordíthatatlannak látszik, s bár az orvosok próbálnak segíteni rajta, és felesége is mellette áll, hamarosan már pár centi magasan kell küzdenie az életben maradásért.",
+      "runtime": 81,
+      "rating": 7.5,
+      "vote_count": 604,
+      "popularity": 3.01,
+      "certification": "NR",
+      "director": "Jack Arnold",
+      "cast": [
+        "Grant Williams",
+        "Randy Stuart",
+        "April Kent",
+        "Paul Langton",
+        "Raymond Bailey",
+        "William Schallert",
+        "Frank J. Scannell",
+        "Helene Marshall"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/vReYNuCJya07BWRyGHJc6LFrDBX.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/vReYNuCJya07BWRyGHJc6LFrDBX.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/bd9lxQ4SgnNb6NPIph4pz5HGLpY.jpg",
+      "keywords": [
+        "husband wife relationship",
+        "based on novel or book",
+        "radiation",
+        "cat",
+        "giant spider",
+        "surrealism",
+        "shrinking",
+        "radioactivity",
+        "basement",
+        "miniaturization",
+        "black and white",
+        "tarantula",
+        "survival horror",
+        "presumed dead",
+        "dollhouse",
+        "disability",
+        "mist",
+        "existentialism",
+        "emasculation",
+        "shrunken human",
+        "big gigantic"
+      ],
+      "tmdb_recommendations": [
+        9599,
+        1101383,
+        37618,
+        17898,
+        1284041,
+        14836,
+        13581,
+        4858,
+        739990,
+        72710,
+        345940,
+        11772
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "scifi",
+        "horror",
+        "klasszikus-filmek"
+      ],
+      "sources": [
+        {
+          "vcode": "PfagvBhjtNYSoV11",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, feliratos)",
+          "watch_url": "https://videa.hu/videok/film-animacio/a-hihetetlenul-zsugorodo-ember-feliratos-film-animacio-PfagvBhjtNYSoV11",
+          "embed_url": "https://videa.hu/player?v=PfagvBhjtNYSoV11",
+          "language": "feliratos",
+          "subtitles": "magyar",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "feliratos"
+      ],
+      "subtitles": [
+        "magyar"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 0.925,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-1061474",
+      "tmdb_id": 1061474,
+      "hungarian_title": "Superman",
+      "original_title": "Superman",
+      "year": 2025,
+      "genres": [
+        "Sci-Fi",
+        "Kaland",
+        "Akció"
+      ],
+      "overview": "Harminc évvel ezelőtt Jor-El és Lara Lor-Van útnak indították újszülött fiukat, Kal-Elt a Földre, hogy megmentsék a Krypton bolygó pusztulásától. A fiú Smallville-ben nőtt fel, ahol Jonathan és Martha Kent nevelték fel Clark Kentként. A Napból származó energiának köszönhetően a kryptonit fiú rendkívüli képességekre tett szert. Hősiességre szülei búcsúüzenete inspirálta — noha az út során részben megsérült az üzenet — így három évvel ezelőtt Supermanként lépett a nyilvánosság elé, a Föld legerősebb metahumánjaként, miközben a Metropoliszban működő Daily Planet újságnál dolgozik riporterként, Jimmy Olsen és Lois Lane oldalán. Lois kapcsolatban van Clarkkal, és tud a titkos identitásáról.",
+      "runtime": 130,
+      "rating": 7.3,
+      "vote_count": 5891,
+      "popularity": 28.25,
+      "certification": "12",
+      "director": "James Gunn",
+      "cast": [
+        "David Corenswet",
+        "Rachel Brosnahan",
+        "Nicholas Hoult",
+        "Edi Gathegi",
+        "Nathan Fillion",
+        "Isabela Merced",
+        "María Gabriela de Faría",
+        "Skyler Gisondo"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/yRBc6WY3r1Fz5Cjd6DhSvzqunED.jpg",
+      "keywords": [
+        "dual identity",
+        "superhero",
+        "based on comic",
+        "dog",
+        "super power",
+        "reboot",
+        "kaiju",
+        "modern day adaptation",
+        "aftercreditsstinger",
+        "duringcreditsstinger",
+        "epic battle",
+        "supervillain",
+        "calm",
+        "dc universe (dcu)",
+        "anti-imperialism",
+        "adoring",
+        "amused",
+        "bold",
+        "cheerful",
+        "enthusiastic"
+      ],
+      "tmdb_recommendations": [
+        298618,
+        447365,
+        127585,
+        436270,
+        283995,
+        24428,
+        609681,
+        100402,
+        297556,
+        118340,
+        299536,
+        284054
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "scifi",
+        "kaland",
+        "akcio"
+      ],
+      "sources": [
+        {
+          "vcode": "L92VMSfLPTidunCZ",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/superman-2025-film-animacio-L92VMSfLPTidunCZ",
+          "embed_url": "https://videa.hu/player?v=L92VMSfLPTidunCZ",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-three-days-of-a-blind-girl-maang-lui-72-siu-si-1993",
+      "tmdb_id": null,
+      "hungarian_title": "Three Days of a Blind Girl Maang lui 72 siu si",
+      "original_title": "Three Days of a Blind Girl Maang lui 72 siu si",
+      "year": 1993,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 88,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3914333.2686690.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3914333.2686690.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3914333.2686690.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "0LfhuUrAiYVqFj4M",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/three-days-of-a-blind-horror-thriller-cantonese-0LfhuUrAiYVqFj4M",
+          "embed_url": "https://videa.hu/player?v=0LfhuUrAiYVqFj4M",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.41250000000000003,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-11324",
+      "tmdb_id": 11324,
+      "hungarian_title": "Viharsziget",
+      "original_title": "Shutter Island",
+      "year": 2010,
+      "genres": [
+        "Dráma",
+        "Thriller",
+        "Rejtély"
+      ],
+      "overview": "A világtól elzárva, a Massachusetts állam partjainál fekvő kis szigeten lévő elmegyógyintézetben tartják fogva az Egyesült Államok legveszedelmesebb elmebeteg bűnözőit. Amikor az ötvenes években a szigorúan őrzött intézményből megmagyarázhatatlan módon megszökik egy gyilkosságért elítélt nő, az igazgató, Dr. Cawley kénytelen külső segítséget kérni. Két rendőrbíró, Teddy Daniels és Chuck Aule utazik a szigetre, hogy kiderítse, mi történt, és megtalálja a szökevényt. Danielsnek nemcsak a munkáját hátráltató pszichiáterrel, hanem a saját démonaival is meg kell küzdenie.",
+      "runtime": 138,
+      "rating": 8.2,
+      "vote_count": 26983,
+      "popularity": 22.25,
+      "certification": "16",
+      "director": "Martin Scorsese",
+      "cast": [
+        "Leonardo DiCaprio",
+        "Mark Ruffalo",
+        "Ben Kingsley",
+        "Max von Sydow",
+        "Michelle Williams",
+        "Emily Mortimer",
+        "Patricia Clarkson",
+        "Jackie Earle Haley"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/eCXbywaG2BEbQ2BJUsp6uxWHBUT.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/eCXbywaG2BEbQ2BJUsp6uxWHBUT.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/rbZvGN1A1QyZuoKzhCw8QPmf2q0.jpg",
+      "keywords": [
+        "island",
+        "based on novel or book",
+        "concentration camp",
+        "hurricane",
+        "investigation",
+        "psychiatric hospital",
+        "mental institution",
+        "escaped patient",
+        "psychologist",
+        "psychological thriller",
+        "doctor",
+        "missing person",
+        "ex military",
+        "neo-noir",
+        "criminally insane",
+        "1950s",
+        "philosophical",
+        "haunting past",
+        "inspirational",
+        "visions",
+        "mystery",
+        "intense",
+        "depressing",
+        "dachau"
+      ],
+      "tmdb_recommendations": [
+        22473,
+        63,
+        8512,
+        26039,
+        274,
+        504562,
+        1700,
+        33195,
+        37258,
+        823766,
+        14755,
+        8066
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "drama",
+        "thriller"
+      ],
+      "sources": [
+        {
+          "vcode": "xLs3nhUC8aBWp9yz",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, magyar)",
+          "watch_url": "https://videa.hu/videok/film-animacio/viharsziget-shutter-island-2010-1080p-ben-kingsley-feszultseggel-teli-rejtely-xLs3nhUC8aBWp9yz",
+          "embed_url": "https://videa.hu/player?v=xLs3nhUC8aBWp9yz",
+          "language": "magyar",
+          "subtitles": "nincs",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "magyar"
+      ],
+      "subtitles": [
+        "nincs"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-606234",
+      "tmdb_id": 606234,
+      "hungarian_title": "Teremtőm",
+      "original_title": "Archive",
+      "year": 2020,
+      "genres": [
+        "Sci-Fi",
+        "Dráma",
+        "Thriller"
+      ],
+      "overview": "2038: George Almore egy valódi, embernek megfelelő mesterséges intelligencián dolgozik. Legújabb prototípusa szinte készen áll. Ez az érzékeny szakasz viszont a legveszélyesebb. Különösen, mivel olyan célja van, amelyet minden áron el kell rejtenie: újra találkozni a halott feleségével.",
+      "runtime": 109,
+      "rating": 6.4,
+      "vote_count": 908,
+      "popularity": 5.44,
+      "certification": "16",
+      "director": "Gavin Rothery",
+      "cast": [
+        "Theo James",
+        "Stacy Martin",
+        "Rhona Mitra",
+        "Peter Ferdinando",
+        "Lia Williams",
+        "Toby Jones",
+        "Richard Glover",
+        "Hans Peterson"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/uFp4zRHYPFVYQRvFsd6gGRYzT0K.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/uFp4zRHYPFVYQRvFsd6gGRYzT0K.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/u9YEh2xVAPVTKoaMNlB5tH6pXkm.jpg",
+      "keywords": [
+        "android",
+        "jealousy",
+        "artificial intelligence (a.i.)",
+        "isolation",
+        "memory",
+        "transhumanism",
+        "psychological thriller",
+        "car accident",
+        "robot",
+        "death",
+        "mortality",
+        "human android relationship",
+        "2030s"
+      ],
+      "tmdb_recommendations": [
+        1001835,
+        942199,
+        983282,
+        264660,
+        174675,
+        500664,
+        137333,
+        4965,
+        775996,
+        1635,
+        528502,
+        765245
+      ],
+      "origin_countries": [
+        "US",
+        "GB"
+      ],
+      "original_language": "en",
+      "categories": [
+        "scifi",
+        "drama",
+        "thriller"
+      ],
+      "sources": [
+        {
+          "vcode": "W1ixL9QIwC4jutvq",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, eredeti)",
+          "watch_url": "https://videa.hu/videok/film-animacio/teremtom-archive-2020-1080p-angol-film-animacio-lia-williams-W1ixL9QIwC4jutvq",
+          "embed_url": "https://videa.hu/player?v=W1ixL9QIwC4jutvq",
+          "language": "eredeti",
+          "subtitles": "magyar",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "eredeti"
+      ],
+      "subtitles": [
+        "magyar"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-570670",
+      "tmdb_id": 570670,
+      "hungarian_title": "A láthatatlan ember",
+      "original_title": "The Invisible Man",
+      "year": 2020,
+      "genres": [
+        "Thriller",
+        "Sci-Fi",
+        "Horror"
+      ],
+      "overview": "Cecilia Kass egy erőszakos kapcsolatban vergődik egy gazdag és briliáns tudóssal, de egyszer csak úgy dönt, hogy megszökik és elrejtőzik. Tervében segítségére van a nővére, egy gyerekkori barát és annak lánya. Amikor erőszakos exe öngyilkosságot követ el, és hatalmas vagyonának egy jelentős részét feleségére hagyja, Cecilia arra gyanakszik, hogy férje halála csak színjáték volt. Amikor az  események sora halálos fordulatot vesz, Cecilia elméje kezd megbomlani, miközben kétségbeesetten próbálja bizonyítani, hogy kísérti őt valaki, akit senki sem lát..",
+      "runtime": 124,
+      "rating": 7.1,
+      "vote_count": 6626,
+      "popularity": 9.8,
+      "certification": "16",
+      "director": "Leigh Whannell",
+      "cast": [
+        "Elisabeth Moss",
+        "Aldis Hodge",
+        "Storm Reid",
+        "Michael Dorman",
+        "Harriet Dyer",
+        "Oliver Jackson-Cohen",
+        "Benedict Hardie",
+        "Zara Michales"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/dWvM9E8gHG4mv8iBOc24wSgP51K.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/dWvM9E8gHG4mv8iBOc24wSgP51K.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/tweDJNQzBGgsWVF5MC8JhSAk07p.jpg",
+      "keywords": [
+        "based on novel or book",
+        "pregnancy",
+        "architect",
+        "fake suicide",
+        "stalker",
+        "remake",
+        "murder",
+        "domestic abuse",
+        "scientist",
+        "police detective",
+        "death",
+        "invisible person",
+        "mental hospital",
+        "angry",
+        "woman in peril",
+        "invisible man",
+        "frightened"
+      ],
+      "tmdb_recommendations": [
+        807356,
+        207933,
+        9383,
+        44698,
+        30694,
+        347548,
+        73588,
+        42344,
+        913290,
+        1142414,
+        30554,
+        814800
+      ],
+      "origin_countries": [
+        "AU",
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "thriller",
+        "scifi",
+        "horror"
+      ],
+      "sources": [
+        {
+          "vcode": "MAgtbNvmliy6EHGo",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, magyar)",
+          "watch_url": "https://videa.hu/videok/film-animacio/a-lathatatlan-ember-the-invisible-aldis-hodge-elisabeth-moss-MAgtbNvmliy6EHGo",
+          "embed_url": "https://videa.hu/player?v=MAgtbNvmliy6EHGo",
+          "language": "magyar",
+          "subtitles": "nincs",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "magyar"
+      ],
+      "subtitles": [
+        "nincs"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-858024",
+      "tmdb_id": 858024,
+      "hungarian_title": "Hamnet",
+      "original_title": "Hamnet",
+      "year": 2025,
+      "genres": [
+        "Dráma",
+        "Romantikus"
+      ],
+      "overview": "1580, Anglia. Az elszegényedett latintanár, William Shakespeare megismerkedik a szabadszellemű Agnes-szel, és a pár egymástól elragadtatva szenvedélyes viszonyba keveredik, amelynek vége házasság és három gyermek lesz. Viszont miközben Will a távoli Londonban egyengeti bimbózó színészi karrierjét, Agnes-nek egyedül kell helyt állnia otthon. Amikor tragédia történik, a pár egykor megingathatatlan köteléke próbára tétetik, ám a közös élményeik alapozzák meg Shakespeare időtlen remekművének, a Hamletnek a megírását.",
+      "runtime": 125,
+      "rating": 7.7,
+      "vote_count": 1819,
+      "popularity": 13.19,
+      "certification": "PG-13",
+      "director": "Chloé Zhao",
+      "cast": [
+        "Jessie Buckley",
+        "Paul Mescal",
+        "Emily Watson",
+        "Joe Alwyn",
+        "Jacobi Jupe",
+        "Noah Jupe",
+        "Olivia Lynes",
+        "Justine Mitchell"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/yt9m5CiU2MZkQoNl1kqLPODNR4t.jpg",
+      "keywords": [
+        "based on novel or book",
+        "grief",
+        "historical fiction",
+        "death in family",
+        "motherhood",
+        "woman director",
+        "16th century",
+        "somber",
+        "period film",
+        "sentimental",
+        "compassionate",
+        "tragic",
+        "based on real person"
+      ],
+      "tmdb_recommendations": [
+        345938,
+        6022,
+        10549,
+        25147,
+        9062,
+        345920,
+        10229,
+        3059,
+        3877,
+        47333,
+        1327862,
+        790867
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "drama",
+        "romantikus"
+      ],
+      "sources": [
+        {
+          "vcode": "APq43xvAmghyHIvQ",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, magyar)",
+          "watch_url": "https://videa.hu/videok/film-animacio/hamnet-2025-1080p-magyar-szinkron-bodhi-rae-breathnach-APq43xvAmghyHIvQ",
+          "embed_url": "https://videa.hu/player?v=APq43xvAmghyHIvQ",
+          "language": "magyar",
+          "subtitles": "nincs",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "magyar"
+      ],
+      "subtitles": [
+        "nincs"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-iafjjzqavlmqdcsd",
+      "tmdb_id": null,
+      "hungarian_title": "Сбогом на краля Бг субтитри",
+      "original_title": "Сбогом на краля Бг субтитри",
+      "year": 1989,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 119,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912690.2572853.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912690.2572853.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912690.2572853.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "iaFJjZQaVLMQDCSd",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/1989-film-animation-iaFJjZQaVLMQDCSd",
+          "embed_url": "https://videa.hu/player?v=iaFJjZQaVLMQDCSd",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-proxies-nf-multi-aac5-1-av1-downloadlink-2027",
+      "tmdb_id": null,
+      "hungarian_title": "Proxies NF Multi AAC5 1 AV1 Downloadlink👇🏻",
+      "original_title": "Proxies NF Multi AAC5 1 AV1 Downloadlink👇🏻",
+      "year": 2027,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 128,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3912672.2645986.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3912672.2645986.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3912672.2645986.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "wEpaxf9Zg0mSkqFW",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/proxies-2027-1080p-nf-web-2026-new-movie-wEpaxf9Zg0mSkqFW",
+          "embed_url": "https://videa.hu/player?v=wEpaxf9Zg0mSkqFW",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-bad-day-nf-multi-aac5-1-av1-downloadlink-2026",
+      "tmdb_id": null,
+      "hungarian_title": "Bad Day NF Multi AAC5 1 AV1 Downloadlink👇🏻",
+      "original_title": "Bad Day NF Multi AAC5 1 AV1 Downloadlink👇🏻",
+      "year": 2026,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 102,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3912648.2645986.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3912648.2645986.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3912648.2645986.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "Fxoe9fGwWBhrNPUN",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/bad-day-2026-1080p-nf-new-movie-akcio-Fxoe9fGwWBhrNPUN",
+          "embed_url": "https://videa.hu/player?v=Fxoe9fGwWBhrNPUN",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-41044",
+      "tmdb_id": 41044,
+      "hungarian_title": "Szívek hullámhosszán",
+      "original_title": "I'm Reed Fish",
+      "year": 2007,
+      "genres": [
+        "Vígjáték",
+        "Romantikus",
+        "Dráma"
+      ],
+      "overview": "Mud Meadows-ban mindenki kedveli Reed Fish-t (Jay Baruchel). Reed Fish ugyanis példaértékű életet él. Néhai édesapja nyomdokait követve a helyi rádió reggeli műsorát vezeti, amelyben a városka lakói panaszt tehetnek a polgármesternőnek (Katey Sagal), s eddig nem nagyon akadt olyan probléma, amit Reed Fish ne tudott volna megoldani. Nem is csoda, hogy csak úgy tobzódik a jóakarókban és barátokban. Látszólag magánéletében is minden klappol, hisz eljegyezte a város legmenőbb üzletemberének gyönyörű lányát (Alexis Bledel). Igen ám, csak egy nap betoppan a városba Reed egykori szerelme (Schuyler Fish), akiről már a gimiben is ódákat zengtek a fiúk, s Reed Fish bombabiztos élete szempillantás alatt feje tetejére áll.",
+      "runtime": 93,
+      "rating": 5.6,
+      "vote_count": 82,
+      "popularity": 1.47,
+      "certification": "PG-13",
+      "director": "Zackary Adler",
+      "cast": [
+        "Jay Baruchel",
+        "Alexis Bledel",
+        "Victor Rasuk",
+        "Schuyler Fisk",
+        "A.J. Cook",
+        "Katey Sagal",
+        "Shiri Appleby",
+        "Chris Parnell"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/wZvd53p6DJuSafgMbK1RaV6pmSe.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/wZvd53p6DJuSafgMbK1RaV6pmSe.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/udr5oGwXsCj9uYIodBPk6zXcEzz.jpg",
+      "keywords": [],
+      "tmdb_recommendations": [
+        13650,
+        24071,
+        1238379,
+        17956,
+        31016,
+        577533,
+        962664,
+        17106,
+        42383,
+        22215,
+        13808,
+        116014
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "vigjatek",
+        "romantikus",
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "9gqdxi08J5z67cYX",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/szivek-hullamhosszan-2006-film-animacio-romantikus-vigjatek-drama-9gqdxi08J5z67cYX",
+          "embed_url": "https://videa.hu/player?v=9gqdxi08J5z67cYX",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-409297",
+      "tmdb_id": 409297,
+      "hungarian_title": "Sötét Dal",
+      "original_title": "A Dark Song",
+      "year": 2016,
+      "genres": [
+        "Horror",
+        "Fantasy",
+        "Rejtély"
+      ],
+      "overview": "Egy elszánt fiatal nő és egy sérült okkultista az életüket és a lelküket is kockára teszik egy veszélyes rituálé miatt, amely révén elnyerhetnék azt, amire a legjobban szükségük van.",
+      "runtime": 100,
+      "rating": 6.3,
+      "vote_count": 633,
+      "popularity": 3.3,
+      "certification": "NR",
+      "director": "Liam Gavin",
+      "cast": [
+        "Catherine Walker",
+        "Steve Oram",
+        "Mark Huberman",
+        "Susan Loughnane",
+        "Nathan Vos",
+        "Martina Nunvarova",
+        "Breffni O'Connor",
+        "Sheila Moloney"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/n3qAfSJQplkFJM6q2Nqm8LkEHWa.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/n3qAfSJQplkFJM6q2Nqm8LkEHWa.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/cgOwcK8H9cYiPWKhGxAy7EBLaKU.jpg",
+      "keywords": [
+        "wales",
+        "angel",
+        "loss of loved one",
+        "ritual",
+        "supernatural",
+        "black magic",
+        "mansion",
+        "demon",
+        "alcoholic",
+        "occult",
+        "mourning",
+        "ghost",
+        "isolated house",
+        "disturbed",
+        "folk horror",
+        "salt",
+        "summoning spell",
+        "loss of child",
+        "train station",
+        "magic circle",
+        "gloomy",
+        "hopeful",
+        "ominous"
+      ],
+      "tmdb_recommendations": [
+        493922,
+        1480387,
+        26515,
+        547565,
+        1216191,
+        1086747,
+        11342,
+        588,
+        11096,
+        632357,
+        324544,
+        310131
+      ],
+      "origin_countries": [
+        "US",
+        "IE",
+        "GB"
+      ],
+      "original_language": "en",
+      "categories": [
+        "horror",
+        "fantasy"
+      ],
+      "sources": [
+        {
+          "vcode": "4N2MQg39uQQ7ekg3",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/a-dark-song-2016-film-animacio-4N2MQg39uQQ7ekg3",
+          "embed_url": "https://videa.hu/player?v=4N2MQg39uQQ7ekg3",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-687163",
+      "tmdb_id": 687163,
+      "hungarian_title": "A Hail Mary-küldetés",
+      "original_title": "Project Hail Mary",
+      "year": 2026,
+      "genres": [
+        "Sci-Fi",
+        "Kaland",
+        "Vígjáték"
+      ],
+      "overview": "Ryland Grace, a természettudománytanár egy űrhajón ébred, fényévekre az otthonától és semmire sem emlékszik - sem arra, hogy kicsoda, sem arra, hogyan került oda. Ahogy lassan visszanyeri az emlékeit, feltárul előtte a küldetése: meg kell fejtenie annak a rejtélyes anyagnak a titkát, amely a Nap kihunyását okozza. Tudományos ismereteire és szokatlan ötleteire támaszkodva kell megakadályoznia a Föld teljes kipusztulását… ám egy váratlan barátság révén talán mégsem kell egyedül szembenéznie a lehetetlennel.",
+      "runtime": 157,
+      "rating": 8.6,
+      "vote_count": 9264,
+      "popularity": 71.21,
+      "certification": "12",
+      "director": "Phil Lord, Christopher Miller",
+      "cast": [
+        "Ryan Gosling",
+        "Sandra Hüller",
+        "James Ortiz",
+        "Lionel Boyce",
+        "Milana Vayntrub",
+        "Ken Leung",
+        "Priya Kansara",
+        "Mia Soteriou"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/wD0dkVerZMQu2uv7C9pPKXNB2pm.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/wD0dkVerZMQu2uv7C9pPKXNB2pm.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+      "keywords": [
+        "friendship",
+        "coma",
+        "based on novel or book",
+        "bravery",
+        "sun",
+        "language barrier",
+        "space travel",
+        "space mission",
+        "alien",
+        "space",
+        "memory loss",
+        "suicide mission",
+        "astronaut",
+        "scientist",
+        "science teacher",
+        "save the planet",
+        "spaceship",
+        "interspecies friendship"
+      ],
+      "tmdb_recommendations": [
+        1518204,
+        696806,
+        7453,
+        118340,
+        188927,
+        1410,
+        74,
+        181812,
+        49529,
+        72710,
+        75612,
+        339964
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "scifi",
+        "kaland",
+        "vigjatek"
+      ],
+      "sources": [
+        {
+          "vcode": "WHYkbuqcb0v8YcL6",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/a-hail-mary-projekt-2026-film-animacio-ryan-gosling-WHYkbuqcb0v8YcL6",
+          "embed_url": "https://videa.hu/player?v=WHYkbuqcb0v8YcL6",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 0.943,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-tantara-hindi-season-1-complete-netflix-download-2026",
+      "tmdb_id": null,
+      "hungarian_title": "Tantara Hindi Season 1 Complete Netflix Downloadlink👇🏻",
+      "original_title": "Tantara Hindi Season 1 Complete Netflix Downloadlink👇🏻",
+      "year": 2026,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 411,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3912610.2645986.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3912610.2645986.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3912610.2645986.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "Ny87psACoU8gfpk5",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/tantara-2026-hindi-season-1-new-series-480p-Ny87psACoU8gfpk5",
+          "embed_url": "https://videa.hu/player?v=Ny87psACoU8gfpk5",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_note": "suspect_runtime",
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": [
+        "suspect_runtime"
+      ]
+    },
+    {
+      "id": "videa-langolierek-az-ido-fogsagaban-cimu-horrorfilm-cs-2i1fft",
+      "tmdb_id": null,
+      "hungarian_title": "Langolierek Az idő fogságában című horrorfilm. Csak 18 éven felülieknek. Készült Stephen King könyvé",
+      "original_title": "Langolierek Az idő fogságában című horrorfilm. Csak 18 éven felülieknek. Készült Stephen King könyvé",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 179,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912614.2333802.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912614.2333802.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912614.2333802.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "2i1fFTcyw7s0O4BL",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/langolierek-az-ido-fogsagaban-cimu-film-animacio-2i1fFTcyw7s0O4BL",
+          "embed_url": "https://videa.hu/player?v=2i1fFTcyw7s0O4BL",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-dogra-magra-1988",
+      "tmdb_id": null,
+      "hungarian_title": "Dogra Magra",
+      "original_title": "Dogra Magra",
+      "year": 1988,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 109,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912581.2748882.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912581.2748882.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912581.2748882.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "vDXic8246aSinSRf",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, feliratos)",
+          "watch_url": "https://videa.hu/videok/film-animacio/dogra-magra-1988-magyar-felirattal-film-animacio-horror-vDXic8246aSinSRf",
+          "embed_url": "https://videa.hu/player?v=vDXic8246aSinSRf",
+          "language": "feliratos",
+          "subtitles": "magyar",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "feliratos"
+      ],
+      "subtitles": [
+        "magyar"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.3361111111111111,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-13494",
+      "tmdb_id": 13494,
+      "hungarian_title": "Vörös Szonja",
+      "original_title": "Red Sonja",
+      "year": 2025,
+      "genres": [
+        "Kaland",
+        "Akció",
+        "Fantasy"
+      ],
+      "overview": "Egy gonosz zsarnok rabszolgájaként, aki el akarja pusztítani népét, a barbár vadásznő, Vörös Szonja kénytelen egyesíteni egy csapat valószínűtlen harcost, hogy szembeszálljanak Dragannal és halálos menyasszonyával, Sötét Annisiaval.  (Bolla Eszter)",
+      "runtime": 111,
+      "rating": 5.6,
+      "vote_count": 286,
+      "popularity": 4.85,
+      "certification": "R",
+      "director": "MJ Bassett",
+      "cast": [
+        "Matilda Lutz",
+        "Robert Sheehan",
+        "Wallis Day",
+        "Luke Pasqualino",
+        "Michael Bisping",
+        "Martyn Ford",
+        "Eliza Matengu",
+        "Danica Davis"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/jrpHLVFyMVwiF13XRXispSfQHoO.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/jrpHLVFyMVwiF13XRXispSfQHoO.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/xSD0q1FiuZkvHuy7uscOLbmd1hR.jpg",
+      "keywords": [
+        "monster",
+        "swordplay",
+        "villainess",
+        "queen",
+        "talisman",
+        "based on comic",
+        "goddess",
+        "high fantasy",
+        "female warrior",
+        "sword and sorcery",
+        "disrespectful",
+        "goddess asherah",
+        "asherah"
+      ],
+      "tmdb_recommendations": [
+        9610,
+        666243,
+        9387,
+        1312833,
+        388191,
+        522417,
+        759175,
+        60304,
+        32985,
+        324544,
+        16774,
+        346672
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "kaland",
+        "akcio",
+        "fantasy"
+      ],
+      "sources": [
+        {
+          "vcode": "E2PcCkHciaRqwFMj",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/voros-szonja-2025-akcio-drama-fantasy-E2PcCkHciaRqwFMj",
+          "embed_url": "https://videa.hu/player?v=E2PcCkHciaRqwFMj",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-lokott-orokosok-vigujatek-1993",
+      "tmdb_id": null,
+      "hungarian_title": "Lökött örökösök (Vígujáték",
+      "original_title": "Lökött örökösök (Vígujáték",
+      "year": 1993,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 83,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912471.2510630.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912471.2510630.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912471.2510630.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "retro-mozi"
+      ],
+      "sources": [
+        {
+          "vcode": "zapx7ZkbBB4lc6PT",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/lokott-orokosok-full-hd-vigujatek-film-animacio-zapx7ZkbBB4lc6PT",
+          "embed_url": "https://videa.hu/player?v=zapx7ZkbBB4lc6PT",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-lokott-testorok-03-2005",
+      "tmdb_id": null,
+      "hungarian_title": "Lökött testőrök 03.",
+      "original_title": "Haláli hajózás (Ví gjáték",
+      "year": 2005,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 93,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912414.2510630.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912414.2510630.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912414.2510630.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "jwJCYmo4fWgVPT1i",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/lokott-testorok-03.-halali-hajozas-film-animacio-jwJCYmo4fWgVPT1i",
+          "embed_url": "https://videa.hu/player?v=jwJCYmo4fWgVPT1i",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-rphao2dtqdxc5m3i",
+      "tmdb_id": null,
+      "hungarian_title": "Жертва под наем Бг субтитри",
+      "original_title": "Жертва под наем Бг субтитри",
+      "year": 1998,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 98,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3912396.2572853.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3912396.2572853.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3912396.2572853.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "RpHAo2DTQdxc5m3i",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/1998-film-animation-RpHAo2DTQdxc5m3i",
+          "embed_url": "https://videa.hu/player?v=RpHAo2DTQdxc5m3i",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-szerelmes-almodozok-39-46-br0v2f",
+      "tmdb_id": null,
+      "hungarian_title": "Szerelmes álmodozók 39 - 46",
+      "original_title": "Szerelmes álmodozók 39 - 46",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 316,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912384.2480738.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912384.2480738.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912384.2480738.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "bR0V2FxAqKJfSd8i",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/szerelmes-almodozok-39-46-hd-film-animacio-sorozat-bR0V2FxAqKJfSd8i",
+          "embed_url": "https://videa.hu/player?v=bR0V2FxAqKJfSd8i",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-en-jatszom-rockyt-hdcam-netmozi-mkv-2026",
+      "tmdb_id": null,
+      "hungarian_title": "En Jatszom Rockyt HDCAM NetMozi mkv",
+      "original_title": "En Jatszom Rockyt HDCAM NetMozi mkv",
+      "year": 2026,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 120,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912380.2573261.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912380.2573261.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912380.2573261.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "zubXyW4M0nQCqmFb",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/en-jatszom-rockyt-2026-hdcam-film-animacio-zubXyW4M0nQCqmFb",
+          "embed_url": "https://videa.hu/player?v=zubXyW4M0nQCqmFb",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-tengerszint-felett-2024",
+      "tmdb_id": null,
+      "hungarian_title": "Tengerszint felett",
+      "original_title": "Tengerszint felett",
+      "year": 2024,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 91,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3898439.2602437.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3898439.2602437.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3898439.2602437.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "V9sw7qynILEU5Alw",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/tengerszint-felett-2024-akcio-anthony-mackie-V9sw7qynILEU5Alw",
+          "embed_url": "https://videa.hu/player?v=V9sw7qynILEU5Alw",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-kvizkiralyno-2023",
+      "tmdb_id": null,
+      "hungarian_title": "Kvízkirálynő",
+      "original_title": "Kvízkirálynő",
+      "year": 2023,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 99,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/custom_image/1.0.8.3898413.2602437.1",
+      "poster_large_url": "https://videa.hu/static/custom_image/1.0.8.3898413.2602437.1",
+      "backdrop_url": "https://videa.hu/static/custom_image/1.0.8.3898413.2602437.1",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "TSGHltOAn00caI9B",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/kvizkiralyno-hd-2023-awkwafina-film-animacio-TSGHltOAn00caI9B",
+          "embed_url": "https://videa.hu/player?v=TSGHltOAn00caI9B",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-heti-hetes-2006",
+      "tmdb_id": null,
+      "hungarian_title": "HETI HETES",
+      "original_title": ". 10. 08",
+      "year": 2006,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 55,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912347.2186717.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912347.2186717.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl_tmp/1.0.8.3912347.2186717.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "Gq4WGZyqGFbOFRRW",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/heti-hetes-2006.-10.-08-film-animacio-Gq4WGZyqGFbOFRRW",
+          "embed_url": "https://videa.hu/player?v=Gq4WGZyqGFbOFRRW",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.26944444444444443,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-90602",
+      "tmdb_id": 90602,
+      "hungarian_title": "Tokyo 10+01",
+      "original_title": "Tokyo 10+01",
+      "year": 2002,
+      "genres": [
+        "Akció"
+      ],
+      "overview": "(Angol nyelvű ismertető): A group of 11 criminals are trapped in a warehouse with bracelets. The 11 learn that they are part of a game where the prize is 3 million yen and a clean record. The object is to reach the Baron's house. However, the obstacles they face involve hunters with laser guns who will go after the contestants. It seems as if this game is fun...however, the game proves to be a battle of life and death.",
+      "runtime": 70,
+      "rating": 6.3,
+      "vote_count": 3,
+      "popularity": 0.82,
+      "certification": "KN",
+      "director": "Akihiro Higuchi",
+      "cast": [
+        "Eddie",
+        "加藤夏希",
+        "安藤政信",
+        "渋川清彦",
+        "篠井英介",
+        "Yuuta Sakamoto",
+        "Kei Getsu",
+        "Yuuta Takayanagi"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/eNdi4rnVkr4G1hnvajePH7PKe3C.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/eNdi4rnVkr4G1hnvajePH7PKe3C.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/pNr1atM17co8EBDSdvPR5DfU80y.jpg",
+      "keywords": [
+        "death game"
+      ],
+      "tmdb_recommendations": [
+        1499984,
+        1340102,
+        1178734,
+        62328,
+        32031,
+        894169,
+        72016,
+        15066,
+        13534,
+        1146344,
+        628847,
+        24056
+      ],
+      "origin_countries": [
+        "JP"
+      ],
+      "original_language": "ja",
+      "categories": [
+        "akcio"
+      ],
+      "sources": [
+        {
+          "vcode": "WIi3j9iQlRpFGmZU",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (ismeretlen, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/heti-hetes-2006.-10.-01-film-animacio-WIi3j9iQlRpFGmZU",
+          "embed_url": "https://videa.hu/player?v=WIi3j9iQlRpFGmZU",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "ismeretlen",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "ismeretlen"
+      ],
+      "best_quality": "ismeretlen",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Alacsony TMDB-egyezési pontszám (0.55)",
+      "match_confidence": 0.55,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-szerelmes-almodozok-31-38-zglinq",
+      "tmdb_id": null,
+      "hungarian_title": "Szerelmes álmodozók 31 - 38",
+      "original_title": "Szerelmes álmodozók 31 - 38",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 316,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912250.2480738.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912250.2480738.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912250.2480738.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "zGLiNQ4UtAvTgEF7",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/szerelmes-almodozok-31-38-hd-film-animacio-sorozat-zGLiNQ4UtAvTgEF7",
+          "embed_url": "https://videa.hu/player?v=zGLiNQ4UtAvTgEF7",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-szerelmes-almodozok-23-30-cyrhp8",
+      "tmdb_id": null,
+      "hungarian_title": "Szerelmes álmodozók 23 -30",
+      "original_title": "Szerelmes álmodozók 23 -30",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 322,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912141.2480738.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912141.2480738.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912141.2480738.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "CyrhP89bjZ3uI9bd",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/szerelmes-almodozok-23-30-hd-film-animacio-sorozat-CyrhP89bjZ3uI9bd",
+          "embed_url": "https://videa.hu/player?v=CyrhP89bjZ3uI9bd",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-24618",
+      "tmdb_id": 24618,
+      "hungarian_title": "Szavak és érzések",
+      "original_title": "Bee Season",
+      "year": 2005,
+      "genres": [
+        "Dráma",
+        "Családi"
+      ],
+      "overview": "A tizenegy éves Eliza családjában mindenki a saját gondjával van elfoglalva. Szülei, Saul és Miriam a házasságuk problémái elől a munkába temetkeznek, csak a karrierjük érdekli őket. A bátyja zenei tehetség, de bezárkózik a maga kamasz világába. Amikor Elizáról kiderül, hogy milyen érzéke van a helyesíráshoz, a megszokott családi rend kezd felborulni. Az újonnan felismert tehetsége azonban nemcsak örömet okoz a család életében, rengeteg, korábban nem sejtett titkok bukkannak napvilágra.",
+      "runtime": 104,
+      "rating": 5.2,
+      "vote_count": 103,
+      "popularity": 2.12,
+      "certification": "18",
+      "director": "Scott McGehee, David Siegel",
+      "cast": [
+        "Richard Gere",
+        "Juliette Binoche",
+        "Flora Cross",
+        "Max Minghella",
+        "Kate Bosworth",
+        "Corey Fischer",
+        "Sam Zuckerman",
+        "Joan Mankin"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/nkud2OuqnE2rt7FWFBDsdWq6tsC.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/nkud2OuqnE2rt7FWFBDsdWq6tsC.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/i8WBEj3vm8q1AXtb9Ommgi5EpRG.jpg",
+      "keywords": [
+        "based on novel or book",
+        "professor",
+        "berkeley",
+        "spelling bee",
+        "judaism"
+      ],
+      "tmdb_recommendations": [
+        489927,
+        19971,
+        500840,
+        619979,
+        40821,
+        176124,
+        326285,
+        57784,
+        202960,
+        414454,
+        1160360,
+        2649
+      ],
+      "origin_countries": [
+        "US"
+      ],
+      "original_language": "en",
+      "categories": [
+        "drama",
+        "csaladi"
+      ],
+      "sources": [
+        {
+          "vcode": "AWXHEzfimmQcXXW9",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, magyar)",
+          "watch_url": "https://videa.hu/videok/film-animacio/szavak-es-erzesek-bee-season-drama-felnovestortenet-film-AWXHEzfimmQcXXW9",
+          "embed_url": "https://videa.hu/player?v=AWXHEzfimmQcXXW9",
+          "language": "magyar",
+          "subtitles": "nincs",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "magyar"
+      ],
+      "subtitles": [
+        "nincs"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "tmdb-1230085",
+      "tmdb_id": 1230085,
+      "hungarian_title": "Hamu",
+      "original_title": "Kül",
+      "year": 2024,
+      "genres": [
+        "Romantikus",
+        "Dráma",
+        "Fantasy"
+      ],
+      "overview": "Egy gazdag családanya élete fenekestől felfordul, amikor olvasni kezdi egy regény kéziratát, és egy megrészegítő fantáziától egy veszélyes afférig különböző dolgokat él át.",
+      "runtime": 100,
+      "rating": 5.7,
+      "vote_count": 69,
+      "popularity": 1.77,
+      "certification": "16",
+      "director": "Erdem Tepegöz",
+      "cast": [
+        "Funda Eryiğit",
+        "Alperen Duymaz",
+        "Mehmet Günsür",
+        "Nur Sürer",
+        "Yıldıray Şahinler",
+        "Gökçe Eyüboğlu",
+        "Seda Türkmen",
+        "Canan Atalay"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w342/nAMKncgcDefiT6bRNPazRUwWzw8.jpg",
+      "poster_large_url": "https://image.tmdb.org/t/p/w500/nAMKncgcDefiT6bRNPazRUwWzw8.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w1280/fTsDaTNpWwbFIm4bVnLVHu9HNsm.jpg",
+      "keywords": [],
+      "tmdb_recommendations": [
+        15720,
+        172226,
+        470610,
+        933357,
+        19214,
+        16022,
+        2251,
+        763148,
+        610781,
+        744114,
+        1362101,
+        724089
+      ],
+      "origin_countries": [
+        "TR"
+      ],
+      "original_language": "tr",
+      "categories": [
+        "romantikus",
+        "drama",
+        "fantasy"
+      ],
+      "sources": [
+        {
+          "vcode": "CByumh5ZIaxm22dB",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (1080p, magyar)",
+          "watch_url": "https://videa.hu/videok/film-animacio/hamu-ashes-2024-1080p-magyar-alperen-duymaz-drama-CByumh5ZIaxm22dB",
+          "embed_url": "https://videa.hu/player?v=CByumh5ZIaxm22dB",
+          "language": "magyar",
+          "subtitles": "nincs",
+          "quality": "1080p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "magyar"
+      ],
+      "subtitles": [
+        "nincs"
+      ],
+      "qualities": [
+        "1080p"
+      ],
+      "best_quality": "1080p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": false,
+      "uncertain_reason": "",
+      "match_confidence": 1.0,
+      "demo": false,
+      "doctor_status": "tv_compatible",
+      "doctor_flags": []
+    },
+    {
+      "id": "videa-szerelmes-almodozok-15-22-a9iora",
+      "tmdb_id": null,
+      "hungarian_title": "Szerelmes álmodozók 15 -22",
+      "original_title": "Szerelmes álmodozók 15 -22",
+      "year": null,
+      "genres": [],
+      "overview": "Teljes film a Videa kínálatából. Részletes TMDB-leírás hamarosan frissül.",
+      "runtime": 323,
+      "rating": 0.0,
+      "popularity": 10.0,
+      "certification": "KN",
+      "director": "Ismeretlen",
+      "cast": [],
+      "poster_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912128.2480738.3",
+      "poster_large_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912128.2480738.3",
+      "backdrop_url": "https://videa.hu/static/thumbnail_xl/1.0.8.3912128.2480738.3",
+      "keywords": [],
+      "tmdb_recommendations": [],
+      "origin_countries": [],
+      "original_language": "",
+      "categories": [
+        "drama"
+      ],
+      "sources": [
+        {
+          "vcode": "A9IoRaprvPak5LUZ",
+          "provider": "videa",
+          "stream_type": "iframe",
+          "label": "Videa (720p, ismeretlen)",
+          "watch_url": "https://videa.hu/videok/film-animacio/szerelmes-almodozok-15-22-hd-film-animacio-sorozat-A9IoRaprvPak5LUZ",
+          "embed_url": "https://videa.hu/player?v=A9IoRaprvPak5LUZ",
+          "language": "ismeretlen",
+          "subtitles": "ismeretlen",
+          "quality": "720p",
+          "status": "available",
+          "consecutive_failures": 0,
+          "last_checked": "2026-12-13T15:39:39Z",
+          "last_error": "",
+          "tv_compatible": true,
+          "doctor_status": "tv_compatible"
+        }
+      ],
+      "available_languages": [
+        "ismeretlen"
+      ],
+      "subtitles": [
+        "ismeretlen"
+      ],
+      "qualities": [
+        "720p"
+      ],
+      "best_quality": "720p",
+      "added_at": "2026-12-13T15:39:39Z",
+      "last_checked": "2026-12-13T15:39:39Z",
+      "availability_status": "available",
+      "uncertain": true,
+      "uncertain_reason": "Nincs TMDB-azonosító",
+      "match_confidence": 0.0,
       "demo": false,
       "doctor_status": "tv_compatible",
       "doctor_flags": []
