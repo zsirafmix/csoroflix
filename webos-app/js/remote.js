@@ -301,10 +301,13 @@
 
   function sendCommandToTv(cmdObj) {
     var tv = loadSavedPairedTv();
+    var st = document.getElementById("remControlStatus");
     if (!tv) {
       remoteStatusMsg = "Nincs párosított TV.";
+      if (st) st.textContent = remoteStatusMsg;
       return;
     }
+    if (st) st.textContent = "Parancs küldése a TV-re...";
     if (tv.mode === "relay" && tv.room) {
       var relayBase = getRelayEndpoint();
       fetch(relayBase + "?action=send&room=" + encodeURIComponent(tv.room), {
@@ -314,13 +317,13 @@
       }).then(function (r) { return r.text(); }).then(function (txt) {
         if (global.CsoroflixOnRemoteAck) global.CsoroflixOnRemoteAck(txt);
       }).catch(function (e) {
-        var st = document.getElementById("remControlStatus");
         if (st) st.textContent = "Relay hiba: " + e.message;
       });
       return;
     }
     if (!tv.host || !tv.port || !tv.token) {
       remoteStatusMsg = "Nincs párosított TV.";
+      if (st) st.textContent = remoteStatusMsg;
       return;
     }
     if (global.CsoroflixAndroid && global.CsoroflixAndroid.sendRemoteCommand) {
@@ -328,9 +331,16 @@
     } else if (typeof fetch === "function") {
       fetch("http://" + tv.host + ":" + tv.port + "/api/command", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tv.token },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Csoroflix-Token": tv.token
+        },
         body: JSON.stringify(cmdObj)
-      }).then(function (r) { return r.text(); }).then(global.CsoroflixOnRemoteAck).catch(function () {});
+      }).then(function (r) { return r.text(); }).then(function (txt) {
+        if (global.CsoroflixOnRemoteAck) global.CsoroflixOnRemoteAck(txt);
+      }).catch(function (e) {
+        if (st) st.textContent = "Hiba: " + (e && e.message ? e.message : "TV nem érhető el");
+      });
     }
   }
 
@@ -684,8 +694,12 @@
             filterEntries(quickEntries);
             return;
           }
+          remResultsBox.innerHTML = '<span class="info-text" style="color:#94A3B8;">Keresés a katalógusban...</span>';
           global.CsoroflixCatalog.fetchEndpoint("search/index.json", {}, function (err, manifest) {
-            if (err || !manifest || !manifest.chunks) return;
+            if (err || !manifest || !manifest.chunks) {
+              remResultsBox.innerHTML = '<span class="info-text" style="color:#F87171;">Keresési lista nem tölthető be.</span>';
+              return;
+            }
             var chunks = manifest.chunks;
             var combined = [];
             var rem = chunks.length;

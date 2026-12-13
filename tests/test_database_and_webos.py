@@ -154,6 +154,8 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         self.assertIn("launchExternalAndReturnToMenu", ply_txt)
         self.assertIn("setPlayerOverlayState", ply_txt)
         self.assertIn("setVideoScaleMode", ply_txt)
+        self.assertIn("closePlayer:", ply_txt)
+        self.assertIn("togglePlayPause:", ply_txt)
         self.assertNotIn("Nem támogatott TV böngészőmotor", ply_txt)
 
         with open(os.path.join(WEBOS_DIR, "js", "search.js"), "r", encoding="utf-8") as fh:
@@ -166,6 +168,8 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         self.assertIn("returnToMainMenuFromPlayer", app_txt)
         self.assertIn("resetDimTimer: resetDimTimer", app_txt)
         self.assertIn("CsoroflixAndroidPlayerKey", app_txt)
+        self.assertIn("genres-btn-grid", app_txt)
+        self.assertIn("genre-hub-count", app_txt)
 
         with open(os.path.join(WEBOS_DIR, "css", "style.css"), "r", encoding="utf-8") as fh:
             css2 = fh.read()

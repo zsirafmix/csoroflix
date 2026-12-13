@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.19";
+  var APP_VERSION = "1.0.20";
   var DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
   var FB_GROUP_URL = "https://www.facebook.com/groups/1837812180817321";
   var DEFAULT_STATS_URL = "https://csoroflix.giraffeland.hu/api/stats.php";
@@ -772,15 +772,15 @@
         return;
       }
       var list = data.categories || [];
-      viewContainer.innerHTML = '<h1 class="page-title">Műfajok és gyűjtemények</h1><div id="genresBtnGrid" class="movies-grid"></div>';
+      viewContainer.innerHTML = '<h1 class="page-title">Műfajok és gyűjtemények</h1><div id="genresBtnGrid" class="genres-btn-grid"></div>';
       var grid = document.getElementById("genresBtnGrid");
       for (var i = 0; i < list.length; i++) {
         var c = list[i];
         var b = document.createElement("button");
-        b.className = "tv-btn focusable";
-        b.style.minWidth = "320px";
+        b.className = "tv-btn genre-hub-btn focusable";
         b.setAttribute("data-focus-id", "gbtn-" + c.slug);
-        b.textContent = c.name + " (" + c.count + ")";
+        b.innerHTML = '<span class="genre-hub-name">' + escapeHtml(c.name) + '</span>' +
+          '<span class="genre-hub-count">' + escapeHtml(String(c.count != null ? c.count : 0)) + ' db</span>';
         b.onclick = (function (cat) {
           return function () {
             checkPinBeforeCategory(cat.slug, function () {
@@ -2247,24 +2247,34 @@
       try {
         var cmd = typeof cmdJson === "string" ? JSON.parse(cmdJson) : cmdJson;
         if (!cmd || !cmd.type) return;
+        resetDimTimer();
         if (cmd.type === "play_movie" && cmd.movieId) {
-          global.CsoroflixPlayer.closePlayer();
+          closeModal();
+          if (global.CsoroflixPlayer.closePlayer) global.CsoroflixPlayer.closePlayer(true);
+          else if (global.CsoroflixPlayer.isOpen && global.CsoroflixPlayer.isOpen()) global.CsoroflixPlayer.close();
           openMovieDetail(cmd.movieId, { autoPlay: true });
         } else if (cmd.type === "search") {
-          global.CsoroflixPlayer.closePlayer();
+          closeModal();
+          if (global.CsoroflixPlayer.closePlayer) global.CsoroflixPlayer.closePlayer(true);
           if (global.CsoroflixSearch && global.CsoroflixSearch.setQuery) {
             global.CsoroflixSearch.setQuery(cmd.query || "");
           }
           navigate("search", {});
         } else if (cmd.type === "media") {
           var act = cmd.action;
-          if (act === "play_pause") global.CsoroflixPlayer.handleMediaKey(415);
+          if (act === "play_pause") {
+            if (global.CsoroflixPlayer.togglePlayPause) global.CsoroflixPlayer.togglePlayPause();
+            else global.CsoroflixPlayer.handleMediaKey(415);
+          }
           else if (act === "rw30" && global.CsoroflixPlayer.seekRelative) global.CsoroflixPlayer.seekRelative(-30);
           else if (act === "rw10" && global.CsoroflixPlayer.seekRelative) global.CsoroflixPlayer.seekRelative(-10);
           else if (act === "ff10" && global.CsoroflixPlayer.seekRelative) global.CsoroflixPlayer.seekRelative(10);
           else if (act === "ff30" && global.CsoroflixPlayer.seekRelative) global.CsoroflixPlayer.seekRelative(30);
           else if (act === "next_source" && global.CsoroflixPlayer.nextSource) global.CsoroflixPlayer.nextSource();
-          else if (act === "stop") global.CsoroflixPlayer.closePlayer();
+          else if (act === "stop") {
+            if (global.CsoroflixPlayer.closePlayer) global.CsoroflixPlayer.closePlayer(false);
+            else if (global.CsoroflixPlayer.isOpen && global.CsoroflixPlayer.isOpen()) global.CsoroflixPlayer.close();
+          }
         } else if (cmd.type === "nav") {
           var navAct = cmd.action;
           if (navAct === "up" || navAct === "down" || navAct === "left" || navAct === "right") {
@@ -2274,7 +2284,8 @@
           } else if (navAct === "back") {
             goBack();
           } else if (navAct === "home") {
-            global.CsoroflixPlayer.closePlayer();
+            closeModal();
+            if (global.CsoroflixPlayer.closePlayer) global.CsoroflixPlayer.closePlayer(true);
             navigate("home", {});
           }
         }
@@ -2286,7 +2297,8 @@
         var pair = typeof pairJson === "string" ? JSON.parse(pairJson) : pairJson;
         if (pair && pair.host && pair.code) {
           global.CSOROFLIX_PENDING_REMOTE_PAIR = pair;
-          global.CsoroflixPlayer.closePlayer();
+          closeModal();
+          if (global.CsoroflixPlayer.closePlayer) global.CsoroflixPlayer.closePlayer(true);
           navigate("remote", {});
         }
       } catch (e) {}

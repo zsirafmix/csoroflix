@@ -170,18 +170,24 @@ class RemoteControlServer(
                 val out = BufferedWriter(OutputStreamWriter(sock.getOutputStream(), StandardCharsets.UTF_8))
                 val bytes = jsonResp.toByteArray(StandardCharsets.UTF_8)
                 val statusLabel = when (statusCode) {
+                    204 -> "204 No Content"
                     200 -> "200 OK"
                     401 -> "401 Unauthorized"
                     400 -> "400 Bad Request"
                     else -> "404 Not Found"
                 }
                 out.write("HTTP/1.1 $statusLabel\r\n")
+                out.write("Access-Control-Allow-Origin: *\r\n")
+                out.write("Access-Control-Allow-Methods: GET, POST, OPTIONS\r\n")
+                out.write("Access-Control-Allow-Headers: Content-Type, X-Csoroflix-Token\r\n")
                 out.write("Content-Type: application/json; charset=utf-8\r\n")
                 out.write("Content-Length: ${bytes.size}\r\n")
                 out.write("Connection: close\r\n\r\n")
                 out.flush()
-                sock.getOutputStream().write(bytes)
-                sock.getOutputStream().flush()
+                if (bytes.isNotEmpty()) {
+                    sock.getOutputStream().write(bytes)
+                    sock.getOutputStream().flush()
+                }
             } catch (_: Exception) {
             }
         }
@@ -193,6 +199,9 @@ class RemoteControlServer(
         headers: Map<String, String>,
         bodyText: String
     ): Pair<Int, String> {
+        if (method == "OPTIONS") {
+            return 204 to ""
+        }
         if (method == "GET" && path == "/api/ping") {
             return 200 to JSONObject().apply {
                 put("ok", true)

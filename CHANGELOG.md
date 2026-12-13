@@ -1,5 +1,10 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.20] – 2026-12-13
+
+- **Műfajok nézet jobb oldali oszlop darabszám javítása ([app.js](webos-app/js/app.js), [style.css](webos-app/css/style.css))**: A Műfajok oldalon a régi 136px-es `.movies-grid` + fix `min-width: 320px` gombok helyett reszponzív `.genres-btn-grid` rács és külön `.genre-hub-count` jelvény (`db`) került be, így böngészőben, Android TV-n és mobilon egyaránt minden oszlopban teljes egészében látszik a filmek darabszáma vágás nélkül.
+- **Telefonos TV-távirányító „TV-n indítás” javítása ([player.js](webos-app/js/player.js), [app.js](webos-app/js/app.js), [remote.js](webos-app/js/remote.js), [RemoteControlServer.kt](android-app/app/src/main/java/hu/csoroflix/android/RemoteControlServer.kt))**: Javítva a hiányzó `CsoroflixPlayer.closePlayer()` metódus (amely miatt a telefonról küldött filmindítás, TV-keresés és főmenübe váltás meghiúsult, miközben az irány/OK/hangerő gombok működtek), hozzáadva a néma lejátszó-bezárás filmváltáskor, a `togglePlayPause` szünet/indítás támogatása, a böngészős `fetch` + CORS támogatás és a keresési visszajelzés.
+
 ## [1.0.19] – 2026-12-12
 
 - **TV kereső OK-gomb, billentyűzet-elrendezés és KERESÉS gomb ([navigation.js](webos-app/js/navigation.js), [search.js](webos-app/js/search.js), [style.css](webos-app/css/style.css))**: A TV-s keresőben az `OK`/`Enter` lenyomása többé nem dob vissza a főmenübe (a `Kezdőlap` oldalsáv gomb helyett a `#viewContainer`-en belüli fókusz marad aktív, az `<input>` mezőn az `Enter` elindítja a keresést). A képernyő-billentyűzet 12 oszlopos fix rácsba rendeződött (`vk-grid` + `vk-actions-grid`) szétcsúszás nélkül, közvetlen **KERESÉS** gombbal a keresőmező mellett és a billentyűzet műveleti sorában.

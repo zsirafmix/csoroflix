@@ -29,7 +29,7 @@ APK_PATH="$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
 cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$APK_PATH"
 
 APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
-APK_FILE_ID="1CHOjJLPoCm3jTQsDNWqVQozbyQrmPd_S"
+APK_FILE_ID="1G6umRsOoRI11OdVTpeWMXNB-5NKyAKJy"
 cat > "$DIST_DIR/csoroflix-update.json" << EOF
 {
   "versionCode": ${APP_CODE},
@@ -38,7 +38,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFileId": "${APK_FILE_ID}",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "TV kereső OK-gomb és billentyűzet elrendezés javítása (KERESÉS gombbal), teljes képernyős káva-nélküli videólejátszás, D-pad távirányító átvétel nagyítással és tekeréssel."
+  "changelog": "Műfajok nézet jobb oldali darabszámának teljes láthatósága TV-n és böngészőben, valamint a telefonos távirányító TV-n indítás funkciójának javítása."
 }
 EOF
 
