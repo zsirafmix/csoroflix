@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.13.1547",
-  "total_items": 2868,
+  "version": "2026.12.14.1515",
+  "total_items": 2917,
   "chunk_size": 50,
   "chunks": [
     {
@@ -290,8 +290,13 @@
     },
     {
       "path": "search/chunks/chunk-058.json",
-      "count": 18,
-      "bytes": 9670
+      "count": 50,
+      "bytes": 29423
+    },
+    {
+      "path": "search/chunks/chunk-059.json",
+      "count": 17,
+      "bytes": 10056
     }
   ],
   "facets": {
@@ -383,8 +388,11 @@
       1938,
       1937,
       1936,
+      1933,
       1932,
-      1930
+      1930,
+      1927,
+      1924
     ],
     "decades": [
       2020,
@@ -396,7 +404,8 @@
       1960,
       1950,
       1940,
-      1930
+      1930,
+      1920
     ],
     "certifications": [
       "0",
