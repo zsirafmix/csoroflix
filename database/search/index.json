@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.14.1515",
-  "total_items": 2917,
+  "version": "2026.12.14.1707",
+  "total_items": 2961,
   "chunk_size": 50,
   "chunks": [
     {
@@ -281,7 +281,7 @@
     {
       "path": "search/chunks/chunk-056.json",
       "count": 50,
-      "bytes": 28172
+      "bytes": 28189
     },
     {
       "path": "search/chunks/chunk-057.json",
@@ -295,8 +295,13 @@
     },
     {
       "path": "search/chunks/chunk-059.json",
-      "count": 17,
-      "bytes": 10056
+      "count": 50,
+      "bytes": 28294
+    },
+    {
+      "path": "search/chunks/chunk-060.json",
+      "count": 11,
+      "bytes": 6441
     }
   ],
   "facets": {
@@ -378,6 +383,7 @@
       1953,
       1951,
       1950,
+      1948,
       1947,
       1946,
       1945,

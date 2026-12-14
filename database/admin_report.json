@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-14T15:15:15Z",
-  "catalog_version": "2026.12.14.1515",
+  "generated_at": "2026-12-14T17:07:04Z",
+  "catalog_version": "2026.12.14.1707",
   "demo_mode": false,
-  "total_movies": 2917,
-  "available_sources": 3168,
-  "tv_compatible_sources": 3168,
+  "total_movies": 2961,
+  "available_sources": 3219,
+  "tv_compatible_sources": 3219,
   "broken_sources_count": 0,
-  "tmdb_matched_count": 1236,
-  "tmdb_unmatched_count": 1681,
-  "kids_friendly_count": 1691,
+  "tmdb_matched_count": 1258,
+  "tmdb_unmatched_count": 1703,
+  "kids_friendly_count": 1718,
   "avg_runtime_minutes": 96,
   "provider_stats": [
     {
       "provider": "videa",
-      "movies": 1926,
-      "sources": 2150,
-      "tv_compatible": 2150
+      "movies": 1969,
+      "sources": 2199,
+      "tv_compatible": 2199
     },
     {
       "provider": "videakid",
@@ -25,9 +25,9 @@
     },
     {
       "provider": "indavideo",
-      "movies": 31,
-      "sources": 31,
-      "tv_compatible": 31
+      "movies": 33,
+      "sources": 33,
+      "tv_compatible": 33
     },
     {
       "provider": "archive",
@@ -51,47 +51,47 @@
     {
       "slug": "horror",
       "name": "Horror",
-      "count": 737
+      "count": 742
     },
     {
       "slug": "scifi",
       "name": "Sci-fi",
-      "count": 538
+      "count": 543
     },
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 401
+      "count": 404
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 444
+      "count": 450
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 248
+      "count": 253
     },
     {
       "slug": "fantasy",
       "name": "Fantasy",
-      "count": 112
+      "count": 114
     },
     {
       "slug": "kaland",
       "name": "Kaland",
-      "count": 222
+      "count": 227
     },
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 657
+      "count": 685
     },
     {
       "slug": "bunugyi",
       "name": "Bűnügyi",
-      "count": 92
+      "count": 94
     },
     {
       "slug": "misztikus",
@@ -101,7 +101,7 @@
     {
       "slug": "haborus",
       "name": "Háborús",
-      "count": 13
+      "count": 14
     },
     {
       "slug": "western",
@@ -111,7 +111,7 @@
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 65
+      "count": 66
     },
     {
       "slug": "dokumentumfilm",
@@ -126,22 +126,22 @@
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 985
+      "count": 987
     },
     {
       "slug": "magyar-filmek",
       "name": "Magyar filmek",
-      "count": 46
+      "count": 47
     },
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 436
+      "count": 446
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 153
+      "count": 157
     },
     {
       "slug": "katasztrofafilmek",
@@ -156,21 +156,21 @@
     {
       "slug": "posztapokaliptikus",
       "name": "Posztapokaliptikus filmek",
-      "count": 134
+      "count": 136
     }
   ],
   "language_stats": [
     {
       "name": "ismeretlen",
-      "count": 2636
+      "count": 2674
     },
     {
       "name": "magyar",
-      "count": 160
+      "count": 163
     },
     {
       "name": "feliratos",
-      "count": 129
+      "count": 133
     },
     {
       "name": "eredeti",
@@ -180,19 +180,19 @@
   "quality_stats": [
     {
       "name": "ismeretlen",
-      "count": 1771
+      "count": 1789
     },
     {
       "name": "720p",
-      "count": 779
+      "count": 803
     },
     {
       "name": "1080p",
-      "count": 307
+      "count": 308
     },
     {
       "name": "SD",
-      "count": 34
+      "count": 35
     },
     {
       "name": "480p",
@@ -210,27 +210,27 @@
   "decade_stats": [
     {
       "name": "2020-es",
-      "count": 695
+      "count": 703
     },
     {
       "name": "2010-es",
-      "count": 548
+      "count": 558
     },
     {
       "name": "2000-es",
-      "count": 411
+      "count": 418
     },
     {
       "name": "1990-es",
-      "count": 278
+      "count": 283
     },
     {
       "name": "1980-es",
-      "count": 183
+      "count": 188
     },
     {
       "name": "1970-es",
-      "count": 85
+      "count": 86
     },
     {
       "name": "1960-es",
@@ -238,11 +238,11 @@
     },
     {
       "name": "1950-es",
-      "count": 26
+      "count": 28
     },
     {
       "name": "1940-es",
-      "count": 12
+      "count": 13
     },
     {
       "name": "1930-es",
@@ -260,27 +260,27 @@
     },
     {
       "name": "KN",
-      "count": 895
+      "count": 922
     },
     {
       "name": "R",
-      "count": 288
+      "count": 290
     },
     {
       "name": "16",
-      "count": 243
+      "count": 247
     },
     {
       "name": "18",
-      "count": 152
+      "count": 153
     },
     {
       "name": "12",
-      "count": 121
+      "count": 123
     },
     {
       "name": "PG-13",
-      "count": 71
+      "count": 75
     },
     {
       "name": "NR",
@@ -288,7 +288,7 @@
     },
     {
       "name": "PG",
-      "count": 48
+      "count": 50
     },
     {
       "name": "15",
@@ -296,7 +296,7 @@
     },
     {
       "name": "G",
-      "count": 17
+      "count": 18
     },
     {
       "name": "NC-17",
@@ -336,6 +336,10 @@
     },
     {
       "name": "TP",
+      "count": 2
+    },
+    {
+      "name": "III",
       "count": 2
     },
     {
@@ -395,10 +399,6 @@
       "count": 1
     },
     {
-      "name": "III",
-      "count": 1
-    },
-    {
       "name": "AP",
       "count": 1
     },
@@ -439,6 +439,12 @@
       "rating": 9.3
     },
     {
+      "id": "tmdb-1760653",
+      "title": "Extázis Uncut",
+      "year": 2026,
+      "rating": 9.0
+    },
+    {
       "id": "tmdb-980440",
       "title": "Ketten haltak meg",
       "year": 1966,
@@ -461,116 +467,38 @@
       "title": "Stranger Things: Kandalló",
       "year": 2025,
       "rating": 8.6
-    },
-    {
-      "id": "tmdb-155",
-      "title": "A sötét lovag",
-      "year": 2008,
-      "rating": 8.5
     }
   ],
   "newly_added": [
     {
-      "id": "tmdb-1288445",
-      "title": "Zendülés",
+      "id": "tmdb-9059",
+      "title": "Mesék a kriptából - Démonlovag",
+      "year": 1995,
+      "added_at": "2026-12-02T15:42:19Z"
+    },
+    {
+      "id": "tmdb-9431",
+      "title": "Mesék a kriptából - Vérbordély",
+      "year": 1996,
+      "added_at": "2026-12-02T15:42:19Z"
+    },
+    {
+      "id": "tmdb-1437511",
+      "title": "Hogyan rabolj bankot",
       "year": 2026,
       "added_at": "2026-12-10T15:00:28Z"
     },
     {
-      "id": "tmdb-255189",
-      "title": "Szent Borbála",
-      "year": 2012,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-843932",
-      "title": "A dada",
-      "year": 2022,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-k-z-lc-k-serbeti-126-bolum-tek-parca-izle-qipcqu",
-      "title": "Kızılcık Serbeti 126. Bölüm Tek Parça İzle",
-      "year": null,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-hyppolit-a-lakaj-szinhazi-felvetel-1990",
-      "title": "HYPPOLIT A LAKÁJ SZINHÁZI FELVÉTEL",
-      "year": 1990,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-6795",
-      "title": "Zathura - Az űrfogócska",
-      "year": 2005,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-www-darknetmovies-onion-418-telugu-hq-hdrip-hevc-2026",
-      "title": "www Darknetmovies onion - 418 Telugu HQ HDRip - - - HEVC - (DD+5 1 - 192Kbps & A",
+      "id": "tmdb-1625106",
+      "title": "Permafrost",
       "year": 2026,
-      "added_at": "2026-12-14T15:06:52Z"
+      "added_at": "2026-12-10T15:00:28Z"
     },
     {
-      "id": "videa-www-darknetmovies-onion-418-telugu-true-avc-dd-5-2026",
-      "title": "www Darknetmovies onion - 418 Telugu TRUE - - AVC - (DD+5 1 - 640Kbps & AAC)",
+      "id": "tmdb-1078446",
+      "title": "Vérapó 2.",
       "year": 2026,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-bes02e03-smsbsc",
-      "title": "BES02E03",
-      "year": null,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-bes02e02-quhird",
-      "title": "BES02E02",
-      "year": null,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-1407576",
-      "title": "Isten óvd a királyt",
-      "year": 1968,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-545168",
-      "title": "Mindenki ártatlan?",
-      "year": 1962,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-26271",
-      "title": "Pucér csajok vágyálmai",
-      "year": 1995,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-splatter-naked-blood-nekeddo-buraddo-megyaku-1996",
-      "title": "Splatter: Naked Blood Nekeddo burâddo: Megyaku",
-      "year": 1996,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-431659",
-      "title": "A beszélő köntös",
-      "year": 1942,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-660982",
-      "title": "Amerikai pite: Csajos szabályok",
-      "year": 2020,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-2105",
-      "title": "Amerikai pite",
-      "year": 1999,
-      "added_at": "2026-12-14T15:06:52Z"
+      "added_at": "2026-12-12T16:37:21Z"
     },
     {
       "id": "tmdb-1623160",
@@ -579,196 +507,268 @@
       "added_at": "2026-12-14T15:06:52Z"
     },
     {
-      "id": "tmdb-26123",
-      "title": "Amerikai pite 7. – A szerelem Bibliája",
-      "year": 2009,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-8277",
-      "title": "Amerikai pite 6. – Béta-ház",
-      "year": 2007,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-8275",
-      "title": "Amerikai pite 5. – Pucér maraton",
-      "year": 2006,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-575452",
-      "title": "Az első áruló",
-      "year": 2019,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-431670",
-      "title": "A beszélő köntös",
-      "year": 1969,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-a-hallgatag-holgy-1983",
-      "title": "A HALLGATAG HÖLGY",
-      "year": 1983,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-8274",
-      "title": "Amerikai pite 4. - A zenetáborban",
-      "year": 2005,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-980440",
-      "title": "Ketten haltak meg",
-      "year": 1966,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-8273",
-      "title": "Amerikai pite 3. - Az esküvő",
-      "year": 2003,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-198833",
-      "title": "Pacsirta",
-      "year": 1965,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-kikopott-apja-enrico-montesano-1978",
-      "title": "Kiköpött Apja Enrico Montesano",
-      "year": 1978,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-2770",
-      "title": "Amerikai pite 2.",
-      "year": 2001,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-mike-nichols-angyalok-amerikaban-2003",
-      "title": "Mike Nichols: Angyalok Amerikában",
-      "year": 2003,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-bes01e06-khgibk",
-      "title": "BES01E06",
+      "id": "videa-hula-tancos-xe0x8e",
+      "title": "Hula táncos",
       "year": null,
-      "added_at": "2026-12-14T15:06:52Z"
+      "added_at": "2026-12-14T16:58:40Z"
     },
     {
-      "id": "tmdb-700",
-      "title": "Polipka",
-      "year": 1983,
-      "added_at": "2026-12-14T15:06:52Z"
+      "id": "tmdb-32629",
+      "title": "Egy kínai kínzókamra meséje",
+      "year": 1994,
+      "added_at": "2026-12-14T16:58:40Z"
     },
     {
-      "id": "videa-fritz-lang-metropolis-1927",
-      "title": "Fritz Lang: Metropolis",
-      "year": 1927,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-84735",
-      "title": "Ez igen!",
+      "id": "videa-horvatek-1981",
+      "title": "HORVÁTÉK",
       "year": 1981,
-      "added_at": "2026-12-14T15:06:52Z"
+      "added_at": "2026-12-14T16:58:40Z"
     },
     {
-      "id": "tmdb-63848",
-      "title": "A Ritz fürdőház",
-      "year": 1976,
-      "added_at": "2026-12-14T15:06:52Z"
+      "id": "videa-vikings-hindi-season-3-complete-netflix-2015",
+      "title": "Vikings Hindi Season 3 Complete Netflix",
+      "year": 2015,
+      "added_at": "2026-12-14T16:58:40Z"
     },
     {
-      "id": "videa-fritz-lang-dr-mabuse-vegrendelete-1933",
-      "title": "Fritz Lang: Dr. Mabuse végrendelete",
-      "year": 1933,
-      "added_at": "2026-12-14T15:06:52Z"
+      "id": "videa-killer-joe-unrated-bluray-hindi-english-esubs-2011",
+      "title": "Killer Joe UNRATED BluRay Hindi English ESubs",
+      "year": 2011,
+      "added_at": "2026-12-14T16:58:40Z"
     },
     {
-      "id": "tmdb-429044",
-      "title": "Szürke senkik",
-      "year": 2016,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-fritz-lang-a-nibelungok-ii-kriemhilda-bosszuja-1924",
-      "title": "Fritz Lang: A Nibelungok II.: Kriemhilda bosszúja",
-      "year": 1924,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-fritz-lang-a-nibelungok-i-siegfried-1924",
-      "title": "Fritz Lang: A Nibelungok I.: Siegfried",
-      "year": 1924,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-rivalisok-cimu-harcmuveszeti-film-1escyz",
-      "title": "Riválisok című harcművészeti film",
-      "year": null,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-gotti-hindi-dubbed-2018",
-      "title": "Gotti Hindi Dubbed",
-      "year": 2018,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-the-paper-man-returns-hindi-dubbed-amzn-2023",
-      "title": "The Paper Man Returns Hindi Dubbed AMZN",
+      "id": "videa-night-of-the-hunted-hindi-dubbed-2023",
+      "title": "Night of the Hunted Hindi Dubbed",
       "year": 2023,
-      "added_at": "2026-12-14T15:06:52Z"
+      "added_at": "2026-12-14T16:58:40Z"
     },
     {
-      "id": "videa-hua-mulan-amzn-hindi-ddp2-0-chinese-ddp2-0-h-265-2020",
-      "title": "Hua Mulan AMZN Hindi DDP2 0-Chinese DDP2 0 H 265",
-      "year": 2020,
-      "added_at": "2026-12-14T15:06:52Z"
+      "id": "tmdb-11777",
+      "title": "I. Q. - A szerelem relatív",
+      "year": 1994,
+      "added_at": "2026-12-14T16:58:40Z"
     },
     {
-      "id": "tmdb-120891",
-      "title": "Maddie nyomoz",
-      "year": 2006,
-      "added_at": "2026-12-14T15:06:52Z"
+      "id": "videa-j-edgar-hindi-english-2011",
+      "title": "J Edgar Hindi English",
+      "year": 2011,
+      "added_at": "2026-12-14T16:58:40Z"
     },
     {
-      "id": "videa-royal-monster-hunter-amzn-hindi-ddp2-0-chinese-d-2019",
-      "title": "Royal Monster Hunter AMZN Hindi DDP2 0-Chinese DDP2 0 H 265",
-      "year": 2019,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-the-skin-painter-2-amzn-hindi-ddp2-0-chinese-ddp-2018",
-      "title": "The Skin Painter 2 AMZN Hindi DDP2 0-Chinese DDP2 0 H 265",
-      "year": 2018,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-a-call-to-spy-hindi-dubbed-2020",
-      "title": "A Call to Spy Hindi Dubbed",
-      "year": 2020,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "videa-the-last-emperor-hin-eng-esub-1988",
-      "title": "The Last Emperor HIN-ENG ESub",
-      "year": 1988,
-      "added_at": "2026-12-14T15:06:52Z"
-    },
-    {
-      "id": "tmdb-1538497",
-      "title": "Hexe: A varázslat birodalma",
+      "id": "videa-secret-of-kalinga-the-ancient-curse-is-awakened-2026",
+      "title": "SECRET OF KALINGA – THE ANCIENT CURSE IS AWAKENED!",
       "year": 2026,
-      "added_at": "2026-12-14T15:06:52Z"
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-1917-hindi-dubbed-2019",
+      "title": "1917 Hindi Dubbed",
+      "year": 2019,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-10200",
+      "title": "Amikor megállt a Föld",
+      "year": 2008,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-284824",
+      "title": "Potraži Vandu Kos",
+      "year": 1957,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-660830",
+      "title": "El hombre que debía una muerte",
+      "year": 1955,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-el-poder-de-un-d-1989",
+      "title": "El poder de un d",
+      "year": 1989,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-fekvotamasz-szinhazi-kozvetites-144p-1987",
+      "title": "Fekvőtámasz színházi közvetítés 144p",
+      "year": 1987,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-468889",
+      "title": "La secta del trébol",
+      "year": 1948,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-rod-lurie-szalmakutyak-1971",
+      "title": "Rod Lurie: Szalmakutyák",
+      "year": 1971,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-723072",
+      "title": "Az utolsó rítus",
+      "year": 2020,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-852448",
+      "title": "Beugrottam",
+      "year": 2022,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-fakt-16-pr4env",
+      "title": "Fakt 16",
+      "year": null,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-paradise-hills-1o8o-2019",
+      "title": "Paradīse Hīlls 1O8O",
+      "year": 2019,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-nagyon-jo-lanyok-72o-2013",
+      "title": "Nagyon jo lanyok 72O",
+      "year": 2013,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-zom-100-bucket-list-of-the-dead-web-2023",
+      "title": "Zom 100 Bucket List of the Dead WEB",
+      "year": 2023,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-1271",
+      "title": "300",
+      "year": 2007,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-chloe-csabitas-es-megtevesztes-kozott-2009",
+      "title": "Chloe – Csábítás és megtévesztés között",
+      "year": 2009,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-indiana-jones-es-a-kristalykoponya-kiralysaga-mxhcmv",
+      "title": "Indiana Jones és a kristálykoponya királysága",
+      "year": null,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-41235",
+      "title": "Döbbenet",
+      "year": 2002,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-donnie-sotet-utazasa-rendezoi-valtozat-2001",
+      "title": "Donnie Sötét utazása Rendezői változat",
+      "year": 2001,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-333339",
+      "title": "Ready Player One",
+      "year": 2018,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-9773",
+      "title": "UFO Boncolás",
+      "year": 2006,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-11974",
+      "title": "Ami sok, az sokk",
+      "year": 1989,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-73",
+      "title": "Amerikai história X",
+      "year": 1998,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-mennyunk-2011",
+      "title": "Mennyünk",
+      "year": 2011,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-535167",
+      "title": "Vándorló Föld",
+      "year": 2019,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-26984",
+      "title": "Látógatás Játékországban",
+      "year": 1986,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-28529",
+      "title": "Sorceress",
+      "year": 1995,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-192149",
+      "title": "Kétarcú január",
+      "year": 2014,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-1760653",
+      "title": "Extázis Uncut",
+      "year": 2026,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-644",
+      "title": "A.I. Mesterséges értelem",
+      "year": 2001,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-robot1c4-yr8vzu",
+      "title": "Robot1c4",
+      "year": null,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-good-partner-2-4-ija4ch",
+      "title": "Good Partner 2 4",
+      "year": null,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "videa-pentagram-vhsrip-lou-diamond-phillips-1990",
+      "title": "Pentagram .VHSrip Lou Diamond Phillips",
+      "year": 1990,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-1145899",
+      "title": "Marsupilami",
+      "year": 2026,
+      "added_at": "2026-12-14T16:58:40Z"
+    },
+    {
+      "id": "tmdb-1286656",
+      "title": "Én játszom Rockyt",
+      "year": 2026,
+      "added_at": "2026-12-14T16:58:40Z"
     }
   ],
   "broken_sources": [],
@@ -14235,6 +14235,167 @@
       "year": 1988,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-hula-tancos-xe0x8e",
+      "title": "Hula táncos",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-horvatek-1981",
+      "title": "HORVÁTÉK",
+      "year": 1981,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-vikings-hindi-season-3-complete-netflix-2015",
+      "title": "Vikings Hindi Season 3 Complete Netflix",
+      "year": 2015,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-killer-joe-unrated-bluray-hindi-english-esubs-2011",
+      "title": "Killer Joe UNRATED BluRay Hindi English ESubs",
+      "year": 2011,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-night-of-the-hunted-hindi-dubbed-2023",
+      "title": "Night of the Hunted Hindi Dubbed",
+      "year": 2023,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-j-edgar-hindi-english-2011",
+      "title": "J Edgar Hindi English",
+      "year": 2011,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-secret-of-kalinga-the-ancient-curse-is-awakened-2026",
+      "title": "SECRET OF KALINGA – THE ANCIENT CURSE IS AWAKENED!",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-1917-hindi-dubbed-2019",
+      "title": "1917 Hindi Dubbed",
+      "year": 2019,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-el-poder-de-un-d-1989",
+      "title": "El poder de un d",
+      "year": 1989,
+      "confidence": 0.3757692307692308,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-fekvotamasz-szinhazi-kozvetites-144p-1987",
+      "title": "Fekvőtámasz színházi közvetítés 144p",
+      "year": 1987,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rod-lurie-szalmakutyak-1971",
+      "title": "Rod Lurie: Szalmakutyák",
+      "year": 1971,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-fakt-16-pr4env",
+      "title": "Fakt 16",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-paradise-hills-1o8o-2019",
+      "title": "Paradīse Hīlls 1O8O",
+      "year": 2019,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-nagyon-jo-lanyok-72o-2013",
+      "title": "Nagyon jo lanyok 72O",
+      "year": 2013,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-zom-100-bucket-list-of-the-dead-web-2023",
+      "title": "Zom 100 Bucket List of the Dead WEB",
+      "year": 2023,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-chloe-csabitas-es-megtevesztes-kozott-2009",
+      "title": "Chloe – Csábítás és megtévesztés között",
+      "year": 2009,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-indiana-jones-es-a-kristalykoponya-kiralysaga-mxhcmv",
+      "title": "Indiana Jones és a kristálykoponya királysága",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-donnie-sotet-utazasa-rendezoi-valtozat-2001",
+      "title": "Donnie Sötét utazása Rendezői változat",
+      "year": 2001,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-mennyunk-2011",
+      "title": "Mennyünk",
+      "year": 2011,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-robot1c4-yr8vzu",
+      "title": "Robot1c4",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-good-partner-2-4-ija4ch",
+      "title": "Good Partner 2 4",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-pentagram-vhsrip-lou-diamond-phillips-1990",
+      "title": "Pentagram .VHSrip Lou Diamond Phillips",
+      "year": 1990,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-1145899",
+      "title": "Marsupilami",
+      "year": 2026,
+      "confidence": 0.655,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.66)"
     }
   ],
   "excluded_ids": [
@@ -14245,5 +14406,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 38045492
+  "database_size_bytes": 38616619
 }
