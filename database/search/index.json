@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.15.2007",
-  "total_items": 3005,
+  "version": "2026.12.15.2126",
+  "total_items": 3051,
   "chunk_size": 50,
   "chunks": [
     {
@@ -305,8 +305,13 @@
     },
     {
       "path": "search/chunks/chunk-061.json",
-      "count": 5,
-      "bytes": 3000
+      "count": 50,
+      "bytes": 29170
+    },
+    {
+      "path": "search/chunks/chunk-062.json",
+      "count": 1,
+      "bytes": 915
     }
   ],
   "facets": {
@@ -437,6 +442,7 @@
       "6",
       "A",
       "AP",
+      "APTA",
       "C",
       "G",
       "III",
@@ -451,6 +457,7 @@
       "PG13",
       "R",
       "R-13",
+      "R-16",
       "TP",
       "U",
       "U/A 13+",
