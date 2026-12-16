@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.15.2126",
-  "total_items": 3051,
+  "version": "2026.12.16.1209",
+  "total_items": 3088,
   "chunk_size": 50,
   "chunks": [
     {
@@ -261,7 +261,7 @@
     {
       "path": "search/chunks/chunk-052.json",
       "count": 50,
-      "bytes": 26915
+      "bytes": 26909
     },
     {
       "path": "search/chunks/chunk-053.json",
@@ -306,12 +306,12 @@
     {
       "path": "search/chunks/chunk-061.json",
       "count": 50,
-      "bytes": 29170
+      "bytes": 29164
     },
     {
       "path": "search/chunks/chunk-062.json",
-      "count": 1,
-      "bytes": 915
+      "count": 38,
+      "bytes": 21584
     }
   ],
   "facets": {
