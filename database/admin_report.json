@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-16T12:09:55Z",
-  "catalog_version": "2026.12.16.1209",
+  "generated_at": "2026-12-16T13:23:56Z",
+  "catalog_version": "2026.12.16.1323",
   "demo_mode": false,
-  "total_movies": 3088,
-  "available_sources": 3366,
-  "tv_compatible_sources": 3366,
+  "total_movies": 3096,
+  "available_sources": 3374,
+  "tv_compatible_sources": 3374,
   "broken_sources_count": 0,
-  "tmdb_matched_count": 1318,
-  "tmdb_unmatched_count": 1770,
-  "kids_friendly_count": 1801,
+  "tmdb_matched_count": 1322,
+  "tmdb_unmatched_count": 1774,
+  "kids_friendly_count": 1807,
   "avg_runtime_minutes": 97,
   "provider_stats": [
     {
       "provider": "videa",
-      "movies": 2092,
-      "sources": 2339,
-      "tv_compatible": 2339
+      "movies": 2100,
+      "sources": 2347,
+      "tv_compatible": 2347
     },
     {
       "provider": "videakid",
@@ -51,7 +51,7 @@
     {
       "slug": "horror",
       "name": "Horror",
-      "count": 755
+      "count": 756
     },
     {
       "slug": "scifi",
@@ -61,7 +61,7 @@
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 413
+      "count": 414
     },
     {
       "slug": "thriller",
@@ -71,7 +71,7 @@
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 271
+      "count": 272
     },
     {
       "slug": "fantasy",
@@ -86,7 +86,7 @@
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 775
+      "count": 782
     },
     {
       "slug": "bunugyi",
@@ -126,12 +126,12 @@
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 997
+      "count": 998
     },
     {
       "slug": "magyar-filmek",
       "name": "Magyar filmek",
-      "count": 51
+      "count": 52
     },
     {
       "slug": "retro-mozi",
@@ -141,7 +141,7 @@
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 164
+      "count": 165
     },
     {
       "slug": "katasztrofafilmek",
@@ -162,7 +162,7 @@
   "language_stats": [
     {
       "name": "ismeretlen",
-      "count": 2793
+      "count": 2801
     },
     {
       "name": "magyar",
@@ -180,11 +180,11 @@
   "quality_stats": [
     {
       "name": "ismeretlen",
-      "count": 1831
+      "count": 1836
     },
     {
       "name": "720p",
-      "count": 868
+      "count": 871
     },
     {
       "name": "1080p",
@@ -210,19 +210,19 @@
   "decade_stats": [
     {
       "name": "2020-es",
-      "count": 752
+      "count": 753
     },
     {
       "name": "2010-es",
-      "count": 570
+      "count": 571
     },
     {
       "name": "2000-es",
-      "count": 429
+      "count": 430
     },
     {
       "name": "1990-es",
-      "count": 294
+      "count": 295
     },
     {
       "name": "1980-es",
@@ -242,7 +242,7 @@
     },
     {
       "name": "1940-es",
-      "count": 14
+      "count": 15
     },
     {
       "name": "1930-es",
@@ -256,7 +256,7 @@
   "certification_stats": [
     {
       "name": "KN",
-      "count": 1005
+      "count": 1011
     },
     {
       "name": "6",
@@ -268,11 +268,11 @@
     },
     {
       "name": "16",
-      "count": 256
+      "count": 257
     },
     {
       "name": "18",
-      "count": 155
+      "count": 156
     },
     {
       "name": "12",
@@ -423,6 +423,12 @@
       "rating": 10.0
     },
     {
+      "id": "tmdb-725196",
+      "title": "VII. Olivér",
+      "year": null,
+      "rating": 10.0
+    },
+    {
       "id": "tmdb-431659",
       "title": "A beszélő köntös",
       "year": 1942,
@@ -465,276 +471,60 @@
       "rating": 9.0
     },
     {
-      "id": "tmdb-980440",
-      "title": "Ketten haltak meg",
-      "year": 1966,
-      "rating": 9.0
-    },
-    {
-      "id": "tmdb-545168",
-      "title": "Mindenki ártatlan?",
-      "year": 1962,
+      "id": "tmdb-317004",
+      "title": "Európa nem válaszol",
+      "year": 1941,
       "rating": 9.0
     }
   ],
   "newly_added": [
     {
-      "id": "videa-a-vegzetes-atkeles-2024",
-      "title": "A végzetes átkeles",
-      "year": 2024,
-      "added_at": "2026-12-06T08:25:09Z"
-    },
-    {
-      "id": "tmdb-1437511",
-      "title": "Hogyan rabolj bankot",
+      "id": "videa-a-nulladik-ev-krisztus-szulet-2026",
+      "title": "A nulladik év-Krisztus szület",
       "year": 2026,
-      "added_at": "2026-12-10T15:00:28Z"
+      "added_at": "2026-12-16T13:16:19Z"
     },
     {
-      "id": "tmdb-1400940",
-      "title": "Agyagpofa",
-      "year": 2026,
-      "added_at": "2026-12-10T15:00:28Z"
+      "id": "videa-8ahlxj8vltahjncr",
+      "title": "Подземен свят: Възходът на върколаците Бг субтитри",
+      "year": 2009,
+      "added_at": "2026-12-16T13:16:19Z"
     },
     {
-      "id": "tmdb-5255",
-      "title": "Polar Expressz",
-      "year": 2004,
-      "added_at": "2026-12-12T16:37:21Z"
-    },
-    {
-      "id": "tmdb-1381388",
-      "title": "Ünnepi rablás",
-      "year": 2025,
-      "added_at": "2026-12-15T19:58:30Z"
-    },
-    {
-      "id": "tmdb-10510",
-      "title": "Csoda New Yorkban",
-      "year": 1994,
-      "added_at": "2026-12-15T21:18:43Z"
-    },
-    {
-      "id": "tmdb-12232",
-      "title": "A bagdadi tolvaj",
-      "year": 1940,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-nulla-ev-krisz-szuletese-ivjjtu",
-      "title": "Nulla év Krisz születése",
+      "id": "videa-hallo-fiuk-hallo-lanyok-2vf2nm",
+      "title": "HALLÓ FIUK HALLÓ LÁNYOK",
       "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
+      "added_at": "2026-12-16T13:16:19Z"
     },
     {
-      "id": "tmdb-29146",
-      "title": "Charly - Virágot Algernonnak",
-      "year": 1968,
-      "added_at": "2026-12-16T12:01:43Z"
+      "id": "tmdb-339984",
+      "title": "Csoda a mennyből",
+      "year": 2016,
+      "added_at": "2026-12-16T13:16:19Z"
     },
     {
-      "id": "tmdb-29136",
-      "title": "Virágot Algernonnak",
-      "year": 2000,
-      "added_at": "2026-12-16T12:01:43Z"
+      "id": "tmdb-725196",
+      "title": "VII. Olivér",
+      "year": null,
+      "added_at": "2026-12-16T13:16:19Z"
     },
     {
-      "id": "tmdb-1254888",
-      "title": "Pont jókor",
-      "year": 2024,
-      "added_at": "2026-12-16T12:01:43Z"
+      "id": "tmdb-317004",
+      "title": "Európa nem válaszol",
+      "year": 1941,
+      "added_at": "2026-12-16T13:16:19Z"
     },
     {
-      "id": "videa-halalos-viszony-pamela-smart-nf-2026",
-      "title": "Halálos viszony: Pamela Smart NF",
-      "year": 2026,
-      "added_at": "2026-12-16T12:01:43Z"
+      "id": "videa-lstrschflds121080-luiud0",
+      "title": "LSTRSCHFLDS121080",
+      "year": null,
+      "added_at": "2026-12-16T13:16:19Z"
     },
     {
-      "id": "tmdb-40961",
-      "title": "A csúf",
+      "id": "tmdb-10370",
+      "title": "Premutos - Der gefallene Engel",
       "year": 1997,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-new-york-utolso-zsebtolvaja-2026",
-      "title": "New York utolsó zsebtolvaja",
-      "year": 2026,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-m-i-c-h-a-e-l-2-0-2-6-nrazcc",
-      "title": "M.I.C.H.A.E.L 2.0.2.6",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-536725",
-      "title": "Meggyőző érvek",
-      "year": 2020,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-323677",
-      "title": "Race - A legendák ideje",
-      "year": 2016,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-798286",
-      "title": "Amitől félünk",
-      "year": 2023,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-25074",
-      "title": "A botcsinálta gengszter",
-      "year": 1989,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-susno-leto-3-epizoda-va38ua",
-      "title": "Sušno Leto 3 Epizoda",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-9972",
-      "title": "A bosszú börtönében",
-      "year": 1989,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-58433",
-      "title": "Apokalipszis - A jelenések könyve",
-      "year": 2004,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-536437",
-      "title": "Konstrukció",
-      "year": 2023,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-dieter-berner-egon-schiele-a-halal-es-a-lanyka-2016",
-      "title": "Dieter Berner: Egon Schiele – A halál és a lányka",
-      "year": 2016,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-szerelmes-almodozok-71-78-nbah5v",
-      "title": "Szerelmes álmodozók 71 - 78",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-szerelmes-almodozok-63-70-nuirsj",
-      "title": "Szerelmes álmodozók 63 - 70",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-szerelmes-almodozok-55-62-0i22bg",
-      "title": "Szerelmes álmodozók 55 - 62",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-szerelmes-almodozok-47-54-cjmkyf",
-      "title": "Szerelmes álmodozók 47 - 54",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-jim-quee-7jvn3x",
-      "title": "jim quee",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-b-s-m-t-oufldu",
-      "title": "B.S.M.T",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-cazadores-en-tierra-in-uauexw",
-      "title": "Cazadores en tierra in",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-1242332",
-      "title": "Normal",
-      "year": 2026,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-294188",
-      "title": "Hattyúdal",
-      "year": 1963,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-den-of-thieves-vf-ts-2018",
-      "title": "Den Of Thieves vf ts",
-      "year": 2018,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-2756",
-      "title": "A Mélység titka",
-      "year": 1989,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-felnottseg-2025",
-      "title": "Felnőttség",
-      "year": 2025,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-42172",
-      "title": "Kőkemény pornóvilág",
-      "year": 1979,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "videa-doctor-strange-az-rlet-multiverzumban-vfrhzc",
-      "title": "Doctor Strange az rlet multiverzumban",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-291870",
-      "title": "Nagyfater elszabadul",
-      "year": 2016,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-34016",
-      "title": "Túl jó nő a csajom",
-      "year": 2010,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "tmdb-209636",
-      "title": "Farkaskaland",
-      "year": 2002,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "indavideo-a-rozsa-vere-cimu-horrorfilm-csak-18-even-feluli-82364c",
-      "title": "A rózsa vére című horrorfilm. Csak 18 éven felülieknek",
-      "year": null,
-      "added_at": "2026-12-16T12:01:43Z"
-    },
-    {
-      "id": "indavideo-zenedoboz-december-15-2026",
-      "title": "Zenedoboz . December. 15",
-      "year": 2026,
-      "added_at": "2026-12-16T12:01:43Z"
+      "added_at": "2026-12-16T13:16:19Z"
     }
   ],
   "broken_sources": [],
@@ -14866,6 +14656,48 @@
       "year": 2026,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-a-nulladik-ev-krisztus-szulet-2026",
+      "title": "A nulladik év-Krisztus szület",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-8ahlxj8vltahjncr",
+      "title": "Подземен свят: Възходът на върколаците Бг субтитри",
+      "year": 2009,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-hallo-fiuk-hallo-lanyok-2vf2nm",
+      "title": "HALLÓ FIUK HALLÓ LÁNYOK",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-339984",
+      "title": "Csoda a mennyből",
+      "year": 2016,
+      "confidence": 0.625,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.62)"
+    },
+    {
+      "id": "videa-lstrschflds121080-luiud0",
+      "title": "LSTRSCHFLDS121080",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-10370",
+      "title": "Premutos - Der gefallene Engel",
+      "year": 1997,
+      "confidence": 0.669,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.67)"
     }
   ],
   "excluded_ids": [
@@ -14876,5 +14708,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 40256470
+  "database_size_bytes": 40354252
 }
