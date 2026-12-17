@@ -249,7 +249,7 @@ class MainActivity : AppCompatActivity() {
             ): Boolean {
                 val uri = request.url
                 val host = uri.host?.lowercase() ?: ""
-                if (request.isForMainFrame && (host.contains("paypal.com") || host.contains("facebook.com") || host.contains("fb.com"))) {
+                if (request.isForMainFrame && (host.contains("paypal.com") || host.contains("discord.com") || host.contains("discord.gg"))) {
                     try {
                         startActivity(Intent(Intent.ACTION_VIEW, uri))
                     } catch (_: Exception) {

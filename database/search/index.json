@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.12.1644",
-  "total_items": 2782,
+  "version": "2026.12.17.0658",
+  "total_items": 3147,
   "chunk_size": 50,
   "chunks": [
     {
@@ -11,7 +11,7 @@
     {
       "path": "search/chunks/chunk-002.json",
       "count": 50,
-      "bytes": 33495
+      "bytes": 33489
     },
     {
       "path": "search/chunks/chunk-003.json",
@@ -81,7 +81,7 @@
     {
       "path": "search/chunks/chunk-016.json",
       "count": 50,
-      "bytes": 30968
+      "bytes": 30980
     },
     {
       "path": "search/chunks/chunk-017.json",
@@ -126,7 +126,7 @@
     {
       "path": "search/chunks/chunk-025.json",
       "count": 50,
-      "bytes": 30486
+      "bytes": 30487
     },
     {
       "path": "search/chunks/chunk-026.json",
@@ -141,7 +141,7 @@
     {
       "path": "search/chunks/chunk-028.json",
       "count": 50,
-      "bytes": 27636
+      "bytes": 27630
     },
     {
       "path": "search/chunks/chunk-029.json",
@@ -261,7 +261,7 @@
     {
       "path": "search/chunks/chunk-052.json",
       "count": 50,
-      "bytes": 26915
+      "bytes": 26909
     },
     {
       "path": "search/chunks/chunk-053.json",
@@ -276,16 +276,52 @@
     {
       "path": "search/chunks/chunk-055.json",
       "count": 50,
-      "bytes": 29624
+      "bytes": 29626
     },
     {
       "path": "search/chunks/chunk-056.json",
-      "count": 32,
-      "bytes": 17597
+      "count": 50,
+      "bytes": 28189
+    },
+    {
+      "path": "search/chunks/chunk-057.json",
+      "count": 50,
+      "bytes": 30643
+    },
+    {
+      "path": "search/chunks/chunk-058.json",
+      "count": 50,
+      "bytes": 29423
+    },
+    {
+      "path": "search/chunks/chunk-059.json",
+      "count": 50,
+      "bytes": 28294
+    },
+    {
+      "path": "search/chunks/chunk-060.json",
+      "count": 50,
+      "bytes": 33010
+    },
+    {
+      "path": "search/chunks/chunk-061.json",
+      "count": 50,
+      "bytes": 29164
+    },
+    {
+      "path": "search/chunks/chunk-062.json",
+      "count": 50,
+      "bytes": 28567
+    },
+    {
+      "path": "search/chunks/chunk-063.json",
+      "count": 47,
+      "bytes": 26786
     }
   ],
   "facets": {
     "years": [
+      2027,
       2026,
       2025,
       2024,
@@ -362,18 +398,23 @@
       1953,
       1951,
       1950,
+      1948,
       1947,
       1946,
       1945,
       1944,
       1942,
+      1941,
       1940,
       1939,
       1938,
       1937,
       1936,
+      1933,
       1932,
-      1930
+      1930,
+      1927,
+      1924
     ],
     "decades": [
       2020,
@@ -385,7 +426,8 @@
       1960,
       1950,
       1940,
-      1930
+      1930,
+      1920
     ],
     "certifications": [
       "0",
@@ -406,6 +448,7 @@
       "6",
       "A",
       "AP",
+      "APTA",
       "C",
       "G",
       "III",
@@ -420,6 +463,7 @@
       "PG13",
       "R",
       "R-13",
+      "R-16",
       "TP",
       "U",
       "U/A 13+",

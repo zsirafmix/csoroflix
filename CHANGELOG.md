@@ -1,5 +1,10 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.21] – 2026-12-17
+
+- **Facebook csoport gomb cseréje Discord csatornára ([index.html](webos-app/index.html), [style.css](webos-app/css/style.css), [app.js](webos-app/js/app.js), [MainActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/MainActivity.kt))**: A régi FB csoport gomb helyett mostantól közvetlenül a Discord csatorna (`https://discord.com/invite/Y4k8C3bYBf`) nyílik meg az oldalsávból Discord-ikonnal és arculattal, Androidon a rendszerböngészőben/Discord alkalmazásban.
+- **Frissítési értesítő (`csoroflix-update.json`)**: A Google Drive frissítési felugró ablakban közvetlenül jelzi, hogy a Facebook csoportot megszüntették/kinyírták, de a közösség már a Discord csatornán érhető el.
+
 ## [1.0.20] – 2026-12-13
 
 - **Műfajok nézet jobb oldali oszlop darabszám javítása ([app.js](webos-app/js/app.js), [style.css](webos-app/css/style.css))**: A Műfajok oldalon a régi 136px-es `.movies-grid` + fix `min-width: 320px` gombok helyett reszponzív `.genres-btn-grid` rács és külön `.genre-hub-count` jelvény (`db`) került be, így böngészőben, Android TV-n és mobilon egyaránt minden oszlopban teljes egészében látszik a filmek darabszáma vágás nélkül.

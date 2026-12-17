@@ -29,7 +29,7 @@ APK_PATH="$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
 cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$APK_PATH"
 
 APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
-APK_FILE_ID="1G6umRsOoRI11OdVTpeWMXNB-5NKyAKJy"
+APK_FILE_ID="1wtB4iNF4GA2FiDDr2hLAHlYsGqxdNKXH"
 cat > "$DIST_DIR/csoroflix-update.json" << EOF
 {
   "versionCode": ${APP_CODE},
@@ -38,7 +38,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFileId": "${APK_FILE_ID}",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Műfajok nézet jobb oldali darabszámának teljes láthatósága TV-n és böngészőben, valamint a telefonos távirányító TV-n indítás funkciójának javítása."
+  "changelog": "A Facebook csoportot sajnos kinyírták, de itt a Discord! A menüben az FB csoport gomb helyett mostantól a Discord csatorna nyílik meg: https://discord.com/invite/Y4k8C3bYBf"
 }
 EOF
 
