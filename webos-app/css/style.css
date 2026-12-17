@@ -1024,21 +1024,21 @@ body.energy-save .app-shell {
   color: #FFFFFF;
 }
 
-.nav-item-fb {
-  background: linear-gradient(135deg, #2563EB 0%, #1877F2 55%, #1D4ED8 100%);
-  border-color: #93C5FD;
+.nav-item-discord {
+  background: linear-gradient(135deg, #5865F2 0%, #4752C4 55%, #3B44A8 100%);
+  border-color: #A5B4FC;
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
+  box-shadow: 0 4px 14px rgba(88, 101, 242, 0.38);
 }
 
-.nav-item-fb .nav-ico {
+.nav-item-discord .nav-ico {
   color: #FFFFFF;
 }
 
-.nav-item-fb.is-focused,
-.nav-item-fb:focus,
-.nav-item-fb:hover {
-  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+.nav-item-discord.is-focused,
+.nav-item-discord:focus,
+.nav-item-discord:hover {
+  background: linear-gradient(135deg, #6875F5 0%, #4752C4 100%);
   color: #FFFFFF;
 }
 

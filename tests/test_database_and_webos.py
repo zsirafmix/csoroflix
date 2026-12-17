@@ -82,11 +82,12 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
             self.assertNotIn(removed, html_txt, f"Törlendő menüpont még jelen van: {removed}")
         home_pos = html_txt.index('data-nav="home"')
         don_pos = html_txt.index('data-nav="donate"')
-        fb_pos = html_txt.index('data-nav="fbgroup"')
+        disc_pos = html_txt.index('data-nav="discord"')
         self.assertLess(home_pos, don_pos)
-        self.assertLess(don_pos, fb_pos)
+        self.assertLess(don_pos, disc_pos)
         self.assertIn("nav-item-donate", html_txt)
-        self.assertIn("nav-item-fb", html_txt)
+        self.assertIn("nav-item-discord", html_txt)
+        self.assertNotIn('data-nav="fbgroup"', html_txt)
 
         with open(os.path.join(WEBOS_DIR, "js", "search.js"), "r", encoding="utf-8") as fh:
             search_txt = fh.read()
@@ -94,7 +95,8 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         self.assertNotIn("190000", search_txt)
         with open(os.path.join(WEBOS_DIR, "js", "app.js"), "r", encoding="utf-8") as fh:
             app_txt = fh.read()
-        self.assertIn("https://www.facebook.com/groups/1837812180817321", app_txt)
+        self.assertIn("https://discord.com/invite/Y4k8C3bYBf", app_txt)
+        self.assertNotIn("1837812180817321", app_txt)
         self.assertIn("renderAdminView", app_txt)
         self.assertIn("ip_analysis", app_txt)
         self.assertNotIn("190000", app_txt)

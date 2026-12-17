@@ -2,9 +2,9 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.20";
+  var APP_VERSION = "1.0.21";
   var DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
-  var FB_GROUP_URL = "https://www.facebook.com/groups/1837812180817321";
+  var DISCORD_URL = "https://discord.com/invite/Y4k8C3bYBf";
   var DEFAULT_STATS_URL = "https://csoroflix.giraffeland.hu/api/stats.php";
   var ALL_CATEGORY_DEFS = [
     { slug: "kiemelt", name: "Kiemelt filmek", special: true },
@@ -2148,7 +2148,7 @@
           closeMobileDrawer();
           var target = btn.getAttribute("data-nav");
           if (target === "exit") confirmExit();
-          else if (target === "fbgroup") openExternalUrl(FB_GROUP_URL);
+          else if (target === "discord") openExternalUrl(DISCORD_URL);
           else if (target === "sleep") openSleepTimerModal();
           else if (target === "kids") toggleKidsModeFromSidebar();
           else navigate(target, {});
