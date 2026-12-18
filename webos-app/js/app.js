@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.21";
+  var APP_VERSION = "1.0.22";
   var DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
   var DISCORD_URL = "https://discord.com/invite/Y4k8C3bYBf";
   var DEFAULT_STATS_URL = "https://csoroflix.giraffeland.hu/api/stats.php";
@@ -1649,6 +1649,7 @@
         else if (nm === "VIDEAKID") nm = "VideaKid.hu";
         else if (nm === "INDAVIDEO") nm = "Indavideo";
         else if (nm === "YOUTUBE") nm = "YouTube";
+        else if (nm === "OKRU") nm = "OK.ru";
         else if (nm === "ARCHIVE") nm = "Internet Archive (MP4)";
         return { name: nm, count: pv.sources || pv.movies || 0 };
       });

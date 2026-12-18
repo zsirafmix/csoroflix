@@ -126,6 +126,10 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
             act_txt = fh.read()
         self.assertIn("isPlayerOverlayActive", act_txt)
         self.assertIn("setVideoScaleMode", act_txt)
+        with open(os.path.join(android_dir, "java", "hu", "csoroflix", "android", "AdBlocker.kt"), "r", encoding="utf-8") as fh:
+            adb_txt = fh.read()
+        self.assertIn('"ok.ru"', adb_txt)
+        self.assertIn('"okcdn.ru"', adb_txt)
         with open(os.path.join(android_dir, "AndroidManifest.xml"), "r", encoding="utf-8") as fh:
             mf_txt = fh.read()
         self.assertIn("<supports-screens", mf_txt)
@@ -158,6 +162,7 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         self.assertIn("setVideoScaleMode", ply_txt)
         self.assertIn("closePlayer:", ply_txt)
         self.assertIn("togglePlayPause:", ply_txt)
+        self.assertIn("ok.ru", ply_txt)
         self.assertNotIn("Nem támogatott TV böngészőmotor", ply_txt)
 
         with open(os.path.join(WEBOS_DIR, "js", "search.js"), "r", encoding="utf-8") as fh:

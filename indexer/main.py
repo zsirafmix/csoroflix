@@ -20,6 +20,7 @@ from demo_data import build_demo_movies
 from doctor import CatalogDoctor, verify_staging_database
 from indavideo import IndavideoClient, extract_indavideo_id, is_indavideo_url
 from live_channels import write_live_tv_file
+from okru import OkRuClient, extract_okru_id, is_okru_url
 from search_generator import generate_search_index
 from tmdb import TMDBClient
 from validator import SourceValidator, utc_now_iso
@@ -187,6 +188,7 @@ def run_indexer_pipeline(
     youtube_limit: int = 10,
     videakid_limit: int = 80,
     videakid_pages: int = 25,
+    okru_limit: int = 10,
     fallback_demo_if_empty: bool = False,
 ) -> Dict[str, Any]:
     tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
@@ -233,11 +235,20 @@ def run_indexer_pipeline(
         for yt_id in (src.get("provider_id"), extract_youtube_id(src.get("embed_url", "")), extract_youtube_id(src.get("watch_url", "")))
         if yt_id
     }
+    known_okru_ids = {
+        ok_id
+        for m in existing_movies
+        for src in m.get("sources", [])
+        if src.get("provider") == "okru" or is_okru_url(src.get("embed_url", "")) or is_okru_url(src.get("watch_url", ""))
+        for ok_id in (src.get("provider_id"), extract_okru_id(src.get("embed_url", "")), extract_okru_id(src.get("watch_url", "")))
+        if ok_id
+    }
 
     videa = VideaClient(openapi_key=videa_oapi_key, allowed_origin=videa_origin)
     videakid = VideaClient(base_url=VIDEAKID_BASE, request_delay=0.35)
     indavideo = IndavideoClient()
     youtube = YouTubeDiscoveryClient(api_key=youtube_key)
+    okru = OkRuClient()
     tmdb = TMDBClient(api_key=tmdb_key, cache_path=os.path.join(INDEXER_DIR, "cache", "tmdb_cache.json"))
     archive = ArchiveClient()
 
@@ -246,6 +257,7 @@ def run_indexer_pipeline(
     direct_curated_entries: List[Dict[str, Any]] = []
     indavideo_curated_entries: List[Dict[str, Any]] = []
     youtube_curated_entries: List[Dict[str, Any]] = []
+    okru_curated_entries: List[Dict[str, Any]] = []
     for item in curated.get("items", []):
         url = item.get("url") or ""
         if is_indavideo_url(url):
@@ -257,6 +269,11 @@ def run_indexer_pipeline(
             yt_id = extract_youtube_id(url)
             if yt_id and yt_id not in known_youtube_ids:
                 youtube_curated_entries.append({"url": url, "origin": "curated_youtube", "overrides": item})
+            continue
+        if is_okru_url(url):
+            ok_id = extract_okru_id(url)
+            if ok_id and ok_id not in known_okru_ids:
+                okru_curated_entries.append({"url": url, "origin": "curated_okru", "overrides": item})
             continue
         if is_direct_stream_url(url) or extract_archive_identifier(url):
             if url not in known_stream_urls and item.get("embed_url", url) not in known_stream_urls:
@@ -272,6 +289,7 @@ def run_indexer_pipeline(
         "videakid_candidates": 0,
         "indavideo_candidates": 0,
         "youtube_candidates": 0,
+        "okru_candidates": 0,
         "openapi_disabled": False,
     }
 
@@ -824,6 +842,118 @@ def run_indexer_pipeline(
         discovery_stats["youtube_candidates"] += 1
         known_youtube_ids.add(yc.video_id)
 
+    # Process OK.ru Hungarian-language & Hungarian-subtitled feature films via BFS related crawl
+    okru_candidates = []
+    for entry in okru_curated_entries:
+        ok_in = okru.build_candidate(
+            entry["url"],
+            source_origin=entry["origin"],
+            overrides=entry.get("overrides") or {},
+        )
+        if ok_in:
+            okru_candidates.append(ok_in)
+
+    if okru_limit > 0:
+        okru_cursor_path = os.path.join(INDEXER_DIR, "state", "okru_cursor.json")
+        okru_cursor = load_json_file(okru_cursor_path, {})
+        if not isinstance(okru_cursor, dict):
+            okru_cursor = {}
+        ok_skip = known_okru_ids | {extract_okru_id(e["url"]) for e in okru_curated_entries if extract_okru_id(e["url"])}
+        ok_discovered, next_okru_cursor = okru.discover_movie_candidates(
+            limit=okru_limit,
+            max_visits=max(25, okru_limit * 4),
+            min_duration_seconds=3000,
+            skip_ids=ok_skip,
+            cursor_state=okru_cursor,
+        )
+        okru_candidates.extend(ok_discovered)
+        save_json_file(okru_cursor_path, next_okru_cursor)
+
+    for ok in okru_candidates:
+        if not ok.is_full_movie or ok.video_id in known_okru_ids:
+            if not ok.is_full_movie:
+                filtered_out.append({"vcode": ok.video_id, "title": ok.raw_title, "reason": ok.filter_reason or "invalid_okru"})
+            continue
+
+        override_tmdb = overrides.get(ok.video_id)
+        tmdb_details, confidence = tmdb.match_candidate(
+            ok.hungarian_title_guess,
+            ok.original_title_guess,
+            ok.year_guess,
+            override_tmdb_id=override_tmdb,
+        )
+        merged_meta = tmdb_details or {
+            "tmdb_id": None,
+            "hungarian_title": ok.hungarian_title_guess,
+            "original_title": ok.original_title_guess or ok.hungarian_title_guess,
+            "year": ok.year_guess,
+            "genres": [],
+            "overview": ok.description[:400] or "Teljes magyar film az OK.ru kínálatából.",
+            "runtime": ok.duration_seconds // 60 if ok.duration_seconds else 0,
+            "rating": 0.0,
+            "popularity": 12.0,
+            "certification": "KN",
+            "director": "Ismeretlen",
+            "cast": [],
+            "poster_url": ok.thumbnail_url,
+            "poster_large_url": ok.thumbnail_url,
+            "backdrop_url": ok.thumbnail_url,
+            "keywords": ok.tags[:12],
+            "tmdb_recommendations": [],
+            "origin_countries": [],
+            "original_language": "hu" if ok.language == "magyar" else "",
+        }
+        cls = classify_movie(merged_meta, confidence=confidence)
+        movie_id = make_movie_id(
+            merged_meta.get("tmdb_id"),
+            merged_meta["hungarian_title"],
+            merged_meta.get("year"),
+            ok.video_id,
+            prefix="okru",
+        )
+        if movie_id in excluded_movie_ids:
+            continue
+
+        lang_label = "magyar szinkron" if ok.language == "magyar" else f"{ok.language} / magyar felirat"
+        record = {
+            "id": movie_id,
+            **merged_meta,
+            "categories": cls["categories"],
+            "sources": [
+                {
+                    "vcode": "",
+                    "provider": "okru",
+                    "provider_id": ok.video_id,
+                    "stream_type": "iframe",
+                    "label": f"OK.ru ({ok.quality}, {lang_label})",
+                    "watch_url": ok.watch_url,
+                    "embed_url": ok.embed_url,
+                    "language": ok.language,
+                    "subtitles": ok.subtitles,
+                    "quality": ok.quality,
+                    "status": "available",
+                    "consecutive_failures": 0,
+                    "last_checked": now_iso,
+                    "last_error": "",
+                }
+            ],
+            "available_languages": [ok.language],
+            "subtitles": [ok.subtitles],
+            "qualities": [ok.quality],
+            "best_quality": ok.quality,
+            "added_at": now_iso,
+            "last_checked": now_iso,
+            "availability_status": "available",
+            "uncertain": cls["uncertain"],
+            "uncertain_reason": cls["uncertain_reason"],
+            "match_confidence": cls["match_confidence"],
+            "demo": False,
+        }
+        new_records.append(record)
+        new_movie_ids.append(movie_id)
+        discovery_stats["okru_candidates"] += 1
+        known_okru_ids.add(ok.video_id)
+
     tmdb.save_cache()
 
     combined = [
@@ -881,9 +1011,10 @@ def cmd_add_curated_url(url: str, tmdb_id: Optional[int] = None, title: str = ""
     arc_id = extract_archive_identifier(url)
     ind_id = extract_indavideo_id(url) if is_indavideo_url(url) else None
     yt_id = extract_youtube_id(url) if is_youtube_url(url) else None
+    ok_id = extract_okru_id(url) if is_okru_url(url) else None
     direct = is_direct_stream_url(url)
-    if not vc and not arc_id and not ind_id and not yt_id and not direct:
-        raise ValueError(f"Érvénytelen filmhivatkozás (Videa, Indavideo, YouTube, Internet Archive vagy közvetlen MP4/HLS URL szükséges): {url}")
+    if not vc and not arc_id and not ind_id and not yt_id and not ok_id and not direct:
+        raise ValueError(f"Érvénytelen filmhivatkozás (Videa, Indavideo, YouTube, OK.ru, Internet Archive vagy közvetlen MP4/HLS URL szükséges): {url}")
     data = load_json_file(CURATED_FILE, {"description": "Engedélyezett filmforrások", "items": []})
     items = [
         it for it in data.get("items", [])
@@ -1069,6 +1200,7 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     p.add_argument("--youtube-limit", type=int, default=10, help="YouTube (@TE_MOZID / API) és VideoCentrum filmek száma")
     p.add_argument("--videakid-limit", type=int, default=80, help="VideaKid.hu mese- és családi filmek száma")
     p.add_argument("--videakid-pages", type=int, default=25, help="VideaKid.hu kategóriánkénti max oldalakszáma")
+    p.add_argument("--okru-limit", type=int, default=10, help="OK.ru magyar nyelvű / feliratos filmek száma")
     p.add_argument("--fallback-demo", action="store_true", help="Mintaadatbázis használata, ha nincs még élő film")
     p.add_argument("--import-json", default="", help="Kurált filmek importálása JSON fájlból")
     p.add_argument("--add-url", default="", help="Engedélyezett Videa URL hozzáadása")
@@ -1113,6 +1245,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         youtube_limit=args.youtube_limit,
         videakid_limit=args.videakid_limit,
         videakid_pages=args.videakid_pages,
+        okru_limit=args.okru_limit,
         fallback_demo_if_empty=args.fallback_demo,
     )
     return 0
