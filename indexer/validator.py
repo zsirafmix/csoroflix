@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import html as html_lib
 import logging
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
+from okru import extract_okru_id, is_okru_url
 from youtube_source import extract_youtube_id, is_youtube_url
 
 LOGGER = logging.getLogger("csoroflix.validator")
@@ -64,6 +66,45 @@ class SourceValidator:
                 if resp.status_code in (401, 403):
                     return False, "private_video"
                 return False, f"youtube_oembed_{resp.status_code}"
+
+            if source.get("provider") == "okru" or is_okru_url(embed_url):
+                ok_id = source.get("provider_id") or extract_okru_id(embed_url) or extract_okru_id(source.get("watch_url", ""))
+                if not ok_id:
+                    return False, "invalid_okru_id"
+                check_url = f"https://ok.ru/videoembed/{ok_id}"
+                resp = self.session.get(check_url, timeout=self.timeout, allow_redirects=True)
+                if resp.status_code == 200:
+                    hdrs = getattr(resp, "headers", None) or {}
+                    xfo = (hdrs.get("X-Frame-Options") or hdrs.get("x-frame-options") or "").strip().lower()
+                    if xfo in ("deny", "sameorigin"):
+                        return False, "embed_blocked"
+                    low_url = (getattr(resp, "url", "") or "").lower()
+                    if "vkidautologin" in low_url:
+                        return False, "private_video"
+                    body_txt = resp.text or ""
+                    unescaped_low = html_lib.unescape(body_txt).lower()
+                    low = body_txt[:12000].lower()
+                    if any(
+                        m in low
+                        for m in (
+                            "video has been deleted",
+                            "video is blocked",
+                            "видео удалено",
+                            "видео заблокировано",
+                            "copyright infringement",
+                        )
+                    ):
+                        return False, "video_deleted_page"
+                    if "data-options" not in body_txt or (
+                        '"videos"' not in unescaped_low
+                        and '"hlsmanifesturl"' not in unescaped_low
+                        and '"flashvars"' not in unescaped_low
+                    ):
+                        return False, "video_deleted_page"
+                    return True, "ok"
+                if resp.status_code in (401, 403):
+                    return False, "private_video"
+                return False, f"http_{resp.status_code}"
 
             resp = self.session.get(embed_url, timeout=self.timeout, allow_redirects=True)
             if resp.status_code == 200:

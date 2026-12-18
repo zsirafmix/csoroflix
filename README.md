@@ -57,9 +57,9 @@ Teljesen magyar nyelvű, nulla forintos üzemeltetési költségű filmkatalógu
 
 - `android-app/` – Natív **Android & Android TV** alkalmazás (`Kotlin`, `ConstraintLayout`, `AspectRatioFrameLayout`, `WebViewAssetLoader`, `Media3 ExoPlayer`, `CryptoVault`, `UpdateManager`, `FileProvider`, `tv_banner`)
 - `webos-app/` – Megosztott reszponzív felületi és PWA réteg (`HTML5`, `CSS3`, ES5 `JavaScript` + `crypto.js`, `api/stats.php`, `sw.js`, `manifest.webmanifest`)
-- `indexer/` – Moduláris Python filmindexelő (`videa.py`, `indavideo.py`, `youtube_source.py`, `doctor.py`, `live_channels.py`, `crypto_vault.py`), VideaKid visszatöltő kurzorral, cím-deobfuszkálással, TMDB-gazdagítóval és keresőindex-generálóval
+- `indexer/` – Moduláris Python filmindexelő (`videa.py`, `indavideo.py`, `youtube_source.py`, `okru.py`, `doctor.py`, `live_channels.py`, `crypto_vault.py`), VideaKid/OK.ru kurzorokkal, cím-deobfuszkálással, TMDB-gazdagítóval és keresőindex-generálóval
 - `database/` – Titkosított, lapozott JSON-adatbázis (`catalog.json`, `status.json`, `live_tv.json`, `doctor_report.json`, `genres/`, `movies/`, `search/`)
-- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.21.apk`), Chrome/Microsoft Edge kiegészítő csomagok (`CSOROFLIX-chrome-extension-v1.0.19.zip`, `CSOROFLIX-edge-extension-v1.0.19.zip`), webes PWA tárhely csomag (`CSOROFLIX-web-site-v1.0.21.zip`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
+- `dist/` – Lefordított Android APK (`CSOROFLIX-android-v1.0.22.apk`), Chrome/Microsoft Edge kiegészítő csomagok (`CSOROFLIX-chrome-extension-v1.0.19.zip`, `CSOROFLIX-edge-extension-v1.0.19.zip`), webes PWA tárhely csomag (`CSOROFLIX-web-site-v1.0.22.zip`), Google Drive OTA leíró (`csoroflix-update.json`) és webOS IPK-k
 - `chrome-extension/` & `edge-extension/` – Manifest V3 böngésző-kiegészítők (gyorskereső, napi kiemelt ajánló, videólink-felismerés, Side Panel, `declarativeNetRequest` AdBlock, Támogatás & FB csoport link)
 - `admin/` – Böngészős adminisztrációs áttekintő felület
 - `.github/workflows/` – Napi automatikus frissítés (`daily-update.yml`), GitHub Pages publikálás (`deploy-pages.yml`)
@@ -78,12 +78,13 @@ chmod +x scripts/*.sh
 ./scripts/build-android.sh
 ```
 
-A kész APK helye: `dist/CSOROFLIX-android-v1.0.21.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`), a Chrome/Edge kiegészítők pedig a `chrome-extension/` / `edge-extension/` mappákból vagy a `dist/CSOROFLIX-*-extension-v1.0.19.zip` fájlokból telepíthetők (a böngészőbővítmények fagyasztva a v1.0.19 kiadásnál).
+A kész APK helye: `dist/CSOROFLIX-android-v1.0.22.apk` (a Google Drive OTA leíróval együtt: `dist/csoroflix-update.json`), a Chrome/Edge kiegészítők pedig a `chrome-extension/` / `edge-extension/` mappákból vagy a `dist/CSOROFLIX-*-extension-v1.0.19.zip` fájlokból telepíthetők (a böngészőbővítmények fagyasztva a v1.0.19 kiadásnál).
 
-Önálló Indavideo.hu és YouTube/VideoCentrum teljes film indexelés futtatása:
+Önálló Indavideo.hu, YouTube/VideoCentrum és OK.ru teljes film indexelés futtatása:
 ```bash
 python3 indexer/indavideo.py --limit 10 --min-minutes 50
 python3 indexer/youtube_source.py --limit 10 --min-minutes 50
+python3 indexer/okru.py --limit 10 --min-minutes 50
 ```
 
 Meglévő katalógus + demó csomag újratitkosítása (`AES-256-CTR + HMAC-SHA256`):

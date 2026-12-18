@@ -129,9 +129,9 @@
 
   function isVideaSource(src) {
     if (!src || isDirectVideoSource(src)) return false;
-    if (src.provider === "indavideo" || src.provider === "youtube") return false;
+    if (src.provider === "indavideo" || src.provider === "youtube" || src.provider === "okru") return false;
     var u = String(src.embed_url || src.watch_url || "").toLowerCase();
-    if (u.indexOf("indavideo.hu") !== -1 || u.indexOf("youtube.com") !== -1 || u.indexOf("youtu.be") !== -1) return false;
+    if (u.indexOf("indavideo.hu") !== -1 || u.indexOf("youtube.com") !== -1 || u.indexOf("youtu.be") !== -1 || u.indexOf("ok.ru") !== -1 || u.indexOf("odnoklassniki.ru") !== -1) return false;
     return true;
   }
 
@@ -254,6 +254,8 @@
       if (seekVal > 0) {
         url = replaceOrAppendQueryParam(url, "start", String(seekVal));
       }
+    } else if (url.indexOf("ok.ru") !== -1 || url.indexOf("odnoklassniki.ru") !== -1) {
+      if (url.indexOf("autoplay=") === -1) url = replaceOrAppendQueryParam(url, "autoplay", "1");
     }
     return url;
   }

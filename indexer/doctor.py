@@ -36,8 +36,8 @@ def is_tv_compatible_source(source: Dict[str, Any]) -> bool:
         return True
     embed = (source.get("embed_url") or "").lower()
     provider = (source.get("provider") or "").lower()
-    if provider in ("youtube", "indavideo", "videa", "videakid") or any(
-        h in embed for h in ("youtube.com/embed", "embed.indavideo.hu", "videa.hu/player", "videakid.hu/player")
+    if provider in ("youtube", "indavideo", "videa", "videakid", "okru") or any(
+        h in embed for h in ("youtube.com/embed", "embed.indavideo.hu", "videa.hu/player", "videakid.hu/player", "ok.ru/videoembed")
     ):
         return True
     return False
@@ -112,7 +112,7 @@ class CatalogDoctor:
             # 1 & 2. Törölt vagy privát videó kezelése forrásszinten
             for src in movie.get("sources", []):
                 err = (src.get("last_error") or "").lower()
-                if err in ("video_deleted_page", "http_404", "http_410", "youtube_oembed_404", "invalid_youtube_id"):
+                if err in ("video_deleted_page", "http_404", "http_410", "youtube_oembed_404", "invalid_youtube_id", "invalid_okru_id"):
                     if src.get("status") != "unavailable":
                         src["status"] = "unavailable"
                         stats["checks"]["deleted_deactivated"] += 1

@@ -1,5 +1,10 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.22] – 2026-12-18
+
+- **OK.ru magyar nyelvű filmek integrációja ([okru.py](indexer/okru.py), [main.py](indexer/main.py), [validator.py](indexer/validator.py), [doctor.py](indexer/doctor.py))**: Új modul az `ok.ru/video/<id>` OpenGraph/metaadat-kinyerésére és tartós kurzorral (`okru_cursor.json`) vezérelt ajánló-bejárására (BFS *snowball crawling*), szigorú magyar nyelvű/feliratos és `>= 50` perces filmhossz-szűréssel, valamint törölt/blokkolt `ok.ru/videoembed/<id>` ellenőrzéssel.
+- **OK.ru lejátszó és Android WebView AdBlocker támogatás ([player.js](webos-app/js/player.js), [app.js](webos-app/js/app.js), [AdBlocker.kt](android-app/app/src/main/java/hu/csoroflix/android/AdBlocker.kt))**: Az `ok.ru/videoembed/<id>` források beágyazott `iframe` módban játszhatók le (`autoplay=1`), az Android `AdBlocker` engedélyezi az `ok.ru`, `okcdn.ru`, `mycdn.me`, `odnoklassniki.ru` és `cdn-vk.ru` CDN-hosztokat miközben szűri a külső hirdetési tracker-eket, az Admin statisztikákban pedig külön `OK.ru` forrásnévként jelenik meg.
+
 ## [1.0.21] – 2026-12-17
 
 - **Facebook csoport gomb cseréje Discord csatornára ([index.html](webos-app/index.html), [style.css](webos-app/css/style.css), [app.js](webos-app/js/app.js), [MainActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/MainActivity.kt))**: A régi FB csoport gomb helyett mostantól közvetlenül a Discord csatorna (`https://discord.com/invite/Y4k8C3bYBf`) nyílik meg az oldalsávból Discord-ikonnal és arculattal, Androidon a rendszerböngészőben/Discord alkalmazásban.

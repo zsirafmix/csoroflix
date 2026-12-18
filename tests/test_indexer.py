@@ -28,6 +28,14 @@ from indavideo import (
     is_indavideo_movie_candidate,
     is_indavideo_url,
 )
+from okru import (
+    OkRuClient,
+    clean_okru_title,
+    detect_okru_language_and_subtitles,
+    extract_okru_id,
+    is_okru_movie_candidate,
+    is_okru_url,
+)
 from search_generator import fold_accents, generate_search_index
 from validator import SourceValidator
 from videa import (
@@ -650,6 +658,98 @@ class TestDoctorAndLiveChannels(unittest.TestCase):
         self.assertEqual(len(alt_cards), 1)
         self.assertEqual(alt_cards[0]["title"], "Scooby-Doo és a virtuális vadászat")
         self.assertEqual(alt_cards[0]["duration"], 4320)
+
+
+class TestOkRuIndexer(unittest.TestCase):
+    def test_okru_url_extraction_and_title_cleanup(self):
+        self.assertTrue(is_okru_url("https://ok.ru/video/16117304920612"))
+        self.assertTrue(is_okru_url("https://ok.ru/videoembed/13647301577463"))
+        self.assertFalse(is_okru_url("https://videa.hu/videok/valami-abc123"))
+
+        self.assertEqual(extract_okru_id("https://ok.ru/video/16117304920612"), "16117304920612")
+        self.assertEqual(extract_okru_id("https://m.ok.ru/video/16095955061332?st.cmd=1"), "16095955061332")
+        self.assertEqual(extract_okru_id("13647301577463"), "13647301577463")
+
+        c1 = clean_okru_title("Budai Cukrászda 1935..mp4")
+        self.assertEqual(c1["hungarian_title_guess"], "Budai Cukrászda")
+        self.assertEqual(c1["year_guess"], 1935)
+
+        c2 = clean_okru_title("A manderlay ház asszonya  Rebeca 1940  magyar szinkronnal_360p.mp4")
+        self.assertEqual(c2["year_guess"], 1940)
+        self.assertNotIn("360p", c2["hungarian_title_guess"].lower())
+
+    def test_okru_hungarian_detection_and_newsreel_filtering(self):
+        lang, sub, kind, is_hu = detect_okru_language_and_subtitles("Álmodik az Állatkert (1984)")
+        self.assertTrue(is_hu)
+        self.assertEqual(lang, "magyar")
+        self.assertEqual(kind, "magyar_hang")
+
+        lang_sub, sub_sub, kind_sub, is_hu_sub = detect_okru_language_and_subtitles(
+            "Metropolis 1927 teljes film magyar felirattal"
+        )
+        self.assertTrue(is_hu_sub)
+        self.assertEqual(sub_sub, "magyar")
+        self.assertEqual(kind_sub, "magyar_felirat")
+
+        # Non-Hungarian Cyrillic upload without Hungarian cue must be rejected
+        _, _, _, is_hu_ru = detect_okru_language_and_subtitles("Фильм 2020 смотреть онлайн бесплатно")
+        self.assertFalse(is_hu_ru)
+
+        ok_movie, _ = is_okru_movie_candidate("Budai Cukrászda (1935)", 5028)
+        self.assertTrue(ok_movie)
+        ok_news, reason_news = is_okru_movie_candidate("Magyar Filmhíradó, 1976", 33)
+        self.assertFalse(ok_news)
+        self.assertEqual(reason_news, "newsreel_non_movie")
+
+    def test_okru_page_parser_bfs_and_embed_validator(self):
+        client = OkRuClient(request_delay=0.05)
+        html_page = """
+        <html>
+          <head>
+            <meta property="og:title" content="Budai Cukrászda (1935)" />
+            <meta property="og:description" content="Régi magyar zenés vígjáték magyar hanggal." />
+            <meta property="og:image:secure_url" content="https://iv.okcdn.ru/thumb.jpg" />
+            <meta property="video:duration" content="5028" />
+            <meta property="video:tag" content="magyarfilm,vigjatek" />
+          </head>
+          <body>
+            <a href="/video/16095955061332">Kapcsolódó</a>
+            <a href="/video/15849629551188">Ajánló 2</a>
+          </body>
+        </html>
+        """
+        cand, related = client.parse_video_page(html_page, "16117296859684")
+        self.assertIsNotNone(cand)
+        self.assertTrue(cand.is_full_movie)
+        self.assertEqual(cand.embed_url, "https://ok.ru/videoembed/16117296859684")
+        self.assertEqual(cand.hungarian_title_guess, "Budai Cukrászda")
+        self.assertEqual(related, ["16095955061332", "15849629551188"])
+        self.assertTrue(
+            is_tv_compatible_source({"status": "available", "provider": "okru", "embed_url": cand.embed_url})
+        )
+
+        # Validator distinguishes active embed vs deleted/empty embed
+        val = SourceValidator()
+        class FakeResp:
+            def __init__(self, status_code, text, headers=None, url="https://ok.ru/videoembed/16117296859684"):
+                self.status_code = status_code
+                self.text = text
+                self.headers = headers or {}
+                self.url = url
+
+        orig_get = val.session.get
+        try:
+            val.session.get = lambda url, **kw: FakeResp(200, '<div data-options="{&quot;flashvars&quot;:{&quot;metadata&quot;:&quot;{\\&quot;videos\\&quot;:[]}&quot;}}"></div>')
+            ok_live, code_live = val.check_source({"provider": "okru", "provider_id": "16117296859684", "embed_url": "https://ok.ru/videoembed/16117296859684"})
+            self.assertTrue(ok_live)
+            self.assertEqual(code_live, "ok")
+
+            val.session.get = lambda url, **kw: FakeResp(200, "<html><body>See video on OK. Video Player</body></html>")
+            ok_del, code_del = val.check_source({"provider": "okru", "provider_id": "99999999999999", "embed_url": "https://ok.ru/videoembed/99999999999999"})
+            self.assertFalse(ok_del)
+            self.assertEqual(code_del, "video_deleted_page")
+        finally:
+            val.session.get = orig_get
 
 
 if __name__ == "__main__":
