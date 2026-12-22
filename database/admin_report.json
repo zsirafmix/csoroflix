@@ -1,39 +1,39 @@
 {
-  "generated_at": "2026-12-21T06:52:50Z",
-  "catalog_version": "2026.12.21.0652",
+  "generated_at": "2026-12-22T07:23:37Z",
+  "catalog_version": "2026.12.22.0723",
   "demo_mode": false,
-  "total_movies": 3379,
-  "available_sources": 3678,
-  "tv_compatible_sources": 3678,
+  "total_movies": 3437,
+  "available_sources": 3743,
+  "tv_compatible_sources": 3743,
   "broken_sources_count": 0,
-  "tmdb_matched_count": 1455,
-  "tmdb_unmatched_count": 1924,
-  "kids_friendly_count": 2011,
+  "tmdb_matched_count": 1488,
+  "tmdb_unmatched_count": 1949,
+  "kids_friendly_count": 2045,
   "avg_runtime_minutes": 98,
   "provider_stats": [
     {
       "provider": "videa",
-      "movies": 2346,
-      "sources": 2610,
-      "tv_compatible": 2610
+      "movies": 2390,
+      "sources": 2660,
+      "tv_compatible": 2660
     },
     {
       "provider": "videakid",
-      "movies": 942,
-      "sources": 970,
-      "tv_compatible": 970
+      "movies": 953,
+      "sources": 981,
+      "tv_compatible": 981
     },
     {
       "provider": "indavideo",
-      "movies": 44,
-      "sources": 45,
-      "tv_compatible": 45
+      "movies": 46,
+      "sources": 47,
+      "tv_compatible": 47
     },
     {
       "provider": "okru",
-      "movies": 30,
-      "sources": 30,
-      "tv_compatible": 30
+      "movies": 32,
+      "sources": 32,
+      "tv_compatible": 32
     },
     {
       "provider": "archive",
@@ -57,47 +57,47 @@
     {
       "slug": "horror",
       "name": "Horror",
-      "count": 775
+      "count": 777
     },
     {
       "slug": "scifi",
       "name": "Sci-fi",
-      "count": 567
+      "count": 572
     },
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 435
+      "count": 440
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 484
+      "count": 492
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 324
+      "count": 335
     },
     {
       "slug": "fantasy",
       "name": "Fantasy",
-      "count": 145
+      "count": 152
     },
     {
       "slug": "kaland",
       "name": "Kaland",
-      "count": 264
+      "count": 273
     },
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 952
+      "count": 981
     },
     {
       "slug": "bunugyi",
       "name": "Bűnügyi",
-      "count": 116
+      "count": 118
     },
     {
       "slug": "misztikus",
@@ -107,7 +107,7 @@
     {
       "slug": "haborus",
       "name": "Háborús",
-      "count": 17
+      "count": 18
     },
     {
       "slug": "western",
@@ -117,42 +117,42 @@
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 97
+      "count": 100
     },
     {
       "slug": "dokumentumfilm",
       "name": "Dokumentumfilm",
-      "count": 103
+      "count": 105
     },
     {
       "slug": "animacio",
       "name": "Animáció",
-      "count": 917
+      "count": 928
     },
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 1020
+      "count": 1032
     },
     {
       "slug": "magyar-filmek",
       "name": "Magyar filmek",
-      "count": 89
+      "count": 91
     },
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 492
+      "count": 497
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 195
+      "count": 196
     },
     {
       "slug": "katasztrofafilmek",
       "name": "Katasztrófafilmek",
-      "count": 53
+      "count": 55
     },
     {
       "slug": "zombifilmek",
@@ -162,21 +162,21 @@
     {
       "slug": "posztapokaliptikus",
       "name": "Posztapokaliptikus filmek",
-      "count": 141
+      "count": 143
     }
   ],
   "language_stats": [
     {
       "name": "ismeretlen",
-      "count": 3039
+      "count": 3091
     },
     {
       "name": "magyar",
-      "count": 206
+      "count": 211
     },
     {
       "name": "feliratos",
-      "count": 146
+      "count": 147
     },
     {
       "name": "eredeti",
@@ -186,19 +186,19 @@
   "quality_stats": [
     {
       "name": "ismeretlen",
-      "count": 1966
+      "count": 1992
     },
     {
       "name": "720p",
-      "count": 1000
+      "count": 1027
     },
     {
       "name": "1080p",
-      "count": 341
+      "count": 344
     },
     {
       "name": "SD",
-      "count": 46
+      "count": 48
     },
     {
       "name": "480p",
@@ -216,27 +216,27 @@
   "decade_stats": [
     {
       "name": "2020-es",
-      "count": 872
+      "count": 891
     },
     {
       "name": "2010-es",
-      "count": 605
+      "count": 613
     },
     {
       "name": "2000-es",
-      "count": 450
+      "count": 461
     },
     {
       "name": "1990-es",
-      "count": 317
+      "count": 321
     },
     {
       "name": "1980-es",
-      "count": 200
+      "count": 202
     },
     {
       "name": "1970-es",
-      "count": 103
+      "count": 105
     },
     {
       "name": "1960-es",
@@ -262,27 +262,27 @@
   "certification_stats": [
     {
       "name": "KN",
-      "count": 1198
+      "count": 1227
     },
     {
       "name": "6",
-      "count": 956
+      "count": 960
     },
     {
       "name": "R",
-      "count": 316
+      "count": 321
     },
     {
       "name": "16",
-      "count": 273
+      "count": 276
     },
     {
       "name": "18",
-      "count": 162
+      "count": 164
     },
     {
       "name": "12",
-      "count": 139
+      "count": 142
     },
     {
       "name": "PG-13",
@@ -290,26 +290,30 @@
     },
     {
       "name": "NR",
-      "count": 72
+      "count": 73
     },
     {
       "name": "PG",
-      "count": 57
+      "count": 60
+    },
+    {
+      "name": "G",
+      "count": 34
     },
     {
       "name": "15",
       "count": 31
     },
     {
-      "name": "G",
-      "count": 29
+      "name": "NC-17",
+      "count": 5
     },
     {
       "name": "X",
       "count": 4
     },
     {
-      "name": "NC-17",
+      "name": "TP",
       "count": 4
     },
     {
@@ -322,10 +326,6 @@
     },
     {
       "name": "A",
-      "count": 3
-    },
-    {
-      "name": "TP",
       "count": 3
     },
     {
@@ -431,6 +431,10 @@
     {
       "name": "ALL",
       "count": 1
+    },
+    {
+      "name": "7",
+      "count": 1
     }
   ],
   "top_rated": [
@@ -497,166 +501,40 @@
   ],
   "newly_added": [
     {
-      "id": "tmdb-8738",
-      "title": "Végső visszaszámlálás",
-      "year": 1980,
-      "added_at": "2026-12-02T15:42:19Z"
+      "id": "tmdb-1003083",
+      "title": "Audrey's Children",
+      "year": 2025,
+      "added_at": "2026-12-11T16:00:30Z"
     },
     {
-      "id": "tmdb-119471",
-      "title": "Zombie 108",
-      "year": 2012,
-      "added_at": "2026-12-02T15:42:19Z"
+      "id": "videa-www-darknetmovies-onion-2026",
+      "title": "www Darknetmovies onion",
+      "year": 2026,
+      "added_at": "2026-12-11T17:45:56Z"
     },
     {
-      "id": "videa-savage-haz-2026",
-      "title": "Savage-ház",
+      "id": "tmdb-1623160",
+      "title": "Más nevében",
+      "year": 2026,
+      "added_at": "2026-12-14T15:06:52Z"
+    },
+    {
+      "id": "tmdb-9479",
+      "title": "Karácsonyi lidércnyomás",
+      "year": 1993,
+      "added_at": "2026-12-15T21:18:43Z"
+    },
+    {
+      "id": "tmdb-1086260",
+      "title": "Az asztronauta",
+      "year": 2025,
+      "added_at": "2026-12-18T06:06:43Z"
+    },
+    {
+      "id": "videa-szornyuseges-szulinapot-2026",
+      "title": "Szörnyűséges szülinapot!",
       "year": 2026,
       "added_at": "2026-12-20T07:40:27Z"
-    },
-    {
-      "id": "tmdb-341880",
-      "title": "Sándor Mátyás",
-      "year": 1963,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1047707",
-      "title": "Minden percben szerelem",
-      "year": 2023,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1464639",
-      "title": "Kéményváros: Megáll az idő",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-dune-cam-mdhun-2026",
-      "title": "Dune Cam MDHUN",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-give-me-some-sugah-hindi-dubbed-netflix-download-2026",
-      "title": "Give Me Some Sugah Hindi Dubbed Netflix Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1831555",
-      "title": "Halálos viszony: Pamela Smart",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-beast-games-world-champions-hindi-seaosn-3-compl-2026",
-      "title": "Beast Games World Champions Hindi Seaosn 3 Complete AMZN Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-the-cage-hindi-season-2-complete-netflix-2026",
-      "title": "The Cage Hindi Season 2 Complete Netflix",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-unaccustomed-earth-hindi-seaosn-1-complete-netfl-2026",
-      "title": "Unaccustomed Earth Hindi Seaosn 1 Complete Netflix Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-love-scam-aur-dhoka-the-sukesh-chandrashekhar-st-2026",
-      "title": "Love Scam aur Dhoka The Sukesh Chandrashekhar Story NF MULTi AAC2 0 H 264 Download",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-infiltrate-hindi-dubbed-amzn-downloadlink-2026",
-      "title": "Infiltrate Hindi Dubbed AMZN Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-doomsday-avengers-amzn-multi-ddp2-0-h-265-downlo-2026",
-      "title": "Doomsday Avengers AMZN Multi DDP2 0 H 265 Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-454640",
-      "title": "Angry Birds 2 - A film",
-      "year": 2019,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1300926",
-      "title": "Angry Birds 3 - A film",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-mutiny-amzn-multi-ddp2-0-h-265-downloadlink-2026",
-      "title": "Mutiny AMZN Multi DDP2 0 H 265 Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-the-12-dates-of-christmas-hin-eng-5-1-esub-downl-2026",
-      "title": "The 12 Dates Of Christmas HIN-ENG 5 1 ESub Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-your-mother-your-mother-your-mother-hindi-dubbed-2026",
-      "title": "Your Mother Your Mother Your Mother Hindi Dubbed Downloadlink👇🏻",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-77459",
-      "title": "A párizsi mumus",
-      "year": 2011,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-12-karacsonyi-jatek-vigjatek-romantikus-2025",
-      "title": "12 karácsonyi játék (Vígjáték-romantikus",
-      "year": 2025,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1241982",
-      "title": "Vaiana 2.",
-      "year": 2024,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1026819",
-      "title": "Embervadászok",
-      "year": 2024,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1004628",
-      "title": "122 Eyes",
-      "year": 1950,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1361273",
-      "title": "115",
-      "year": 2025,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-csucsragadozo-1o8o-2026",
-      "title": "Csucsragadozo 1O8O",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
     },
     {
       "id": "tmdb-1117898",
@@ -665,214 +543,352 @@
       "added_at": "2026-12-21T06:43:38Z"
     },
     {
-      "id": "videa-atlas-a-ring-kiralya-2026",
-      "title": "Atlas a ring királya",
+      "id": "videa-rise-of-the-conqueror-hindi-dubbed-amzn-download-2026",
+      "title": "Rise of the Conqueror Hindi Dubbed AMZN Downloadlink👇🏻",
       "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "videa-kutya-csi11agkep-72o-2026",
-      "title": "Kutya csi11agkep 72O",
+      "id": "videa-the-night-mother-returns-home-hindi-dubbed-amzn--2026",
+      "title": "The Night Mother Returns Home Hindi Dubbed AMZN Downloadlink👇🏻",
       "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "tmdb-513268",
-      "title": "Gyilkos felvétel",
-      "year": 2020,
-      "added_at": "2026-12-21T06:43:38Z"
+      "id": "videa-from-hell-bg-audio-2001",
+      "title": "от ада бг аудио from hell bg audio",
+      "year": 2001,
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "videa-k4l4p05-m4c5k4-ngcetc",
-      "title": "K4l4p05 m4c5k4",
+      "id": "tmdb-1742458",
+      "title": "A gyermekágy fogságában",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-shahiid-anime-net-cowboy-bebop-the-movie-knockin-n5vojy",
+      "title": "[Shahiid-anime net] Cowboy Bebop - The Movie - Knockin' on Heaven's Door (BD- )",
       "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "videa-mi-vagyunk-miller-ek-2013",
-      "title": "Mi vagyunk Miller-ék",
+      "id": "tmdb-13805",
+      "title": "Katasztrófafilm",
+      "year": 2008,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-9036",
+      "title": "Kutyahideg",
+      "year": 2006,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-1240913",
+      "title": "136",
+      "year": null,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-984197",
+      "title": "129",
+      "year": 2023,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-between-steps-1-5-owb8ma",
+      "title": "Between Steps 1 5",
+      "year": null,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-e05-e06-ccnpgi",
+      "title": "Οικογένεια Βλαμμένου E05 E06 [τελος]",
+      "year": null,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-85365",
+      "title": "Toni Arzenta - Vendetta",
+      "year": 1973,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-between-steps-1-4-arpfij",
+      "title": "Between steps 1 4",
+      "year": null,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-e03-e04-7zrzuu",
+      "title": "Οικογένεια Βλαμμένου E03 E04",
+      "year": null,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-e01-e02-2djgjm",
+      "title": "Οικογένεια Βλαμμένου E01 E02",
+      "year": null,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-brothers-undere-fire-feomg8",
+      "title": "Brothers Undere Fire",
+      "year": null,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-ray-gunn-nf-x-264-trinity-2026",
+      "title": "Ray Gunn NF x 264 -TRiNiTY",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-330457",
+      "title": "Jégvarázs 2.",
+      "year": 2019,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-109445",
+      "title": "Jégvarázs",
       "year": 2013,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "videa-lsnqrd8q601wqdef",
-      "title": "Спящата красавица Бг аудио",
-      "year": 1959,
-      "added_at": "2026-12-21T06:43:38Z"
+      "id": "tmdb-795813",
+      "title": "Én vagyok a te embered",
+      "year": 2021,
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "videa-rossz-napom-van-1o8o-2026",
-      "title": "Rossz napom van 1O8O",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-26480",
-      "title": "Van Helsing és a 7 aranyvámpír",
-      "year": 1974,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-tinkler-tailor-soldier-spy-hqlvik",
-      "title": "Tinkler # tailor # soldier # spy",
-      "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-42332",
-      "title": "Ki a télapó?",
-      "year": 2000,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-654028",
-      "title": "Karácsonyi krónikák: Második rész",
-      "year": 2020,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-64258",
-      "title": "Árnyék bokszoló",
-      "year": 1979,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-527435",
-      "title": "Karácsonyi krónikák",
-      "year": 2018,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-boszorkany-atok-vege-hkyeup",
-      "title": "Boszorkány átok vége",
-      "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-shahiid-anime-net-lost-in-starlight-1z2cml",
-      "title": "[Shahiid-anime net] Lost in Starlight",
-      "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-nagy-ozonviz-1o8o-2025",
-      "title": "@ nagy ozonviz 1O8O",
-      "year": 2025,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-bh11f-tr2g0f",
-      "title": "BH11F",
-      "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-575088",
-      "title": "Jaga: A sötét erdő titka",
-      "year": 2020,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-underbelly-s06e01e02-wioeer",
-      "title": "Underbelly S06E01E02",
-      "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-az-alattvalo-720-1951",
-      "title": "Az alattvaló 720",
-      "year": 1951,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "videa-3qxlhrma9c31mmvl",
-      "title": "Подземен свят: Кървави войни Бг субтитри",
+      "id": "tmdb-205588",
+      "title": "A mi emberünk",
       "year": 2016,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "tmdb-1342844",
-      "title": "1X2",
+      "id": "videa-4-bolyg0-n3v3-h4l4l-y59jw8",
+      "title": "4 BoLYG0 N3V3 H4L4L",
       "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "indavideo-tinkler-tailor-soldier-spy-11ad74",
-      "title": "Tinkler - tailor - soldier - spy",
-      "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
+      "id": "tmdb-513692",
+      "title": "Tomboló tűz",
+      "year": 2021,
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "indavideo-i-will-always-save-you-thailand-ep-1-sub-2026",
-      "title": "I Will Always Save You Thailand ep-1 Sub",
-      "year": 2026,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "indavideo-underbelly-s06e01e02-c4f3fa",
-      "title": "Underbelly S06E01E02",
-      "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-345364",
-      "title": "JFK: Az utolsó órák",
+      "id": "tmdb-178809",
+      "title": "A kolónia",
       "year": 2013,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "okru-a-nok-megkisertese-romantikus-vigjatek-2010",
-      "title": "A nok megkisertese (Romantikus-vígjáték",
-      "year": 2010,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-286623",
-      "title": "A 9-es kórterem",
-      "year": 1955,
-      "added_at": "2026-12-21T06:43:38Z"
-    },
-    {
-      "id": "tmdb-1413286",
-      "title": "Ványa bácsi - Buborékkeringő",
+      "id": "tmdb-1280961",
+      "title": "12 karácsonyi játék",
       "year": 2025,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "okru-nem-valok-el-1992",
-      "title": "Nem válok el",
-      "year": 1992,
-      "added_at": "2026-12-21T06:43:38Z"
+      "id": "videa-vi1i-a-vereb-72o-1989",
+      "title": "Vi1i a vereb 72O",
+      "year": 1989,
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "tmdb-1530542",
-      "title": "Az utolsó kör",
-      "year": 1968,
-      "added_at": "2026-12-21T06:43:38Z"
+      "id": "tmdb-13702",
+      "title": "Szégyen és gyalázat",
+      "year": 2004,
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "okru-dancs-imre-954876",
-      "title": "Dancs Imre",
+      "id": "videa-eddie-murphy-raw-show-720-1987",
+      "title": "Eddie Murphy Raw Show 720",
+      "year": 1987,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-sxcpakenok7sumjk",
+      "title": "Подземен свят: Пробуждане Бг субтитри",
+      "year": 2012,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-k-z-lc-k-serbeti-129-bolum-tek-parca-izle-pmnraa",
+      "title": "Kızılcık Serbeti 129. Bölüm Tek Parça İzle",
       "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "okru-dancs-imre-954572",
-      "title": "Dancs Imre",
+      "id": "videa-zembilli-9-bolum-zembilli-son-bolum-izle-atv-5zd4uv",
+      "title": "Zembilli 9 Bölüm Zembilli Son Bölüm İzle atv",
       "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "okru-lovas-lajos-991697",
-      "title": "Lovas Lajos",
-      "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
+      "id": "videa-az-e1so-je1-72o-2026",
+      "title": "az e1so je1 72O",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
     },
     {
-      "id": "okru-leleszy-bela-103730",
-      "title": "Leleszy Béla",
+      "id": "videa-panda-plan-2-jackie-chan-2026",
+      "title": "Panda Plan 2. (Jackie Chan)",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-www-darknetmovies-onion-vishwanath-and-sons-telu-2026",
+      "title": "www Darknetmovies onion - Vishwanath and Sons విశ్వనాథ్ & సన్స్ Telugu HQ HDRip - - x26",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-606856",
+      "title": "Togo",
+      "year": 2019,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-panda-plan-1-jackie-chan-2024",
+      "title": "Panda Plan 1. (Jackie Chan)",
+      "year": 2024,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-39390",
+      "title": "Egy kínai kínzókamra meséje 2.",
+      "year": 1998,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-55",
+      "title": "Korcs szerelmek",
+      "year": 2000,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-jatekhaboru-5-72o-2026",
+      "title": "Jatekhaboru 5. 72O",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-1158642",
+      "title": "Jean-Michel Basquiat",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-1437985",
+      "title": "Vadászidény 2.",
+      "year": 2025,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-1001026",
+      "title": "Vadászidény",
+      "year": 2023,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-11228",
+      "title": "Daylight - Alagút a halálba",
+      "year": 1996,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-1180791",
+      "title": "Karácsonyi túra",
+      "year": 2023,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-ray-gunn-nf-multi-aac5-1-av1-downloadlink-2026",
+      "title": "Ray Gunn NF Multi AAC5 1 AV1 Downloadlink👇🏻",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-118727",
+      "title": "A Mikulás karácsonya",
+      "year": 2000,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-37634",
+      "title": "Blinky Bill fehér karácsonya",
+      "year": 2005,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-261339",
+      "title": "Micimackó - Az ajándékok ideje",
+      "year": 1999,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "videa-jeg-es-szerelem-23-m3qsxb",
+      "title": "Jég és szerelem (23)",
       "year": null,
-      "added_at": "2026-12-21T06:43:38Z"
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-585",
+      "title": "Szörny Rt.",
+      "year": 2001,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-446894",
+      "title": "Apróláb",
+      "year": 2018,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-49519",
+      "title": "Croodék",
+      "year": 2013,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-15139",
+      "title": "Reszkessetek, nem hagyom magam!",
+      "year": 1994,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-464560",
+      "title": "Baltos dėmės mėlyname",
+      "year": 2004,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "indavideo-zenedoboz-december-21-2026",
+      "title": "Zenedoboz . December. 21",
+      "year": 2026,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-853",
+      "title": "Ellenség a kapuknál",
+      "year": 2001,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-384133",
+      "title": "Jeffrey Archer: The Truth",
+      "year": 2002,
+      "added_at": "2026-12-22T07:14:10Z"
+    },
+    {
+      "id": "tmdb-348",
+      "title": "Alien - A nyolcadik utas: a Halál",
+      "year": 1979,
+      "added_at": "2026-12-22T07:14:10Z"
     }
   ],
   "broken_sources": [],
@@ -1137,6 +1153,13 @@
       "similarity": 1.0
     },
     {
+      "movie_a_id": "videa-a-mikulas-karacsonya-1999",
+      "movie_a_title": "A Mikulás karácsonya",
+      "movie_b_id": "tmdb-118727",
+      "movie_b_title": "A Mikulás karácsonya",
+      "similarity": 1.0
+    },
+    {
       "movie_a_id": "videa-a-roka-es-a-kutya-2-2006",
       "movie_a_title": "A róka és a kutya 2",
       "movie_b_id": "videa-a-roka-es-a-kutya-1981",
@@ -1163,6 +1186,13 @@
       "movie_b_id": "videa-a-hercegno-es-a-kobold-1991",
       "movie_b_title": "A hercegnő és a kobold",
       "similarity": 0.917
+    },
+    {
+      "movie_a_id": "videa-a-mikulas-karacsonya-6v2tg2",
+      "movie_a_title": "A Mikulás karácsonya",
+      "movie_b_id": "tmdb-118727",
+      "movie_b_title": "A Mikulás karácsonya",
+      "similarity": 1.0
     },
     {
       "movie_a_id": "videa-a-rosszfiu-es-en-2024",
@@ -1424,6 +1454,13 @@
       "similarity": 0.947
     },
     {
+      "movie_a_id": "videa-aprolab-2018",
+      "movie_a_title": "Apróláb",
+      "movie_b_id": "tmdb-446894",
+      "movie_b_title": "Apróláb",
+      "similarity": 1.0
+    },
+    {
       "movie_a_id": "videa-v-harsz-g-t-2010",
       "movie_a_title": "Viharsziget",
       "movie_b_id": "tmdb-11324",
@@ -1683,6 +1720,13 @@
       "similarity": 0.952
     },
     {
+      "movie_a_id": "videa-reszkessetek-nem-hagyom-magam-1994",
+      "movie_a_title": "Reszkessetek nem hagyom magam",
+      "movie_b_id": "tmdb-15139",
+      "movie_b_title": "Reszkessetek, nem hagyom magam!",
+      "similarity": 1.0
+    },
+    {
       "movie_a_id": "videa-astro-boy-2009",
       "movie_a_title": "Astro boy",
       "movie_b_id": "videa-astro-boy-0ew7e8",
@@ -1828,6 +1872,13 @@
       "movie_b_id": "videa-bebi-ur-nawvgg",
       "movie_b_title": "Bébi úr",
       "similarity": 1.0
+    },
+    {
+      "movie_a_id": "videa-between-steps-1-5-owb8ma",
+      "movie_a_title": "Between Steps 1 5",
+      "movie_b_id": "videa-between-steps-1-4-arpfij",
+      "movie_b_title": "Between steps 1 4",
+      "similarity": 0.941
     },
     {
       "movie_a_id": "videa-bijuteria-scara-01-cjci8x",
@@ -2241,41 +2292,6 @@
       "movie_b_id": "videa-frank-herbert-a-dune-gyermekei-3-resz-8ougdp",
       "movie_b_title": "Frank Herbert: A Dűne gyermekei 3. rész",
       "similarity": 0.973
-    },
-    {
-      "movie_a_id": "tmdb-551804",
-      "movie_a_title": "Freaky",
-      "movie_b_id": "videa-fr-ky-2020",
-      "movie_b_title": "Freaky",
-      "similarity": 1.0
-    },
-    {
-      "movie_a_id": "tmdb-550988",
-      "movie_a_title": "Free Guy",
-      "movie_b_id": "videa-fr-guy-2021",
-      "movie_b_title": "Free Guy",
-      "similarity": 1.0
-    },
-    {
-      "movie_a_id": "videa-gagyi-mami-2-2006",
-      "movie_a_title": "Gagyi mami 2",
-      "movie_b_id": "videa-gagyi-mami-2000",
-      "movie_b_title": "Gagyi mami",
-      "similarity": 0.909
-    },
-    {
-      "movie_a_id": "videa-gulliver-utazasai-duewds",
-      "movie_a_title": "Gulliver utazásai",
-      "movie_b_id": "videa-gulliver-utazasai-nbxbu8",
-      "movie_b_title": "Gulliver utazásai",
-      "similarity": 1.0
-    },
-    {
-      "movie_a_id": "videa-hibas-ron-2021",
-      "movie_a_title": "Hibás Ron",
-      "movie_b_id": "videa-hibas-ron-vvdk5c",
-      "movie_b_title": "Hibás Ron",
-      "similarity": 1.0
     }
   ],
   "uncertain_identifications": [
@@ -16180,6 +16196,195 @@
       "year": null,
       "confidence": 0.0,
       "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-rise-of-the-conqueror-hindi-dubbed-amzn-download-2026",
+      "title": "Rise of the Conqueror Hindi Dubbed AMZN Downloadlink👇🏻",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-the-night-mother-returns-home-hindi-dubbed-amzn--2026",
+      "title": "The Night Mother Returns Home Hindi Dubbed AMZN Downloadlink👇🏻",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-from-hell-bg-audio-2001",
+      "title": "от ада бг аудио from hell bg audio",
+      "year": 2001,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-shahiid-anime-net-cowboy-bebop-the-movie-knockin-n5vojy",
+      "title": "[Shahiid-anime net] Cowboy Bebop - The Movie - Knockin' on Heaven's Door (BD- )",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-between-steps-1-5-owb8ma",
+      "title": "Between Steps 1 5",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-e05-e06-ccnpgi",
+      "title": "Οικογένεια Βλαμμένου E05 E06 [τελος]",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-between-steps-1-4-arpfij",
+      "title": "Between steps 1 4",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-e03-e04-7zrzuu",
+      "title": "Οικογένεια Βλαμμένου E03 E04",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-e01-e02-2djgjm",
+      "title": "Οικογένεια Βλαμμένου E01 E02",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-brothers-undere-fire-feomg8",
+      "title": "Brothers Undere Fire",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ray-gunn-nf-x-264-trinity-2026",
+      "title": "Ray Gunn NF x 264 -TRiNiTY",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-4-bolyg0-n3v3-h4l4l-y59jw8",
+      "title": "4 BoLYG0 N3V3 H4L4L",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-vi1i-a-vereb-72o-1989",
+      "title": "Vi1i a vereb 72O",
+      "year": 1989,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-eddie-murphy-raw-show-720-1987",
+      "title": "Eddie Murphy Raw Show 720",
+      "year": 1987,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-sxcpakenok7sumjk",
+      "title": "Подземен свят: Пробуждане Бг субтитри",
+      "year": 2012,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-k-z-lc-k-serbeti-129-bolum-tek-parca-izle-pmnraa",
+      "title": "Kızılcık Serbeti 129. Bölüm Tek Parça İzle",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-zembilli-9-bolum-zembilli-son-bolum-izle-atv-5zd4uv",
+      "title": "Zembilli 9 Bölüm Zembilli Son Bölüm İzle atv",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-az-e1so-je1-72o-2026",
+      "title": "az e1so je1 72O",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-panda-plan-2-jackie-chan-2026",
+      "title": "Panda Plan 2. (Jackie Chan)",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-www-darknetmovies-onion-vishwanath-and-sons-telu-2026",
+      "title": "www Darknetmovies onion - Vishwanath and Sons విశ్వనాథ్ & సన్స్ Telugu HQ HDRip - - x26",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-panda-plan-1-jackie-chan-2024",
+      "title": "Panda Plan 1. (Jackie Chan)",
+      "year": 2024,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-39390",
+      "title": "Egy kínai kínzókamra meséje 2.",
+      "year": 1998,
+      "confidence": 0.717,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.72)"
+    },
+    {
+      "id": "videa-jatekhaboru-5-72o-2026",
+      "title": "Jatekhaboru 5. 72O",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-ray-gunn-nf-multi-aac5-1-av1-downloadlink-2026",
+      "title": "Ray Gunn NF Multi AAC5 1 AV1 Downloadlink👇🏻",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "videa-jeg-es-szerelem-23-m3qsxb",
+      "title": "Jég és szerelem (23)",
+      "year": null,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
+    },
+    {
+      "id": "tmdb-464560",
+      "title": "Baltos dėmės mėlyname",
+      "year": 2004,
+      "confidence": 0.595,
+      "reason": "Alacsony TMDB-egyezési pontszám (0.59)"
+    },
+    {
+      "id": "indavideo-zenedoboz-december-21-2026",
+      "title": "Zenedoboz . December. 21",
+      "year": 2026,
+      "confidence": 0.0,
+      "reason": "Nincs TMDB-azonosító"
     }
   ],
   "excluded_ids": [
@@ -16190,5 +16395,5 @@
     "videa-the-child-molester-1964-child",
     "videa-the-naked-witch-thenak"
   ],
-  "database_size_bytes": 43962559
+  "database_size_bytes": 44731385
 }
