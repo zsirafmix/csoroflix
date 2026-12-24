@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.23.0833",
-  "total_items": 3556,
+  "version": "2026.12.24.0706",
+  "total_items": 3627,
   "chunk_size": 50,
   "chunks": [
     {
@@ -360,8 +360,13 @@
     },
     {
       "path": "search/chunks/chunk-072.json",
-      "count": 6,
-      "bytes": 3557
+      "count": 50,
+      "bytes": 23418
+    },
+    {
+      "path": "search/chunks/chunk-073.json",
+      "count": 27,
+      "bytes": 16792
     }
   ],
   "facets": {
@@ -505,6 +510,7 @@
       "G",
       "III",
       "KN",
+      "L",
       "M",
       "MA 15+",
       "NC-17",
