@@ -29,7 +29,7 @@ APK_PATH="$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
 cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$APK_PATH"
 
 APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
-APK_FILE_ID="1a9iZ3jqEucSGeoXcDt7MvTtYEiC3ATIf"
+APK_FILE_ID="13dp7uzpnX-MSzmGFAGvOCx9_J4tZgDM2"
 cat > "$DIST_DIR/csoroflix-update.json" << EOF
 {
   "versionCode": ${APP_CODE},
