@@ -1,9 +1,9 @@
 {
-  "versionCode": 23,
-  "versionName": "1.0.22",
-  "apkFilename": "CSOROFLIX-android-v1.0.22.apk",
+  "versionCode": 24,
+  "versionName": "1.0.23",
+  "apkFilename": "CSOROFLIX-android-v1.0.23.apk",
   "apkFileId": "1a9iZ3jqEucSGeoXcDt7MvTtYEiC3ATIf",
-  "sha256": "80cbb8e75b097e896e2e80e7cc58bcbff5a73ded0546c63bfc014324a524ebe0",
+  "sha256": "6c9c4dc1419c6585fc3a191c86b1aecd04b10fa4a367890a899738a4758c2461",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Új forrás: OK.ru magyar filmek beépítése ajánló-bejárással és lejátszótámogatással! Továbbá Discord csatorna a régi FB gomb helyett: https://discord.com/invite/Y4k8C3bYBf"
+  "changelog": "Törölt Videa / VideaKid videók kiszűrése (watch_url ellenőrzés a hamis 200-as beágyazások helyett), 213 halott forrás eltávolítása és Videa-keresés gyorsgomb a lejátszóban."
 }

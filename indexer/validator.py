@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html as html_lib
 import logging
+import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -122,12 +123,52 @@ class SourceValidator:
                     return False, "private_video"
                 if (
                     "a videó nem található" in body_lower
+                    or "a keresett videó nem található" in body_lower
                     or "törölve lett" in body_lower
                     or "nincs ilyen video" in body_lower
+                    or "nincs ilyen videó" in body_lower
                     or "video_box/no.jpg" in body_lower
                 ):
                     return False, "video_deleted_page"
+                full_lower = (getattr(resp, "text", "") or "").lower()
+                if len(full_lower) > 4000 and (
+                    "a videó nem található" in full_lower
+                    or "a keresett videó nem található" in full_lower
+                    or "törölve lett" in full_lower
+                ):
+                    return False, "video_deleted_page"
+
+                # Videa / VideaKid /player?v=... returns HTTP 200 even for deleted videos
+                # (the player learns "Törölt videó! (1000)" only dynamically from /player/xml).
+                # Their public watch_url (/videok/...) reliably reveals deleted pages in HTML.
+                provider = str(source.get("provider") or "").lower()
+                watch_url = str(source.get("watch_url") or "").strip()
+                if (
+                    (provider in ("videa", "videakid") or "videa.hu" in embed_url.lower() or "videakid.hu" in embed_url.lower())
+                    and "/videok/" in watch_url
+                ):
+                    w_resp = self.session.get(watch_url, timeout=self.timeout, allow_redirects=True)
+                    if w_resp.status_code == 429:
+                        return True, "rate_limited_skip"
+                    if w_resp.status_code in (401, 403):
+                        return False, "private_video"
+                    if w_resp.status_code in (404, 410) or w_resp.status_code != 200:
+                        return False, f"http_{w_resp.status_code}"
+                    w_lower = (getattr(w_resp, "text", "") or "").lower()
+                    if (
+                        "a keresett videó nem található" in w_lower
+                        or "a videó nem található" in w_lower
+                        or "törölve lett" in w_lower
+                        or "nincs ilyen video" in w_lower
+                        or "nincs ilyen videó" in w_lower
+                        or ("<title>videó feltöltés" in w_lower and 'property="og:title"' not in w_lower)
+                    ):
+                        return False, "video_deleted_page"
+                    if "a videó privát" in w_lower or "privát videó" in w_lower:
+                        return False, "private_video"
                 return True, "ok"
+            if resp.status_code == 429:
+                return True, "rate_limited_skip"
             if resp.status_code in (401, 403):
                 return False, "private_video"
             if resp.status_code in (404, 410):
@@ -160,9 +201,14 @@ class SourceValidator:
                     skipped_fresh += 1
 
         work_items.sort(key=lambda item: item[0], reverse=True)
-        for _, movie, src in work_items[:max_checks]:
+        for idx, (_, movie, src) in enumerate(work_items[:max_checks]):
+            if idx > 0:
+                time.sleep(0.08)
             is_ok, detail = self.check_source(src)
             checked += 1
+            if detail == "rate_limited_skip":
+                time.sleep(1.5)
+                continue
             src["last_checked"] = utc_now_iso()
             if is_ok:
                 src["consecutive_failures"] = 0
@@ -171,6 +217,9 @@ class SourceValidator:
                 ok_count += 1
             else:
                 fails = int(src.get("consecutive_failures", 0)) + 1
+                immediate_dead = detail in ("video_deleted_page", "http_404", "http_410", "private_video")
+                if immediate_dead:
+                    fails = max(fails, self.failure_threshold)
                 src["consecutive_failures"] = fails
                 src["last_error"] = detail
                 if fails >= self.failure_threshold:

@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-24T08:31:02Z",
-  "catalog_version": "2026.12.24.0831",
+  "generated_at": "2026-12-25T06:40:40Z",
+  "catalog_version": "2026.12.25.0640",
   "demo_mode": false,
-  "total_movies": 3686,
-  "available_sources": 4000,
-  "tv_compatible_sources": 4000,
-  "broken_sources_count": 0,
-  "tmdb_matched_count": 1539,
-  "tmdb_unmatched_count": 2147,
-  "kids_friendly_count": 2269,
+  "total_movies": 3499,
+  "available_sources": 3764,
+  "tv_compatible_sources": 3764,
+  "broken_sources_count": 236,
+  "tmdb_matched_count": 1464,
+  "tmdb_unmatched_count": 2035,
+  "kids_friendly_count": 2146,
   "avg_runtime_minutes": 98,
   "provider_stats": [
     {
       "provider": "videa",
-      "movies": 2583,
-      "sources": 2860,
-      "tv_compatible": 2860
+      "movies": 2416,
+      "sources": 2649,
+      "tv_compatible": 2649
     },
     {
       "provider": "videakid",
-      "movies": 967,
-      "sources": 995,
-      "tv_compatible": 995
+      "movies": 944,
+      "sources": 970,
+      "tv_compatible": 970
     },
     {
       "provider": "okru",
@@ -57,47 +57,47 @@
     {
       "slug": "horror",
       "name": "Horror",
-      "count": 780
+      "count": 762
     },
     {
       "slug": "scifi",
       "name": "Sci-fi",
-      "count": 573
+      "count": 556
     },
     {
       "slug": "akcio",
       "name": "Akció",
-      "count": 447
+      "count": 417
     },
     {
       "slug": "thriller",
       "name": "Thriller",
-      "count": 501
+      "count": 473
     },
     {
       "slug": "vigjatek",
       "name": "Vígjáték",
-      "count": 348
+      "count": 331
     },
     {
       "slug": "fantasy",
       "name": "Fantasy",
-      "count": 155
+      "count": 145
     },
     {
       "slug": "kaland",
       "name": "Kaland",
-      "count": 274
+      "count": 263
     },
     {
       "slug": "drama",
       "name": "Dráma",
-      "count": 1165
+      "count": 1068
     },
     {
       "slug": "bunugyi",
       "name": "Bűnügyi",
-      "count": 123
+      "count": 114
     },
     {
       "slug": "misztikus",
@@ -117,84 +117,84 @@
     {
       "slug": "romantikus",
       "name": "Romantikus",
-      "count": 110
+      "count": 106
     },
     {
       "slug": "dokumentumfilm",
       "name": "Dokumentumfilm",
-      "count": 106
+      "count": 104
     },
     {
       "slug": "animacio",
       "name": "Animáció",
-      "count": 942
+      "count": 914
     },
     {
       "slug": "csaladi",
       "name": "Családi filmek",
-      "count": 1044
+      "count": 1015
     },
     {
       "slug": "magyar-filmek",
       "name": "Magyar filmek",
-      "count": 127
+      "count": 122
     },
     {
       "slug": "retro-mozi",
       "name": "Retro mozi",
-      "count": 511
+      "count": 494
     },
     {
       "slug": "klasszikus-filmek",
       "name": "Klasszikus filmek",
-      "count": 215
+      "count": 208
     },
     {
       "slug": "katasztrofafilmek",
       "name": "Katasztrófafilmek",
-      "count": 55
+      "count": 52
     },
     {
       "slug": "zombifilmek",
       "name": "Zombifilmek",
-      "count": 57
+      "count": 56
     },
     {
       "slug": "posztapokaliptikus",
       "name": "Posztapokaliptikus filmek",
-      "count": 143
+      "count": 138
     }
   ],
   "language_stats": [
     {
       "name": "ismeretlen",
-      "count": 3297
+      "count": 3120
     },
     {
       "name": "magyar",
-      "count": 250
+      "count": 248
     },
     {
       "name": "feliratos",
-      "count": 151
+      "count": 143
     },
     {
       "name": "eredeti",
-      "count": 31
+      "count": 30
     }
   ],
   "quality_stats": [
     {
       "name": "ismeretlen",
-      "count": 2066
+      "count": 1973
     },
     {
       "name": "720p",
-      "count": 1187
+      "count": 1118
     },
     {
       "name": "1080p",
-      "count": 352
+      "count": 327
     },
     {
       "name": "SD",
@@ -216,35 +216,35 @@
   "decade_stats": [
     {
       "name": "2020-es",
-      "count": 934
+      "count": 837
     },
     {
       "name": "2010-es",
-      "count": 646
+      "count": 620
     },
     {
       "name": "2000-es",
-      "count": 483
+      "count": 473
     },
     {
       "name": "1990-es",
-      "count": 332
+      "count": 326
     },
     {
       "name": "1980-es",
-      "count": 209
+      "count": 199
     },
     {
       "name": "1970-es",
-      "count": 110
+      "count": 107
     },
     {
       "name": "1960-es",
-      "count": 56
+      "count": 53
     },
     {
       "name": "1950-es",
-      "count": 38
+      "count": 37
     },
     {
       "name": "1940-es",
@@ -256,45 +256,45 @@
     },
     {
       "name": "1920-es",
-      "count": 3
+      "count": 2
     }
   ],
   "certification_stats": [
     {
       "name": "KN",
-      "count": 1442
+      "count": 1344
     },
     {
       "name": "6",
-      "count": 965
+      "count": 940
     },
     {
       "name": "R",
-      "count": 328
+      "count": 310
     },
     {
       "name": "16",
-      "count": 277
+      "count": 252
     },
     {
       "name": "18",
-      "count": 164
+      "count": 161
     },
     {
       "name": "12",
-      "count": 147
+      "count": 143
     },
     {
       "name": "PG-13",
-      "count": 94
+      "count": 88
     },
     {
       "name": "NR",
-      "count": 74
+      "count": 72
     },
     {
       "name": "PG",
-      "count": 62
+      "count": 59
     },
     {
       "name": "G",
@@ -302,7 +302,7 @@
     },
     {
       "name": "15",
-      "count": 32
+      "count": 31
     },
     {
       "name": "NC-17",
@@ -317,10 +317,6 @@
       "count": 4
     },
     {
-      "name": "TP",
-      "count": 4
-    },
-    {
       "name": "M",
       "count": 3
     },
@@ -330,6 +326,10 @@
     },
     {
       "name": "12A",
+      "count": 3
+    },
+    {
+      "name": "TP",
       "count": 3
     },
     {
@@ -409,10 +409,6 @@
       "count": 1
     },
     {
-      "name": "10",
-      "count": 1
-    },
-    {
       "name": "R-16",
       "count": 1
     },
@@ -461,12 +457,6 @@
       "rating": 10.0
     },
     {
-      "id": "tmdb-725196",
-      "title": "VII. Olivér",
-      "year": null,
-      "rating": 10.0
-    },
-    {
       "id": "tmdb-494035",
       "title": "A város alatt",
       "year": 1953,
@@ -485,387 +475,1685 @@
       "rating": 10.0
     },
     {
-      "id": "tmdb-725188",
-      "title": "Fekete rózsa",
-      "year": 1980,
-      "rating": 10.0
-    },
-    {
       "id": "tmdb-384267",
       "title": "Tücsök",
       "year": 1963,
       "rating": 10.0
     },
     {
-      "id": "tmdb-1420959",
-      "title": "09-10",
-      "year": 2025,
-      "rating": 10.0
-    }
-  ],
-  "newly_added": [
-    {
-      "id": "tmdb-1377224",
-      "title": "Elveszett magyar filmek",
-      "year": 2024,
-      "added_at": "2026-12-20T07:40:27Z"
-    },
-    {
-      "id": "videa-szerelmes-level-karacsonyra-ashley-newbrough-2019",
-      "title": "Szerelmes levél karácsonyra (Ashley Newbrough",
-      "year": 2019,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-108969",
-      "title": "Téli emberek",
-      "year": 1989,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-5375",
-      "title": "Télbratyó",
-      "year": 2007,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-megszallott-szerelem-ashley-newbrough-2016",
-      "title": "Megszállott szerelem (Ashley Newbrough",
-      "year": 2016,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-tokos-szerelem-jessy-schram-2015",
-      "title": "Tökös szerelem (Jessy Schram",
-      "year": 2015,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-karacsonyi-kuldetes-2-is0ppp",
-      "title": "KARÁCSONYI KÜLDETÉS 2",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-507292951-m3u0iu",
-      "title": "507292951",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-karacsonyi-kuldetes-1-j9frv6",
-      "title": "KARÁCSONYI KÜLDETÉS 1",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-a-szuletesnapi-kivansag-jessy-schram-2017",
-      "title": "A születésnapi kívánság (Jessy Schram",
-      "year": 2017,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-507235437-hut2jv",
-      "title": "507235437",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-hat-lepes-karacsony-kathryn-davis-2022",
-      "title": "Hat lépés karácsony (Kathryn Davis",
-      "year": 2022,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-karacsonyi-kalandok-kathryn-davis-2022",
-      "title": "Karácsonyi kalandok (Kathryn Davis",
-      "year": 2022,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-a-sziv-utvesztoi-jessy-schram-2020",
-      "title": "A szív útvesztői (Jessy Schram",
-      "year": 2020,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-12545",
-      "title": "Jézus Krisztus Szupersztár",
-      "year": 1973,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-amyabuli-sarah-drew-2014",
-      "title": "Amyabuli (Sarah Drew",
-      "year": 2014,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-advent-becsben-sarah-drew-2020",
-      "title": "Advent Bécsben (Sarah Drew",
-      "year": 2020,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-ljubav-je-vatra-16-epizoda-fom1pp",
-      "title": "Ljubav je Vatra 16 Epizoda",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-505455855-l0vykb",
-      "title": "505455855",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-505364584-1o335v",
-      "title": "505364584",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-505356665-5ytbxn",
-      "title": "505356665",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-505281232-032lft",
-      "title": "505281232",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-505140366-lknrjg",
-      "title": "505140366",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-505132447-tmf2jg",
-      "title": "505132447",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-505090771-vl9lgw",
-      "title": "505090771",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-136400",
-      "title": "2 kaliber",
-      "year": 2013,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-504991581-pvqbkc",
-      "title": "504991581",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-ruze-i-gresi-46-epizoda-4rheaq",
-      "title": "RUŽE I GRESI 46 epizoda",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-57585",
-      "title": "Fehér elefánt",
-      "year": 2011,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-vir-woolf-noc-dslc2d",
-      "title": "Vir Woolf Noc",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-1235392",
-      "title": "157",
-      "year": 2023,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-sotetseg-peremen-1o8o-2025",
-      "title": "@ sotetseg peremen 1O8O",
-      "year": 2025,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-101412",
-      "title": "Marco Antonio, rescate en Hong Kong",
-      "year": 2000,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-hercai-tgmrsy",
-      "title": "Hercai",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-37035",
-      "title": "Rajzás - Az új faj",
-      "year": 2005,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-hercai-t5rebe",
-      "title": "Hercai",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-1783232",
-      "title": "RISE 164",
-      "year": 2023,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-504884472-ghrcdy",
-      "title": "504884472",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-norm-az-eszaki-720-2016",
-      "title": "Norm az északi 720",
-      "year": 2016,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-504850715-7varl0",
-      "title": "504850715",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-10-12-jjqnog",
-      "title": "Με Θέα Στο Πέλαγο 10-12",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-504868634-gzloy6",
-      "title": "504868634",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-hercai-v47trk",
-      "title": "Hercai",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-36672",
-      "title": "Coming Out",
-      "year": 1989,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-hercai-fgpr2f",
-      "title": "Hercai",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-hercai-lh62rh",
-      "title": "Hercai",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-ordog-bujt-beled-720-2009",
-      "title": "Ördög bújt beléd 720",
-      "year": 2009,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-51790",
-      "title": "Karácsonyi kalandok",
-      "year": 2006,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-hercai-t7tdia",
-      "title": "Hercai",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-hercai-jwpoqv",
-      "title": "Hercai",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "videa-504793201-lofodh",
-      "title": "504793201",
-      "year": null,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "okru-a-titkos-kert-ultra-csaladi-2020",
-      "title": "A Titkos kert ULTRA (Családi)",
-      "year": 2020,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "okru-atomjarat-01-02-akcio-thriller-1997",
-      "title": "Atomjárat 01-02 (Akció-thriller",
-      "year": 1997,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "okru-ejszakai-mesek-kaland-fantasy-2021",
-      "title": "Éjszakai mesék (Kaland- fantasy",
-      "year": 2021,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "okru-aladdin-legujabb-kalandjai-vigjatek-2015",
-      "title": "Aladdin legujabb kalandjai (Vígjáték",
-      "year": 2015,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "okru-bigyo-felugyxelo-ultra-vigjatek-csaladi-1999",
-      "title": "Bigyó felügyxelő ULTRA (Vígjáték-családi",
-      "year": 1999,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "okru-kis-nagy-szinesz-csaladi-vigjatek-2003",
-      "title": "Kis nagy színész (Családi-vígjáték",
-      "year": 2003,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "okru-allen-csaladi-kaland-2026",
-      "title": "Allen (Családi-kaland",
+      "id": "tmdb-1652515",
+      "title": "FLW - R",
       "year": 2026,
-      "added_at": "2026-12-24T08:22:23Z"
-    },
-    {
-      "id": "tmdb-216795",
-      "title": "Bob herceg",
-      "year": 1972,
-      "added_at": "2026-12-24T08:22:23Z"
+      "rating": 10.0
     },
     {
       "id": "tmdb-197253",
       "title": "Gyula vitéz télen-nyáron",
       "year": 1970,
-      "added_at": "2026-12-24T08:22:23Z"
+      "rating": 9.7
+    },
+    {
+      "id": "tmdb-567222",
+      "title": "John Carpenter: Live Retrospective",
+      "year": 2018,
+      "rating": 9.3
     }
   ],
-  "broken_sources": [],
+  "newly_added": [],
+  "broken_sources": [
+    {
+      "movie_id": "tmdb-1087388",
+      "title": "A rettegés hálójában",
+      "vcode": "gHUo0EWWnMJn4jmW",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-503919",
+      "title": "A világítótorony",
+      "vcode": "3Y7xzTD9fGSaJ1m9",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1278950",
+      "title": "A végső rítus",
+      "vcode": "e5pQKUEXhaSSPfp0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-amik-r-k-a-sz-k-a-f-ny-2016",
+      "title": "Amikor kialszik a feny",
+      "vcode": "fIxpOUBbMrWva98V",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-19995",
+      "title": "Avatar",
+      "vcode": "u90qmwa81vh3kBt5",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-az-arva-elso-aldozat-2022",
+      "title": "Az Árva Első Áldozat",
+      "vcode": "xxDxbxtgGpdwpam6",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-60304",
+      "title": "Boszorkányvadászok",
+      "vcode": "9ntClOZUb6sBNbn9",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-60304",
+      "title": "Boszorkányvadászok",
+      "vcode": "NwVAN1MI43NLConM",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-507089",
+      "title": "Öt éjjel Freddy Pizzázójában",
+      "vcode": "GtJ0AgkG2srNXIks",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-guimoon-the-lightless-door-szellemkapu-2021",
+      "title": "Guimoon: The Lightless Door (Szellemkapu)",
+      "vcode": "ovPDEboYYn8NfuvW",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-idiot-girls-and-school-ghost-school-anniversary--quzmnv",
+      "title": "Idiot Girls and School Ghost - School Anniversary (Idióta lányok és az iskolai szellem - Iskolai évf",
+      "vcode": "QuZMNvSb87Eb0p0a",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-22894",
+      "title": "Légió",
+      "vcode": "4O50RSMGewxXEVq1",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1738",
+      "title": "Next - A holnap a múlté",
+      "vcode": "g6g2jpOdYVQ8J4JC",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1400837",
+      "title": "A másik mami",
+      "vcode": "1gSibV5Jc8sQwx8I",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-9728",
+      "title": "Péntek 13. - III. rész: Véres kirándulás",
+      "vcode": "48qwRP53KPqE0m4Q",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1461254",
+      "title": "Salmokji: Whispering Water",
+      "vcode": "GN2zoOdZm5wg236T",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1081003",
+      "title": "Supergirl",
+      "vcode": "eOMMeMEPvt1J2otd",
+      "error": "private_video",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-the-chosen-forbidden-cave-a-kivalasztott-tiltott-2015",
+      "title": "The Chosen: Forbidden Cave (A kiválasztott: Tiltott barlang)",
+      "vcode": "7WVLfyoRGLQIqEg6",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-350025-1023-lv3jfg",
+      "title": "350025 1023",
+      "vcode": "lv3JFga3fopQkfuu",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-660000",
+      "title": "Elveszett illúziók",
+      "vcode": "MpcKzkmGEzzZhZJv",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-balna-llas-l0q64x",
+      "title": "Bálna llás",
+      "vcode": "l0Q64x7msC0P8MKr",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-autotolvajok-amzn-h265-ddp5-1-eng-sub-lajos32-2025",
+      "title": "Autótolvajok. .AMZN. . .H265.DDP5.1.ENG. SUB-Lajos32",
+      "vcode": "jYcVNr4tCoqpbJC8",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-zsakos-amzn-h265-ddp5-1-lajos32-2026",
+      "title": "Zsákos. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "vcode": "kiUycLCDlCiXe8Ka",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-bg-audio-inside-out-2-bluray-ac3-dual-siso-2024",
+      "title": "[BG Audio] Inside Out 2 Bluray Ac3 Dual-Siso",
+      "vcode": "f0sNQY33BO26oSKQ",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-egy-hajon-bosszu-kaland-1-o-35-p-2026",
+      "title": "Egy hajón bosszú. . ‧ Kaland ‧ 1 ó 35 p",
+      "vcode": "Cy5wZRvOBSRu2US0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1341138",
+      "title": "Csajos hétvége",
+      "vcode": "vnWvgQ92MVSaagAk",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1341138",
+      "title": "Csajos hétvége",
+      "vcode": "yejO67O4nKetw4MI",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1064375",
+      "title": "Paradoxon hatás",
+      "vcode": "aDiA5iiwTmnPedDO",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-299534",
+      "title": "Bosszúállók: Végjáték",
+      "vcode": "QLn1nwhrk8CY7wQn",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-the-ting-wives-hindi-season-2-complete-netflix-d-2026",
+      "title": "The ting Wives Hindi Season 2 Complete Netflix Downloadlink👇🏻",
+      "vcode": "lEtXBp2touC5L9RN",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-nightborn-hindi-dubbed-amzn-downloadlink-2026",
+      "title": "Nightborn Hindi Dubbed AMZN Downloadlink👇🏻",
+      "vcode": "Kr7u5DiaPvAU15S7",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-the-man-with-the-bag-hin-eng-esub-downloadlink-2026",
+      "title": "The Man with the Bag HIN-ENG ESub Downloadlink👇🏻",
+      "vcode": "N68sHSqDbwJfMRMO",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-z-2-26-1-8-m8ynsx",
+      "title": "Źs@ƙos 1O8O",
+      "vcode": "M8YNSx9DsX3NEYLc",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-szerelem-a-befuto-cindy-busby-2021",
+      "title": "A szerelem a befutó (Cindy Busby",
+      "vcode": "0AfdGqPL0OU9RMUP",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-9257",
+      "title": "S.W.A.T. - Különleges kommandó",
+      "vcode": "1dZ9yREeSK4VKfpH",
+      "error": "private_video",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-teskilatbg195-gxe6zc",
+      "title": "TeşkilatBG195",
+      "vcode": "GXE6zC0PNkZyHoQw",
+      "error": "http_404",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-zsakos-arnold-schwarzenegger-2026",
+      "title": "Zsákos. .Arnold Schwarzenegger",
+      "vcode": "1NVgB7g8MZ0y5mia",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-rocky-balboa-amzn-h265-ddp5-1-lajos32-2006",
+      "title": "Rocky Balboa. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "vcode": "azzx7JD2KyqKXbXN",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-rocky-5-amzn-h265-ddp5-1-lajos32-1990",
+      "title": "Rocky 5. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "vcode": "RRV2poSjBDAXulFC",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-rocky-4-amzn-h265-ddp5-1-lajos32-1985",
+      "title": "Rocky 4. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "vcode": "0VtwKpDWOijb9OT0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-rocky-iii-amzn-h265-ddp5-1-lajos32-1982",
+      "title": "Rocky III. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "vcode": "uTDTkOAj6wCt8fNK",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-rocky-2-amzn-h265-ddp5-1-lajos32-1979",
+      "title": "Rocky 2. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "vcode": "b5360byRpmOdTx5A",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-rocky-amzn-h265-ddp5-1-lajos32-1976",
+      "title": "Rocky. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "vcode": "aDHSCZGTg6UUa1u8",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-pillango-hatas-nhqabp",
+      "title": "Pillangó-hatás",
+      "vcode": "NhQabph7hFX1W0sp",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-u74z4s-4-r3j73ly3s-sz1g37r3-j2qtt4",
+      "title": "U74z4s 4 r3j73ly3s sz1g37r3",
+      "vcode": "j2QtT4DKQoUBC8sM",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-popey-1980",
+      "title": "Popey",
+      "vcode": "qbivUyDB86Btbuy4",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-bg-subs-way-of-the-warrior-kid-web-ddp5-1-atmos--2026",
+      "title": "[BG Subs] Way Of The Warrior Kid Web Ddp5 1 Atmos H 265-Frl",
+      "vcode": "AEkVs3153T7TV85Y",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-balna-llas-2026",
+      "title": "Bálna llás",
+      "vcode": "hHPPLRfL9haPdD9N",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-balna-llas-2026",
+      "title": "Bálna llás",
+      "vcode": "RasFAsIErX8Kcl6P",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1137888",
+      "title": "Zsákos",
+      "vcode": "k5Y1DJDCiZHA1Zlo",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1137888",
+      "title": "Zsákos",
+      "vcode": "b1k41Y64iiFEwzjh",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1137888",
+      "title": "Zsákos",
+      "vcode": "0xZKkiqmioz0no3h",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1137888",
+      "title": "Zsákos",
+      "vcode": "rAWUPn7l8HwuTmwl",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1727734",
+      "title": "Ali G: Ki lenni én?",
+      "vcode": "gK0XuF1LTci67y6W",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-blade-runner-2099-hindi-season-1-complete-downlo-2026",
+      "title": "Blade Runner 2099 Hindi Season 1 Complete Downloadlink👇🏻",
+      "vcode": "eRwhtCV1T49vgvyp",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-balnatetem-2026",
+      "title": "Bálnatetem",
+      "vcode": "6pjqlzOBgMzNtzNd",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-30-ieqvpf",
+      "title": "ΝΤΕΡΤΙ 30",
+      "vcode": "IEQvpFeVB75k6WKp",
+      "error": "private_video",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-16231",
+      "title": "Wild Zero – Zombiháború",
+      "vcode": "kfNkNqjqpKofaX8r",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1588626",
+      "title": "Karácsonyi kábulat",
+      "vcode": "TWVlrQzMTlcdlwoc",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-422895",
+      "title": "Csipike, az óriás törpe",
+      "vcode": "Lj62jG5ObbSHVkFz",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-n-u-2-26-72-1evdxc",
+      "title": "Ɓalñaɦůllas 72O",
+      "vcode": "1eVDxc5zMtqJcnaU",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-szabadsag-hangja-forced-felirat-2023",
+      "title": "A szabadság hangja Forced felirat)",
+      "vcode": "FMre6QlVynt7lnlC",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-agyagpofa-nem-s-2026",
+      "title": "Agyagpofa -Nem s",
+      "vcode": "5fvBYBgGBkGh7WgR",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-bg-audio-frozen-ii-bluray-dual-audio-war-2019",
+      "title": "[BG Audio] Frozen Ii Bluray Dual Audio-War",
+      "vcode": "oU30IIWz1iYP3xfl",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1058424",
+      "title": "Hope - Remény",
+      "vcode": "LZPjx3oe6Cmt1GJ8",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-z-2-24-1-8-nq1c1u",
+      "title": "Ƒeloldoźas 1O8O",
+      "vcode": "Nq1c1uWP6FSL3e6m",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1217602",
+      "title": "London Calling",
+      "vcode": "bI4CGKbTNZeB19JV",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-ejszakai-jatek-2018-dtef7x",
+      "title": "Éjszakai játék 2018",
+      "vcode": "DTef7xAFaqsXYDZH",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1380291",
+      "title": "Tom Clancy: Jack Ryan Szellemháború",
+      "vcode": "EkHW1krq9Ybv5FKe",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-799882",
+      "title": "A szikla",
+      "vcode": "GHMIeQsyL37MBly0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1153576",
+      "title": "Street Fighter",
+      "vcode": "GoOtApvpyKJ3B5cw",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1153576",
+      "title": "Street Fighter",
+      "vcode": "WnTUBHUlOUnD2TBT",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-t-n-2-25-1-8-c1ggwo",
+      "title": "Oloɱƙatoña 1O8O",
+      "vcode": "C1ggwOYeBjBYv4oD",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-the-devil-s-hour-hindi-season-3-complete-amzn-do-2026",
+      "title": "The Devil's Hour Hindi Season 3 Complete AMZN Downloadlink👇🏻",
+      "vcode": "Yx9cDdi0fDUmf8Rs",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-726139",
+      "title": "Menekülés a csendbe",
+      "vcode": "Wz2JbP1o70uZ3Zkw",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1629109",
+      "title": "Unholy Night",
+      "vcode": "3PFKcFa3R3xWnOj0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-725188",
+      "title": "Fekete rózsa",
+      "vcode": "tDPwhpG10tVNaHky",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1275779",
+      "title": "A leleplezés napja",
+      "vcode": "gOZPQWpagdpriPLj",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1275779",
+      "title": "A leleplezés napja",
+      "vcode": "QmMIpCVVXuRRzJjE",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-gyilkos-a-multbol-amzn-sub-lajos32-2023",
+      "title": "Gyilkos a múltból. .AMZN. . . Sub-Lajos32",
+      "vcode": "VTGrM7JC64wZq5s0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1234821",
+      "title": "Jurassic World: Újjászületés",
+      "vcode": "tSmMjnscLrUJF6Me",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1742637",
+      "title": "NS",
+      "vcode": "KUYdPYMH52HTDiyD",
+      "error": "private_video",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-u-z-i-z9fk6m",
+      "title": "Odůsźeīa",
+      "vcode": "Z9fk6mXNQD0avhiP",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-francois-ozon-peter-von-kant-2022",
+      "title": "François Ozon: Peter von Kant",
+      "vcode": "7qVNFjg00JCzc639",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-tor-15-bz6syj",
+      "title": "Tor 15",
+      "vcode": "Bz6SyJ4YkLJNebHN",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-83533",
+      "title": "Avatar: Tűz és hamu",
+      "vcode": "qV8MaSAecZk1Tr3r",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-mikulas-zaradek-1-1994",
+      "title": "A Mikulás Záradék 1",
+      "vcode": "LTkXOA4dFuIW24Lm",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-76600",
+      "title": "Avatar: A Víz útja",
+      "vcode": "DXlbanFgMSCqHdiR",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-ferfi-a-zsakkal-2026",
+      "title": "A férfi a zsákkal",
+      "vcode": "UhkUG1mBnwFQo2HW",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-771",
+      "title": "Reszkessetek, betörők!",
+      "vcode": "l7bAo3Jm0TRoY8w5",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-kis-kedvencek-titkos-elete-6-2016",
+      "title": "A kis kedvencek titkos élete",
+      "vcode": "DzRbDFdctq6Zrsdo",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-dino-kaland-2012",
+      "title": "Dínó kaland",
+      "vcode": "c2EWW6DkfLogxO51",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-dino-kaland-2012",
+      "title": "Dínó kaland",
+      "vcode": "XYOIR8P3yUXTyfzN",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-jazminesjaffar-mp4-rdtl3e",
+      "title": "Jazminesjaffar.mp4",
+      "vcode": "RdTL3E9QYooK0wZ6",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-macskaland-2023",
+      "title": "Macskaland",
+      "vcode": "uIv7ovejJLIygrwL",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-kepzeletbeli-baratok-2024",
+      "title": "Képzeletbeli barátok",
+      "vcode": "Dz3vD7kCPhKqregH",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-repuloelefant-tgr61o",
+      "title": "Repuloelefant",
+      "vcode": "tgr61OfbA4REwWH1",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-allati-nagy-szokes-3nlns0",
+      "title": "Állati nagy szökés",
+      "vcode": "3Nlns0f0EZbK6zBr",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-el-cid-2003",
+      "title": "El Cid",
+      "vcode": "G5RRqBCWUlaZKopC",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-apro-hosok-2022",
+      "title": "Apró hősök",
+      "vcode": "29mP5ZCyr48WjQLE",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-szornyen-boldog-halloween-2019",
+      "title": "Szörnyen boldog Halloween",
+      "vcode": "qhIRK8m7UOssRqzo",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-nocturna-2007",
+      "title": "Nocturna",
+      "vcode": "pO0JBvXH9YX91tH0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-nyuszi-suli-1-2017",
+      "title": "Nyuszi Suli 1.",
+      "vcode": "EK4CyeKQJGkRApaq",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-elias-a-kis-mentohajo-2017",
+      "title": "Éliás, a kis mentőhajó",
+      "vcode": "Enyvm82iSpsva5rX",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-csillagkutyak-2010",
+      "title": "Csillagkutyák",
+      "vcode": "yH7mSAlducRzT3I4",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-az-51-es-bolygo-2009",
+      "title": "Az 51-es bolygó",
+      "vcode": "xjIdPFI0uEPTXD9T",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-allati-nagy-szokes-2016",
+      "title": "Állati nagy szökés",
+      "vcode": "FXw0ZkJ9wptzkaKW",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-allati-csetepata-2016",
+      "title": "Állati csetepata",
+      "vcode": "RmHe8MkBMYwsczPs",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-niko-kisteso-nagy-bajban-1-2-teljes-mesefil-jac0no",
+      "title": "Niko – Kistesó nagy bajban 1-2 teljes mesefil",
+      "vcode": "JAc0nO8EcUX2kogv",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-don-qioute-szamarancsa-gho6oq",
+      "title": "Don Qioute szamarancsa",
+      "vcode": "gho6OqC7PC94sAAI",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-beepitett-cico-2019",
+      "title": "Beépített cicó",
+      "vcode": "2cz5Pg3pvQ9zPQXi",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-macska-le-a-kalappal-magyaru-5bnvhs",
+      "title": "A macska – Le a kalappal! Magyaru",
+      "vcode": "5BnVhS6znCJzEAM2",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-egyiptom-hercege-mp4-ure4sm",
+      "title": "Egyiptom hercege .mp4",
+      "vcode": "uRe4Sm42GyV0bDTK",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-don-quijote-szamarancsa-bbfwyq",
+      "title": "Don Quijote szamarancsa",
+      "vcode": "BbfWyQMksilXb3jQ",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-vrushakarma-hdts-telugu--2026",
+      "title": "www Darknetmovies onion - Vrushakarma(వృషకర్మ)- - -HDTS-Telugu-AAC-2 0",
+      "vcode": "iFWq6taX9FpsI39k",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1437511",
+      "title": "Hogyan rabolj bankot",
+      "vcode": "rmetBkdgjwDQ3zd3",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1437511",
+      "title": "Hogyan rabolj bankot",
+      "vcode": "aeDbW3hiAUeFD5QL",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1437511",
+      "title": "Hogyan rabolj bankot",
+      "vcode": "ocszXlDBEwGhQ4LZ",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1437511",
+      "title": "Hogyan rabolj bankot",
+      "vcode": "9SG4kvVQ4MUsQHHw",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1204680",
+      "title": "Prérifarkas visszavág",
+      "vcode": "Ok16fNEJSJvJW24s",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1400940",
+      "title": "Agyagpofa",
+      "vcode": "vlKTVOrFPnbHS0pb",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-vrushakarma-telugu-predv-2026",
+      "title": "www Darknetmovies onion - Vrushakarma(వృషకర్మ)- -Telugu-PreDVD- - -HQ-Clean-AAC-950MB",
+      "vcode": "itS57zwSgnHmzb4v",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-vrushakarma-telugu-predv-2026",
+      "title": "www Darknetmovies onion - Vrushakarma(వృషకర్మ)- -Telugu-PreDVD- - -HQ-Clean-AAC-950MB",
+      "vcode": "QeAahC7Z4oMtW8bu",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-prerifarkas-visszavag-2026",
+      "title": "A prérifarkas visszavág",
+      "vcode": "o4qknImhvGmdQwYF",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-prerifarkas-visszavag-2026",
+      "title": "A prérifarkas visszavág",
+      "vcode": "ZnIQmnrb8O94fQOU",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1288445",
+      "title": "Zendülés",
+      "vcode": "9jB7vfd8gQf2OBuR",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1288445",
+      "title": "Zendülés",
+      "vcode": "Xkz4GQtrjadTMe8o",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-holnap-haboruja-amzn-h264-ddp5-1-lajos32-2021",
+      "title": "A holnap háborúja AMZN H264 DDP5 1 -Lajos32",
+      "vcode": "eq14s6pvM7X02L0l",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-nayyi-navelli-telugu-hq--2026",
+      "title": "www Darknetmovies onion - Nayyi Navelli(నయ్యి నవెల్లి) Telugu HQ HDRip - HEVC - (DD+5",
+      "vcode": "Otm6PJbTgz2x44Oj",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-nayyi-navelli-telugu-hq--2026",
+      "title": "www Darknetmovies onion - Nayyi Navelli(నయ్యి నవెల్లి) Telugu HQ HDRip - HEVC - (DD+5",
+      "vcode": "yIWtRdHDJAmba1Nk",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-763165",
+      "title": "A temetés",
+      "vcode": "zelFWVbB360FxNI0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-dan-gilroy-ejjeli-fereg-2014",
+      "title": "Dan Gilroy: Éjjeli féreg",
+      "vcode": "6XORoLT0AKp9k1vQ",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-bhogi-telugu-dual-web-hd-2026",
+      "title": "www Darknetmovies onion - Bhogi(భోగి)- - -Telugu-Dual-WEB-HDRip-DDP-5 1- -ESubs",
+      "vcode": "8rQWtANX305t6esX",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-bhogi-telugu-dual-web-hd-2026",
+      "title": "www Darknetmovies onion - Bhogi(భోగి)- - -Telugu-Dual-WEB-HDRip-DDP-5 1- -ESubs",
+      "vcode": "kcYnntDayX0pBY2i",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1515392",
+      "title": "Rossz napom van",
+      "vcode": "pVXv2jIax5BHX3HN",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-10774",
+      "title": "Hálózat",
+      "vcode": "0CDfOoUbQiuZyDWT",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-11395",
+      "title": "Télapu",
+      "vcode": "qR2QwrTShdn0MJV6",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-360920",
+      "title": "A Grincs",
+      "vcode": "dBQSTMzsZBIjoLm2",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1420959",
+      "title": "09-10",
+      "vcode": "EezvaNyoCxhWwAYW",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-the-man-with-the-bag-amzn-trinity-2026",
+      "title": "The man with the bag amzn -trinity",
+      "vcode": "rIqQV4LRjUssrrpj",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-whalefall-web-2026",
+      "title": "Whalefall web",
+      "vcode": "WFCMOZoMha8yHbfP",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1376400",
+      "title": "Halálos rajzás",
+      "vcode": "kuKPyIBsOxeFNuX4",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1376400",
+      "title": "Halálos rajzás",
+      "vcode": "KXf371697pzSqAPJ",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-alarum-tv2-lajos32-2025",
+      "title": "Alarum .TV2. . -Lajos32",
+      "vcode": "mDNXBI5JNBjoARzj",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-522938",
+      "title": "Rambo V - Utolsó vér",
+      "vcode": "FOHcTskzer54d0Zo",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-lokott-testorok-02-2002",
+      "title": "Lökött testőrök 02",
+      "vcode": "MuaHsTCqF5Oqk6gP",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-508965",
+      "title": "Klaus – A karácsony titkos története",
+      "vcode": "6Fs1txv4tT1oOMBl",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-628878",
+      "title": "Panama",
+      "vcode": "Vm31xJnNhWVlVQ0O",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-kihantolt-sir-2024",
+      "title": "Kihantolt sír",
+      "vcode": "h8dawp3KSrVt4qcY",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1236153",
+      "title": "Mesterséges kegyelem",
+      "vcode": "ZFjFsyOCKqKDyb5a",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-normal-hybrid-2025",
+      "title": "Normal hybrid",
+      "vcode": "rYRaWD30DyfCmaUN",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1167271",
+      "title": "Hétvégi hajsza",
+      "vcode": "qtsfGxOXXPysLhcB",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-950396",
+      "title": "A szurdok",
+      "vcode": "rt1d7vztliWzaFLB",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1078446",
+      "title": "Vérapó 2.",
+      "vcode": "dn93U4GclYrQFHnS",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-355025-1023-deghet",
+      "title": "355025 1023",
+      "vcode": "DeGheTtg8hAWW8hA",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1481343",
+      "title": "Ördögszáj",
+      "vcode": "46Ci324X8CFMMV7o",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1283515",
+      "title": "Verity",
+      "vcode": "Viq29FcmxiE2InE0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1283515",
+      "title": "Verity",
+      "vcode": "3sesatRX1znMJJ2O",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-13196",
+      "title": "Amikor minden változik",
+      "vcode": "eE6xpmWfs4JsAULM",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-575463",
+      "title": "A fűnökasszony",
+      "vcode": "Z0KjpVql7p4dbSOS",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1368337",
+      "title": "Odüsszeia",
+      "vcode": "JVT2Cxcy25s6oCWQ",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-how-to-rob-a-bank-hindi-dubbed-downloadlink-2026",
+      "title": "How to Rob a Bank Hindi Dubbed Downloadlink👇🏻",
+      "vcode": "KZWhp6VvaTAAveHV",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-31682",
+      "title": "A hihetetlenül zsugorodó ember",
+      "vcode": "PfagvBhjtNYSoV11",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-687163",
+      "title": "A Hail Mary-küldetés",
+      "vcode": "WHYkbuqcb0v8YcL6",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-en-jatszom-rockyt-hdcam-netmozi-mkv-2026",
+      "title": "En Jatszom Rockyt HDCAM NetMozi mkv",
+      "vcode": "zubXyW4M0nQCqmFb",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-heti-hetes-2006",
+      "title": "HETI HETES",
+      "vcode": "Gq4WGZyqGFbOFRRW",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-90602",
+      "title": "Tokyo 10+01",
+      "vcode": "WIi3j9iQlRpFGmZU",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-843932",
+      "title": "A dada",
+      "vcode": "6Dd1YfplxdDA749C",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-bes02e03-smsbsc",
+      "title": "BES02E03",
+      "vcode": "SmSBScZD6FaDBiS3",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-bes02e02-quhird",
+      "title": "BES02E02",
+      "vcode": "QUHIRDz3eY2eKGUv",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1407576",
+      "title": "Isten óvd a királyt",
+      "vcode": "BnRm1mbDnQpIgb8j",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1623160",
+      "title": "Más nevében",
+      "vcode": "Gm6w1Om2OnLawPtM",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-431670",
+      "title": "A beszélő köntös",
+      "vcode": "riZilZUnMLWPFa0Y",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-a-hallgatag-holgy-1983",
+      "title": "A HALLGATAG HÖLGY",
+      "vcode": "TjNCcc2EYnVqS5rz",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-bes01e06-khgibk",
+      "title": "BES01E06",
+      "vcode": "kHgIbkPzAPh9bZ1o",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-700",
+      "title": "Polipka",
+      "vcode": "SsnvkEP4EqQvvzSE",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-fritz-lang-metropolis-1927",
+      "title": "Fritz Lang: Metropolis",
+      "vcode": "klnpHc8FCEbK6lZb",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-84735",
+      "title": "Ez igen!",
+      "vcode": "knde5QBtLHqD49Kf",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-horvatek-1981",
+      "title": "HORVÁTÉK",
+      "vcode": "oionCZBQGCzcDX3N",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-vikings-hindi-season-3-complete-netflix-2015",
+      "title": "Vikings Hindi Season 3 Complete Netflix",
+      "vcode": "bbtt9VqnG7M94Ba5",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-night-of-the-hunted-hindi-dubbed-2023",
+      "title": "Night of the Hunted Hindi Dubbed",
+      "vcode": "ynmbuMk2sDZ4KDBt",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-indiana-jones-es-a-kristalykoponya-kiralysaga-mxhcmv",
+      "title": "Indiana Jones és a kristálykoponya királysága",
+      "vcode": "mXhCmVvqHK6c0gDh",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-333339",
+      "title": "Ready Player One",
+      "vcode": "zfkYUJDt5qjjoCOM",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-535167",
+      "title": "Vándorló Föld",
+      "vcode": "b2COx75CMGaE0Zdl",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-192149",
+      "title": "Kétarcú január",
+      "vcode": "fuIvE1NtYjrMDGjx",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1286656",
+      "title": "Én játszom Rockyt",
+      "vcode": "BTaxBFCqZKO8qN5t",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-59967",
+      "title": "Looper - A jövő gyilkosa",
+      "vcode": "hMvCJds42bQn24ru",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-kiserto-kozelseg-amzn-h264-ddp5-1-lajos32-2026",
+      "title": "Kísértő közelség. .AMZN. . .H264.DDP5.1. -Lajos32",
+      "vcode": "30G1bHeawKTxHXsh",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-maya-lady-web-hdrip-telu-2026",
+      "title": "www Darknetmovies onion - Maya-Lady(మాయ లేడీ)- - -WEB-HDRip-Telugu-DD-5 1x264",
+      "vcode": "mciqF7NpYK37dx0g",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-www-darknetmovies-onion-maya-lady-web-hdrip-telu-2026",
+      "title": "www Darknetmovies onion - Maya-Lady(మాయ లేడీ)- - -WEB-HDRip-Telugu-DD-5 1x264",
+      "vcode": "fOJl39M7N0uvTPh6",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-545609",
+      "title": "Tyler Rake: A kimenekítés",
+      "vcode": "UHpIH9ggFq9uGiV1",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-10510",
+      "title": "Csoda New Yorkban",
+      "vcode": "KhIvCmv3rKHFshbl",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-80132",
+      "title": "Állati nyomozás",
+      "vcode": "TtU8fKfW4Nn9iI4F",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-mesterterv-amzn-h265-ddp5-1-lajos32-2026",
+      "title": "Mesterterv. .AMZN. . .H265.DDP5.1. -Lajos32",
+      "vcode": "gcSWWHqR0S47g5vz",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1626188",
+      "title": "NOVAK ĐOKOVIČ : A FARKAS TÉLEN",
+      "vcode": "FEFDMH8N59lpGS5A",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1242332",
+      "title": "Normal",
+      "vcode": "2QG1s6GuC3cZxUeP",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-209636",
+      "title": "Farkaskaland",
+      "vcode": "xWXE797t3jhkzkj5",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-hallo-fiuk-hallo-lanyok-2vf2nm",
+      "title": "HALLÓ FIUK HALLÓ LÁNYOK",
+      "vcode": "2vF2NMTbsNzKYj7k",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-725196",
+      "title": "VII. Olivér",
+      "vcode": "fcrqnpASYUebgz8D",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-398978",
+      "title": "Az ír",
+      "vcode": "yHHoevgfwcqP24pe",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-movie-sidelined-3-end-game-aahoel",
+      "title": "Movie Sidelined 3 End Game",
+      "vcode": "AAHoElrwwbdHoCYh",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1541477",
+      "title": "Te, én, mi",
+      "vcode": "JWkaZpgM9N8ifqgT",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-70-uzzela",
+      "title": "70 χρόνια Μεν αλλά δεν Μέρος Β",
+      "vcode": "UZzelA6CusyML1lG",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-70-jw7tof",
+      "title": "70 χρόνια Μεν αλλά δεν Μέρος Α",
+      "vcode": "JW7tOfYxEj8tVkBb",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1559982",
+      "title": "Édes meglepetés",
+      "vcode": "bbCTupiF1R81PCUG",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-tyler-perry-s-divorce-in-the-black-amzn-lajos32-2024",
+      "title": "Tyler Perry's Divorce in the Black. .AMZN. . . -Lajos32",
+      "vcode": "DpnUrcQc5b3gWOsv",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-11045",
+      "title": "Amerikai taxi",
+      "vcode": "RidN2DgEvJShXNMp",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-921570",
+      "title": "Hárman a padon",
+      "vcode": "SeKGrzgZqYGIQrsK",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-357025-1023-ogy1u7",
+      "title": "357025 1023",
+      "vcode": "oGy1U7Okeptm7Hsm",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1003596",
+      "title": "Bosszúállók: Doctor Doom ébredése",
+      "vcode": "krCIH3xR7HB0wJl1",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1003596",
+      "title": "Bosszúállók: Doctor Doom ébredése",
+      "vcode": "tfbnyj0sXfzAK5Mm",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1086260",
+      "title": "Az asztronauta",
+      "vcode": "HbKQI0V8dj7Sj9zy",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1086260",
+      "title": "Az asztronauta",
+      "vcode": "qMUBsP7fMTFRffZe",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-163068",
+      "title": "T,O,U,C,H,I,N,G",
+      "vcode": "GdRLWHXKnG4vEP6u",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-16384",
+      "title": "Az én kék egem",
+      "vcode": "FmchrSOyArcKHmG3",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-940009",
+      "title": "Ray Gunn",
+      "vcode": "34K7RhlqY4A3K7cC",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-savage-haz-2026",
+      "title": "Savage-ház",
+      "vcode": "3QK1knrvrMXxVwFh",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-szornyuseges-szulinapot-2026",
+      "title": "Szörnyűséges szülinapot!",
+      "vcode": "wUQyyrAzyDlHzFAx",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-bosszllk-2026",
+      "title": "Bosszllk",
+      "vcode": "07GvIdp7mpy0hkZs",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-normal-hybrid-fulcrum-2025",
+      "title": "Normal. .Hybrid. . . -FULCRUM",
+      "vcode": "BdUOA2G0BJCPWDj1",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-mutiny-ma-fulcrum-2026",
+      "title": "Mutiny. .MA. . . -FULCRUM",
+      "vcode": "VXKsSeU3wLdtNEeJ",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-szentsegtelen-ej-amzn-ddp5-1-h-264-bh-2026",
+      "title": "Szentsegtelen Ej AMZN DDP5 1 H 264 -BH",
+      "vcode": "7HbxtW68g1d6uui1",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1568060",
+      "title": "A megtévesztés mesterei",
+      "vcode": "xoMqNXMW2wbRKtyp",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-hogyan-rabo1j-baakot-72o-2026",
+      "title": "Hogyan rabo1j baakot 72O",
+      "vcode": "palPsSPQa4cS74JI",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-beast-games-world-champions-hindi-seaosn-3-compl-2026",
+      "title": "Beast Games World Champions Hindi Seaosn 3 Complete AMZN Downloadlink👇🏻",
+      "vcode": "dCZBiQinxrgRV9Kp",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-mutiny-amzn-multi-ddp2-0-h-265-downloadlink-2026",
+      "title": "Mutiny AMZN Multi DDP2 0 H 265 Downloadlink👇🏻",
+      "vcode": "gwcRcdWqX2crWzME",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-your-mother-your-mother-your-mother-hindi-dubbed-2026",
+      "title": "Your Mother Your Mother Your Mother Hindi Dubbed Downloadlink👇🏻",
+      "vcode": "WYjY0LATLdwbbyBA",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1241982",
+      "title": "Vaiana 2.",
+      "vcode": "DP2ca24k1UjQVry0",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1117898",
+      "title": "Kalapos macska",
+      "vcode": "yMapVunwnKIv7hkn",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-atlas-a-ring-kiralya-2026",
+      "title": "Atlas a ring királya",
+      "vcode": "wjBVDrzi6qLuf2CH",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-575088",
+      "title": "Jaga: A sötét erdő titka",
+      "vcode": "8vJvQMfAQeoxUoQX",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-178809",
+      "title": "A kolónia",
+      "vcode": "1iy5GbzEfBefVsGq",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-1437985",
+      "title": "Vadászidény 2.",
+      "vcode": "ssqH7gLH9YgXMlIq",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-godzilla-x-kong-the-new-empire-amzn-no1-2024",
+      "title": "Godzilla x Kong The New Empire AMZN -No1",
+      "vcode": "4HOgNSxN9sqPXULf",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "tmdb-756603",
+      "title": "A vád",
+      "vcode": "jLPC2Fkcb8WDAZKH",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    },
+    {
+      "movie_id": "videa-ver1ty-72o-2026",
+      "title": "Ver1ty 72O",
+      "vcode": "YVSCIGkLX2aoFho4",
+      "error": "video_deleted_page",
+      "last_checked": "2026-12-25T06:36:27Z"
+    }
+  ],
   "duplicates": [
     {
       "movie_a_id": "videa-karacsonyi-kabulat-2026",
@@ -17761,13 +19049,6 @@
       "reason": "Nincs TMDB-azonosító"
     }
   ],
-  "excluded_ids": [
-    "videa-diary-of-a-nudist-1961",
-    "videa-nazi-concentration-camps-1945",
-    "videa-reefer-madness-1938",
-    "videa-sex-madness-1938",
-    "videa-the-child-molester-1964-child",
-    "videa-the-naked-witch-thenak"
-  ],
-  "database_size_bytes": 47707929
+  "excluded_ids": [],
+  "database_size_bytes": 45311211
 }

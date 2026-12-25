@@ -208,6 +208,9 @@ def generate_catalog(
 
     for movie in active_movies:
         detail = dict(movie)
+        active_src_list = [s for s in movie.get("sources", []) if s.get("status", "available") != "unavailable"]
+        if active_src_list:
+            detail["sources"] = active_src_list
         pool_map: Dict[str, Dict[str, Any]] = {}
         for cat_slug in movie.get("categories", []):
             for cand in by_cat.get(cat_slug, [])[:80]:

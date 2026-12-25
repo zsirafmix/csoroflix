@@ -1194,7 +1194,7 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     p.add_argument("--full", action="store_true", help="Teljes újraindexelés és ellenőrzés")
     p.add_argument("--incremental", action="store_true", help="Inkrementális frissítés (alapértelmezett)")
     p.add_argument("--max-discover", type=int, default=30, help="Újonnan felderített videók max száma")
-    p.add_argument("--max-validate", type=int, default=60, help="Ellenőrzött források max száma")
+    p.add_argument("--max-validate", type=int, default=250, help="Ellenőrzött források max száma")
     p.add_argument("--archive-limit", type=int, default=20, help="Internet Archive közvetlen MP4 filmek száma")
     p.add_argument("--indavideo-limit", type=int, default=10, help="Indavideo magyar / magyar feliratos filmek száma")
     p.add_argument("--youtube-limit", type=int, default=10, help="YouTube (@TE_MOZID / API) és VideoCentrum filmek száma")

@@ -1,5 +1,10 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.23] – 2026-12-25
+
+- **Törölt Videa / VideaKid („Törölt videó! (1000)”) források pontos felismerése és szűrése ([validator.py](indexer/validator.py), [catalog_generator.py](indexer/catalog_generator.py), [main.py](indexer/main.py), [daily-update.yml](.github/workflows/daily-update.yml))**: A Videa beágyazó `/player?v=` URL törölt videók esetén is HTTP `200`-zal válaszol hibaszöveg nélkül (a `"Törölt videó! (1000)"` csak kliensoldalon a `/player/xml` válaszból derül ki), így a korábbi ellenőrző nem vette észre a törölt feltöltéseket. Mostantól a validátor a nyilvános `/videok/` oldalt (`watch_url`) és teljes HTML-t is ellenőrzi (`A keresett videó nem található a rendszerünkben.` / `<title>Videó feltöltés` meta-hiány), azonnal inaktiválja a törölt forrásokat, a katalógusgenerátor pedig kiszűri az `unavailable` tükröket az aktív adatlapokról; napi ellenőrzési keret `60 → 250`.
+- **Élő adatbázis-takarítás és lejátszóoldali „Keresés Videa-n” vészgomb ([player.js](webos-app/js/player.js), [index.html](webos-app/index.html), [AdBlocker.kt](android-app/app/src/main/java/hu/csoroflix/android/AdBlocker.kt))**: Mind a 3 492 forrás átvizsgálásával kiszűrve 213 törölt/hibás Videa és VideaKid forrás (`3 031` aktív működő film), a kliens automatikusan átugorja az `unavailable` forrásokat, Androidon a `videakid.hu` is engedélyezett hoszt az `AdBlocker`-ben, a lejátszó HUD/hiba képernyőjén pedig közvetlen **Keresés Videa-n** gomb nyit új vagy élő feltöltést az adott film címére.
+
 ## [1.0.22] – 2026-12-18
 
 - **OK.ru magyar nyelvű filmek integrációja ([okru.py](indexer/okru.py), [main.py](indexer/main.py), [validator.py](indexer/validator.py), [doctor.py](indexer/doctor.py))**: Új modul az `ok.ru/video/<id>` OpenGraph/metaadat-kinyerésére és tartós kurzorral (`okru_cursor.json`) vezérelt ajánló-bejárására (BFS *snowball crawling*), szigorú magyar nyelvű/feliratos és `>= 50` perces filmhossz-szűréssel, valamint törölt/blokkolt `ok.ru/videoembed/<id>` ellenőrzéssel.

@@ -22,6 +22,7 @@
   var btnFwd10 = document.getElementById("btnPlyFwd10");
   var btnFwd30 = document.getElementById("btnPlyFwd30");
   var btnSource = document.getElementById("btnPlySource");
+  var btnVideaSearch = document.getElementById("btnPlyVideaSearch");
   var btnZoom = document.getElementById("btnPlyZoom");
   var btnQuality = document.getElementById("btnPlyQuality");
   var btnAudio = document.getElementById("btnPlyAudio");
@@ -30,12 +31,14 @@
   var btnTopZoom = document.getElementById("btnPlyTopZoom");
   var btnTopIframe = document.getElementById("btnPlyTopIframe");
   var btnTopSource = document.getElementById("btnPlyTopSource");
+  var btnTopVideaSearch = document.getElementById("btnPlyTopVideaSearch");
   var btnTopBrowser = document.getElementById("btnPlyTopBrowser");
   var btnTopStop = document.getElementById("btnPlyTopStop");
   var topQuickActions = document.getElementById("playerTopQuickActions");
   var btnWakeHud = document.getElementById("playerHudWakeBtn");
   var btnNextSource = document.getElementById("btnPlyNextSource");
   var btnOpenBrowser = document.getElementById("btnPlyOpenBrowser");
+  var btnErrVideaSearch = document.getElementById("btnPlyErrVideaSearch");
   var btnForceEmbed = document.getElementById("btnPlyForceEmbed");
   var btnRetry = document.getElementById("btnPlyRetry");
   var btnErrBack = document.getElementById("btnPlyErrBack");
@@ -49,6 +52,33 @@
       try { return global.CsoroflixCrypto.decryptText(tok); } catch (e) {}
     }
     return "";
+  }
+
+  function isVideaSource(src) {
+    if (!src) return false;
+    var p = String(src.provider || "").toLowerCase();
+    var u = String(src.embed_url || src.watch_url || "").toLowerCase();
+    return p === "videa" || p === "videakid" || u.indexOf("videa.hu") !== -1 || u.indexOf("videakid.hu") !== -1;
+  }
+
+  function buildVideaSearchUrl(movie, src) {
+    var title = movie ? (movie.hungarian_title || movie.title || movie.original_title || "") : "";
+    title = String(title || "").replace(/^\s+|\s+$/g, "");
+    if (!title) return "";
+    var isKid = src && (String(src.provider || "").toLowerCase() === "videakid" || String(src.embed_url || src.watch_url || "").toLowerCase().indexOf("videakid.hu") !== -1);
+    var host = isKid ? "https://videakid.hu/kereses/" : "https://videa.hu/kereses/";
+    return host + encodeURIComponent(title);
+  }
+
+  function syncVideaSearchButtons(src) {
+    var searchUrl = buildVideaSearchUrl(currentMovie, src);
+    var showSearch = !!(searchUrl && (!src || isVideaSource(src)));
+    var btns = [btnVideaSearch, btnTopVideaSearch, btnErrVideaSearch];
+    for (var i = 0; i < btns.length; i++) {
+      if (!btns[i]) continue;
+      if (showSearch) btns[i].classList.remove("hidden");
+      else btns[i].classList.add("hidden");
+    }
   }
 
   function resolveWatchUrl(src) {
@@ -330,6 +360,7 @@
 
     if (sources.length > 1) btnSource.classList.remove("hidden");
     else btnSource.classList.add("hidden");
+    syncVideaSearchButtons(src);
 
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
       showError("Nincs internetkapcsolat", "A videó lejátszásához aktív internetkapcsolat szükséges.");
@@ -592,6 +623,17 @@
   function open(movie, startSourceIndex, resumeSeconds, onClose) {
     currentMovie = movie;
     sourceIdx = startSourceIndex || 0;
+    if (startSourceIndex === undefined || startSourceIndex === null) {
+      var list = (movie && movie.sources) ? movie.sources : [];
+      if (list[sourceIdx] && list[sourceIdx].status === "unavailable") {
+        for (var si = 0; si < list.length; si++) {
+          if (list[si] && list[si].status !== "unavailable") {
+            sourceIdx = si;
+            break;
+          }
+        }
+      }
+    }
     onCloseCallback = onClose || null;
     zoomMode = 0;
     applyZoomUi();
@@ -828,6 +870,15 @@
       openWatchInBrowser(targetUrl);
     };
   }
+  function handleOpenVideaSearch() {
+    var sources = (currentMovie && currentMovie.sources) ? currentMovie.sources : [];
+    var src = sources[sourceIdx] || sources[0] || null;
+    var url = buildVideaSearchUrl(currentMovie, src);
+    if (url) openWatchInBrowser(url);
+  }
+  if (btnVideaSearch) btnVideaSearch.onclick = handleOpenVideaSearch;
+  if (btnTopVideaSearch) btnTopVideaSearch.onclick = handleOpenVideaSearch;
+  if (btnErrVideaSearch) btnErrVideaSearch.onclick = handleOpenVideaSearch;
   btnErrBack.onclick = close;
   btnRetry.onclick = function () { startSource(activeResumeSeconds); };
   if (btnForceEmbed) {

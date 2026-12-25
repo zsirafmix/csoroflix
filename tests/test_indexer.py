@@ -493,6 +493,47 @@ class TestDoctorAndLiveChannels(unittest.TestCase):
         self.assertFalse(ok_deny)
         self.assertEqual(r_deny, "embed_blocked")
 
+    def test_validator_detects_videa_deleted_watch_page_despite_200_embed(self):
+        class FakeResp:
+            def __init__(self, code, text=""):
+                self.status_code = code
+                self.text = text
+                self.headers = {}
+
+        def fake_get(url, **kw):
+            if "/player?" in url:
+                return FakeResp(200, "<html><head><title>Avatar 1 - (2009)</title></head><body></body></html>")
+            if "/videok/" in url:
+                return FakeResp(
+                    200,
+                    "<html><head><title>Videó feltöltés | videa.hu</title></head>"
+                    + (" " * 6000)
+                    + "<h5>A keresett videó nem található a rendszerünkben.</h5></html>",
+                )
+            return FakeResp(404, "")
+
+        val = SourceValidator(timeout=5, failure_threshold=3)
+        val.session.get = fake_get
+        movie = {
+            "id": "tmdb-19995",
+            "hungarian_title": "Avatar",
+            "sources": [
+                {
+                    "vcode": "u90qmwa81vh3kBt5",
+                    "provider": "videa",
+                    "embed_url": "https://videa.hu/player?v=u90qmwa81vh3kBt5",
+                    "watch_url": "https://videa.hu/videok/film-animacio/avatar-1-2009-u90qmwa81vh3kBt5",
+                    "status": "available",
+                    "last_checked": "2020-01-01T00:00:00Z",
+                }
+            ],
+        }
+        stats = val.validate_incremental([movie], max_checks=5, force_all=True)
+        self.assertEqual(stats["unavailable"], 1)
+        self.assertEqual(movie["sources"][0]["status"], "unavailable")
+        self.assertEqual(movie["sources"][0]["last_error"], "video_deleted_page")
+        self.assertEqual(movie["availability_status"], "unavailable")
+
     def test_doctor_10_checks_and_5_statuses(self):
         class FakeTmdb:
             def match_candidate(self, hu_title, orig_title, year, override_tmdb_id=None):

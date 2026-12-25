@@ -27,6 +27,7 @@ object AdBlocker {
         "zsirafmix.github.io",
         "image.tmdb.org",
         "videa.hu",
+        "videakid.hu",
         "indavideo.hu",
         "youtube.com",
         "youtube-nocookie.com",

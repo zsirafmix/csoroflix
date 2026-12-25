@@ -38,7 +38,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFileId": "${APK_FILE_ID}",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Új forrás: OK.ru magyar filmek beépítése ajánló-bejárással és lejátszótámogatással! Továbbá Discord csatorna a régi FB gomb helyett: https://discord.com/invite/Y4k8C3bYBf"
+  "changelog": "Törölt Videa / VideaKid videók kiszűrése (watch_url ellenőrzés a hamis 200-as beágyazások helyett), 213 halott forrás eltávolítása és Videa-keresés gyorsgomb a lejátszóban."
 }
 EOF
 
