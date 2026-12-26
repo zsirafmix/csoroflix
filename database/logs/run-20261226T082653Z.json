@@ -1,0 +1,50 @@
+{
+  "mode": "incremental",
+  "timestamp": "2026-12-26T08:15:04Z",
+  "catalog_version": "2026.12.26.0826",
+  "total_movies": 3677,
+  "new_movies_added": 60,
+  "filtered_out_count": 0,
+  "discovery": {
+    "openapi_candidates": 0,
+    "category_candidates": 50,
+    "videakid_candidates": 0,
+    "indavideo_candidates": 0,
+    "youtube_candidates": 0,
+    "okru_candidates": 10,
+    "openapi_disabled": true
+  },
+  "validation": {
+    "checked": 250,
+    "ok": 250,
+    "degraded": 0,
+    "unavailable": 0,
+    "skipped_fresh": 1544
+  },
+  "doctor": {
+    "generated_at": "2026-12-26T08:26:04Z",
+    "checks": {
+      "deleted_deactivated": 0,
+      "private_hidden": 4,
+      "bad_title_repaired": 13,
+      "duplicates_merged": 0,
+      "missing_poster_repaired": 0,
+      "missing_hu_overview_repaired": 0,
+      "bad_runtime_flagged": 140,
+      "broken_embed_alternatives": 28,
+      "tv_compatibility_tagged": 4182,
+      "rollback_guard_active": true
+    },
+    "status_counts": {
+      "verified": 0,
+      "tv_compatible": 3946,
+      "uncertain": 0,
+      "pending": 0,
+      "unavailable": 236
+    },
+    "total_movies_before": 3863,
+    "total_movies_after": 3863,
+    "near_duplicates_detected": 200
+  },
+  "demo_mode": false
+}
