@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.26.0826",
-  "total_items": 3677,
+  "version": "2026.12.27.0829",
+  "total_items": 3738,
   "chunk_size": 50,
   "chunks": [
     {
@@ -370,8 +370,13 @@
     },
     {
       "path": "search/chunks/chunk-074.json",
-      "count": 27,
-      "bytes": 14473
+      "count": 50,
+      "bytes": 25491
+    },
+    {
+      "path": "search/chunks/chunk-075.json",
+      "count": 38,
+      "bytes": 17414
     }
   ],
   "facets": {
@@ -493,6 +498,7 @@
       "12",
       "12+",
       "12A",
+      "13+",
       "14",
       "14+",
       "14A",
