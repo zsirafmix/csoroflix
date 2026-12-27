@@ -226,8 +226,22 @@
     if (btnTopIframe) {
       btnTopIframe.textContent = iframeInteractive ? "TV távirányító mód" : "Belső vezérlés";
     }
+    if (global.CsoroflixNav && global.CsoroflixNav.setIframePassthrough) {
+      global.CsoroflixNav.setIframePassthrough(iframeInteractive);
+    }
     if (global.CsoroflixAndroid && global.CsoroflixAndroid.setIframeInteractiveMode) {
       try { global.CsoroflixAndroid.setIframeInteractiveMode(iframeInteractive); } catch (e) {}
+    }
+    if (iframeInteractive) {
+      if (hudTimer) { clearTimeout(hudTimer); hudTimer = null; }
+      hudEl.classList.add("hud-hidden");
+      if (btnWakeHud) btnWakeHud.classList.remove("hidden");
+      try {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      } catch (e0) {}
+      if (activeIframeEl && activeIframeEl.focus) {
+        try { activeIframeEl.focus(); } catch (e1) {}
+      }
     }
   }
 
@@ -511,6 +525,7 @@
   function mountStandardIframe(src) {
     setApiControlsVisible(false);
     overlay.classList.add("iframe-mode");
+    if (topQuickActions) topQuickActions.classList.remove("hidden");
     setIframeInteractiveState(false);
     if (btnTopSource) {
       if (currentMovie && currentMovie.sources && currentMovie.sources.length > 1) btnTopSource.classList.remove("hidden");
@@ -560,6 +575,7 @@
 
   function mountNativeVideo(src) {
     overlay.classList.remove("iframe-mode");
+    if (topQuickActions) topQuickActions.classList.add("hidden");
     frameHost.innerHTML = "";
     var vid = document.createElement("video");
     vid.style.width = "100%";
@@ -682,6 +698,7 @@
     errBox.classList.add("hidden");
     overlay.classList.add("hidden");
     overlay.classList.remove("iframe-mode");
+    if (topQuickActions) topQuickActions.classList.add("hidden");
     if (btnWakeHud) btnWakeHud.classList.add("hidden");
     try {
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -930,6 +947,13 @@
       }
     },
     isOpen: function () { return !overlay.classList.contains("hidden"); },
+    exitIframeInteractive: function () {
+      if (overlay.classList.contains("hidden") || !iframeInteractive) return false;
+      setIframeInteractiveState(false);
+      showHud();
+      global.CsoroflixNav.focusById("ply-top-iframe") || global.CsoroflixNav.ensureFocus();
+      return true;
+    },
     getCurrentMovieTitle: function () { return currentMovie ? (currentMovie.hungarian_title || currentMovie.title || "") : ""; },
     showHud: showHud,
     togglePlayPause: togglePlayPause,

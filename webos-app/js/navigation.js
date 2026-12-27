@@ -11,6 +11,24 @@
   var onPlayerKeyInterceptor = null;
   var sidebarEl = null;
   var lastKeyTime = 0;
+  var iframePassthrough = false;
+
+  function isTextField(el) {
+    if (!el || !el.tagName) return false;
+    var tag = el.tagName.toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA";
+  }
+
+  function isTvOrAndroidMode() {
+    if (global.CSOROFLIX_IS_ANDROID || global.CSOROFLIX_IS_TV) return true;
+    return !!(document.body && document.body.classList &&
+      (document.body.classList.contains("tv-mode") || document.body.classList.contains("android-app")));
+  }
+
+  function isInSidebar(el) {
+    if (!sidebarEl) sidebarEl = document.getElementById("sidebar");
+    return !!(sidebarEl && el && sidebarEl.contains(el));
+  }
 
   function isVisible(el) {
     if (!el || el.disabled) return false;
@@ -57,6 +75,17 @@
           parent.scrollLeft = elRight - parent.clientWidth + 40;
         }
       }
+      // Sidebar nav scroll
+      var navWrap = document.getElementById("sidebarNav");
+      if (navWrap && navWrap.contains(el)) {
+        var nRect = el.getBoundingClientRect();
+        var wRect = navWrap.getBoundingClientRect();
+        if (nRect.top < wRect.top + 8) {
+          navWrap.scrollTop = Math.max(0, navWrap.scrollTop - (wRect.top + 12 - nRect.top));
+        } else if (nRect.bottom > wRect.bottom - 8) {
+          navWrap.scrollTop += (nRect.bottom - (wRect.bottom - 12));
+        }
+      }
       // Vertical stage scroll
       var stage = document.getElementById("mainStage");
       if (stage && stage.contains(el)) {
@@ -71,16 +100,25 @@
     } catch (e) {}
   }
 
-  function setFocus(el) {
+  function setFocus(el, opts) {
     if (!el || !isVisible(el)) return false;
+    opts = opts || {};
     if (currentFocusEl && currentFocusEl.classList) {
       currentFocusEl.classList.remove("is-focused");
     }
+    var activeEl = document.activeElement;
+    if (activeEl && activeEl !== el && isTextField(activeEl) && typeof activeEl.blur === "function") {
+      try { activeEl.blur(); } catch (e0) {}
+    }
     currentFocusEl = el;
     el.classList.add("is-focused");
-    try {
-      el.focus();
-    } catch (e) {}
+    // Avoid auto-opening the Android/TV soft keyboard merely by passing over an <input> via D-pad arrows
+    var skipDomInputFocus = isTextField(el) && isTvOrAndroidMode() && !opts.activateInput;
+    if (!skipDomInputFocus) {
+      try {
+        el.focus();
+      } catch (e) {}
+    }
     updateSidebarExpansion(el);
     scrollElementIntoView(el);
     return true;
@@ -117,6 +155,15 @@
     var el = document.querySelector('[data-focus-id="' + focusId + '"]');
     if (el && isVisible(el)) {
       return setFocus(el);
+    }
+    return false;
+  }
+
+  function focusFirstIn(containerEl) {
+    if (!containerEl) return false;
+    var list = getFocusables(containerEl);
+    if (list.length > 0) {
+      return setFocus(list[0]);
     }
     return false;
   }
@@ -164,8 +211,38 @@
       }
     }
 
+    // Strictly partition main view and sidebar when no modal/player scope is active
+    var curInSidebar = !scope && isInSidebar(cur);
+    if (!scope) {
+      if (curInSidebar) {
+        if (direction === "left") return null;
+        if (direction === "up" || direction === "down") {
+          var sbList = getFocusables(document.getElementById("sidebar"));
+          var sbIdx = sbList.indexOf(cur);
+          if (sbIdx !== -1) {
+            var nextSb = direction === "down" ? sbIdx + 1 : sbIdx - 1;
+            return (nextSb >= 0 && nextSb < sbList.length) ? sbList[nextSb] : null;
+          }
+          return null;
+        }
+        if (direction === "right") {
+          var viewRoot = document.getElementById("viewContainer") || document.getElementById("mainStage");
+          candidates = viewRoot ? getFocusables(viewRoot) : candidates;
+        }
+      } else {
+        // Inside mainStage: up/down/right/left never jump straight into sidebar via spatial scoring
+        // (left edge cleanly falls back to #sidebar .nav-item.active via move()/handleKeyDown)
+        var filteredMain = [];
+        for (var fi = 0; fi < candidates.length; fi++) {
+          if (!isInSidebar(candidates[fi])) filteredMain.push(candidates[fi]);
+        }
+        candidates = filteredMain;
+      }
+    }
+
     var best = null;
     var bestScore = 1e12;
+    var minDim = Math.min(cr.width || 1, cr.height || 1);
 
     for (var i = 0; i < candidates.length; i++) {
       var el = candidates[i];
@@ -181,9 +258,26 @@
       if (direction === "up" && dy >= -8) continue;
       if (direction === "down" && dy <= 8) continue;
 
-      var primary = (direction === "left" || direction === "right") ? Math.abs(dx) : Math.abs(dy);
-      var secondary = (direction === "left" || direction === "right") ? Math.abs(dy) : Math.abs(dx);
-      var score = primary + secondary * 2.6;
+      var vOverlap = Math.min(cr.bottom, r.bottom) - Math.max(cr.top, r.top);
+      var hOverlap = Math.min(cr.right, r.right) - Math.max(cr.left, r.left);
+      var hGap = hOverlap > 0 ? 0 : Math.max(r.left - cr.right, cr.left - r.right);
+      var vGap = vOverlap > 0 ? 0 : Math.max(r.top - cr.bottom, cr.top - r.bottom);
+
+      var primary, secondary, penalty = 0;
+      if (direction === "left" || direction === "right") {
+        // Do not let wider stacked elements directly above/below hijack Left/Right row movement
+        if (!curInSidebar && vOverlap <= 0 && hOverlap > Math.min(cr.width, r.width) * 0.3) {
+          continue;
+        }
+        primary = Math.abs(dx);
+        secondary = vOverlap > 6 ? 0 : (vGap + Math.abs(dy) * 0.5);
+        if (vOverlap <= 4 && minDim > 0) penalty = 5000 + Math.abs(dy) * 3;
+      } else {
+        primary = vGap > 0 ? vGap : Math.abs(dy);
+        secondary = hOverlap > 6 ? (Math.abs(dx) * 0.1) : (hGap + Math.abs(dx) * 0.25);
+        if (hOverlap <= 0) penalty = 300;
+      }
+      var score = primary + secondary * 2.6 + penalty;
 
       if (score < bestScore) {
         bestScore = score;
@@ -214,6 +308,10 @@
       return;
     }
 
+    if (iframePassthrough) {
+      return;
+    }
+
     // Media / Remote Transport Keys (LG webOS & Android TV)
     // Play=415, Pause=19, Stop=413, Rewind=412, FastForward=417
     if (kc === 415 || kc === 19 || kc === 413 || kc === 412 || kc === 417) {
@@ -237,6 +335,9 @@
 
     if (dir) {
       if (isTextInput && (dir === "left" || dir === "right")) return;
+      if (isTextInput && document.activeElement && typeof document.activeElement.blur === "function") {
+        try { document.activeElement.blur(); } catch (eB) {}
+      }
       e.preventDefault();
       var now = Date.now();
       // Rapid hold navigation (throttle only ultra-fast < 35ms jitter)
@@ -245,7 +346,7 @@
       var target = findNextSpatial(dir);
       if (target) {
         setFocus(target);
-      } else if (dir === "left" && !activeScopeSelector) {
+      } else if (dir === "left" && !activeScopeSelector && !isInSidebar(currentFocusEl)) {
         // Left edge jumps into sidebar active item
         var activeNav = document.querySelector("#sidebar .nav-item.active") || document.querySelector("#sidebar .nav-item");
         if (activeNav) setFocus(activeNav);
@@ -262,9 +363,15 @@
         return;
       }
       var focused = ensureFocus();
-      if (focused && focused.tagName !== "INPUT" && focused.tagName !== "SELECT" && focused.tagName !== "TEXTAREA") {
-        e.preventDefault();
-        focused.click();
+      if (focused) {
+        if (isTextField(focused)) {
+          e.preventDefault();
+          setFocus(focused, { activateInput: true });
+          try { focused.click(); } catch (eIn) {}
+        } else if (focused.tagName !== "SELECT") {
+          e.preventDefault();
+          focused.click();
+        }
       }
     }
   }
@@ -333,12 +440,14 @@
   global.CsoroflixNav = {
     setFocus: setFocus,
     focusById: focusById,
+    focusFirstIn: focusFirstIn,
     ensureFocus: ensureFocus,
     move: move,
     activateFocused: activateFocused,
     pushFocus: pushFocus,
     popFocus: popFocus,
     setScope: function (selector) { activeScopeSelector = selector || null; },
+    setIframePassthrough: function (flag) { iframePassthrough = !!flag; },
     setBackHandler: function (fn) { onBackHandler = fn; },
     setMediaKeyHandler: function (fn) { onMediaKeyHandler = fn; },
     setActivityHandler: function (fn) { onActivityHandler = fn; },

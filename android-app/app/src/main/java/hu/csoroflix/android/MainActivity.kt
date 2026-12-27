@@ -469,6 +469,11 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun setIframeInteractiveMode(interactive: Boolean) {
             isIframeInteractive = interactive
+            if (interactive) {
+                runOnUiThread {
+                    webView.requestFocus()
+                }
+            }
         }
 
         @JavascriptInterface

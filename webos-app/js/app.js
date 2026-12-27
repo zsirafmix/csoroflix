@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  var APP_VERSION = "1.0.23";
+  var APP_VERSION = "1.0.24";
   var DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=KB5DA4H36GB9W";
   var DISCORD_URL = "https://discord.com/invite/Y4k8C3bYBf";
   var DEFAULT_STATS_URL = "https://csoroflix.giraffeland.hu/api/stats.php";
@@ -254,6 +254,9 @@
       return;
     }
     if (global.CsoroflixPlayer.isOpen()) {
+      if (global.CsoroflixPlayer.exitIframeInteractive && global.CsoroflixPlayer.exitIframeInteractive()) {
+        return;
+      }
       global.CsoroflixPlayer.close();
       if (currentRoute && currentRoute.name !== "home") {
         returnToMainMenuFromPlayer();
@@ -2052,7 +2055,11 @@
     else if (r.name === "search") global.CsoroflixSearch.renderSearchView(viewContainer, helpers);
     else if (r.name === "random") renderRandomView();
     else if (r.name === "addmovie") renderAddMovieView(r.params);
-    else if (r.name === "settings") global.CsoroflixSettings.renderSettingsView(viewContainer, helpers);
+    else if (r.name === "settings") {
+      global.CsoroflixSettings.renderSettingsView(viewContainer, helpers);
+      if (restoreFocusId) global.CsoroflixNav.focusById(restoreFocusId);
+      else global.CsoroflixNav.focusById("set-prof-0") || global.CsoroflixNav.focusFirstIn(viewContainer);
+    }
     else if (r.name === "status") renderServerStatusView();
     else if (r.name === "donate") renderDonateView();
     else if (r.name === "admin") renderAdminView();

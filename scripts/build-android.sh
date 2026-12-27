@@ -29,7 +29,7 @@ APK_PATH="$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
 cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$APK_PATH"
 
 APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
-APK_FILE_ID="13dp7uzpnX-MSzmGFAGvOCx9_J4tZgDM2"
+APK_FILE_ID="11Wyq4kluuB6VayIirSHSc6LqXZxC9hi9"
 cat > "$DIST_DIR/csoroflix-update.json" << EOF
 {
   "versionCode": ${APP_CODE},
@@ -38,7 +38,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFileId": "${APK_FILE_ID}",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Törölt Videa / VideaKid videók kiszűrése (watch_url ellenőrzés a hamis 200-as beágyazások helyett), 213 halott forrás eltávolítása és Videa-keresés gyorsgomb a lejátszóban."
+  "changelog": "Távirányítós D-pad navigáció javítása: oldalsáv/tartalom elválasztása, Beállítások azonnali fókusz és véletlen billentyűzet-felugrás tiltása, filmadatlap gomb-léptetés javítása, valamint lejátszó felső sáv és Belső vezérlés elérése."
 }
 EOF
 

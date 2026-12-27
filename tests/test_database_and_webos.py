@@ -162,8 +162,16 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         self.assertIn("setVideoScaleMode", ply_txt)
         self.assertIn("closePlayer:", ply_txt)
         self.assertIn("togglePlayPause:", ply_txt)
+        self.assertIn("exitIframeInteractive:", ply_txt)
+        self.assertIn('topQuickActions.classList.remove("hidden")', ply_txt)
         self.assertIn("ok.ru", ply_txt)
         self.assertNotIn("Nem támogatott TV böngészőmotor", ply_txt)
+
+        with open(os.path.join(WEBOS_DIR, "js", "navigation.js"), "r", encoding="utf-8") as fh:
+            nav_txt = fh.read()
+        self.assertIn("isInSidebar", nav_txt)
+        self.assertIn("setIframePassthrough", nav_txt)
+        self.assertIn("skipDomInputFocus", nav_txt)
 
         with open(os.path.join(WEBOS_DIR, "js", "search.js"), "r", encoding="utf-8") as fh:
             srch_txt = fh.read()

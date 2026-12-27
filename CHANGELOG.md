@@ -1,5 +1,15 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.24] – 2026-12-27
+
+- **Oldalsáv, Beállítások és Filmadatlap D-pad navigáció javítása ([navigation.js](webos-app/js/navigation.js), [app.js](webos-app/js/app.js))**:
+  - Az oldalsávban (`Kezdőlap`–`Kilépés`) a Fel/Le nyilak többé nem ugranak át alul/felül a jobb oldali filmkártyákra, a tartalmi részen pedig Fel/Le irányba nem ugrik vissza véletlenül a bal oldali menübe (pl. a `Filmnézési statisztikák` blokk felett).
+  - A **Beállítások** megnyitásakor a fókusz azonnal átkerül a jobb oldali vezérlőkre (`Fő profil`), a szövegbeviteli mezőkön (`Új profil neve...` stb.) pedig nem nyílik meg automatikusan az androidos képernyő-billentyűzet puszta áthaladáskor – csak az `OK`/`Enter` gomb lenyomására.
+  - A filmadatlapon és a beállítási sorokban sor- és fedésalapú térbeli súlyozás javítja a Jobbra/Balra és Fel/Le lépést (pl. `FOLYTATÁS` után Jobbra lépve nem ugrik le az alatta lévő szélesebb gombra).
+- **Lejátszó felső gyorsmenü és Videa belső vezérlés javítása ([player.js](webos-app/js/player.js), [MainActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/MainActivity.kt))**:
+  - Iframe-es lejátszás közben eltávolítva a rejtő `.hidden` osztály a `#playerTopQuickActions` sávról, így a távirányítóval Felfelé lépve közvetlenül elérhető a `Nagyítás: Alap`, `Belső vezérlés`, `Keresés Videa-n`, `Böngészőben` és a `✕ Bezárás` gomb is.
+  - A **Belső vezérlés** aktiválásakor a HUD elrejtőzik, az Android `WebView` + `iframe` megkapja a valós D-pad fókuszt (pl. a Videa 18+ „Figyelem! / lejátszás indítása” gombjának megnyomásához távirányítóval is), a **Vissza** gomb elsőre visszahozza a lejátszó HUD-ot, másodjára pedig kilép a főmenübe.
+
 ## [1.0.23] – 2026-12-25
 
 - **Törölt Videa / VideaKid („Törölt videó! (1000)”) források pontos felismerése és szűrése ([validator.py](indexer/validator.py), [catalog_generator.py](indexer/catalog_generator.py), [main.py](indexer/main.py), [daily-update.yml](.github/workflows/daily-update.yml))**: A Videa beágyazó `/player?v=` URL törölt videók esetén is HTTP `200`-zal válaszol hibaszöveg nélkül (a `"Törölt videó! (1000)"` csak kliensoldalon a `/player/xml` válaszból derül ki), így a korábbi ellenőrző nem vette észre a törölt feltöltéseket. Mostantól a validátor a nyilvános `/videok/` oldalt (`watch_url`) és teljes HTML-t is ellenőrzi (`A keresett videó nem található a rendszerünkben.` / `<title>Videó feltöltés` meta-hiány), azonnal inaktiválja a törölt forrásokat, a katalógusgenerátor pedig kiszűri az `unavailable` tükröket az aktív adatlapokról; napi ellenőrzési keret `60 → 250`.
