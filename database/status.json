@@ -2,20 +2,20 @@
   "online": true,
   "status": "ok",
   "demo_mode": false,
-  "catalog_version": "2026.12.27.0829",
-  "last_successful_update": "2026-12-27T08:29:19Z",
+  "catalog_version": "2026.12.28.0937",
+  "last_successful_update": "2026-12-28T09:37:56Z",
   "indexer_status": "idle",
-  "total_movies": 3738,
-  "unavailable_movies": 186,
-  "new_movies_count": 61,
-  "available_sources_count": 4007,
+  "total_movies": 3802,
+  "unavailable_movies": 185,
+  "new_movies_count": 67,
+  "available_sources_count": 4074,
   "broken_sources_count": 236,
-  "database_size_bytes": 48185270,
+  "database_size_bytes": 48977274,
   "validation": {
     "checked": 250,
     "ok": 250,
     "degraded": 0,
     "unavailable": 0,
-    "skipped_fresh": 1713
+    "skipped_fresh": 1003
   }
 }
