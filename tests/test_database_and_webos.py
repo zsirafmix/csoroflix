@@ -126,6 +126,8 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
             act_txt = fh.read()
         self.assertIn("isPlayerOverlayActive", act_txt)
         self.assertIn("setVideoScaleMode", act_txt)
+        self.assertIn("VirtualCursorOverlayView", act_txt)
+        self.assertIn("dispatchClickAtVirtualCursor", act_txt)
         with open(os.path.join(android_dir, "java", "hu", "csoroflix", "android", "AdBlocker.kt"), "r", encoding="utf-8") as fh:
             adb_txt = fh.read()
         self.assertIn('"ok.ru"', adb_txt)

@@ -1,5 +1,10 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.25] – 2026-12-28
+
+- **Natív „Belső kurzor” (Virtuális D-pad mutató) Android TV-re és projektorra ([MainActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/MainActivity.kt), [player.js](webos-app/js/player.js), [index.html](webos-app/index.html))**: A Videa korhatáros/nyugalom megzavarására figyelmeztető belső gombjai (`lejátszó indítása`, `következő tartalomra`) `<a class="disturbing-content-panel-button">` elemek `href` és `tabindex` nélkül, ezért „keypad” módban az Android WebView alapból nem tud rájuk lépni. Mostantól a lejátszóban a **Belső kurzor** megnyitásakor natív arany virtuális mutató (`VirtualCursorOverlayView`) jelenik meg középtájt, amely távirányító nyilaival mozgatható, **`OK`** gombjával valódi érintéses kattintást küld (`MotionEvent`) az iframe gombjaira, a **Vissza** gombbal pedig visszatér a HUD-ba.
+- **Kompakt lejátszó vezérlősáv és jelzőszöveg ([style.css](webos-app/css/style.css), [player.js](webos-app/js/player.js))**: Iframe módban a felső és alsó gombsorok kompaktabbak lettek (nem csúszik le alul a `LEÁLLÍTÁS` gomb projektoron), és a filmcímsor jelzi a *„Belső gombokhoz: Belső kurzor”* lehetőséget.
+
 ## [1.0.24] – 2026-12-27
 
 - **Oldalsáv, Beállítások és Filmadatlap D-pad navigáció javítása ([navigation.js](webos-app/js/navigation.js), [app.js](webos-app/js/app.js))**:

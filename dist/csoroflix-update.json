@@ -1,9 +1,9 @@
 {
-  "versionCode": 25,
-  "versionName": "1.0.24",
-  "apkFilename": "CSOROFLIX-android-v1.0.24.apk",
-  "apkFileId": "11Wyq4kluuB6VayIirSHSc6LqXZxC9hi9",
-  "sha256": "18a4de96c479393f92f980c05edbe33a7e8e7c58386d9bd2c39855aa0cf0125f",
+  "versionCode": 26,
+  "versionName": "1.0.25",
+  "apkFilename": "CSOROFLIX-android-v1.0.25.apk",
+  "apkFileId": "1xr4e9Y-hR75dhCX6gakJTnxalC5Yqnf2",
+  "sha256": "f9949759b547352e20810a223b53f9846ffab23df299a90f243d8883a9296ade",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Távirányítós D-pad navigáció javítása: oldalsáv/tartalom elválasztása, Beállítások azonnali fókusz és véletlen billentyűzet-felugrás tiltása, filmadatlap gomb-léptetés javítása, valamint lejátszó felső sáv és Belső vezérlés elérése."
+  "changelog": "Natív TV/projektor Belső kurzor (Virtuális D-pad egérmutató) keypad módban a Videa 18+/figyelmeztető gombok (pl. lejátszó indítása) megnyomásához, valamint kompakt alsó vezérlősáv."
 }

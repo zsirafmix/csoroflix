@@ -3,15 +3,22 @@ package hu.csoroflix.android
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.UiModeManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
+import android.util.TypedValue
+import android.view.InputDevice
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -40,6 +47,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var fullscreenAspectContainer: AspectRatioFrameLayout
     private lateinit var fullscreenContainer: FrameLayout
+    private lateinit var virtualCursorOverlay: VirtualCursorOverlayView
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
     private lateinit var remoteServer: RemoteControlServer
@@ -80,6 +88,15 @@ class MainActivity : AppCompatActivity() {
         fullscreenContainer = findViewById(R.id.fullscreenVideoContainer)
         fullscreenAspectContainer.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
         fullscreenAspectContainer.setAspectRatio(16f / 9f)
+        virtualCursorOverlay = VirtualCursorOverlayView(this).apply {
+            visibility = View.GONE
+            isClickable = false
+            isFocusable = false
+        }
+        findViewById<ViewGroup>(R.id.rootContainer).addView(
+            virtualCursorOverlay,
+            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        )
         applyTvSafeOverscanMargins()
 
         enableImmersiveMode()
@@ -356,9 +373,44 @@ class MainActivity : AppCompatActivity() {
         if (isRemoteBackKey(event.keyCode)) {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
                 isIframeInteractive = false
+                virtualCursorOverlay.visibility = View.GONE
                 handleBackNavigation()
             }
             return true
+        }
+        if (isPlayerOverlayActive && isIframeInteractive) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_DPAD_LEFT,
+                KeyEvent.KEYCODE_DPAD_UP,
+                KeyEvent.KEYCODE_DPAD_RIGHT,
+                KeyEvent.KEYCODE_DPAD_DOWN -> {
+                    if (event.action == KeyEvent.ACTION_DOWN) {
+                        val density = resources.displayMetrics.density.coerceAtLeast(1f)
+                        val stepPx = kotlin.math.min(56f, 24f + event.repeatCount * 6f) * density
+                        val dx = when (event.keyCode) {
+                            KeyEvent.KEYCODE_DPAD_LEFT -> -stepPx
+                            KeyEvent.KEYCODE_DPAD_RIGHT -> stepPx
+                            else -> 0f
+                        }
+                        val dy = when (event.keyCode) {
+                            KeyEvent.KEYCODE_DPAD_UP -> -stepPx
+                            KeyEvent.KEYCODE_DPAD_DOWN -> stepPx
+                            else -> 0f
+                        }
+                        virtualCursorOverlay.moveBy(dx, dy)
+                        dispatchHoverAtVirtualCursor()
+                    }
+                    return true
+                }
+                KeyEvent.KEYCODE_DPAD_CENTER,
+                KeyEvent.KEYCODE_ENTER,
+                KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                        dispatchClickAtVirtualCursor()
+                    }
+                    return true
+                }
+            }
         }
         if (isPlayerOverlayActive && !isIframeInteractive) {
             val mappedPlayerKey = when (event.keyCode) {
@@ -461,6 +513,7 @@ class MainActivity : AppCompatActivity() {
                 isPlayerFullscreenActive = false
             }
             runOnUiThread {
+                if (!open) virtualCursorOverlay.visibility = View.GONE
                 applyTvSafeOverscanMargins()
                 enableImmersiveMode()
             }
@@ -469,9 +522,14 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun setIframeInteractiveMode(interactive: Boolean) {
             isIframeInteractive = interactive
-            if (interactive) {
-                runOnUiThread {
+            runOnUiThread {
+                if (interactive) {
+                    virtualCursorOverlay.resetPosition()
+                    virtualCursorOverlay.visibility = View.VISIBLE
+                    virtualCursorOverlay.bringToFront()
                     webView.requestFocus()
+                } else {
+                    virtualCursorOverlay.visibility = View.GONE
                 }
             }
         }
@@ -614,6 +672,164 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun exitApp() {
             runOnUiThread { finishAffinity() }
+        }
+    }
+
+    private fun activeTargetViewForCursor(): View {
+        val cv = customView
+        if (cv != null && fullscreenAspectContainer.visibility == View.VISIBLE) {
+            return cv
+        }
+        return webView
+    }
+
+    private fun computeCursorPointInTarget(target: View): Pair<Float, Float> {
+        val overlayLoc = IntArray(2)
+        val targetLoc = IntArray(2)
+        virtualCursorOverlay.getLocationInWindow(overlayLoc)
+        target.getLocationInWindow(targetLoc)
+        val tx = (virtualCursorOverlay.cursorX + overlayLoc[0] - targetLoc[0]).coerceIn(2f, (target.width - 2).coerceAtLeast(2).toFloat())
+        val ty = (virtualCursorOverlay.cursorY + overlayLoc[1] - targetLoc[1]).coerceIn(2f, (target.height - 2).coerceAtLeast(2).toFloat())
+        return Pair(tx, ty)
+    }
+
+    private fun dispatchHoverAtVirtualCursor() {
+        val target = activeTargetViewForCursor()
+        if (target.width <= 0 || target.height <= 0) return
+        val (tx, ty) = computeCursorPointInTarget(target)
+        val now = SystemClock.uptimeMillis()
+        val hover = MotionEvent.obtain(now, now, MotionEvent.ACTION_HOVER_MOVE, tx, ty, 0).apply {
+            source = InputDevice.SOURCE_MOUSE
+        }
+        target.dispatchGenericMotionEvent(hover)
+        hover.recycle()
+    }
+
+    private fun dispatchClickAtVirtualCursor() {
+        val target = activeTargetViewForCursor()
+        if (target.width <= 0 || target.height <= 0) return
+        virtualCursorOverlay.triggerClickPulse()
+        val (tx, ty) = computeCursorPointInTarget(target)
+        val downTime = SystemClock.uptimeMillis()
+        val downEv = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, tx, ty, 0).apply {
+            source = InputDevice.SOURCE_TOUCHSCREEN
+        }
+        target.dispatchTouchEvent(downEv)
+        downEv.recycle()
+        target.postDelayed({
+            val upTime = SystemClock.uptimeMillis()
+            val upEv = MotionEvent.obtain(downTime, upTime, MotionEvent.ACTION_UP, tx, ty, 0).apply {
+                source = InputDevice.SOURCE_TOUCHSCREEN
+            }
+            target.dispatchTouchEvent(upEv)
+            upEv.recycle()
+        }, 30L)
+    }
+
+    inner class VirtualCursorOverlayView(context: Context) : View(context) {
+        var cursorX: Float = -1f
+        var cursorY: Float = -1f
+        private var clickPulseActive = false
+
+        private val density = context.resources.displayMetrics.density.coerceAtLeast(1f)
+        private val ringFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = Color.parseColor("#66FFB800")
+        }
+        private val ringStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 3f * density
+            color = Color.parseColor("#FFB800")
+        }
+        private val outerOutlinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 5f * density
+            color = Color.parseColor("#CC0C111B")
+        }
+        private val centerDotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = Color.WHITE
+        }
+        private val bannerBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = Color.parseColor("#CC0C111B")
+        }
+        private val bannerStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.5f * density
+            color = Color.parseColor("#FFB800")
+        }
+        private val bannerTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 13f, context.resources.displayMetrics)
+            isFakeBoldText = true
+        }
+
+        fun resetPosition() {
+            if (width > 0 && height > 0) {
+                cursorX = width * 0.46f
+                cursorY = height * 0.62f
+            } else {
+                cursorX = -1f
+                cursorY = -1f
+            }
+            invalidate()
+        }
+
+        fun moveBy(dx: Float, dy: Float) {
+            ensureInitialized()
+            val maxW = (width - 8f * density).coerceAtLeast(8f)
+            val maxH = (height - 8f * density).coerceAtLeast(8f)
+            cursorX = (cursorX + dx).coerceIn(8f * density, maxW)
+            cursorY = (cursorY + dy).coerceIn(8f * density, maxH)
+            invalidate()
+        }
+
+        fun triggerClickPulse() {
+            clickPulseActive = true
+            invalidate()
+            postDelayed({
+                clickPulseActive = false
+                invalidate()
+            }, 180L)
+        }
+
+        private fun ensureInitialized() {
+            if (cursorX < 0f || cursorY < 0f) {
+                cursorX = if (width > 0) width * 0.46f else 400f
+                cursorY = if (height > 0) height * 0.62f else 300f
+            }
+        }
+
+        override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+            super.onSizeChanged(w, h, oldw, oldh)
+            if (w > 0 && h > 0 && (cursorX < 0f || cursorY < 0f)) {
+                cursorX = w * 0.46f
+                cursorY = h * 0.62f
+            }
+        }
+
+        override fun onDraw(canvas: Canvas) {
+            super.onDraw(canvas)
+            ensureInitialized()
+            val radius = (if (clickPulseActive) 18f else 14f) * density
+            canvas.drawCircle(cursorX, cursorY, radius, ringFillPaint)
+            canvas.drawCircle(cursorX, cursorY, radius, outerOutlinePaint)
+            canvas.drawCircle(cursorX, cursorY, radius, ringStrokePaint)
+            canvas.drawCircle(cursorX, cursorY, 3.5f * density, centerDotPaint)
+
+            val hint = "Belső kurzor  •  Nyilak: mozgatás  •  OK: kattintás  •  Vissza: HUD"
+            val padH = 12f * density
+            val padV = 7f * density
+            val tw = bannerTextPaint.measureText(hint)
+            val fm = bannerTextPaint.fontMetrics
+            val boxW = tw + padH * 2f
+            val boxH = (fm.descent - fm.ascent) + padV * 2f
+            val left = 18f * density
+            val top = 16f * density
+            canvas.drawRoundRect(left, top, left + boxW, top + boxH, 8f * density, 8f * density, bannerBgPaint)
+            canvas.drawRoundRect(left, top, left + boxW, top + boxH, 8f * density, 8f * density, bannerStrokePaint)
+            canvas.drawText(hint, left + padH, top + padV - fm.ascent, bannerTextPaint)
         }
     }
 }

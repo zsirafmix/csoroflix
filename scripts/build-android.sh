@@ -29,7 +29,7 @@ APK_PATH="$DIST_DIR/CSOROFLIX-android-v${APP_VER}.apk"
 cp "$AND_DIR/app/build/outputs/apk/debug/app-debug.apk" "$APK_PATH"
 
 APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
-APK_FILE_ID="11Wyq4kluuB6VayIirSHSc6LqXZxC9hi9"
+APK_FILE_ID="1xr4e9Y-hR75dhCX6gakJTnxalC5Yqnf2"
 cat > "$DIST_DIR/csoroflix-update.json" << EOF
 {
   "versionCode": ${APP_CODE},
@@ -38,7 +38,7 @@ cat > "$DIST_DIR/csoroflix-update.json" << EOF
   "apkFileId": "${APK_FILE_ID}",
   "sha256": "${APK_SHA256}",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Távirányítós D-pad navigáció javítása: oldalsáv/tartalom elválasztása, Beállítások azonnali fókusz és véletlen billentyűzet-felugrás tiltása, filmadatlap gomb-léptetés javítása, valamint lejátszó felső sáv és Belső vezérlés elérése."
+  "changelog": "Natív TV/projektor Belső kurzor (Virtuális D-pad egérmutató) keypad módban a Videa 18+/figyelmeztető gombok (pl. lejátszó indítása) megnyomásához, valamint kompakt alsó vezérlősáv."
 }
 EOF
 

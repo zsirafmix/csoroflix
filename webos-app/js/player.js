@@ -224,7 +224,7 @@
   function setIframeInteractiveState(flag) {
     iframeInteractive = !!flag;
     if (btnTopIframe) {
-      btnTopIframe.textContent = iframeInteractive ? "TV távirányító mód" : "Belső vezérlés";
+      btnTopIframe.textContent = iframeInteractive ? "HUD vissza" : "Belső kurzor";
     }
     if (global.CsoroflixNav && global.CsoroflixNav.setIframePassthrough) {
       global.CsoroflixNav.setIframePassthrough(iframeInteractive);
@@ -362,7 +362,8 @@
       .replace(/\s+$/g, "");
     titleEl.textContent = currentMovie.hungarian_title || currentMovie.title || "Film";
     metaEl.textContent = "Forrás " + (sourceIdx + 1) + "/" + sources.length + " • " + (rawLabel || "Videa") +
-      (currentMovie.demo ? " • MINTAADATBÁZIS (teszt beágyazás)" : "");
+      (currentMovie.demo ? " • MINTAADATBÁZIS (teszt beágyazás)" : "") +
+      (!isDirectVideoSource(src) && (global.CsoroflixAndroid || global.CSOROFLIX_IS_TV) ? " • Belső gombokhoz: Belső kurzor" : "");
     var badgeHtml = "";
     if (src.quality && String(src.quality).toLowerCase() !== "ismeretlen") {
       badgeHtml += '<span class="pill">' + src.quality + '</span>';

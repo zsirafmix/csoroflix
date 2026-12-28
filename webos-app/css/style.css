@@ -977,9 +977,24 @@ body.energy-save .app-shell {
 
 .player-overlay.iframe-mode .player-top-quick-actions {
   display: flex !important;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   pointer-events: auto;
+}
+
+.player-overlay.iframe-mode .player-controls {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.player-overlay.iframe-mode .player-controls .tv-btn {
+  min-height: 40px;
+  padding: 7px 12px;
+  font-size: calc(14px * var(--ui-scale));
+}
+
+.player-overlay.iframe-mode .player-timeline-row {
+  margin-bottom: 10px;
 }
 
 .player-hud-top-right {
