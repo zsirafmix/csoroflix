@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T09:37:50Z",
+  "generated_at": "2026-12-29T08:04:02Z",
   "checks": {
     "deleted_deactivated": 0,
     "private_hidden": 4,
@@ -7,19 +7,19 @@
     "duplicates_merged": 0,
     "missing_poster_repaired": 0,
     "missing_hu_overview_repaired": 0,
-    "bad_runtime_flagged": 142,
+    "bad_runtime_flagged": 144,
     "broken_embed_alternatives": 29,
-    "tv_compatibility_tagged": 4310,
+    "tv_compatibility_tagged": 4375,
     "rollback_guard_active": true
   },
   "status_counts": {
     "verified": 0,
-    "tv_compatible": 4074,
+    "tv_compatible": 4139,
     "uncertain": 0,
     "pending": 0,
     "unavailable": 236
   },
-  "total_movies_before": 3987,
-  "total_movies_after": 3987,
+  "total_movies_before": 4052,
+  "total_movies_after": 4052,
   "near_duplicates_detected": 200
 }
