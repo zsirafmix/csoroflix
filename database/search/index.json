@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.29.0804",
-  "total_items": 3867,
+  "version": "2026.12.29.0922",
+  "total_items": 3923,
   "chunk_size": 50,
   "chunks": [
     {
@@ -71,7 +71,7 @@
     {
       "path": "search/chunks/chunk-014.json",
       "count": 50,
-      "bytes": 30559
+      "bytes": 30576
     },
     {
       "path": "search/chunks/chunk-015.json",
@@ -271,127 +271,132 @@
     {
       "path": "search/chunks/chunk-054.json",
       "count": 50,
-      "bytes": 28930
+      "bytes": 29150
     },
     {
       "path": "search/chunks/chunk-055.json",
       "count": 50,
-      "bytes": 30453
+      "bytes": 30572
     },
     {
       "path": "search/chunks/chunk-056.json",
       "count": 50,
-      "bytes": 29459
+      "bytes": 29335
     },
     {
       "path": "search/chunks/chunk-057.json",
       "count": 50,
-      "bytes": 32279
+      "bytes": 32322
     },
     {
       "path": "search/chunks/chunk-058.json",
       "count": 50,
-      "bytes": 29358
+      "bytes": 29245
     },
     {
       "path": "search/chunks/chunk-059.json",
       "count": 50,
-      "bytes": 27606
+      "bytes": 27464
     },
     {
       "path": "search/chunks/chunk-060.json",
       "count": 50,
-      "bytes": 29682
+      "bytes": 30055
     },
     {
       "path": "search/chunks/chunk-061.json",
       "count": 50,
-      "bytes": 28904
+      "bytes": 28719
     },
     {
       "path": "search/chunks/chunk-062.json",
       "count": 50,
-      "bytes": 30334
+      "bytes": 30167
     },
     {
       "path": "search/chunks/chunk-063.json",
       "count": 50,
-      "bytes": 29686
+      "bytes": 29870
     },
     {
       "path": "search/chunks/chunk-064.json",
       "count": 50,
-      "bytes": 29032
+      "bytes": 29046
     },
     {
       "path": "search/chunks/chunk-065.json",
       "count": 50,
-      "bytes": 30432
+      "bytes": 30298
     },
     {
       "path": "search/chunks/chunk-066.json",
       "count": 50,
-      "bytes": 22957
+      "bytes": 22855
     },
     {
       "path": "search/chunks/chunk-067.json",
       "count": 50,
-      "bytes": 24649
+      "bytes": 24725
     },
     {
       "path": "search/chunks/chunk-068.json",
       "count": 50,
-      "bytes": 23492
+      "bytes": 23416
     },
     {
       "path": "search/chunks/chunk-069.json",
       "count": 50,
-      "bytes": 28249
+      "bytes": 28456
     },
     {
       "path": "search/chunks/chunk-070.json",
       "count": 50,
-      "bytes": 24329
+      "bytes": 24493
     },
     {
       "path": "search/chunks/chunk-071.json",
       "count": 50,
-      "bytes": 23608
+      "bytes": 23262
     },
     {
       "path": "search/chunks/chunk-072.json",
       "count": 50,
-      "bytes": 23278
+      "bytes": 23253
     },
     {
       "path": "search/chunks/chunk-073.json",
       "count": 50,
-      "bytes": 24301
+      "bytes": 24322
     },
     {
       "path": "search/chunks/chunk-074.json",
       "count": 50,
-      "bytes": 25511
+      "bytes": 25491
     },
     {
       "path": "search/chunks/chunk-075.json",
       "count": 50,
-      "bytes": 23122
+      "bytes": 23270
     },
     {
       "path": "search/chunks/chunk-076.json",
       "count": 50,
-      "bytes": 24698
+      "bytes": 24825
     },
     {
       "path": "search/chunks/chunk-077.json",
       "count": 50,
-      "bytes": 20768
+      "bytes": 20795
     },
     {
       "path": "search/chunks/chunk-078.json",
-      "count": 17,
-      "bytes": 10720
+      "count": 50,
+      "bytes": 26152
+    },
+    {
+      "path": "search/chunks/chunk-079.json",
+      "count": 23,
+      "bytes": 12937
     }
   ],
   "facets": {
