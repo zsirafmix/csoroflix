@@ -165,6 +165,8 @@ class TestDatabaseIntegrityAndSecurity(unittest.TestCase):
         self.assertIn("closePlayer:", ply_txt)
         self.assertIn("togglePlayPause:", ply_txt)
         self.assertIn("exitIframeInteractive:", ply_txt)
+        self.assertIn("hasNativeIframeCursor", ply_txt)
+        self.assertIn('focusById("ply-top-iframe")', ply_txt)
         self.assertIn('topQuickActions.classList.remove("hidden")', ply_txt)
         self.assertIn("ok.ru", ply_txt)
         self.assertNotIn("Nem támogatott TV böngészőmotor", ply_txt)

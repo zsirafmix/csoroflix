@@ -92,11 +92,18 @@ class MainActivity : AppCompatActivity() {
             visibility = View.GONE
             isClickable = false
             isFocusable = false
+            elevation = 200f
         }
-        findViewById<ViewGroup>(R.id.rootContainer).addView(
-            virtualCursorOverlay,
-            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        )
+        val cursorLp = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams(
+            0,
+            0
+        ).apply {
+            startToStart = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+            endToEnd = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+            topToTop = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+            bottomToBottom = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+        }
+        findViewById<ViewGroup>(R.id.rootContainer).addView(virtualCursorOverlay, cursorLp)
         applyTvSafeOverscanMargins()
 
         enableImmersiveMode()
@@ -322,6 +329,9 @@ class MainActivity : AppCompatActivity() {
                 fullscreenAspectContainer.visibility = View.VISIBLE
                 fullscreenContainer.visibility = View.VISIBLE
                 webView.visibility = View.GONE
+                if (isIframeInteractive) {
+                    virtualCursorOverlay.bringToFront()
+                }
                 enableImmersiveMode()
             }
 
@@ -386,7 +396,7 @@ class MainActivity : AppCompatActivity() {
                 KeyEvent.KEYCODE_DPAD_DOWN -> {
                     if (event.action == KeyEvent.ACTION_DOWN) {
                         val density = resources.displayMetrics.density.coerceAtLeast(1f)
-                        val stepPx = kotlin.math.min(56f, 24f + event.repeatCount * 6f) * density
+                        val stepPx = kotlin.math.min(48f, 18f + event.repeatCount * 6f) * density
                         val dx = when (event.keyCode) {
                             KeyEvent.KEYCODE_DPAD_LEFT -> -stepPx
                             KeyEvent.KEYCODE_DPAD_RIGHT -> stepPx
@@ -404,7 +414,8 @@ class MainActivity : AppCompatActivity() {
                 }
                 KeyEvent.KEYCODE_DPAD_CENTER,
                 KeyEvent.KEYCODE_ENTER,
-                KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                KeyEvent.KEYCODE_NUMPAD_ENTER,
+                KeyEvent.KEYCODE_BUTTON_A -> {
                     if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
                         dispatchClickAtVirtualCursor()
                     }
@@ -521,13 +532,19 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun setIframeInteractiveMode(interactive: Boolean) {
+            if (interactive) {
+                isPlayerOverlayActive = true
+            }
             isIframeInteractive = interactive
             runOnUiThread {
                 if (interactive) {
                     virtualCursorOverlay.resetPosition()
                     virtualCursorOverlay.visibility = View.VISIBLE
                     virtualCursorOverlay.bringToFront()
-                    webView.requestFocus()
+                    virtualCursorOverlay.invalidate()
+                    if (customView == null) {
+                        webView.requestFocus()
+                    }
                 } else {
                     virtualCursorOverlay.visibility = View.GONE
                 }
@@ -767,8 +784,8 @@ class MainActivity : AppCompatActivity() {
 
         fun resetPosition() {
             if (width > 0 && height > 0) {
-                cursorX = width * 0.46f
-                cursorY = height * 0.62f
+                cursorX = width * 0.44f
+                cursorY = height * 0.635f
             } else {
                 cursorX = -1f
                 cursorY = -1f
@@ -796,39 +813,53 @@ class MainActivity : AppCompatActivity() {
 
         private fun ensureInitialized() {
             if (cursorX < 0f || cursorY < 0f) {
-                cursorX = if (width > 0) width * 0.46f else 400f
-                cursorY = if (height > 0) height * 0.62f else 300f
+                cursorX = if (width > 0) width * 0.44f else 400f
+                cursorY = if (height > 0) height * 0.635f else 300f
             }
         }
 
         override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
             super.onSizeChanged(w, h, oldw, oldh)
             if (w > 0 && h > 0 && (cursorX < 0f || cursorY < 0f)) {
-                cursorX = w * 0.46f
-                cursorY = h * 0.62f
+                cursorX = w * 0.44f
+                cursorY = h * 0.635f
             }
         }
+
+        private val pointerPath = android.graphics.Path()
 
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
             ensureInitialized()
-            val radius = (if (clickPulseActive) 18f else 14f) * density
+            val radius = (if (clickPulseActive) 22f else 16f) * density
             canvas.drawCircle(cursorX, cursorY, radius, ringFillPaint)
             canvas.drawCircle(cursorX, cursorY, radius, outerOutlinePaint)
             canvas.drawCircle(cursorX, cursorY, radius, ringStrokePaint)
-            canvas.drawCircle(cursorX, cursorY, 3.5f * density, centerDotPaint)
+
+            // Crisp pointer arrow with tip exactly at (cursorX, cursorY)
+            pointerPath.reset()
+            pointerPath.moveTo(cursorX, cursorY)
+            pointerPath.lineTo(cursorX, cursorY + 20f * density)
+            pointerPath.lineTo(cursorX + 5.5f * density, cursorY + 15.5f * density)
+            pointerPath.lineTo(cursorX + 10.5f * density, cursorY + 23f * density)
+            pointerPath.lineTo(cursorX + 13.5f * density, cursorY + 21f * density)
+            pointerPath.lineTo(cursorX + 8.5f * density, cursorY + 13.5f * density)
+            pointerPath.lineTo(cursorX + 15f * density, cursorY + 13.5f * density)
+            pointerPath.close()
+            canvas.drawPath(pointerPath, outerOutlinePaint)
+            canvas.drawPath(pointerPath, centerDotPaint)
 
             val hint = "Belső kurzor  •  Nyilak: mozgatás  •  OK: kattintás  •  Vissza: HUD"
-            val padH = 12f * density
-            val padV = 7f * density
+            val padH = 14f * density
+            val padV = 8f * density
             val tw = bannerTextPaint.measureText(hint)
             val fm = bannerTextPaint.fontMetrics
             val boxW = tw + padH * 2f
             val boxH = (fm.descent - fm.ascent) + padV * 2f
-            val left = 18f * density
-            val top = 16f * density
-            canvas.drawRoundRect(left, top, left + boxW, top + boxH, 8f * density, 8f * density, bannerBgPaint)
-            canvas.drawRoundRect(left, top, left + boxW, top + boxH, 8f * density, 8f * density, bannerStrokePaint)
+            val left = ((width - boxW) / 2f).coerceAtLeast(16f * density)
+            val top = (height * 0.06f).coerceAtLeast(24f * density)
+            canvas.drawRoundRect(left, top, left + boxW, top + boxH, 10f * density, 10f * density, bannerBgPaint)
+            canvas.drawRoundRect(left, top, left + boxW, top + boxH, 10f * density, 10f * density, bannerStrokePaint)
             canvas.drawText(hint, left + padH, top + padV - fm.ascent, bannerTextPaint)
         }
     }

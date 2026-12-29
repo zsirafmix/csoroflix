@@ -1,5 +1,12 @@
 # CSOROFLIX – Változásnapló (Changelog)
 
+## [1.0.26] – 2026-12-29
+
+- **„Belső kurzor” azonnali aktiválása és HUD-eltüntetés javítása ([player.js](webos-app/js/player.js), [MainActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/MainActivity.kt))**:
+  - Javítva a `btnTopIframe.onclick` hibája (`showHud()` azonnal visszanyitotta a HUD-ot a kurzor aktiválása után), így a **Belső kurzor** gombra kattintva a HUD azonnal eltűnik, és akadálytalanul megjelenik a virtuális mutató.
+  - Videa iframe indításakor TV/Androidon alapból a kiemelt **Belső kurzor** gomb kapja a fókuszt (az alsó `SZÜNET` helyett is **Belső kurzor** felirat szerepel nem-YouTube iframe módban), rejtett HUD-nál (`hud-hidden`) pedig a Bal/Jobb/Le/OK gombok nem töltik újra az iframe-et (`seekDelta`), hanem közvetlenül bekapcsolják a **Belső kurzort** Androidon (Felfelé: HUD megnyitása).
+  - A `VirtualCursorOverlayView` `ConstraintLayout` kényszerekkel (`elevation = 200f`), nyíl alakú mutatóval + arany gyűrűvel, pontosan a `lejátszó indítása` gomb fölötti kezdőpozícióval (`0.44, 0.635`) és túlpásztázás-biztos felső információs csíkkal frissítve.
+
 ## [1.0.25] – 2026-12-28
 
 - **Natív „Belső kurzor” (Virtuális D-pad mutató) Android TV-re és projektorra ([MainActivity.kt](android-app/app/src/main/java/hu/csoroflix/android/MainActivity.kt), [player.js](webos-app/js/player.js), [index.html](webos-app/index.html))**: A Videa korhatáros/nyugalom megzavarására figyelmeztető belső gombjai (`lejátszó indítása`, `következő tartalomra`) `<a class="disturbing-content-panel-button">` elemek `href` és `tabindex` nélkül, ezért „keypad” módban az Android WebView alapból nem tud rájuk lépni. Mostantól a lejátszóban a **Belső kurzor** megnyitásakor natív arany virtuális mutató (`VirtualCursorOverlayView`) jelenik meg középtájt, amely távirányító nyilaival mozgatható, **`OK`** gombjával valódi érintéses kattintást küld (`MotionEvent`) az iframe gombjaira, a **Vissza** gombbal pedig visszatér a HUD-ba.

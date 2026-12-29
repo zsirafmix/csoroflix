@@ -1,9 +1,9 @@
 {
-  "versionCode": 26,
-  "versionName": "1.0.25",
-  "apkFilename": "CSOROFLIX-android-v1.0.25.apk",
-  "apkFileId": "1xr4e9Y-hR75dhCX6gakJTnxalC5Yqnf2",
-  "sha256": "f9949759b547352e20810a223b53f9846ffab23df299a90f243d8883a9296ade",
+  "versionCode": 27,
+  "versionName": "1.0.26",
+  "apkFilename": "CSOROFLIX-android-v1.0.26.apk",
+  "apkFileId": "1XWxRTd0wxerxEvEdgzoWPSDiqnY15xm4",
+  "sha256": "6ea635eebb15de5376c961b884d7a5dfec313de138ef57c971f2128b5e882969",
   "driveFolderId": "1sb6fTBsNjdBmaJqBX0ezabYxKYKdoADA",
-  "changelog": "Natív TV/projektor Belső kurzor (Virtuális D-pad egérmutató) keypad módban a Videa 18+/figyelmeztető gombok (pl. lejátszó indítása) megnyomásához, valamint kompakt alsó vezérlősáv."
+  "changelog": "Belső kurzor azonnali HUD-eltüntetésének és rejtett HUD nyíl/OK indításának javítása (Videa lejátszó indítása / következő tartalomra keypad módban), pontosabb nyíl alakú mutató."
 }

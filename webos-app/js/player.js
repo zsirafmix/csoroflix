@@ -221,11 +221,23 @@
     showHud();
   }
 
+  function hasNativeIframeCursor() {
+    return !!(global.CsoroflixAndroid && global.CsoroflixAndroid.setIframeInteractiveMode);
+  }
+
+  function updateIframeToggleLabels() {
+    var cursorLabel = hasNativeIframeCursor() ? "Belső kurzor" : "Belső vezérlés";
+    if (btnTopIframe) {
+      btnTopIframe.textContent = iframeInteractive ? "HUD vissza" : cursorLabel;
+    }
+    if (btnToggle && activeIframeEl && activeIframeSource && !isYouTubeEmbedUrl(activeIframeEl.src)) {
+      btnToggle.textContent = iframeInteractive ? "HUD vissza" : cursorLabel;
+    }
+  }
+
   function setIframeInteractiveState(flag) {
     iframeInteractive = !!flag;
-    if (btnTopIframe) {
-      btnTopIframe.textContent = iframeInteractive ? "HUD vissza" : "Belső kurzor";
-    }
+    updateIframeToggleLabels();
     if (global.CsoroflixNav && global.CsoroflixNav.setIframePassthrough) {
       global.CsoroflixNav.setIframePassthrough(iframeInteractive);
     }
@@ -363,7 +375,9 @@
     titleEl.textContent = currentMovie.hungarian_title || currentMovie.title || "Film";
     metaEl.textContent = "Forrás " + (sourceIdx + 1) + "/" + sources.length + " • " + (rawLabel || "Videa") +
       (currentMovie.demo ? " • MINTAADATBÁZIS (teszt beágyazás)" : "") +
-      (!isDirectVideoSource(src) && (global.CsoroflixAndroid || global.CSOROFLIX_IS_TV) ? " • Belső gombokhoz: Belső kurzor" : "");
+      (!isDirectVideoSource(src) && (global.CsoroflixAndroid || global.CSOROFLIX_IS_TV)
+        ? (hasNativeIframeCursor() ? " • Belső gombokhoz: Belső kurzor (vagy nyilak)" : " • Belső gombokhoz: Belső vezérlés / Böngészőben")
+        : "");
     var badgeHtml = "";
     if (src.quality && String(src.quality).toLowerCase() !== "ismeretlen") {
       badgeHtml += '<span class="pill">' + src.quality + '</span>';
@@ -506,7 +520,13 @@
     if (elapsedEl) elapsedEl.textContent = formatTime(iframeElapsedSec);
     if (remainingEl) remainingEl.textContent = dur > 0 ? "-" + formatTime(Math.max(0, dur - iframeElapsedSec)) : "--:--";
     if (timelineFill) timelineFill.style.width = (dur > 0 ? Math.min(100, (iframeElapsedSec / dur) * 100) : 0) + "%";
-    if (btnToggle) btnToggle.textContent = iframePaused ? "LEJÁTSZÁS" : "SZÜNET";
+    if (btnToggle) {
+      if (activeIframeEl && activeIframeSource && !isYouTubeEmbedUrl(activeIframeEl.src)) {
+        updateIframeToggleLabels();
+      } else {
+        btnToggle.textContent = iframePaused ? "LEJÁTSZÁS" : "SZÜNET";
+      }
+    }
   }
 
   function sendYouTubeCommand(func, args) {
@@ -527,6 +547,7 @@
     setApiControlsVisible(false);
     overlay.classList.add("iframe-mode");
     if (topQuickActions) topQuickActions.classList.remove("hidden");
+    if (btnTopIframe) btnTopIframe.classList.add("tv-btn-primary");
     setIframeInteractiveState(false);
     if (btnTopSource) {
       if (currentMovie && currentMovie.sources && currentMovie.sources.length > 1) btnTopSource.classList.remove("hidden");
@@ -569,7 +590,9 @@
 
     global.CsoroflixNav.setScope("#playerOverlay");
     if (!global.CSOROFLIX_IS_MOBILE) {
-      global.CsoroflixNav.focusById("ply-top-zoom");
+      if (!global.CsoroflixNav.focusById("ply-top-iframe")) {
+        global.CsoroflixNav.focusById("ply-top-zoom");
+      }
     }
     showHud();
   }
@@ -577,6 +600,7 @@
   function mountNativeVideo(src) {
     overlay.classList.remove("iframe-mode");
     if (topQuickActions) topQuickActions.classList.add("hidden");
+    if (btnTopIframe) btnTopIframe.classList.remove("tv-btn-primary");
     frameHost.innerHTML = "";
     var vid = document.createElement("video");
     vid.style.width = "100%";
@@ -700,6 +724,7 @@
     overlay.classList.add("hidden");
     overlay.classList.remove("iframe-mode");
     if (topQuickActions) topQuickActions.classList.add("hidden");
+    if (btnTopIframe) btnTopIframe.classList.remove("tv-btn-primary");
     if (btnWakeHud) btnWakeHud.classList.add("hidden");
     try {
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -753,8 +778,8 @@
 
   // Bind HUD controls
   function togglePlayPause() {
-    showHud();
     if (apiReady && apiPlayer) {
+      showHud();
       if (apiPlayer.isPlaying()) apiPlayer.pauseVideo();
       else apiPlayer.playVideo();
       updateApiProgressUI();
@@ -762,6 +787,7 @@
     }
     if (activeIframeEl && activeIframeSource) {
       if (isYouTubeEmbedUrl(activeIframeEl.src)) {
+        showHud();
         if (iframePaused) {
           sendYouTubeCommand("playVideo", []);
           iframePaused = false;
@@ -772,6 +798,9 @@
         updateIframeTimelineUI();
       } else {
         setIframeInteractiveState(!iframeInteractive);
+        if (!iframeInteractive) {
+          showHud();
+        }
       }
     }
   }
@@ -817,7 +846,9 @@
   if (btnTopIframe) {
     btnTopIframe.onclick = function () {
       setIframeInteractiveState(!iframeInteractive);
-      showHud();
+      if (!iframeInteractive) {
+        showHud();
+      }
     };
   }
 
@@ -970,6 +1001,15 @@
     handleNavKey: function (kc) {
       if (overlay.classList.contains("hidden") || !errBox.classList.contains("hidden")) return false;
       if (hudEl.classList.contains("hud-hidden")) {
+        if (overlay.classList.contains("iframe-mode") && !apiReady) {
+          if (hasNativeIframeCursor() && (kc === 37 || kc === 39 || kc === 40 || kc === 13)) {
+            setIframeInteractiveState(true);
+            return true;
+          }
+          showHud();
+          global.CsoroflixNav.focusById("ply-top-iframe") || global.CsoroflixNav.focusById("ply-top-zoom") || global.CsoroflixNav.ensureFocus();
+          return true;
+        }
         showHud();
         if (kc === 37) {
           seekDelta(-10);
@@ -986,7 +1026,7 @@
             togglePlayPause();
             global.CsoroflixNav.focusById("ply-toggle");
           } else {
-            global.CsoroflixNav.focusById("ply-top-zoom") || global.CsoroflixNav.ensureFocus();
+            global.CsoroflixNav.focusById("ply-top-iframe") || global.CsoroflixNav.focusById("ply-top-zoom") || global.CsoroflixNav.ensureFocus();
           }
           return true;
         }
