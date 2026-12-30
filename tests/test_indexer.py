@@ -3,6 +3,8 @@ import sys
 import tempfile
 import unittest
 
+import requests
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT_DIR, "indexer"))
 
@@ -789,6 +791,52 @@ class TestOkRuIndexer(unittest.TestCase):
             ok_del, code_del = val.check_source({"provider": "okru", "provider_id": "99999999999999", "embed_url": "https://ok.ru/videoembed/99999999999999"})
             self.assertFalse(ok_del)
             self.assertEqual(code_del, "video_deleted_page")
+        finally:
+            val.session.get = orig_get
+
+    def test_videa_network_unreachable_resilience_and_validator_circuit_breaker(self):
+        client = VideaClient(openapi_key="dummy-key", request_delay=0.25)
+
+        def fail_get(url, headers=None, retries=3):
+            raise RuntimeError("videa request failed after 3 retries: Network is unreachable")
+
+        client._get = fail_get
+        self.assertEqual(client.search_openapi_tag("teljes film", page=1), [])
+        self.assertTrue(client._network_unreachable)
+        self.assertIsNone(client.fetch_openapi_video_data("abc12345"))
+        self.assertIsNone(client.fetch_oembed("https://videa.hu/videok/test-abc12345"))
+
+        val = SourceValidator()
+        call_counter = {"n": 0}
+
+        def fail_net(url, **kw):
+            call_counter["n"] += 1
+            raise requests.ConnectionError("Network is unreachable")
+
+        movies = [
+            {
+                "id": f"m-{i}",
+                "sources": [
+                    {
+                        "provider": "videa",
+                        "vcode": f"v{i:07d}",
+                        "embed_url": f"https://videa.hu/player?v=v{i:07d}",
+                        "status": "available",
+                        "consecutive_failures": 0,
+                        "last_checked": f"2025-01-0{i + 1}T00:00:00Z",
+                    }
+                ],
+            }
+            for i in range(6)
+        ]
+        orig_get = val.session.get
+        try:
+            val.session.get = fail_net
+            stats = val.validate_incremental(movies, max_checks=6, force_all=True)
+            self.assertEqual(call_counter["n"], 3)
+            self.assertEqual(stats["unavailable"], 0)
+            self.assertEqual(movies[5]["sources"][0]["status"], "available")
+            self.assertEqual(movies[5]["sources"][0]["consecutive_failures"], 0)
         finally:
             val.session.get = orig_get
 

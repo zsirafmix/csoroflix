@@ -201,7 +201,12 @@ class SourceValidator:
                     skipped_fresh += 1
 
         work_items.sort(key=lambda item: item[0], reverse=True)
+        net_err_streak: Dict[str, int] = {}
+        unreachable_hosts: set[str] = set()
         for idx, (_, movie, src) in enumerate(work_items[:max_checks]):
+            host_key = str(src.get("provider") or "videa").lower()
+            if host_key in unreachable_hosts:
+                continue
             if idx > 0:
                 time.sleep(0.08)
             is_ok, detail = self.check_source(src)
@@ -209,6 +214,20 @@ class SourceValidator:
             if detail == "rate_limited_skip":
                 time.sleep(1.5)
                 continue
+            if detail.startswith("network_error:"):
+                streak = net_err_streak.get(host_key, 0) + 1
+                net_err_streak[host_key] = streak
+                if streak >= 3:
+                    unreachable_hosts.add(host_key)
+                    LOGGER.warning(
+                        "Provider %s appears unreachable (%s x%s); skipping remaining checks without degrading catalog.",
+                        host_key,
+                        detail,
+                        streak,
+                    )
+                    continue
+            else:
+                net_err_streak[host_key] = 0
             src["last_checked"] = utc_now_iso()
             if is_ok:
                 src["consecutive_failures"] = 0

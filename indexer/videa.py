@@ -398,6 +398,7 @@ class VideaClient:
         self.openapi_key = (openapi_key or "").strip()
         self.allowed_origin = (allowed_origin or "").strip()
         self._openapi_broken = False
+        self._network_unreachable = False
         self.request_delay = max(0.25, float(request_delay))
         self.timeout = timeout
         self._last_req_ts = 0.0
@@ -455,8 +456,14 @@ class VideaClient:
 
     def fetch_oembed(self, watch_url: str) -> Optional[Dict[str, Any]]:
         """Query official public oEmbed endpoint."""
+        if self._network_unreachable:
+            return None
         qs = urllib.parse.urlencode({"url": watch_url, "format": "json"})
-        resp = self._get(f"{self.base_url}/oembed/?{qs}")
+        try:
+            resp = self._get(f"{self.base_url}/oembed/?{qs}")
+        except Exception as exc:
+            LOGGER.warning("Videa oEmbed unavailable for %s: %s", watch_url, exc)
+            return None
         if resp.status_code != 200:
             return None
         try:
@@ -466,7 +473,7 @@ class VideaClient:
 
     def fetch_openapi_video_data(self, vcode: str) -> Optional[Dict[str, Any]]:
         """Query official Videa OpenAPI video_data when VIDEA_OPENAPI_KEY is configured."""
-        if not self.openapi_key or self._openapi_broken:
+        if not self.openapi_key or self._openapi_broken or self._network_unreachable:
             return None
         params = json.dumps({"appId": self.openapi_key, "vcode": vcode}, ensure_ascii=True)
         url = f"{VIDEA_OAPI_BASE}video_data?params={urllib.parse.quote(params)}"
@@ -474,10 +481,19 @@ class VideaClient:
         if self.allowed_origin:
             headers["Origin"] = self.allowed_origin
             headers["Referer"] = self.allowed_origin.rstrip("/") + "/"
-        resp = self._get(url, headers=headers)
+        try:
+            resp = self._get(url, headers=headers)
+        except Exception as exc:
+            LOGGER.warning("Videa OpenAPI video_data unreachable for %s: %s", vcode, exc)
+            if "Network is unreachable" in str(exc):
+                self._network_unreachable = True
+            return None
         if resp.status_code != 200:
             return None
-        data = resp.json()
+        try:
+            data = resp.json()
+        except ValueError:
+            return None
         if "error" in data:
             err = data.get("error")
             LOGGER.warning("Videa OpenAPI error for %s: %s", vcode, err)
@@ -489,7 +505,7 @@ class VideaClient:
 
     def search_openapi_tag(self, tag: str, page: int = 1) -> List[Dict[str, Any]]:
         """Query official Videa OpenAPI tag_videos endpoint."""
-        if not self.openapi_key or self._openapi_broken:
+        if not self.openapi_key or self._openapi_broken or self._network_unreachable:
             return []
         params = json.dumps(
             {"appId": self.openapi_key, "name": tag, "sort": "upload_date", "hits": 10, "offset": max(0, page - 1)},
@@ -500,10 +516,19 @@ class VideaClient:
         if self.allowed_origin:
             headers["Origin"] = self.allowed_origin
             headers["Referer"] = self.allowed_origin.rstrip("/") + "/"
-        resp = self._get(url, headers=headers)
+        try:
+            resp = self._get(url, headers=headers)
+        except Exception as exc:
+            LOGGER.warning("Videa OpenAPI tag_videos unreachable (%s): %s", tag, exc)
+            if "Network is unreachable" in str(exc) or "Max retries exceeded" in str(exc):
+                self._network_unreachable = True
+            return []
         if resp.status_code != 200:
             return []
-        data = resp.json()
+        try:
+            data = resp.json()
+        except ValueError:
+            return []
         if "error" in data:
             err = data.get("error")
             LOGGER.warning("Videa OpenAPI tag_videos error (%s): %s", tag, err)
@@ -515,7 +540,13 @@ class VideaClient:
 
     def inspect_public_page(self, watch_url: str) -> Optional[Dict[str, Any]]:
         """Extract public OpenGraph / JSON-LD metadata from a Videa video page."""
-        resp = self._get(watch_url)
+        if self._network_unreachable:
+            return None
+        try:
+            resp = self._get(watch_url)
+        except Exception as exc:
+            LOGGER.warning("Videa public page unreachable for %s: %s", watch_url, exc)
+            return None
         if resp.status_code != 200:
             return None
         soup = BeautifulSoup(resp.text, "lxml")

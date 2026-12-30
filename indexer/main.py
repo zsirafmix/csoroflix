@@ -8,6 +8,7 @@ import logging
 import os
 import re
 import shutil
+import socket
 import sys
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
@@ -40,6 +41,20 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 LOGGER = logging.getLogger("csoroflix.main")
+
+
+def _configure_ci_ipv4_preference() -> None:
+    """GitHub Actions Ubuntu runners lack outbound IPv6 routing; prefer IPv4 to avoid dead IPv6 hops."""
+    if os.environ.get("GITHUB_ACTIONS", "").lower() != "true":
+        return
+    try:
+        import urllib3.util.connection as urllib3_conn
+        urllib3_conn.allowed_gai_family = lambda: socket.AF_INET
+    except Exception:
+        pass
+
+
+_configure_ci_ipv4_preference()
 
 
 def load_json_file(path: str, default: Any) -> Any:
@@ -296,9 +311,14 @@ def run_indexer_pipeline(
     if max_discover > 0:
         if videa_oapi_key:
             for tag in ("teljes film", "magyar film", "teljesfilm"):
-                if videa._openapi_broken:
+                if videa._openapi_broken or getattr(videa, "_network_unreachable", False):
                     break
-                for v in videa.search_openapi_tag(tag, page=1):
+                try:
+                    oapi_videos = videa.search_openapi_tag(tag, page=1)
+                except Exception as exc:
+                    LOGGER.warning("Videa OpenAPI tag search skipped (%s): %s", tag, exc)
+                    break
+                for v in oapi_videos:
                     vc = v.get("vcode")
                     if vc and vc not in excluded_vcodes and vc not in known_vcodes:
                         discovered_entries.append(
@@ -316,13 +336,17 @@ def run_indexer_pipeline(
             discovery_stats["openapi_disabled"] = bool(videa._openapi_broken)
 
         remaining_quota = max(0, max_discover - discovery_stats["openapi_candidates"])
-        if remaining_quota > 0:
+        if remaining_quota > 0 and not getattr(videa, "_network_unreachable", False):
             skip_set = excluded_vcodes | known_vcodes | {extract_vcode(e["url"]) for e in discovered_entries if extract_vcode(e["url"])}
-            cat_cands = videa.discover_category_candidates(
-                limit=remaining_quota,
-                max_pages=max(10, min(25, max_discover)),
-                skip_vcodes=skip_set,
-            )
+            try:
+                cat_cands = videa.discover_category_candidates(
+                    limit=remaining_quota,
+                    max_pages=max(10, min(25, max_discover)),
+                    skip_vcodes=skip_set,
+                )
+            except Exception as exc:
+                LOGGER.warning("Videa category discovery skipped: %s", exc)
+                cat_cands = []
             for card in cat_cands:
                 vc = card.get("vcode")
                 if vc and vc not in excluded_vcodes and vc not in known_vcodes:
@@ -431,7 +455,11 @@ def run_indexer_pipeline(
     for vc, entry in pending_by_vcode.items():
         ov = entry.get("overrides") or {}
         client_for_url = videakid if is_videakid_url(entry["url"]) else videa
-        cand = client_for_url.build_candidate(entry["url"], source_origin=entry["origin"], overrides=ov)
+        try:
+            cand = client_for_url.build_candidate(entry["url"], source_origin=entry["origin"], overrides=ov)
+        except Exception as exc:
+            LOGGER.warning("Skipping candidate %s (%s): %s", vc, entry.get("url"), exc)
+            continue
         if not cand:
             continue
         if not cand.is_full_movie:
@@ -547,14 +575,22 @@ def run_indexer_pipeline(
                     archive_candidates.append(cand_arc)
 
     if archive_limit > 0:
-        docs = archive.search_feature_films(rows=archive_limit, page=1)
+        try:
+            docs = archive.search_feature_films(rows=archive_limit, page=1)
+        except Exception as exc:
+            LOGGER.warning("Archive.org discovery skipped: %s", exc)
+            docs = []
         for doc in docs:
             arc_id = doc.get("identifier")
             if not arc_id:
                 continue
             if f"https://archive.org/download/{arc_id}/" in " ".join(known_stream_urls):
                 continue
-            cand_arc = archive.fetch_movie_candidate(arc_id)
+            try:
+                cand_arc = archive.fetch_movie_candidate(arc_id)
+            except Exception as exc:
+                LOGGER.warning("Archive.org candidate skipped (%s): %s", arc_id, exc)
+                continue
             if cand_arc and cand_arc["mp4_url"] not in known_stream_urls:
                 archive_candidates.append(cand_arc)
 
@@ -634,22 +670,28 @@ def run_indexer_pipeline(
     # Process Indavideo.hu Hungarian-dubbed & Hungarian-subtitled feature films
     indavideo_candidates = []
     for entry in indavideo_curated_entries:
-        cand_in = indavideo.build_candidate(
-            entry["url"],
-            source_origin=entry["origin"],
-            overrides=entry.get("overrides") or {},
-        )
-        if cand_in:
-            indavideo_candidates.append(cand_in)
+        try:
+            cand_in = indavideo.build_candidate(
+                entry["url"],
+                source_origin=entry["origin"],
+                overrides=entry.get("overrides") or {},
+            )
+            if cand_in:
+                indavideo_candidates.append(cand_in)
+        except Exception as exc:
+            LOGGER.warning("Indavideo curated candidate skipped (%s): %s", entry.get("url"), exc)
 
     if indavideo_limit > 0:
-        ind_discovered = indavideo.discover_movie_candidates(
-            limit=indavideo_limit,
-            pages_per_source=2,
-            min_duration_seconds=3000,
-            skip_urls=known_indavideo_urls | {e["url"] for e in indavideo_curated_entries},
-        )
-        indavideo_candidates.extend(ind_discovered)
+        try:
+            ind_discovered = indavideo.discover_movie_candidates(
+                limit=indavideo_limit,
+                pages_per_source=2,
+                min_duration_seconds=3000,
+                skip_urls=known_indavideo_urls | {e["url"] for e in indavideo_curated_entries},
+            )
+            indavideo_candidates.extend(ind_discovered)
+        except Exception as exc:
+            LOGGER.warning("Indavideo discovery skipped: %s", exc)
 
     for ic in indavideo_candidates:
         if not ic.is_full_movie or not ic.video_hash:
@@ -740,21 +782,27 @@ def run_indexer_pipeline(
     # Process YouTube (@TE_MOZID / API v3) & VideoCentrum full Hungarian feature films
     yt_candidates = []
     for entry in youtube_curated_entries:
-        yc_in = youtube.build_candidate(
-            entry["url"],
-            source_origin=entry["origin"],
-            overrides=entry.get("overrides") or {},
-        )
-        if yc_in:
-            yt_candidates.append(yc_in)
+        try:
+            yc_in = youtube.build_candidate(
+                entry["url"],
+                source_origin=entry["origin"],
+                overrides=entry.get("overrides") or {},
+            )
+            if yc_in:
+                yt_candidates.append(yc_in)
+        except Exception as exc:
+            LOGGER.warning("YouTube curated candidate skipped (%s): %s", entry.get("url"), exc)
 
     if youtube_limit > 0:
-        yt_discovered = youtube.discover_movie_candidates(
-            limit=youtube_limit,
-            min_duration_seconds=3000,
-            skip_ids=known_youtube_ids | {extract_youtube_id(e["url"]) for e in youtube_curated_entries if extract_youtube_id(e["url"])},
-        )
-        yt_candidates.extend(yt_discovered)
+        try:
+            yt_discovered = youtube.discover_movie_candidates(
+                limit=youtube_limit,
+                min_duration_seconds=3000,
+                skip_ids=known_youtube_ids | {extract_youtube_id(e["url"]) for e in youtube_curated_entries if extract_youtube_id(e["url"])},
+            )
+            yt_candidates.extend(yt_discovered)
+        except Exception as exc:
+            LOGGER.warning("YouTube discovery skipped: %s", exc)
 
     for yc in yt_candidates:
         if not yc.is_full_movie or yc.video_id in known_youtube_ids:
@@ -845,13 +893,16 @@ def run_indexer_pipeline(
     # Process OK.ru Hungarian-language & Hungarian-subtitled feature films via BFS related crawl
     okru_candidates = []
     for entry in okru_curated_entries:
-        ok_in = okru.build_candidate(
-            entry["url"],
-            source_origin=entry["origin"],
-            overrides=entry.get("overrides") or {},
-        )
-        if ok_in:
-            okru_candidates.append(ok_in)
+        try:
+            ok_in = okru.build_candidate(
+                entry["url"],
+                source_origin=entry["origin"],
+                overrides=entry.get("overrides") or {},
+            )
+            if ok_in:
+                okru_candidates.append(ok_in)
+        except Exception as exc:
+            LOGGER.warning("OK.ru curated candidate skipped (%s): %s", entry.get("url"), exc)
 
     if okru_limit > 0:
         okru_cursor_path = os.path.join(INDEXER_DIR, "state", "okru_cursor.json")
@@ -859,15 +910,18 @@ def run_indexer_pipeline(
         if not isinstance(okru_cursor, dict):
             okru_cursor = {}
         ok_skip = known_okru_ids | {extract_okru_id(e["url"]) for e in okru_curated_entries if extract_okru_id(e["url"])}
-        ok_discovered, next_okru_cursor = okru.discover_movie_candidates(
-            limit=okru_limit,
-            max_visits=max(25, okru_limit * 4),
-            min_duration_seconds=3000,
-            skip_ids=ok_skip,
-            cursor_state=okru_cursor,
-        )
-        okru_candidates.extend(ok_discovered)
-        save_json_file(okru_cursor_path, next_okru_cursor)
+        try:
+            ok_discovered, next_okru_cursor = okru.discover_movie_candidates(
+                limit=okru_limit,
+                max_visits=max(25, okru_limit * 4),
+                min_duration_seconds=3000,
+                skip_ids=ok_skip,
+                cursor_state=okru_cursor,
+            )
+            okru_candidates.extend(ok_discovered)
+            save_json_file(okru_cursor_path, next_okru_cursor)
+        except Exception as exc:
+            LOGGER.warning("OK.ru discovery skipped: %s", exc)
 
     for ok in okru_candidates:
         if not ok.is_full_movie or ok.video_id in known_okru_ids:

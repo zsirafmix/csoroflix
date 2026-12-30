@@ -66,7 +66,7 @@ jobs:
                   dt = datetime.fromisoformat(st["last_successful_update"].replace("Z", "+00:00"))
                   last_bp_date = dt.astimezone(ZoneInfo("Europe/Budapest")).date()
                   now_bp = datetime.now(timezone.utc).astimezone(ZoneInfo("Europe/Budapest"))
-                  if last_bp_date == now_bp.date() and now_bp.hour < 5:
+                  if last_bp_date == now_bp.date():
                       should_run = "false"
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"run_now={should_run}\n")
