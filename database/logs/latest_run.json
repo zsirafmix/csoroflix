@@ -1,15 +1,15 @@
 {
   "mode": "incremental",
-  "timestamp": "2026-12-29T09:11:24Z",
-  "catalog_version": "2026.12.29.0922",
-  "total_movies": 3923,
-  "new_movies_added": 60,
+  "timestamp": "2026-12-30T07:43:24Z",
+  "catalog_version": "2026.12.30.0756",
+  "total_movies": 3984,
+  "new_movies_added": 64,
   "filtered_out_count": 0,
   "discovery": {
     "openapi_candidates": 0,
     "category_candidates": 50,
     "videakid_candidates": 0,
-    "indavideo_candidates": 0,
+    "indavideo_candidates": 4,
     "youtube_candidates": 0,
     "okru_candidates": 10,
     "openapi_disabled": true
@@ -19,10 +19,10 @@
     "ok": 249,
     "degraded": 0,
     "unavailable": 1,
-    "skipped_fresh": 1003
+    "skipped_fresh": 1317
   },
   "doctor": {
-    "generated_at": "2026-12-29T09:22:47Z",
+    "generated_at": "2026-12-30T07:55:57Z",
     "checks": {
       "deleted_deactivated": 0,
       "private_hidden": 4,
@@ -30,20 +30,20 @@
       "duplicates_merged": 0,
       "missing_poster_repaired": 0,
       "missing_hu_overview_repaired": 0,
-      "bad_runtime_flagged": 146,
+      "bad_runtime_flagged": 147,
       "broken_embed_alternatives": 29,
-      "tv_compatibility_tagged": 4435,
+      "tv_compatibility_tagged": 4499,
       "rollback_guard_active": true
     },
     "status_counts": {
       "verified": 0,
-      "tv_compatible": 4198,
+      "tv_compatible": 4261,
       "uncertain": 0,
       "pending": 0,
-      "unavailable": 237
+      "unavailable": 238
     },
-    "total_movies_before": 4109,
-    "total_movies_after": 4109,
+    "total_movies_before": 4171,
+    "total_movies_after": 4171,
     "near_duplicates_detected": 200
   },
   "demo_mode": false
